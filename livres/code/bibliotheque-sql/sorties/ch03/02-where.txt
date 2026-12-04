@@ -1,0 +1,6 @@
+TITRE                            AUTEUR                   ANNEE
+-------------------------------- ------------------------ -----
+Le Petit Prince                  Antoine de Saint-Exupéry  1943
+Les Contes d'Amadou Koumba       Birago Diop               1947
+
+2 rows selected.

@@ -1,0 +1,10 @@
+@startuml
+!include _style.iuml
+[*] --> EnCours : emprunter
+EnCours --> EnRetard : when(aujourd'hui > finPrevue)
+EnCours --> Rendu : rendre
+EnRetard --> Rendu : rendre / pénalité calculée
+EnRetard --> Perdu : declarerPerdu / facturer le remplacement
+Rendu --> [*]
+Perdu --> [*]
+@enduml

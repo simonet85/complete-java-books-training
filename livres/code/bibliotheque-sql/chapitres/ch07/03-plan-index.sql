@@ -1,0 +1,4 @@
+EXPLAIN PLAN FOR
+SELECT titre FROM livre WHERE isbn = '9782253004226';
+
+SELECT plan_table_output FROM TABLE(DBMS_XPLAN.DISPLAY(format => 'BASIC'));

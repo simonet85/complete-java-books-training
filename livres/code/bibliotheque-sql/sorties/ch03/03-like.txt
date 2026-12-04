@@ -1,0 +1,8 @@
+TITRE
+--------------------------------
+Les Contes d'Amadou Koumba
+Les Fleurs du mal
+Les Misérables
+Les Soleils des indépendances
+
+4 rows selected.

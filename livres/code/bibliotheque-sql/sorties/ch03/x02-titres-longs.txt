@@ -1,0 +1,7 @@
+TITRE                              LONGUEUR
+-------------------------------- ----------
+CAHIER D'UN RETOUR AU PAYS NATAL         32
+LES SOLEILS DES INDÉPENDANCES            29
+LES CONTES D'AMADOU KOUMBA               26
+
+3 rows selected.

@@ -1,0 +1,4 @@
+INSERT INTO livre (isbn, titre, auteur, genre, annee)
+*
+ERROR at line 1:
+ORA-00001: unique constraint (BIBLIO.LIVRE_ISBN_UK) violated

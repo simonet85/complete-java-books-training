@@ -1,0 +1,8 @@
+NOM                EMPRUNTS
+---------------- ----------
+Awa Koné                  4
+Aminata Diallo            3
+Jean Kouassi              3
+Koffi Yao                 3
+
+4 rows selected.

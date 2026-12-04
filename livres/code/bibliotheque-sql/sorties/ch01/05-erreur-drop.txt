@@ -1,0 +1,4 @@
+DROP TABLE livre
+           *
+ERROR at line 1:
+ORA-02449: unique/primary keys in table referenced by foreign keys

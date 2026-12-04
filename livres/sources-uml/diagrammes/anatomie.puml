@@ -1,0 +1,19 @@
+@startuml
+!include _style.iuml
+class Emprunt {
+  - debut : LocalDate
+  - finPrevue : LocalDate
+  - retour : LocalDate [0..1]
+  + Emprunt(exemplaire, membre, debut, dureeJours)
+  + etat(aujourdhui : LocalDate) : EtatEmprunt
+  + rendre(date : LocalDate)
+  + joursDeRetard(aujourdhui : LocalDate) : long
+}
+note right of Emprunt::debut
+  attribut : visibilité nom : type
+  - privé   + public   # protégé   ~ package
+end note
+note right of Emprunt::etat
+  opération : nom(paramètres) : type de retour
+end note
+@enduml

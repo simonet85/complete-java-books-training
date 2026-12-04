@@ -1,0 +1,13 @@
+@startuml
+!include _style.iuml
+package "fr.exemple.bibliotheque" {
+  package reservations
+  package emprunts
+  package catalogue
+  package membres
+}
+reservations ..> catalogue
+reservations ..> membres
+emprunts ..> catalogue
+emprunts ..> membres
+@enduml

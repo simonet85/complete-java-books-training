@@ -1,0 +1,8 @@
+CONSTRAINT_NAME          CONSTRAINT_TYPE
+------------------------ ---------------
+EMPRUNT_DATES_CK         C
+EMPRUNT_PK               P
+EMPRUNT_EXEMPLAIRE_FK    R
+EMPRUNT_MEMBRE_FK        R
+
+4 rows selected.

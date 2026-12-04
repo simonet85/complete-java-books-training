@@ -1,0 +1,8 @@
+Function created.
+
+
+QUATRE_JOURS  A_L_HEURE
+------------ ----------
+           2          0
+
+1 row selected.

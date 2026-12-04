@@ -1,0 +1,7 @@
+INDEX_NAME               UNIQUENESS
+------------------------ ----------
+EMPRUNT_MEMBRE_IX        NONUNIQUE
+EMPRUNT_PK               UNIQUE
+EMPRUNT_UN_EN_COURS_UX   UNIQUE
+
+3 rows selected.

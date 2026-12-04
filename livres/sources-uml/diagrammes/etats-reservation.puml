@@ -1,0 +1,12 @@
+@startuml
+!include _style.iuml
+[*] --> EnAttente : réserver
+EnAttente --> Disponible : signalerDisponible / limiteRetrait = aujourd'hui + 7 jours
+Disponible --> Honoree : honorer [aujourd'hui <= limiteRetrait]
+Disponible --> Expiree : honorer [aujourd'hui > limiteRetrait] / refus (IllegalStateException)
+EnAttente --> Annulee : annuler
+Disponible --> Annulee : annuler
+Honoree --> [*]
+Expiree --> [*]
+Annulee --> [*]
+@enduml

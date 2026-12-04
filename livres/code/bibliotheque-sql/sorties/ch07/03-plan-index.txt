@@ -1,0 +1,16 @@
+Explained.
+
+
+PLAN_TABLE_OUTPUT
+--------------------------------------------------------------------------------
+Plan hash value: 898495875
+
+-----------------------------------------------------
+| Id  | Operation                   | Name          |
+-----------------------------------------------------
+|   0 | SELECT STATEMENT            |               |
+|   1 |  TABLE ACCESS BY INDEX ROWID| LIVRE         |
+|   2 |   INDEX UNIQUE SCAN         | LIVRE_ISBN_UK |
+-----------------------------------------------------
+
+9 rows selected.

@@ -1,0 +1,9 @@
+NOM              TITRE                            DATE_RESER ETAT
+---------------- -------------------------------- ---------- ----------
+Aminata Diallo   Les Misérables                   2026-11-01 HONOREE
+Fatou Traoré     La Peste                         2026-11-20 ANNULEE
+Jean Kouassi     Germinal                         2026-12-03 EN_ATTENTE
+Koffi Yao        Germinal                         2026-12-06 EN_ATTENTE
+Awa Koné         Le Petit Prince                  2026-12-07 DISPONIBLE
+
+5 rows selected.

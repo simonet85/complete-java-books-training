@@ -1,0 +1,40 @@
+@startuml
+!include _style.iuml
+class Personne <<party>> #CDEFC5 {
+  nom
+  email
+}
+class Membre <<role>> #FFF4B3 {
+  numeroCarte
+  adhesion
+}
+class Bibliothecaire <<role>> #FFF4B3 {
+  matricule
+}
+class Emprunt <<moment-interval>> #FFD1DC {
+  debut
+  finPrevue
+  retour
+}
+class Reservation <<moment-interval>> #FFD1DC {
+  date
+  etat
+  limiteRetrait
+}
+class Exemplaire <<thing>> #CDEFC5 {
+  codeBarre
+}
+class Livre <<description>> #CCE3FF {
+  isbn
+  titre
+  auteur
+  annee
+}
+Personne "1" -- "0..1" Membre
+Personne "1" -- "0..1" Bibliothecaire
+Membre "1" -- "0..*" Emprunt
+Membre "1" -- "0..*" Reservation
+Emprunt "*" -- "1" Exemplaire
+Reservation "*" -- "1" Livre
+Livre "1" *-- "0..*" Exemplaire
+@enduml

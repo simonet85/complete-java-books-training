@@ -1,0 +1,5 @@
+NUMERO_CAR
+----------
+C-006
+
+1 row selected.

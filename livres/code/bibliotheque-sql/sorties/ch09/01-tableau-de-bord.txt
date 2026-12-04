@@ -1,0 +1,5 @@
+    LIVRES EXEMPLAIRES    MEMBRES   EN_COURS  EN_RETARD RESERVATIONS
+---------- ----------- ---------- ---------- ---------- ------------
+        12          16          6          8          3            2
+
+1 row selected.

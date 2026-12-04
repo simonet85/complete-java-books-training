@@ -1,0 +1,7 @@
+TITRE                            ANNEE
+-------------------------------- -----
+Candide                           1759
+Les Fleurs du mal                 1857
+Les Misérables                    1862
+
+3 rows selected.

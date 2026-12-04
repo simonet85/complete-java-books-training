@@ -1,0 +1,24 @@
+@startuml
+!include _style.iuml
+object "germinal : Livre" as g
+object "ger1 : Exemplaire" as e1 {
+  codeBarre = "GER-001"
+}
+object "ger2 : Exemplaire" as e2 {
+  codeBarre = "GER-002"
+}
+object "awa : Membre" as a
+object "koffi : Membre" as k
+object "e : Emprunt" as em {
+  debut = 2026-12-01
+}
+object "f : Emprunt" as f {
+  debut = 2026-12-03
+}
+g *-- e1
+g *-- e2
+em --> e1
+em --> a
+f --> e2
+f --> k
+@enduml

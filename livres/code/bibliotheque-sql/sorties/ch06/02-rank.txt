@@ -1,0 +1,13 @@
+TITRE                              EMPRUNTS       RANG RANG_DENSE
+-------------------------------- ---------- ---------- ----------
+Germinal                                  5          1          1
+L'Enfant noir                             2          2          2
+Le Petit Prince                           2          2          2
+Cahier d'un retour au pays natal          1          4          3
+Candide                                   1          4          3
+L'Étranger                                1          4          3
+Les Misérables                            1          4          3
+Les Soleils des indépendances             1          4          3
+Une si longue lettre                      1          4          3
+
+9 rows selected.

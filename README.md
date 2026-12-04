@@ -1,0 +1,109 @@
+# Série de livres Java pour débutants
+
+Livres PDF en français, avec TP, exercices ★, mini-projets et corrigés, autour d'un même projet fil rouge : **la bibliothèque**. Tout le code des livres est exécuté (tests JUnit, scripts SQL lancés sur Oracle) et les résultats imprimés sont les sorties réelles.
+
+| Tome | PDF | État |
+|---|---|---|
+| 1. Core Java (Java 17) | `livres/Core_Java_Fondations_et_Nouveautes.pdf` | validé |
+| 2. Apprendre Quarkus (3.27 LTS, PostgreSQL) | `livres/Apprendre_Quarkus.pdf` | validé |
+| 3. UML et modélisation | `livres/UML_et_modelisation.pdf` | validé |
+| 4. SQL et Oracle (21c XE, SQL écrit pour 19c) | `livres/SQL_et_Oracle.pdf` | validé |
+| 5. JPA approfondi | — | **en cours** (projet `livres/code/bibliotheque-jpa`) |
+| 6. Docker et Kubernetes | — | à faire |
+
+Hors série : `Java_EE_introduction_complete.pdf`, livre compagnon de l'article « A Complete Introduction to Java EE » (jessym.com).
+
+## Organisation
+
+```
+livres/
+  build.py, book.css          markdown -> HTML -> PDF (Edge headless), charte commune
+  core-java.md, quarkus.md, uml.md, sql.md     sources assemblées (produites, à ne pas éditer)
+  sources-<tome>/             gabarit <tome>.src.md + assemble.py (insère le code testé)
+  code/
+    bibliotheque/             tome 1 (Maven)
+    bibliotheque-quarkus/     tome 2
+    bibliotheque-uml/         tome 3 (25 tests)
+    bibliotheque-sql/         tome 4 : schema.sql, donnees.sql, chapitres/chNN/*.sql, sorties/, executer.py
+    bibliotheque-jpa/         tome 5, en cours
+```
+
+Le gabarit contient des marqueurs (`@@file`, `@@frag`, `@@uml`, `@@req`…) que `assemble.py` remplace par le code et les sorties réelles : on ne recopie jamais du code à la main dans le texte.
+
+## Installer sur une nouvelle machine
+
+Prérequis :
+
+- JDK 17 et Maven 3.9 ;
+- Python 3.12 avec `pip install markdown pygments pypdf pypdfium2 pillow numpy` ;
+- Microsoft Edge (le chemin est dans `livres/build.py`, constante `EDGE`, à adapter hors Windows) ;
+- Docker ;
+- pour le tome UML seulement : PlantUML, via l'extension VS Code `jebbs.plantuml` (chemin du jar dans `livres/sources-uml/assemble.py`).
+
+Base Oracle des tomes 4 et 5 (port **1522**, pour ne pas gêner une autre base sur 1521) :
+
+```
+docker run -d --name biblio-oracle -p 1522:1521 -e ORACLE_PASSWORD=biblio_system gvenzl/oracle-xe:21-slim-faststart
+docker logs -f biblio-oracle        # attendre « DATABASE IS READY TO USE! »
+```
+
+`executer.py` crée lui-même l'utilisateur `biblio/biblio` dans `XEPDB1` (script `utilisateur.sql`, en SYSTEM).
+
+## Reconstruire
+
+Depuis `livres/` :
+
+```
+# tome 4 : exécuter les scripts sur Oracle puis assembler
+python code/bibliotheque-sql/executer.py
+python sources-sql/assemble.py sources-sql/sql.src.md sql.md
+python build.py sql.md SQL_et_Oracle.pdf
+
+# tome 3
+(cd code/bibliotheque-uml && mvn test)
+python sources-uml/assemble.py sources-uml/uml.src.md uml.md
+python build.py uml.md UML_et_modelisation.pdf
+
+# tome 5 : les tests ont besoin du conteneur biblio-oracle
+(cd code/bibliotheque-jpa && mvn test)
+```
+
+## Reprendre le tome JPA
+
+**Fait :**
+
+- projet Maven `livres/code/bibliotheque-jpa` : Java 17, Hibernate ORM 7.1.36 (Jakarta Persistence 3.2, celui de Quarkus 3.27), ojdbc11 ;
+- entités du modèle de référence, mappées sur le schéma du tome SQL en mode `validate` : `Livre` (avec `Isbn` + `IsbnConverter`, `@Version`), `Exemplaire`, `Personne`, `Membre`, `Bibliothecaire`, `Emprunt` (état calculé), `Reservation` (`@Enumerated(STRING)`), `EmpruntEtat` (vue, `@Immutable`) ;
+- `ServiceEmprunt` (verrou pessimiste sur le membre) et `ServiceReservation` (la règle du trigger du tome SQL, en Java) ;
+- tests : `BaseDeTest` remet la base à zéro avant chaque test (`schema.sql` et `donnees.sql` lus directement dans `bibliotheque-sql`, puis `ajouts-jpa.sql`) ; `JournalSql` note le SQL envoyé par Hibernate et l'écrit dans `sorties/` ; un seul test pour l'instant (`AtelierTest`), vert.
+
+**Règles retenues :**
+
+- tout ce que Hibernate mappe (colonne `version`, vue `emprunt_etat`) est dans la remise à zéro commune ;
+- le trigger et les procédures du tome SQL (`plsql-tome-sql.sql`) ne sont créés que par les tests du chapitre 7, sinon la règle de réservation s'exécuterait deux fois ;
+- démonstrations de concurrence sans threads : deux EntityManager à la suite, verrou pessimiste avec un délai d'attente de 0 ;
+- chaque résultat cité dans le livre est vérifié par une assertion ;
+- vider `sorties/` avant le `mvn test` final ;
+- dans le texte : `@@frag` plutôt que `@@file`, environ 5 pages par chapitre, 40 à 60 pages au total.
+
+**Plan des chapitres :**
+
+- **0. L'atelier :** décalage objet-relationnel, `persistence.xml`, `find`.
+- **1. Entités et attributs :** `@Column(name)`, IDENTITY, LocalDate, `@Enumerated`, AttributeConverter `Isbn`. Piège : en mode `validate`, `length`, `unique` et `nullable` ne protègent rien.
+- **2. EntityManager et cycle de vie :** contexte de persistance, détection automatique des modifications, detach/merge, flush, remove. Piège : `equals`/`hashCode`.
+- **3. Relations :** ManyToOne, OneToMany bidirectionnelle avec cascade et orphanRemoval (composition), OneToOne pour les rôles, côté propriétaire.
+- **4. Chargement :** LAZY, N+1 compté avec `JournalSql`, JOIN FETCH, graphe d'entités, LazyInitializationException.
+- **5. JPQL :** paramètres, projections en record (`LigneRetard`), agrégats, pagination, Criteria, requête native.
+- **6. Concurrence :** `@Version` et verrouillage optimiste, `PESSIMISTIC_WRITE`. Cela corrige le piège « deux guichets » du tome SQL.
+- **7. Réutiliser la base :** entité en lecture seule sur la vue, `StoredProcedureQuery` sur `emprunter`, fonction `penalite`, effet du trigger et `refresh`.
+- **8. Synthèse :** ServiceEmprunt et ServiceReservation testés.
+- **Annexes :**
+  - A : corrigés ;
+  - B : aide-mémoire ;
+  - C : sources, dont Kurur et Parameswaran, *Mastering Java Persistence API (JPA)*, BPB Publications, 2022, la spécification Jakarta Persistence 3.2 et le guide Hibernate 7.1.
+
+## Règles de la série
+
+- Les ouvrages du dossier `Assets/` (non publié dans ce dépôt) servent de plan et de référence : ne jamais recopier leurs textes, exemples ni jeux de données ; les citer en annexe C (titre, auteurs, éditeur).
+- Exemples toujours sur la bibliothèque ; Java 17 ; français.
+- Un tome à la fois, avec un compte rendu « vérifié / non vérifié », puis validation avant le tome suivant.

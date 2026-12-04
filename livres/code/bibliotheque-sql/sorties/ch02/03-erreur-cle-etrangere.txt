@@ -1,0 +1,4 @@
+INSERT INTO exemplaire (code_barre, livre_id) VALUES ('XXX-001', 999)
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (BIBLIO.EXEMPLAIRE_LIVRE_FK) violated - parent key not found

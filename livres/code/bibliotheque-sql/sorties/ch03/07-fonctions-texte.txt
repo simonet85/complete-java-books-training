@@ -1,0 +1,6 @@
+TITRE                              LONGUEUR AUTEUR
+-------------------------------- ---------- ------------------------
+Les Fleurs du mal                        17 CHARLES BAUDELAIRE
+Cahier d'un retour au pays natal         32 AIMÉ CÉSAIRE
+
+2 rows selected.

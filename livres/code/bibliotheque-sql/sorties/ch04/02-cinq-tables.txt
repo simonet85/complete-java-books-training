@@ -1,0 +1,12 @@
+NOM              TITRE                            FIN_PREVUE
+---------------- -------------------------------- ----------
+Aminata Diallo   Une si longue lettre             2026-11-23
+Awa Koné         Germinal                         2026-12-01
+Fatou Traoré     Le Petit Prince                  2026-12-06
+Koffi Yao        Les Soleils des indépendances    2026-12-11
+Jean Kouassi     Candide                          2026-12-16
+Aminata Diallo   Germinal                         2026-12-22
+Fatou Traoré     Germinal                         2026-12-23
+Awa Koné         L'Enfant noir                    2026-12-26
+
+8 rows selected.

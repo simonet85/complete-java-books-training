@@ -1,0 +1,8 @@
+CODE_BARRE TITRE
+---------- --------------------------------
+AMA-001    Les Contes d'Amadou Koumba
+CAN-001    Candide
+PPR-001    Le Petit Prince
+PPR-002    Le Petit Prince
+
+4 rows selected.

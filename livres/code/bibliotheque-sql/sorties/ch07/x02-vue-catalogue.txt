@@ -1,0 +1,15 @@
+View created.
+
+
+View created.
+
+
+TITRE                            EXEMPLAIRES DISPONIBLES
+-------------------------------- ----------- -----------
+Candide                                    1           0
+Germinal                                   3           0
+Les Fleurs du mal                          0           0
+Les Soleils des indépendances              1           0
+Une si longue lettre                       1           0
+
+5 rows selected.

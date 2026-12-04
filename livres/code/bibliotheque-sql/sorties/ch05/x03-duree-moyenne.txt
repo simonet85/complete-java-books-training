@@ -1,0 +1,7 @@
+GENRE    JOURS_EN_MOYENNE     RENDUS
+-------- ---------------- ----------
+conte                  26          1
+poésie                  1          1
+roman                22.2          5
+
+3 rows selected.

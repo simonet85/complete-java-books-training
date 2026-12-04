@@ -1,0 +1,10 @@
+NOM                EMPRUNTS DERNIER          RANG
+---------------- ---------- ---------- ----------
+Awa Koné                  4 2026-12-05          1
+Aminata Diallo            3 2026-12-01          2
+Jean Kouassi              3 2026-12-08          2
+Koffi Yao                 3 2026-11-20          2
+Fatou Traoré              2 2026-12-02          5
+Moussa Bamba              0 (null)              6
+
+6 rows selected.

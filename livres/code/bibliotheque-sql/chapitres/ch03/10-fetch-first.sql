@@ -1,0 +1,4 @@
+SELECT titre, annee
+FROM livre
+ORDER BY annee
+FETCH FIRST 3 ROWS ONLY;

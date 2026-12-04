@@ -1,0 +1,8 @@
+ Name                                                  Null?    Type
+ ----------------------------------------------------- -------- ------------------------------------
+ ID                                                    NOT NULL NUMBER
+ ISBN                                                  NOT NULL VARCHAR2(13)
+ TITRE                                                 NOT NULL VARCHAR2(200)
+ AUTEUR                                                NOT NULL VARCHAR2(100)
+ GENRE                                                          VARCHAR2(30)
+ ANNEE                                                          NUMBER(4)

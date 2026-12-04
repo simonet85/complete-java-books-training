@@ -1,0 +1,9 @@
+Table created.
+
+
+Table created.
+
+ Name                                                  Null?    Type
+ ----------------------------------------------------- -------- ------------------------------------
+ LIVRE_ID                                              NOT NULL NUMBER
+ AUTEUR_ID                                             NOT NULL NUMBER

@@ -1,0 +1,6 @@
+Table altered.
+
+INSERT INTO personne (nom, email) VALUES ('Sans Arobase', 'sans-arobase.fr')
+*
+ERROR at line 1:
+ORA-02290: check constraint (BIBLIO.PERSONNE_EMAIL_CK) violated

@@ -1,0 +1,26 @@
+@startuml
+!include _style.iuml
+object "germinal : Livre" as g {
+  isbn = "9782253004226"
+  titre = "Germinal"
+}
+object "ger1 : Exemplaire" as e1 {
+  codeBarre = "GER-001"
+}
+object "ger2 : Exemplaire" as e2 {
+  codeBarre = "GER-002"
+}
+object "awa : Membre" as a {
+  numeroCarte = "C-001"
+}
+object "e : Emprunt" as em {
+  debut = 2026-12-01
+  finPrevue = 2026-12-22
+  retour = null
+}
+g *-- e1
+g *-- e2
+em --> e1
+em --> a
+note bottom of e2 : disponible :\naucun emprunt en cours\nne pointe vers lui
+@enduml

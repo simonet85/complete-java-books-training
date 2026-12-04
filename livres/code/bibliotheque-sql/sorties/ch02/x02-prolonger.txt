@@ -1,0 +1,11 @@
+1 row updated.
+
+
+  ID DEBUT      FIN_PREVUE
+---- ---------- ----------
+  10 2026-11-20 2026-12-18
+
+1 row selected.
+
+
+Rollback complete.

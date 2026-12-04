@@ -1,0 +1,9 @@
+PL/SQL procedure successfully completed.
+
+
+  ID  MEMBRE_ID ETAT       LIMITE_RET
+---- ---------- ---------- ----------
+   1          4 DISPONIBLE 2026-12-17
+   2          2 DISPONIBLE 2026-12-17
+
+2 rows selected.

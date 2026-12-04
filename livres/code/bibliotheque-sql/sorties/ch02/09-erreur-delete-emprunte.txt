@@ -1,0 +1,4 @@
+DELETE FROM livre WHERE id = 12
+            *
+ERROR at line 1:
+ORA-02292: integrity constraint (BIBLIO.EMPRUNT_EXEMPLAIRE_FK) violated - child record found

@@ -1,0 +1,12 @@
+Trigger created.
+
+
+1 row updated.
+
+
+  ID  MEMBRE_ID ETAT       LIMITE_RET
+---- ---------- ---------- ----------
+   1          4 DISPONIBLE 2026-12-17
+   2          2 EN_ATTENTE (null)
+
+2 rows selected.

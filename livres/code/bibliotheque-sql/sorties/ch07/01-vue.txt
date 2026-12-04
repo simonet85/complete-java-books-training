@@ -1,0 +1,15 @@
+View created.
+
+
+  ID ETAT       JOURS_RETARD
+---- ---------- ------------
+   7 EN_RETARD            17
+   8 EN_RETARD             9
+   9 EN_RETARD             4
+  10 EN_COURS              0
+  11 EN_COURS              0
+  12 EN_COURS              0
+  13 EN_COURS              0
+  14 EN_COURS              0
+
+8 rows selected.

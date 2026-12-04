@@ -1,0 +1,19 @@
+@startuml
+!include _style.iuml
+actor "Bibliothécaire" as B
+participant "e:Emprunt" as E
+participant ":ServiceReservation" as SR
+participant "r:Reservation" as R
+B -> E : rendre(aujourd'hui)
+B -> SR : exemplaireRendu(livre, aujourd'hui)
+activate SR
+SR -> SR : premiereEnAttente(livre)
+opt une réservation attend ce livre
+  SR -> R : signalerDisponible(aujourd'hui)
+  activate R
+  R -> R : limiteRetrait = aujourd'hui + 7 jours
+  deactivate R
+end
+SR --> B : Optional<Reservation>
+deactivate SR
+@enduml

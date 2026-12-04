@@ -1,0 +1,7 @@
+GENRE    EXEMPLAIRES   EMPRUNTS EMPRUNTS_PAR_EXEMPLAIRE
+-------- ----------- ---------- -----------------------
+roman             11         11                       1
+poésie             1          1                       1
+conte              4          3                     .75
+
+3 rows selected.

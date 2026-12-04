@@ -1,0 +1,23 @@
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam roundCorner 6
+skinparam ArrowColor #4a5560
+skinparam ClassBorderColor #0f3a5f
+skinparam ClassBackgroundColor #ffffff
+skinparam ClassHeaderBackgroundColor #e6eef6
+skinparam ObjectBorderColor #0f3a5f
+skinparam ObjectBackgroundColor #ffffff
+skinparam StateBorderColor #0f3a5f
+skinparam StateBackgroundColor #eef6ff
+skinparam PackageBorderColor #0f3a5f
+skinparam UsecaseBorderColor #0f3a5f
+skinparam UsecaseBackgroundColor #eef6ff
+skinparam ActorBorderColor #0f3a5f
+skinparam ParticipantBorderColor #0f3a5f
+skinparam ParticipantBackgroundColor #eef6ff
+skinparam SequenceLifeLineBorderColor #8a96a3
+skinparam NoteBackgroundColor #fbf8ee
+skinparam NoteBorderColor #c79a12
+hide empty members

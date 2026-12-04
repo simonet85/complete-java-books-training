@@ -1,0 +1,10 @@
+@startuml
+!include _style.iuml
+class Livre
+class Exemplaire
+class Membre
+class Emprunt
+Livre "1" -- "*" Exemplaire
+Emprunt "*" -- "1" Exemplaire
+Emprunt "*" -- "1" Membre
+@enduml

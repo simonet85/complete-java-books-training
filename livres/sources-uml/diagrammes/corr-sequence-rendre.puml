@@ -1,0 +1,28 @@
+@startuml
+!include _style.iuml
+actor Client
+participant ":EmpruntResource" as R
+participant ":ServiceEmprunt" as S
+participant ":EmpruntRepository" as E
+participant "emprunt:Emprunt" as EM
+Client -> R : POST /emprunts/{id}/retour
+activate R
+R -> S : rendre(id)
+activate S
+S -> E : findByIdOptional(id)
+alt emprunt introuvable
+  S --> R : RessourceIntrouvableException
+  R --> Client : 404 Not Found
+else déjà rendu
+  S -> EM : enCours()
+  S --> R : RegleMetierException
+  R --> Client : 409 Conflict
+else en cours
+  S -> EM : rendre(aujourd'hui)
+  note right of EM : pas de persist :\nl'entité est suivie\npar Hibernate
+  S --> R : emprunt
+  deactivate S
+  R --> Client : 200 OK
+end
+deactivate R
+@enduml

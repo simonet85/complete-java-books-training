@@ -1,0 +1,27 @@
+@startuml
+!include _style.iuml
+actor Client
+participant ":EmpruntResource" as R
+participant ":ServiceEmprunt" as S
+participant "Livre" as L
+participant ":MembreRepository" as M
+participant ":EmpruntRepository" as E
+Client -> R : POST /emprunts
+activate R
+R -> S : emprunter(isbn, idMembre)
+activate S
+S -> L : parIsbn(isbn)
+S -> M : findByIdOptional(idMembre)
+S -> E : livreEmprunte(livre.id)
+alt livre déjà emprunté
+  S --> R : RegleMetierException
+  R --> Client : 409 Conflict
+else livre disponible
+  S -> E : persist(emprunt)
+  S -> S : evenements.fire(EmpruntEffectue)
+  S --> R : emprunt
+  deactivate S
+  R --> Client : 201 Created
+end
+deactivate R
+@enduml

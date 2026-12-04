@@ -1,0 +1,6 @@
+TITRE                            ANNEE
+-------------------------------- -----
+La Peste                          1947
+L'Étranger                        1942
+
+2 rows selected.

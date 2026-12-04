@@ -1,0 +1,23 @@
+@startuml
+!include _style.iuml
+left to right direction
+class A1 as "Emprunt"
+class B1 as "Membre"
+A1 "*" --> "1" B1 : association navigable\n(Emprunt connaît Membre)
+
+class A2 as "Livre"
+class B2 as "Exemplaire"
+A2 "1" *-- "0..*" B2 : composition\n(l'exemplaire vit avec son livre)
+
+class A3 as "Rayon"
+class B3 as "Livre "
+A3 "0..1" o-- "*" B3 : agrégation\n(regroupement sans cycle de vie)
+
+class A4 as "PolitiqueStandard"
+interface B4 as "PolitiqueRetard"
+A4 ..|> B4 : réalisation (implements)
+
+class A5 as "ServiceEmprunt"
+class B5 as "Membre "
+A5 ..> B5 : dépendance\n(paramètre de emprunter)
+@enduml

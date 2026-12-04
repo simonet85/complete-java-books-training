@@ -1,0 +1,2 @@
+SELECT COUNT(*) AS livres FROM livre WHERE annee NOT IN (1942, 1947);
+SELECT COUNT(*) AS livres FROM livre WHERE annee NOT IN (1942, 1947, NULL);

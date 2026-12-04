@@ -1,0 +1,15 @@
+Sequence created.
+
+
+NOUVELLE_CARTE
+--------------
+C-007
+
+1 row selected.
+
+
+NOUVELLE_CARTE
+--------------
+C-008
+
+1 row selected.

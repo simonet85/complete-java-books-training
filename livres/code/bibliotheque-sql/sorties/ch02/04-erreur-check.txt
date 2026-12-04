@@ -1,0 +1,4 @@
+INSERT INTO reservation (membre_id, livre_id, date_reservation, etat)
+*
+ERROR at line 1:
+ORA-02290: check constraint (BIBLIO.RESERVATION_ETAT_CK) violated

@@ -1,0 +1,24 @@
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+EXEMPLAIRES
+-----------
+          2
+
+1 row selected.
+
+
+1 row deleted.
+
+
+EXEMPLAIRES
+-----------
+          0
+
+1 row selected.

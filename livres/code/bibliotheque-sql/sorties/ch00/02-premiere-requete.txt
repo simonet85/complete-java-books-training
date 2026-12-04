@@ -1,0 +1,11 @@
+TITRE                            AUTEUR                   ANNEE
+-------------------------------- ------------------------ -----
+Les Misérables                   Victor Hugo               1862
+Germinal                         Émile Zola                1885
+L'Étranger                       Albert Camus              1942
+La Peste                         Albert Camus              1947
+L'Enfant noir                    Camara Laye               1953
+Les Soleils des indépendances    Ahmadou Kourouma          1968
+Une si longue lettre             Mariama Bâ                1979
+
+7 rows selected.

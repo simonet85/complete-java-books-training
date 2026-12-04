@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd"
+             version="3.2">
+
+    <persistence-unit name="bibliotheque">
+        <class>fr.exemple.bibliotheque.catalogue.Livre</class>
+        <class>fr.exemple.bibliotheque.catalogue.Exemplaire</class>
+        <class>fr.exemple.bibliotheque.membres.Personne</class>
+        <class>fr.exemple.bibliotheque.membres.Membre</class>
+        <class>fr.exemple.bibliotheque.membres.Bibliothecaire</class>
+        <class>fr.exemple.bibliotheque.emprunts.Emprunt</class>
+        <class>fr.exemple.bibliotheque.reservations.Reservation</class>
+        <class>fr.exemple.bibliotheque.emprunts.EmpruntEtat</class>
+        <class>fr.exemple.bibliotheque.catalogue.IsbnConverter</class>
+
+        <properties>
+            <property name="jakarta.persistence.jdbc.driver" value="oracle.jdbc.OracleDriver"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:oracle:thin:@//localhost:1522/XEPDB1"/>
+            <property name="jakarta.persistence.jdbc.user" value="biblio"/>
+            <property name="jakarta.persistence.jdbc.password" value="biblio"/>
+            <!-- Les tables existent déjà (tome SQL) : Hibernate vérifie seulement qu'elles correspondent -->
+            <property name="hibernate.hbm2ddl.auto" value="validate"/>
+        </properties>
+    </persistence-unit>
+</persistence>

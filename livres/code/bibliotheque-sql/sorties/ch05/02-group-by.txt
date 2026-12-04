@@ -1,0 +1,7 @@
+GENRE        LIVRES PLUS_ANCIEN
+-------- ---------- -----------
+roman             7        1862
+conte             3        1759
+poésie            2        1857
+
+3 rows selected.

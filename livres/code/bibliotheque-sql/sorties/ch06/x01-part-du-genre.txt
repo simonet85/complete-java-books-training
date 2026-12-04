@@ -1,0 +1,7 @@
+GENRE        LIVRES POURCENTAGE
+-------- ---------- -----------
+roman             7        58.3
+conte             3          25
+poésie            2        16.7
+
+3 rows selected.

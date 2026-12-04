@@ -1,0 +1,9 @@
+TITRE                            GENRE    ANNEE
+-------------------------------- -------- -----
+L'Enfant noir                    roman     1953
+La Peste                         roman     1947
+Les Contes d'Amadou Koumba       conte     1947
+Le Petit Prince                  conte     1943
+L'Étranger                       roman     1942
+
+5 rows selected.

@@ -1,0 +1,5 @@
+LIVRE_1          LIVRE_2          AUTEUR
+---------------- ---------------- ------------------------
+L'Étranger       La Peste         Albert Camus
+
+1 row selected.

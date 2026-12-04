@@ -1,0 +1,11 @@
+1 row created.
+
+
+CODE_BARRE
+----------
+GER-001
+GER-002
+GER-003
+GER-004
+
+4 rows selected.

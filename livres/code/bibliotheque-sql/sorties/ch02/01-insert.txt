@@ -1,0 +1,8 @@
+1 row created.
+
+
+  ID TITRE
+---- --------------------------------
+ 100 Allah n'est pas obligé
+
+1 row selected.

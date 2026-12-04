@@ -1,0 +1,19 @@
+Index created.
+
+
+Explained.
+
+
+PLAN_TABLE_OUTPUT
+--------------------------------------------------------------------------------
+Plan hash value: 1217578609
+
+-----------------------------------------------------------------
+| Id  | Operation                           | Name              |
+-----------------------------------------------------------------
+|   0 | SELECT STATEMENT                    |                   |
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| EMPRUNT           |
+|   2 |   INDEX RANGE SCAN                  | EMPRUNT_MEMBRE_IX |
+-----------------------------------------------------------------
+
+9 rows selected.

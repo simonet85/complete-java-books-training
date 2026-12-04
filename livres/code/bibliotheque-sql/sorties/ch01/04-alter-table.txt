@@ -1,0 +1,8 @@
+Table altered.
+
+ Name                                                  Null?    Type
+ ----------------------------------------------------- -------- ------------------------------------
+ ID                                                    NOT NULL NUMBER
+ NOM                                                   NOT NULL VARCHAR2(100)
+ EMAIL                                                 NOT NULL VARCHAR2(100)
+ TELEPHONE                                                      VARCHAR2(20)

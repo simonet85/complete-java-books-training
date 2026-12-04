@@ -1,0 +1,22 @@
+@startuml
+!include _style.iuml
+participant "test" as T
+participant ":ServiceEmprunt" as S
+participant "germinal:Livre" as L
+participant "e:Emprunt" as E
+T -> S : emprunter(awa, germinal)
+activate S
+S -> S : enCours(awa).size() < 3 ?
+S -> L : exemplaires()
+loop pour chaque exemplaire, jusqu'au premier libre
+  S -> S : estDisponible(exemplaire)
+end
+alt aucun exemplaire libre
+  S --> T : EmpruntImpossibleException
+else un exemplaire libre
+  create E
+  S -> E : new Emprunt(libre, awa, aujourd'hui, 21)
+  S --> T : e
+end
+deactivate S
+@enduml

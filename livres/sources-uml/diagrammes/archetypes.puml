@@ -1,0 +1,10 @@
+@startuml
+!include _style.iuml
+class "Partie, lieu ou chose" as PPT <<party, place, thing>> #CDEFC5
+class "Rôle" as Role <<role>> #FFF4B3
+class "Moment-intervalle" as MI <<moment-interval>> #FFD1DC
+class "Description" as Desc <<description>> #CCE3FF
+PPT "1" -- "0..*" Role : joue
+Role "1" -- "0..*" MI : participe à
+Desc "1" -- "0..*" PPT : décrit
+@enduml

@@ -1,0 +1,11 @@
+1 row created.
+
+
+NUMERO_CAR NOM
+---------- ----------------
+C-007      Paul N'Guessan
+
+1 row selected.
+
+
+Commit complete.

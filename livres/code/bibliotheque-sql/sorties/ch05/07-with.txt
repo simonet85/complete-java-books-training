@@ -1,0 +1,9 @@
+NOM                      NB
+---------------- ----------
+Aminata Diallo            2
+Awa Koné                  2
+Fatou Traoré              2
+Jean Kouassi              1
+Koffi Yao                 1
+
+5 rows selected.

@@ -1,0 +1,38 @@
+@startuml
+!include _style.iuml
+abstract class PanacheEntityBase {
+  + persist()
+  + {static} listAll() : List
+}
+abstract class PanacheEntity {
+  + id : Long
+}
+class Livre <<entity>> {
+  + isbn : String
+  + titre : String
+  + auteur : String
+  + genre : String
+  + annee : int
+  + {static} parIsbn(isbn : String) : Optional<Livre>
+  + {static} parAuteur(auteur : String) : List<Livre>
+}
+class ServiceEmprunt {
+  + {static} DUREE_JOURS : int = 21
+  + {static} MAX_EMPRUNTS : int = 3
+  + emprunter(isbn : String, idMembre : Long) : Emprunt
+  + rendre(idEmprunt : Long) : Emprunt
+  + penalites(idMembre : Long) : double
+  + enRetard() : List<Emprunt>
+  - aujourdhui() : LocalDate
+}
+interface PolitiqueRetard <<interface>> {
+  + penalite(joursDeRetard : long) : double
+}
+class PolitiqueStandard {
+  + penalite(joursDeRetard : long) : double
+}
+PanacheEntityBase <|-- PanacheEntity
+PanacheEntity <|-- Livre
+PolitiqueRetard <|.. PolitiqueStandard
+ServiceEmprunt --> "1" PolitiqueRetard : politique
+@enduml

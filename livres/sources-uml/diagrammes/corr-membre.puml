@@ -1,0 +1,12 @@
+@startuml
+!include _style.iuml
+class Membre {
+  - numeroCarte : String
+  - personne : Personne
+  - adhesion : LocalDate
+  + Membre(numeroCarte : String, personne : Personne, adhesion : LocalDate)
+  + numeroCarte() : String
+  + personne() : Personne
+  + adhesion() : LocalDate
+}
+@enduml

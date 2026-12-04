@@ -1,0 +1,11 @@
+Procedure created.
+
+
+PL/SQL procedure successfully completed.
+
+
+  ID CODE_BARRE DEBUT      FIN_PREVUE
+---- ---------- ---------- ----------
+ 100 ETR-001    2026-12-10 2026-12-31
+
+1 row selected.

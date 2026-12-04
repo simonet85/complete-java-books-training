@@ -1,0 +1,7 @@
+DEBUT      RETOUR     NOM
+---------- ---------- ----------------
+2026-09-01 2026-09-20 Awa Koné
+2026-10-15 2026-11-03 Koffi Yao
+2026-12-01 (null)     Aminata Diallo
+
+3 rows selected.

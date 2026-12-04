@@ -1,0 +1,4 @@
+INSERT INTO emprunt (exemplaire_id, membre_id, debut, fin_prevue)
+*
+ERROR at line 1:
+ORA-00001: unique constraint (BIBLIO.EMPRUNT_UN_EN_COURS_UX) violated

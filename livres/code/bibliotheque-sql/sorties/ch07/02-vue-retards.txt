@@ -1,0 +1,7 @@
+NOM              TITRE                            JOURS_RETARD
+---------------- -------------------------------- ------------
+Aminata Diallo   Une si longue lettre                       17
+Awa Koné         Germinal                                    9
+Fatou Traoré     Le Petit Prince                             4
+
+3 rows selected.

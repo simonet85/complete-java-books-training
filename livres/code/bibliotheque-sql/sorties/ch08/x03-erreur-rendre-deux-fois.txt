@@ -1,0 +1,7 @@
+BEGIN rendre(9); END;
+
+*
+ERROR at line 1:
+ORA-20003: l'emprunt n° 9 est déjà rendu
+ORA-06512: at "BIBLIO.RENDRE", line 7
+ORA-06512: at line 1

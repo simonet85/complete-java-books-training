@@ -1,0 +1,23 @@
+@startuml
+!include _style.iuml
+class Personne <<party>> #CDEFC5 {
+  nom
+  email
+}
+class Membre <<role>> #FFF4B3 {
+  numeroCarte
+}
+class Adhesion <<moment-interval>> #FFD1DC {
+  debut
+  fin
+  montantPaye
+}
+class Formule <<description>> #CCE3FF {
+  nom
+  dureeMois
+  tarif
+}
+Personne "1" -- "0..1" Membre
+Membre "1" -- "1..*" Adhesion
+Adhesion "*" -- "1" Formule
+@enduml

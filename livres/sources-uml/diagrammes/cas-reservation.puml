@@ -1,0 +1,18 @@
+@startuml
+!include _style.iuml
+left to right direction
+actor Membre
+actor "Bibliothécaire" as Biblio
+rectangle "Bibliothèque" {
+  usecase "Réserver un livre" as Reserver
+  usecase "Annuler une réservation" as Annuler
+  usecase "Retirer le livre réservé" as Retirer
+  usecase "Rendre un livre" as Rendre
+  usecase "Prévenir le membre" as Prevenir
+}
+Membre --> Reserver
+Membre --> Annuler
+Membre --> Retirer
+Biblio --> Rendre
+Prevenir .> Rendre : <<extend>>
+@enduml

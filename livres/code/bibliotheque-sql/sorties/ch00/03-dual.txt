@@ -1,0 +1,5 @@
+MESSAGE                       AUJOURDHUI
+----------------------------- ----------
+Bienvenue à la bibliothèque   2026-12-10
+
+1 row selected.

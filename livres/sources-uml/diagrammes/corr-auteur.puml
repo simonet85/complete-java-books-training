@@ -1,0 +1,17 @@
+@startuml
+!include _style.iuml
+class Livre {
+  - isbn : String
+  - titre : String
+  - annee : int
+}
+class Auteur {
+  - nom : String
+  - naissance : int [0..1]
+}
+class Exemplaire {
+  - codeBarre : String
+}
+Livre "*" --> "1..*" Auteur : auteurs
+Livre "1" *-- "0..*" Exemplaire
+@enduml

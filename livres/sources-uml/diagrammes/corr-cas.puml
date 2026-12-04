@@ -1,0 +1,19 @@
+@startuml
+!include _style.iuml
+left to right direction
+actor Membre
+actor "Bibliothécaire" as Biblio
+rectangle "Bibliothèque" {
+  usecase "Rechercher un livre" as Rechercher
+  usecase "Emprunter un livre" as Emprunter
+  usecase "Réserver un livre" as Reserver
+  usecase "Rendre un livre" as Rendre
+  usecase "Identifier le membre" as Identifier
+}
+Membre --> Rechercher
+Membre --> Emprunter
+Membre --> Reserver
+Biblio --> Rendre
+Emprunter ..> Identifier : <<include>>
+Reserver ..> Rechercher : <<include>>
+@enduml

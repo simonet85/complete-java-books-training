@@ -1,0 +1,14 @@
+# Livres de référence achetés/téléchargés : jamais publiés (droits d'auteur)
+Assets/
+# Copies de l'article jessym.com (contenu d'un tiers)
+A Complete Introduction to Java EE _ Articles _ Jessy.pdf
+httpswww.jessym.comarticlesa-comple.txt
+
+# Fichiers produits
+target/
+__pycache__/
+*.log
+livres/*.html
+livres/sources-uml/diagrammes/svg/
+.idea/
+*.iml

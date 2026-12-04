@@ -1,0 +1,11 @@
+TITRE                            EXEMPLAIRES
+-------------------------------- -----------
+Germinal                                   3
+L'Enfant noir                              2
+L'Étranger                                 2
+La Peste                                   1
+Les Misérables                             1
+Les Soleils des indépendances              1
+Une si longue lettre                       1
+
+7 rows selected.

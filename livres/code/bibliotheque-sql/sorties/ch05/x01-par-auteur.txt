@@ -1,0 +1,5 @@
+AUTEUR                       LIVRES
+------------------------ ----------
+Albert Camus                      2
+
+1 row selected.

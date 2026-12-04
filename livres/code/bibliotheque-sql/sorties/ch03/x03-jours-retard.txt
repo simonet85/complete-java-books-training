@@ -1,0 +1,9 @@
+  ID JOURS_RETARD
+---- ------------
+   7           17
+   5           12
+   8            9
+   2            5
+   9            4
+
+5 rows selected.

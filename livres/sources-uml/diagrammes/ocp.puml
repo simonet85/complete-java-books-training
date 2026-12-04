@@ -1,0 +1,19 @@
+@startuml
+!include _style.iuml
+class ServiceEmprunt {
+  + penalites(membre : Membre) : double
+}
+interface PolitiqueRetard <<interface>> {
+  + penalite(joursDeRetard : long) : double
+}
+class PolitiqueStandard {
+  0,50 € par jour
+}
+class PolitiqueEtudiant #f1faf3 {
+  0,20 € par jour, 5 € maximum
+}
+ServiceEmprunt --> PolitiqueRetard
+PolitiqueRetard <|.. PolitiqueStandard
+PolitiqueRetard <|.. PolitiqueEtudiant
+note bottom of PolitiqueEtudiant : ajoutée sans modifier\nune seule ligne existante
+@enduml

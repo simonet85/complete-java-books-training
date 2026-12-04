@@ -1,0 +1,5 @@
+VIEW_NAME
+----------------
+EMPRUNT_ETAT
+
+1 row selected.

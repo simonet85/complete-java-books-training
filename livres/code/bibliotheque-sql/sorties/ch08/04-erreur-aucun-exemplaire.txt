@@ -1,0 +1,7 @@
+BEGIN emprunter(6, 2); END;
+
+*
+ERROR at line 1:
+ORA-20002: aucun exemplaire disponible de Germinal
+ORA-06512: at "BIBLIO.EMPRUNTER", line 28
+ORA-06512: at line 1

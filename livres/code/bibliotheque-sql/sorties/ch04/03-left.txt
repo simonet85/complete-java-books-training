@@ -1,0 +1,6 @@
+TITRE                            CODE_BARRE
+-------------------------------- ----------
+Cahier d'un retour au pays natal CAH-001
+Les Fleurs du mal                (null)
+
+2 rows selected.

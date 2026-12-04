@@ -1,0 +1,19 @@
+  ID FIN_PREVUE RETOUR     ETAT
+---- ---------- ---------- ----------
+   1 2026-09-22 2026-09-20 RENDU
+   2 2026-09-26 2026-10-01 RENDU
+   3 2026-10-06 2026-10-06 RENDU
+   4 2026-10-22 2026-10-20 RENDU
+   5 2026-10-31 2026-11-12 RENDU
+   6 2026-11-05 2026-11-03 RENDU
+   7 2026-11-23 pas rendu  EN_RETARD
+   8 2026-12-01 pas rendu  EN_RETARD
+   9 2026-12-06 pas rendu  EN_RETARD
+  10 2026-12-11 pas rendu  EN_COURS
+  11 2026-12-16 pas rendu  EN_COURS
+  12 2026-12-22 pas rendu  EN_COURS
+  13 2026-12-23 pas rendu  EN_COURS
+  14 2026-12-26 pas rendu  EN_COURS
+  15 2026-12-29 2026-12-09 RENDU
+
+15 rows selected.

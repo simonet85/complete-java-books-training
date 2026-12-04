@@ -1,0 +1,40 @@
+@startuml
+!include _style.iuml
+class Livre {
+  - isbn : String
+  - titre : String
+  - auteur : String
+  - annee : int
+  + ajouterExemplaire(codeBarre : String) : Exemplaire
+  + exemplaires() : List<Exemplaire>
+}
+class Exemplaire {
+  - codeBarre : String
+}
+class Personne <<record>> {
+  nom : String
+  email : String
+}
+class Membre {
+  - numeroCarte : String
+  - adhesion : LocalDate
+}
+class Emprunt {
+  - debut : LocalDate
+  - finPrevue : LocalDate
+  - retour : LocalDate [0..1]
+  + etat(aujourdhui : LocalDate) : EtatEmprunt
+  + rendre(date : LocalDate)
+  + prolonger(jours : int, aujourdhui : LocalDate)
+}
+enum EtatEmprunt {
+  EN_COURS
+  EN_RETARD
+  RENDU
+}
+Livre "1" *-- "0..*" Exemplaire
+Emprunt "*" --> "1" Exemplaire
+Emprunt "*" --> "1" Membre
+Membre "*" --> "1" Personne
+Emprunt ..> EtatEmprunt
+@enduml

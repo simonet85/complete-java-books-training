@@ -1,0 +1,7 @@
+GENRE
+--------
+conte
+poésie
+roman
+
+3 rows selected.

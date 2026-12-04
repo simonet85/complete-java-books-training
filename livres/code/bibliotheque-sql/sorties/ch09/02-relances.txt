@@ -1,0 +1,7 @@
+NOM              EMAIL                TITRE                            JOURS_RETARD   PENALITE
+---------------- -------------------- -------------------------------- ------------ ----------
+Aminata Diallo   aminata@exemple.fr   Une si longue lettre                       17        8.5
+Awa Koné         awa@exemple.fr       Germinal                                    9        4.5
+Fatou Traoré     fatou@exemple.fr     Le Petit Prince                             4          2
+
+3 rows selected.

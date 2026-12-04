@@ -1,0 +1,69 @@
+@page { size: A4; margin: 18mm 17mm 20mm 17mm; @bottom-center { content: counter(page); font-family: "Segoe UI", Arial, sans-serif; font-size: 9pt; color: #777; } }
+@page :first { @bottom-center { content: none; } }
+html { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10.5pt; line-height: 1.5; color: #1f2328; }
+body { margin: 0; counter-reset: chap; }
+
+h1, h2, h3 { color: #0f3a5f; line-height: 1.25; }
+h1 { font-size: 21pt; margin: 0 0 5mm; padding-bottom: 2.5mm; border-bottom: 3px solid #0f3a5f; page-break-before: always; }
+h1.chap { counter-increment: chap; }
+h1.chap0::before { content: "Chapitre 0"; display: block; font-size: 10pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #c26a00; margin-bottom: 1.5mm; }
+h1.chap::before { content: "Chapitre " counter(chap); display: block; font-size: 10pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #c26a00; margin-bottom: 1.5mm; }
+h1.part { text-align: center; border: none; font-size: 26pt; padding-top: 80mm; }
+h1.part::before { content: "Partie"; display: block; font-size: 11pt; letter-spacing: .2em; text-transform: uppercase; color: #c26a00; }
+h1.annexe.a::before { content: "Annexe A"; }
+h1.annexe.b::before { content: "Annexe B"; }
+h1.annexe.c::before { content: "Annexe C"; }
+h1.annexe::before { content: "Annexe"; display: block; font-size: 10pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #c26a00; margin-bottom: 1.5mm; }
+.part-intro { text-align: center; font-size: 12pt; color: #444; max-width: 130mm; margin: 0 auto; }
+h2 { font-size: 13.5pt; margin: 6mm 0 2mm; page-break-after: avoid; }
+h3 { font-size: 11pt; margin: 4mm 0 1mm; page-break-after: avoid; }
+p { margin: 0 0 2.5mm; }
+ul, ol { margin: 0 0 2.5mm; padding-left: 6mm; }
+li { margin-bottom: .8mm; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 9.3pt; background: #eef1f4; padding: 0 2px; border-radius: 2px; }
+.hl { border-left: 3px solid #0f3a5f; padding: 2mm 3.5mm; margin: 0 0 3mm; page-break-inside: avoid; border-radius: 2px; }
+.hl pre { margin: 0; font-family: Consolas, "Courier New", monospace; font-size: 8.7pt; line-height: 1.38; white-space: pre-wrap; }
+.hl code { background: none; padding: 0; font-size: inherit; }
+table { border-collapse: collapse; width: 100%; margin: 0 0 3mm; font-size: 9.6pt; page-break-inside: avoid; }
+th, td { border: 1px solid #c9d1da; padding: 1.2mm 2.2mm; text-align: left; vertical-align: top; }
+th { background: #e6eef6; }
+
+/* Encadrés */
+.box { border-radius: 3px; padding: 2.5mm 4mm 1mm; margin: 0 0 3.5mm; page-break-inside: avoid; }
+.box > p:first-child { font-weight: 700; margin-bottom: 1.5mm; }
+.clair  { background: #eef6ff; border-left: 4px solid #2f7ed8; }
+.clair > p:first-child { color: #1d5fae; }
+.piege  { background: #fff3f0; border-left: 4px solid #d9472b; }
+.piege > p:first-child { color: #b3341b; }
+.tp     { background: #f1faf3; border: 1px solid #9fd3ac; border-left: 4px solid #2e9b4f; page-break-inside: auto; }
+.tp > p:first-child { color: #1f7a3b; }
+.exo    { background: #fbf8ee; border: 1px solid #e3d39b; border-left: 4px solid #c79a12; page-break-inside: auto; }
+.exo > p:first-child { color: #8f6c00; }
+.projet { background: #f6f1fb; border: 1px solid #c9b2e2; border-left: 4px solid #7b4bb3; page-break-inside: auto; }
+.projet > p:first-child { color: #5d3192; }
+.objectifs { background: #fff; border: 1px solid #c9d1da; border-top: 4px solid #0f3a5f; }
+.objectifs > p:first-child { color: #0f3a5f; }
+.retenir { background: #fff8ec; border: 1px solid #f0c987; border-top: 4px solid #c26a00; }
+.retenir > p:first-child { color: #a35400; }
+.resume { background: #f4f5f7; border: 1px dashed #8a96a3; }
+
+/* Figures */
+figure { margin: 2mm 0 4mm; text-align: center; page-break-inside: avoid; }
+figure svg { max-width: 100%; height: auto; }
+figure.uml svg { max-height: 165mm; }
+figcaption { font-size: 9pt; color: #555; font-style: italic; margin-top: 1mm; }
+
+/* Couverture */
+.cover { height: 255mm; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+.cover .kicker { letter-spacing: .25em; text-transform: uppercase; color: #c26a00; font-size: 10pt; font-weight: 700; }
+.cover .t { font-size: 32pt; font-weight: 800; color: #0f3a5f; margin: 6mm 0 3mm; line-height: 1.15; }
+.cover .s { font-size: 13pt; color: #444; }
+.cover .rule { width: 40mm; height: 3px; background: #c26a00; margin: 10mm auto; }
+.cover .m { font-size: 10pt; color: #555; line-height: 1.7; }
+.front h2 { margin-top: 0; }
+.toc ol { list-style: none; padding-left: 0; }
+.toc li { margin: 1.2mm 0; }
+
+.toc p { margin: 0 0 1mm; }
+.toc .tp-part { font-weight: 700; color: #0f3a5f; margin-top: 3mm; }
+.toc .n { display: inline-block; width: 8mm; font-weight: 700; color: #c26a00; }

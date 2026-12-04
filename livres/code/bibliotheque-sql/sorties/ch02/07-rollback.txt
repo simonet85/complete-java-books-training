@@ -1,0 +1,18 @@
+5 rows deleted.
+
+
+RESERVATIONS
+------------
+           0
+
+1 row selected.
+
+
+Rollback complete.
+
+
+RESERVATIONS
+------------
+           5
+
+1 row selected.

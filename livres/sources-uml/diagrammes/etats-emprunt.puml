@@ -1,0 +1,17 @@
+@startuml
+!include _style.iuml
+[*] --> EnCours : emprunter
+EnCours --> EnCours : prolonger / finPrevue += 7 jours
+EnCours --> EnRetard : when(aujourd'hui > finPrevue)
+EnCours --> Rendu : rendre
+EnRetard --> Rendu : rendre / pénalité calculée
+Rendu --> [*]
+note right of EnRetard
+  état calculé : rien n'est enregistré,
+  on compare la date du jour à finPrevue
+end note
+note left of Rendu
+  le seul changement enregistré :
+  retour = date du retour
+end note
+@enduml

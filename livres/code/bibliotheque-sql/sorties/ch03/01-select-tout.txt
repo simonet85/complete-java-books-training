@@ -1,0 +1,16 @@
+  ID ISBN          TITRE                            AUTEUR                   GENRE    ANNEE
+---- ------------- -------------------------------- ------------------------ -------- -----
+   1 9782070360024 L'Étranger                       Albert Camus             roman     1942
+   2 9782253004226 Germinal                         Émile Zola               roman     1885
+   3 9782070408504 Candide                          Voltaire                 conte     1759
+   4 9782070413119 Le Petit Prince                  Antoine de Saint-Exupéry conte     1943
+   5 9782000000051 Les Misérables                   Victor Hugo              roman     1862
+   6 9782000000068 La Peste                         Albert Camus             roman     1947
+   7 9782000000075 L'Enfant noir                    Camara Laye              roman     1953
+   8 9782000000082 Les Soleils des indépendances    Ahmadou Kourouma         roman     1968
+   9 9782000000099 Une si longue lettre             Mariama Bâ               roman     1979
+  10 9782000000105 Les Contes d'Amadou Koumba       Birago Diop              conte     1947
+  11 9782000000112 Les Fleurs du mal                Charles Baudelaire       poésie    1857
+  12 9782000000129 Cahier d'un retour au pays natal Aimé Césaire             poésie    1939
+
+12 rows selected.
