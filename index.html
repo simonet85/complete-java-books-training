@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Série Java pour débutants · Sommaire d'apprentissage</title>
+<style>
+  :root {
+    --encre: #1f2328;
+    --doux: #57606a;
+    --bleu: #0f3a5f;
+    --orange: #c26a00;
+    --fond: #ffffff;
+    --carte: #f6f8fa;
+    --bord: #d8dee4;
+    --ok: #1a7f37;
+    --attente: #9a6700;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --encre: #e6edf3;
+      --doux: #9198a1;
+      --bleu: #8cc4f2;
+      --orange: #f0a446;
+      --fond: #0d1117;
+      --carte: #161b22;
+      --bord: #30363d;
+      --ok: #3fb950;
+      --attente: #d29922;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Calibri, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--encre);
+    background: var(--fond);
+  }
+  main { max-width: 880px; margin: 0 auto; padding: 48px 20px 64px; }
+  .surtitre {
+    margin: 0 0 6px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--orange);
+  }
+  h1 { margin: 0 0 12px; font-size: 34px; line-height: 1.2; color: var(--bleu); }
+  h2 {
+    margin: 44px 0 14px;
+    padding-bottom: 6px;
+    font-size: 22px;
+    color: var(--bleu);
+    border-bottom: 2px solid var(--bleu);
+  }
+  .chapeau { margin: 0; font-size: 19px; color: var(--doux); max-width: 46em; }
+  .chapeau strong { color: var(--encre); }
+  a { color: var(--bleu); text-underline-offset: 3px; }
+  a:hover { color: var(--orange); }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: .88em;
+    background: var(--carte);
+    border: 1px solid var(--bord);
+    border-radius: 4px;
+    padding: 0 4px;
+  }
+
+  /* Le parcours : une étape par tome, reliées par un trait */
+  ol.parcours { list-style: none; margin: 0; padding: 0; }
+  .etape {
+    position: relative;
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 16px;
+    padding-bottom: 22px;
+  }
+  .etape:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 25px;
+    top: 52px;
+    bottom: 0;
+    width: 2px;
+    background: var(--bord);
+  }
+  .numero {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--bleu);
+    color: var(--fond);
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .hors-serie .numero { background: transparent; color: var(--doux); border: 2px dashed var(--bord); font-size: 13px; }
+  .carte {
+    padding: 14px 18px 12px;
+    background: var(--carte);
+    border: 1px solid var(--bord);
+    border-radius: 8px;
+  }
+  .carte h3 { margin: 0 0 4px; font-size: 20px; }
+  .carte h3 a { text-decoration: none; }
+  .carte h3 a:hover { text-decoration: underline; }
+  .carte p { margin: 4px 0; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: 14px; color: var(--doux); }
+  .badge { font-weight: 600; }
+  .badge.ok { color: var(--ok); }
+  .badge.attente { color: var(--attente); }
+
+  .conseils { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .conseils div {
+    padding: 14px 16px;
+    border-left: 4px solid var(--orange);
+    background: var(--carte);
+    border-radius: 0 8px 8px 0;
+  }
+  .conseils strong { display: block; margin-bottom: 4px; color: var(--bleu); }
+  ul.prerequis { padding-left: 22px; }
+  ul.prerequis li { margin: 6px 0; }
+  footer { margin-top: 48px; font-size: 14px; color: var(--doux); }
+
+  @media (max-width: 560px) {
+    main { padding-top: 32px; }
+    h1 { font-size: 28px; }
+    .etape { grid-template-columns: 40px 1fr; gap: 12px; }
+    .numero { width: 40px; height: 40px; font-size: 18px; }
+    .etape:not(:last-child)::before { left: 19px; top: 40px; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <p class="surtitre">Série Java pour débutants · sommaire d'apprentissage</p>
+  <h1>Apprendre Java, de la première classe à Kubernetes</h1>
+  <p class="chapeau">Sept livres, un seul projet : <strong>la bibliothèque</strong>. Chaque tome reprend
+    l'application là où le précédent l'a laissée. Commencez par le tome 0 et suivez les numéros :
+    chacun suppose ce que les précédents ont appris.</p>
+
+  <h2>Le parcours</h2>
+  <ol class="parcours">
+
+    <li class="etape">
+      <span class="numero" aria-hidden="true">0</span>
+      <div class="carte">
+        <h3><a href="livres/Git_et_IntelliJ.pdf">Git et IntelliJ IDEA : les outils du développeur</a></h3>
+        <p>Versionner son code avec Git (commits, branches, conflits, travail à plusieurs) et travailler dans IntelliJ IDEA.</p>
+        <div class="meta">
+          <span>42 pages</span><span>Prérequis : aucun</span>
+          <a href="livres/code/bibliotheque-git/">Code du tome</a>
+          <span class="badge attente">À valider : vos retours de lecture sont les bienvenus</span>
+        </div>
+      </div>
+    </li>
+
+    <li class="etape">
+      <span class="numero" aria-hidden="true">1</span>
+      <div class="carte">
+        <h3><a href="livres/Core_Java_Fondations_et_Nouveautes.pdf">Core Java : fondations et nouveautés</a></h3>
+        <p>Le langage Java 17 : classes, interfaces, collections, exceptions, lambdas, streams, records.</p>
+        <div class="meta">
+          <span>59 pages</span><span>Prérequis : tome 0 conseillé</span>
+          <a href="livres/code/bibliotheque/">Code du tome</a>
+          <span class="badge ok">Validé</span>
+        </div>
+      </div>
+    </li>
+
+    <li class="etape">
+      <span class="numero" aria-hidden="true">2</span>
+      <div class="carte">
+        <h3><a href="livres/Apprendre_Quarkus.pdf">Apprendre Quarkus</a></h3>
+        <p>Construire une API REST complète, avec une base de données et des tests.</p>
+        <div class="meta">
+          <span>52 pages</span><span>Prérequis : tome 1</span>
+          <a href="livres/code/bibliotheque-quarkus/">Code du tome</a>
+          <span class="badge ok">Validé</span>
+        </div>
+      </div>
+    </li>
+
+    <li class="etape">
+      <span class="numero" aria-hidden="true">3</span>
+      <div class="carte">
+        <h3><a href="livres/UML_et_modelisation.pdf">UML et modélisation</a></h3>
+        <p>Dessiner et concevoir un programme avant de l'écrire : le modèle de référence de la bibliothèque.</p>
+        <div class="meta">
+          <span>49 pages</span><span>Prérequis : tomes 1 et 2</span>
+          <a href="livres/code/bibliotheque-uml/">Code du tome</a>
+          <span class="badge ok">Validé</span>
+        </div>
+      </div>
+    </li>
+
+    <li class="etape">
+      <span class="numero" aria-hidden="true">4</span>
+      <div class="carte">
+        <h3><a href="livres/SQL_et_Oracle.pdf">SQL et Oracle</a></h3>
+        <p>Les bases de données : tables et contraintes, requêtes, jointures, regroupements, vues et PL/SQL.</p>
+        <div class="meta">
+          <span>62 pages</span><span>Prérequis : tome 3</span>
+          <a href="livres/code/bibliotheque-sql/">Code du tome</a>
+          <span class="badge ok">Validé</span>
+        </div>
+      </div>
+    </li>
+
+    <li class="etape">
+      <span class="numero" aria-hidden="true">5</span>
+      <div class="carte">
+        <h3><a href="livres/JPA_approfondi.pdf">JPA approfondi</a></h3>
+        <p>Relier les objets Java aux tables Oracle, en détail : entités, relations, chargement, requêtes, verrous.</p>
+        <div class="meta">
+          <span>55 pages</span><span>Prérequis : tomes 2 et 4</span>
+          <a href="livres/code/bibliotheque-jpa/">Code du tome</a>
+          <span class="badge attente">À valider : vos retours de lecture sont les bienvenus</span>
+        </div>
+      </div>
+    </li>
+
+    <li class="etape">
+      <span class="numero" aria-hidden="true">6</span>
+      <div class="carte">
+        <h3><a href="livres/Docker_et_Kubernetes.pdf">Docker et Kubernetes</a></h3>
+        <p>Livrer l'application : conteneurs, images, Docker Compose, puis Kubernetes, avec mises à jour sans coupure.</p>
+        <div class="meta">
+          <span>49 pages</span><span>Prérequis : tomes 2 et 4</span>
+          <a href="livres/code/bibliotheque-conteneurs/">Code du tome</a>
+          <span class="badge attente">À valider : vos retours de lecture sont les bienvenus</span>
+        </div>
+      </div>
+    </li>
+
+    <li class="etape hors-serie">
+      <span class="numero" aria-hidden="true">hors<br>série</span>
+      <div class="carte">
+        <h3><a href="Java_EE_introduction_complete.pdf">Java EE : introduction complète</a></h3>
+        <p>L'histoire de Java en entreprise, pour comprendre d'où viennent Quarkus et JPA. Facultatif.</p>
+        <div class="meta">
+          <span>23 pages</span><span>À lire après le tome 2</span>
+        </div>
+      </div>
+    </li>
+
+  </ol>
+
+  <h2>Comment travailler</h2>
+  <div class="conseils">
+    <div>
+      <strong>Un chapitre par séance</strong>
+      Lisez l'explication, faites le TP guidé sur votre machine, puis les exercices,
+      <em>avant</em> de regarder les corrigés de l'annexe A.
+    </div>
+    <div>
+      <strong>Tapez, ne lisez pas seulement</strong>
+      On apprend en écrivant le code et en lançant les commandes. Le code du dépôt sert
+      de filet de sécurité : comparez-le au vôtre si vous êtes bloqué.
+    </div>
+    <div>
+      <strong>Lisez les encadrés « Piège »</strong>
+      Ce sont les erreurs que tout le monde fait ; plusieurs ont été rencontrées pour de vrai
+      en écrivant les livres.
+    </div>
+  </div>
+
+  <h2>Avant de commencer</h2>
+  <ul class="prerequis">
+    <li><strong>Tome 0 :</strong> Git pour Windows et IntelliJ IDEA (le livre explique l'installation).</li>
+    <li><strong>Tome 1 :</strong> le JDK 17 et Maven.</li>
+    <li><strong>À partir du tome 2 :</strong> Docker Desktop, pour la base de données de test.</li>
+    <li><strong>À partir du tome 4 :</strong> Oracle Database XE dans Docker (la commande est donnée au chapitre 0 du tome).</li>
+    <li><strong>Tome 6 :</strong> Kubernetes activé dans Docker Desktop (mode kubeadm).</li>
+  </ul>
+
+  <footer>
+    Tout le code des livres a été exécuté, et les résultats imprimés sont les sorties réelles.
+    Pour reconstruire les PDF, voir le <a href="README.md">README</a>.
+  </footer>
+
+</main>
+</body>
+</html>

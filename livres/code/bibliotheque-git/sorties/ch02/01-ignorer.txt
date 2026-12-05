@@ -1,0 +1,6 @@
+?? target/
+?? .gitignore
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+[main 4292604] Ignore les fichiers compilés
+ 1 file changed, 2 insertions(+)
+ create mode 100644 .gitignore

@@ -4,6 +4,7 @@ Livres PDF en français, avec TP, exercices ★, mini-projets et corrigés, auto
 
 | Tome | PDF | État |
 |---|---|---|
+| 0. Git et IntelliJ IDEA (à lire avant le tome 1) | `livres/Git_et_IntelliJ.pdf` | **écrit, à valider** |
 | 1. Core Java (Java 17) | `livres/Core_Java_Fondations_et_Nouveautes.pdf` | validé |
 | 2. Apprendre Quarkus (3.27 LTS, PostgreSQL) | `livres/Apprendre_Quarkus.pdf` | validé |
 | 3. UML et modélisation | `livres/UML_et_modelisation.pdf` | validé |
@@ -18,7 +19,7 @@ Hors série : `Java_EE_introduction_complete.pdf`, livre compagnon de l'article 
 ```
 livres/
   build.py, book.css          markdown -> HTML -> PDF (Edge headless), charte commune
-  core-java.md, quarkus.md, uml.md, sql.md, jpa.md, conteneurs.md     sources assemblées (produites, à ne pas éditer)
+  core-java.md, quarkus.md, uml.md, sql.md, jpa.md, conteneurs.md, git.md     sources assemblées (produites, à ne pas éditer)
   sources-<tome>/             gabarit <tome>.src.md + assemble.py (insère le code testé)
   code/
     bibliotheque/             tome 1 (Maven)
@@ -26,6 +27,7 @@ livres/
     bibliotheque-uml/         tome 3 (25 tests)
     bibliotheque-sql/         tome 4 : schema.sql, donnees.sql, chapitres/chNN/*.sql, sorties/, executer.py
     bibliotheque-jpa/         tome 5 : entités, services, un test par chapitre + corrigés, sorties/ (SQL réel d'Hibernate)
+    bibliotheque-git/         tome 0 : fichiers/ (versions des classes), chapitres/chNN/*.sh, executer.py (atelier isolé, dates fixes), verifier_raccourcis.py, sorties/
     bibliotheque-conteneurs/  tome 6 : api/ (l'API du tome 2 sur Oracle, Dockerfile), compose.yaml, k8s/, chapitres/chNN/*.sh, executer.py, sorties/
 ```
 
@@ -71,6 +73,11 @@ rm code/bibliotheque-jpa/sorties/*.txt
 python sources-jpa/assemble.py sources-jpa/jpa.src.md jpa.md
 python build.py jpa.md JPA_approfondi.pdf
 
+# tome 0 : quelques secondes ; les raccourcis sont lus dans IntelliJ IDEA (chemin en argument)
+(cd code/bibliotheque-git && python executer.py && python verifier_raccourcis.py)
+python sources-git/assemble.py sources-git/git.src.md git.md
+python build.py git.md Git_et_IntelliJ.pdf
+
 # tome 6 : Docker Desktop avec Kubernetes activé (mode kubeadm) ; environ 40 minutes
 (cd code/bibliotheque-conteneurs && python executer.py)
 python sources-conteneurs/assemble.py sources-conteneurs/conteneurs.src.md conteneurs.md
@@ -98,6 +105,14 @@ python build.py conteneurs.md Docker_et_Kubernetes.pdf
 - Kubernetes de Docker Desktop en mode **kubeadm** (`KubernetesMode` dans `settings-store.json`) : il partage les images de Docker ; en mode kind, il faudrait les recopier.
 
 **Reste à faire :** relecture et validation du tome 6.
+
+## Tome 0 : Git et IntelliJ IDEA
+
+- Projet `livres/code/bibliotheque-git` : les commandes Git du livre (`chapitres/chNN/*.sh`), jouées par `executer.py` dans `atelier/` (ignoré), qui sert de `HOME` : la vraie configuration Git n'est jamais touchée. Dates de commit fixes : les identifiants (`9403feb`…) sont les mêmes à chaque exécution. Les chapitres s'enchaînent sur le même dépôt.
+- IntelliJ (chapitres 6 et 7) ne s'exécute pas : `verifier_raccourcis.py` lit les raccourcis et les noms d'actions dans les fichiers d'IntelliJ IDEA 2025.3.2 et écrit les tableaux (`sorties/raccourcis*.md`) ; les descriptions de fenêtres ne sont pas vérifiées écran par écran (dit dans le livre).
+- Sources : les livres Git et IntelliJ ajoutés à `Assets/` le 5 décembre 2026.
+
+**Reste à faire :** relecture et validation du tome 0.
 
 **Règles retenues :**
 

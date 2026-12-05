@@ -1,0 +1,5 @@
+Deleted branch emprunts-du-membre (was 05e7ad2).
+To ../depot-central.git
+ - [deleted]         emprunts-du-membre
+* main
+  remotes/origin/main

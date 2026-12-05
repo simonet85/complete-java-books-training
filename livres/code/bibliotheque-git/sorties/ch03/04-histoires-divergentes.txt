@@ -1,0 +1,17 @@
+Switched to a new branch 'emprunts'
+[emprunts 7e1e40b] Emprunt : un livre prêté à un membre
+ 1 file changed, 7 insertions(+)
+ create mode 100644 src/main/java/fr/exemple/bibliotheque/Emprunt.java
+Switched to branch 'main'
+[main fe0b28c] README : liste des classes
+ 1 file changed, 2 insertions(+)
+* 7e1e40b Emprunt : un livre prêté à un membre
+| * fe0b28c README : liste des classes
+|/  
+* 7cde8b9 Catalogue : ajoute et liste les livres
+* f74d4c4 Fins de ligne : LF dans le dépôt, CRLF pour les scripts Windows
+* e35e991 Revert "Livre : commentaire inutile"
+* 31cdac0 Livre : commentaire inutile
+* 4292604 Ignore les fichiers compilés
+* 348af64 Livre : ajoute la fiche d'affichage
+* 9403feb Premier livre : la classe Livre et le README

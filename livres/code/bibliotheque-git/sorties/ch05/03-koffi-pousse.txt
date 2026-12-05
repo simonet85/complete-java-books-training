@@ -1,0 +1,5 @@
+[main 0b89e20] Membre : une personne inscrite
+ 1 file changed, 5 insertions(+)
+ create mode 100644 src/main/java/fr/exemple/bibliotheque/Membre.java
+To ~/depot-central.git
+   fe26db0..0b89e20  main -> main

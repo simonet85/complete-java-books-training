@@ -1,0 +1,9 @@
+warning: in the working copy of 'src/main/java/fr/exemple/bibliotheque/Livre.java', LF will be replaced by CRLF the next time Git touches it
+[main e35e991] Revert "Livre : commentaire inutile"
+ Date: Thu Dec 10 09:14:00 2026 +0100
+ 1 file changed, 1 deletion(-)
+e35e991 Revert "Livre : commentaire inutile"
+31cdac0 Livre : commentaire inutile
+4292604 Ignore les fichiers compilés
+348af64 Livre : ajoute la fiche d'affichage
+9403feb Premier livre : la classe Livre et le README

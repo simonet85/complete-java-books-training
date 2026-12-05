@@ -1,0 +1,9 @@
+[main (root-commit) 9403feb] Premier livre : la classe Livre et le README
+ 2 files changed, 8 insertions(+)
+ create mode 100644 README.md
+ create mode 100644 src/main/java/fr/exemple/bibliotheque/Livre.java
+commit 9403febffdd3362ae1327e46697eb51421fe26c9
+Author: Awa Koné <awa@exemple.fr>
+Date:   Thu Dec 10 09:07:00 2026 +0100
+
+    Premier livre : la classe Livre et le README

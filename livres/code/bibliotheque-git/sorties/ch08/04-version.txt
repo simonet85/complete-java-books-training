@@ -1,0 +1,14 @@
+To ../depot-central.git
+ * [new tag]         v1.1 -> v1.1
+*   4473574 (HEAD -> main, tag: v1.1, origin/main) Merge branch 'emprunts-du-membre'
+|\  
+| * 05e7ad2 Emprunt : note pour la suite
+|/  
+* 6cebcf1 (tag: v1.0) Catalogue : recherche par auteur
+* 6dd5f21 README : contributeurs
+* 0b89e20 Membre : une personne inscrite
+*   fe26db0 Merge branch 'fiche-majuscules'
+|\  
+| * 9b01bf5 Fiche : titre en majuscules
+* | 6eb4b1d Fiche : « titre, de auteur »
+|/  

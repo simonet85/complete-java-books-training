@@ -1,0 +1,10 @@
+^9403feb (Awa Koné 2026-12-10 09:07:00 +0100  1) package fr.exemple.bibliotheque;
+^9403feb (Awa Koné 2026-12-10 09:07:00 +0100  2) 
+^9403feb (Awa Koné 2026-12-10 09:07:00 +0100  3) /** Un livre du catalogue. */
+^9403feb (Awa Koné 2026-12-10 09:07:00 +0100  4) public record Livre(String isbn, String titre, String auteur) {
+348af64b (Awa Koné 2026-12-10 09:09:00 +0100  5) 
+348af64b (Awa Koné 2026-12-10 09:09:00 +0100  6)     /** Le titre et l'auteur, pour l'affichage. */
+348af64b (Awa Koné 2026-12-10 09:09:00 +0100  7)     public String fiche() {
+348af64b (Awa Koné 2026-12-10 09:09:00 +0100  8)         return titre + " (" + auteur + ")";
+348af64b (Awa Koné 2026-12-10 09:09:00 +0100  9)     }
+^9403feb (Awa Koné 2026-12-10 09:07:00 +0100 10) }

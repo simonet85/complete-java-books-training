@@ -1,0 +1,5 @@
+Cloning into 'koffi'...
+done.
+fe26db0 Merge branch 'fiche-majuscules'
+6eb4b1d Fiche : « titre, de auteur »
+9b01bf5 Fiche : titre en majuscules

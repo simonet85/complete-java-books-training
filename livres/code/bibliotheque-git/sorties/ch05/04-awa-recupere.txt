@@ -1,0 +1,10 @@
+From ../depot-central
+   fe26db0..0b89e20  main       -> origin/main
+Updating fe26db0..0b89e20
+Fast-forward
+ src/main/java/fr/exemple/bibliotheque/Membre.java | 5 +++++
+ 1 file changed, 5 insertions(+)
+ create mode 100644 src/main/java/fr/exemple/bibliotheque/Membre.java
+0b89e20 Membre : une personne inscrite
+fe26db0 Merge branch 'fiche-majuscules'
+6eb4b1d Fiche : « titre, de auteur »

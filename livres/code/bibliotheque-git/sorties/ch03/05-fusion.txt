@@ -1,0 +1,12 @@
+Merge made by the 'ort' strategy.
+ src/main/java/fr/exemple/bibliotheque/Emprunt.java | 7 +++++++
+ 1 file changed, 7 insertions(+)
+ create mode 100644 src/main/java/fr/exemple/bibliotheque/Emprunt.java
+*   15538f0 Merge branch 'emprunts'
+|\  
+| * 7e1e40b Emprunt : un livre prêté à un membre
+* | fe0b28c README : liste des classes
+|/  
+* 7cde8b9 Catalogue : ajoute et liste les livres
+* f74d4c4 Fins de ligne : LF dans le dépôt, CRLF pour les scripts Windows
+* e35e991 Revert "Livre : commentaire inutile"

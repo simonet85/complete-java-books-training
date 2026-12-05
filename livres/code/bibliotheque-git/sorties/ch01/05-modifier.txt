@@ -1,0 +1,22 @@
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   src/main/java/fr/exemple/bibliotheque/Livre.java
+
+no changes added to commit (use "git add" and/or "git commit -a")
+warning: in the working copy of 'src/main/java/fr/exemple/bibliotheque/Livre.java', LF will be replaced by CRLF the next time Git touches it
+diff --git a/src/main/java/fr/exemple/bibliotheque/Livre.java b/src/main/java/fr/exemple/bibliotheque/Livre.java
+index 9587e93..adc531c 100644
+--- a/src/main/java/fr/exemple/bibliotheque/Livre.java
++++ b/src/main/java/fr/exemple/bibliotheque/Livre.java
+@@ -2,4 +2,9 @@ package fr.exemple.bibliotheque;
+ 
+ /** Un livre du catalogue. */
+ public record Livre(String isbn, String titre, String auteur) {
++
++    /** Le titre et l'auteur, pour l'affichage. */
++    public String fiche() {
++        return titre + " (" + auteur + ")";
++    }
+ }

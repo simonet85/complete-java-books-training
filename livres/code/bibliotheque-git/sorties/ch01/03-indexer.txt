@@ -1,0 +1,10 @@
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/fr/exemple/bibliotheque/Livre.java', LF will be replaced by CRLF the next time Git touches it
+On branch main
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+	new file:   README.md
+	new file:   src/main/java/fr/exemple/bibliotheque/Livre.java

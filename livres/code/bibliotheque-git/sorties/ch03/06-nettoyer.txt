@@ -1,0 +1,3 @@
+Deleted branch catalogue (was 7cde8b9).
+Deleted branch emprunts (was 7e1e40b).
+* main

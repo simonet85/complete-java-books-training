@@ -1,0 +1,8 @@
+commit 348af64bd52f70750558c0d26b1b3ad9684d57bc
+Author: Awa Koné <awa@exemple.fr>
+Date:   Thu Dec 10 09:09:00 2026 +0100
+
+    Livre : ajoute la fiche d'affichage
+
+ src/main/java/fr/exemple/bibliotheque/Livre.java | 5 +++++
+ 1 file changed, 5 insertions(+)

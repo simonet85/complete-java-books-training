@@ -1,0 +1,6 @@
+Initialized empty Git repository in ~/depot-central.git/
+branch 'main' set up to track 'origin/main'.
+To ../depot-central.git
+ * [new branch]      main -> main
+origin	../depot-central.git (fetch)
+origin	../depot-central.git (push)

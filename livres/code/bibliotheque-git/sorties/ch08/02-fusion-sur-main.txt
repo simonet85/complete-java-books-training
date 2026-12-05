@@ -1,0 +1,7 @@
+Your branch is up to date with 'origin/main'.
+Switched to branch 'main'
+Merge made by the 'ort' strategy.
+ src/main/java/fr/exemple/bibliotheque/Emprunt.java | 2 ++
+ 1 file changed, 2 insertions(+)
+To ../depot-central.git
+   6cebcf1..4473574  main -> main

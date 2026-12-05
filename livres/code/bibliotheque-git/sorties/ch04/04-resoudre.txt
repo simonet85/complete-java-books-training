@@ -1,0 +1,12 @@
+    /** Le titre et l'auteur, pour l'affichage. */
+    public String fiche() {
+        return titre.toUpperCase() + ", de " + auteur;
+    }
+[main fe26db0] Merge branch 'fiche-majuscules'
+*   fe26db0 Merge branch 'fiche-majuscules'
+|\  
+| * 9b01bf5 Fiche : titre en majuscules
+* | 6eb4b1d Fiche : « titre, de auteur »
+|/  
+*   15538f0 Merge branch 'emprunts'
+|\  

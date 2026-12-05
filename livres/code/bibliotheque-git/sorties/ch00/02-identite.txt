@@ -1,0 +1,3 @@
+user.name=Awa Koné
+user.email=awa@exemple.fr
+init.defaultbranch=main

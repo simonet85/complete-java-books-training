@@ -1,0 +1,10 @@
+From ../depot-central
+   0b89e20..6dd5f21  main       -> origin/main
+Successfully rebased and updated refs/heads/main.
+To ../depot-central.git
+   6dd5f21..6cebcf1  main -> main
+* 6cebcf1 Catalogue : recherche par auteur
+* 6dd5f21 README : contributeurs
+* 0b89e20 Membre : une personne inscrite
+*   fe26db0 Merge branch 'fiche-majuscules'
+|\  

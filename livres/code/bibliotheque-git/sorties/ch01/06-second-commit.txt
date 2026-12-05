@@ -1,0 +1,5 @@
+warning: in the working copy of 'src/main/java/fr/exemple/bibliotheque/Livre.java', LF will be replaced by CRLF the next time Git touches it
+[main 348af64] Livre : ajoute la fiche d'affichage
+ 1 file changed, 5 insertions(+)
+348af64 Livre : ajoute la fiche d'affichage
+9403feb Premier livre : la classe Livre et le README

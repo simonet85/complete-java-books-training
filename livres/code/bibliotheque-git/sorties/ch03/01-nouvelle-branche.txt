@@ -1,0 +1,13 @@
+Switched to a new branch 'catalogue'
+warning: in the working copy of '.gitattributes', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/fr/exemple/bibliotheque/Livre.java', CRLF will be replaced by LF the next time Git touches it
+[catalogue 7cde8b9] Catalogue : ajoute et liste les livres
+ 1 file changed, 18 insertions(+)
+ create mode 100644 src/main/java/fr/exemple/bibliotheque/Catalogue.java
+* 7cde8b9 Catalogue : ajoute et liste les livres
+* f74d4c4 Fins de ligne : LF dans le dépôt, CRLF pour les scripts Windows
+* e35e991 Revert "Livre : commentaire inutile"
+* 31cdac0 Livre : commentaire inutile
+* 4292604 Ignore les fichiers compilés
+* 348af64 Livre : ajoute la fiche d'affichage
+* 9403feb Premier livre : la classe Livre et le README

@@ -1,0 +1,6 @@
+Switched to a new branch 'fiche-majuscules'
+[fiche-majuscules 9b01bf5] Fiche : titre en majuscules
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Switched to branch 'main'
+[main 6eb4b1d] Fiche : « titre, de auteur »
+ 1 file changed, 1 insertion(+), 1 deletion(-)

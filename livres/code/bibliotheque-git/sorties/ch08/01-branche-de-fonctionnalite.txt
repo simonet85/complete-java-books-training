@@ -1,0 +1,4 @@
+Switched to a new branch 'emprunts-du-membre'
+branch 'emprunts-du-membre' set up to track 'origin/emprunts-du-membre'.
+To ../depot-central.git
+ * [new branch]      emprunts-du-membre -> emprunts-du-membre
