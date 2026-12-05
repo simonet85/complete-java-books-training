@@ -1,0 +1,18 @@
+# Fins de ligne Linux (LF) pour tout ce qui est exécuté par Bash ou lu dans un conteneur Linux,
+# même quand Git est réglé pour convertir en CRLF sous Windows (core.autocrlf=true).
+*.sh            text eol=lf
+mvnw            text eol=lf
+Dockerfile      text eol=lf
+.dockerignore   text eol=lf
+*.yaml          text eol=lf
+*.yml           text eol=lf
+*.properties    text eol=lf
+
+# Scripts Windows : CRLF.
+*.cmd           text eol=crlf
+*.bat           text eol=crlf
+
+# Fichiers binaires : jamais convertis.
+*.pdf           binary
+*.png           binary
+*.jar           binary
