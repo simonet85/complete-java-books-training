@@ -1,0 +1,74 @@
+# Oracle, version finale : ses fichiers sur un volume persistant, et une sonde « prêt ».
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: oracle-donnees
+spec:
+  accessModes: [ReadWriteOnce]  # un seul nœud à la fois peut l'écrire
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: oracle
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate              # arrêter l'ancien Pod avant de démarrer le nouveau (un seul écrivain)
+  selector:
+    matchLabels:
+      app: oracle
+  template:
+    metadata:
+      labels:
+        app: oracle
+    spec:
+      initContainers:           # lancé jusqu'au bout AVANT le conteneur principal
+        - name: copier-la-base
+          image: gvenzl/oracle-xe:21-slim-faststart
+          # Un volume Kubernetes arrive vide : on y copie la base toute prête de l'image,
+          # la première fois seulement (Docker, lui, le fait tout seul pour un volume nommé).
+          command: ["sh", "-c", "[ -d /volume/XE ] || cp -a /opt/oracle/oradata/. /volume/"]
+          volumeMounts:
+            - name: donnees
+              mountPath: /volume
+      containers:
+        - name: oracle
+          image: gvenzl/oracle-xe:21-slim-faststart
+          env:
+            - name: APP_USER
+              value: bibliotheque
+            - name: ORACLE_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: identifiants-oracle, key: mot-de-passe-system }
+            - name: APP_USER_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: identifiants-oracle, key: mot-de-passe-bibliotheque }
+          ports:
+            - containerPort: 1521
+          volumeMounts:
+            - name: donnees
+              mountPath: /opt/oracle/oradata
+          readinessProbe:       # « prêt » quand le script de l'image dit que la base répond
+            exec:
+              command: [healthcheck.sh]
+            periodSeconds: 10
+            timeoutSeconds: 5
+          resources:
+            requests: { memory: 1Gi, cpu: 250m }
+      volumes:
+        - name: donnees
+          persistentVolumeClaim:
+            claimName: oracle-donnees
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: oracle
+spec:
+  selector:
+    app: oracle
+  ports:
+    - port: 1521

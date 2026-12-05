@@ -1,0 +1,39 @@
+# Oracle : un Deployment (le Pod) et un Service (son adresse stable, « oracle », dans le cluster).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: oracle
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: oracle
+  template:
+    metadata:
+      labels:
+        app: oracle
+    spec:
+      containers:
+        - name: oracle
+          image: gvenzl/oracle-xe:21-slim-faststart
+          env:
+            - name: APP_USER
+              value: bibliotheque
+            - name: ORACLE_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: identifiants-oracle, key: mot-de-passe-system }
+            - name: APP_USER_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: identifiants-oracle, key: mot-de-passe-bibliotheque }
+          ports:
+            - containerPort: 1521
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: oracle
+spec:
+  selector:
+    app: oracle                 # le trafic va aux Pods qui portent cette étiquette
+  ports:
+    - port: 1521

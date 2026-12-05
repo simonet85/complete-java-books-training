@@ -1,0 +1,83 @@
+2026/12/05 18:35:29 http2: server: error reading preface from client //./pipe/dockerDesktopLinuxEngine: file has already been closed
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile:
+#1 transferring dockerfile: 1.20kB 0.0s done
+#1 DONE 0.2s
+
+#2 [internal] load metadata for registry.access.redhat.com/ubi9/openjdk-17-runtime:1.23
+#2 DONE 2.6s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 152B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 15.59MB 5.0s
+#4 ...
+
+#5 [1/5] FROM registry.access.redhat.com/ubi9/openjdk-17-runtime:1.23@sha256:fa3c2446421eb01846d5eb6e32af1c6d5e86cfbd9e068e5006de4bcd129d7ac2
+#5 resolve registry.access.redhat.com/ubi9/openjdk-17-runtime:1.23@sha256:fa3c2446421eb01846d5eb6e32af1c6d5e86cfbd9e068e5006de4bcd129d7ac2 0.1s done
+#5 sha256:f3b3e17011e70b2e5539522acefeb3c68e2b0a7413904803b0cef7458be0842c 29.36MB / 40.01MB 8.1s
+#5 sha256:0852d8b696f42aa3c6420e98d8b0d76f02007c8716bda605138e76d63cb8e41b 9.44MB / 89.69MB 8.1s
+#5 sha256:f3b3e17011e70b2e5539522acefeb3c68e2b0a7413904803b0cef7458be0842c 31.46MB / 40.01MB 8.7s
+#5 sha256:f3b3e17011e70b2e5539522acefeb3c68e2b0a7413904803b0cef7458be0842c 33.55MB / 40.01MB 9.3s
+#5 sha256:0852d8b696f42aa3c6420e98d8b0d76f02007c8716bda605138e76d63cb8e41b 14.68MB / 89.69MB 9.6s
+#5 sha256:f3b3e17011e70b2e5539522acefeb3c68e2b0a7413904803b0cef7458be0842c 35.65MB / 40.01MB 9.8s
+#5 sha256:f3b3e17011e70b2e5539522acefeb3c68e2b0a7413904803b0cef7458be0842c 37.75MB / 40.01MB 10.2s
+#5 sha256:f3b3e17011e70b2e5539522acefeb3c68e2b0a7413904803b0cef7458be0842c 39.85MB / 40.01MB 10.8s
+#5 sha256:0852d8b696f42aa3c6420e98d8b0d76f02007c8716bda605138e76d63cb8e41b 19.73MB / 89.69MB 10.8s
+#5 sha256:0852d8b696f42aa3c6420e98d8b0d76f02007c8716bda605138e76d63cb8e41b 25.17MB / 89.69MB 13.5s
+#5 extracting sha256:f3b3e17011e70b2e5539522acefeb3c68e2b0a7413904803b0cef7458be0842c
+#5 sha256:0852d8b696f42aa3c6420e98d8b0d76f02007c8716bda605138e76d63cb8e41b 30.41MB / 89.69MB 14.0s
+#5 sha256:0852d8b696f42aa3c6420e98d8b0d76f02007c8716bda605138e76d63cb8e41b 35.65MB / 89.69MB 14.9s
+#5 sha256:0852d8b696f42aa3c6420e98d8b0d76f02007c8716bda605138e76d63cb8e41b 40.89MB / 89.69MB 15.7s
+#5 sha256:0852d8b696f42aa3c6420e98d8b0d76f02007c8716bda605138e76d63cb8e41b 46.14MB / 89.69MB 16.8s
+#5 ...
+
+#4 [internal] load build context
+#4 transferring context: 58.36MB 17.3s done
+#4 DONE 17.3s
+
+#5 [1/5] FROM registry.access.redhat.com/ubi9/openjdk-17-runtime:1.23@sha256:fa3c2446421eb01846d5eb6e32af1c6d5e86cfbd9e068e5006de4bcd129d7ac2
+#5 sha256:0852d8b696f42aa3c6420e98d8b0d76f02007c8716bda605138e76d63cb8e41b 51.04MB / 89.69MB 17.4s
+#5 sha256:0852d8b696f42aa3c6420e98d8b0d76f02007c8716bda605138e76d63cb8e41b 55.57MB / 89.69MB 18.0s
+#5 extracting sha256:f3b3e17011e70b2e5539522acefeb3c68e2b0a7413904803b0cef7458be0842c 5.7s done
+#5 sha256:0852d8b696f42aa3c6420e98d8b0d76f02007c8716bda605138e76d63cb8e41b 60.82MB / 89.69MB 19.7s
+#5 sha256:0852d8b696f42aa3c6420e98d8b0d76f02007c8716bda605138e76d63cb8e41b 66.06MB / 89.69MB 20.7s
+#5 sha256:0852d8b696f42aa3c6420e98d8b0d76f02007c8716bda605138e76d63cb8e41b 71.30MB / 89.69MB 21.8s
+#5 sha256:0852d8b696f42aa3c6420e98d8b0d76f02007c8716bda605138e76d63cb8e41b 77.59MB / 89.69MB 22.4s
+#5 sha256:0852d8b696f42aa3c6420e98d8b0d76f02007c8716bda605138e76d63cb8e41b 82.84MB / 89.69MB 23.0s
+#5 sha256:0852d8b696f42aa3c6420e98d8b0d76f02007c8716bda605138e76d63cb8e41b 88.08MB / 89.69MB 23.6s
+#5 sha256:0852d8b696f42aa3c6420e98d8b0d76f02007c8716bda605138e76d63cb8e41b 89.69MB / 89.69MB 24.0s done
+#5 extracting sha256:0852d8b696f42aa3c6420e98d8b0d76f02007c8716bda605138e76d63cb8e41b
+#5 extracting sha256:0852d8b696f42aa3c6420e98d8b0d76f02007c8716bda605138e76d63cb8e41b 7.9s done
+#5 DONE 32.2s
+
+#6 [2/5] COPY --chown=185 target/quarkus-app/lib/ /deployments/lib/
+#6 DONE 1.0s
+
+#7 [3/5] COPY --chown=185 target/quarkus-app/*.jar /deployments/
+#7 DONE 0.0s
+
+#8 [4/5] COPY --chown=185 target/quarkus-app/app/ /deployments/app/
+#8 DONE 0.0s
+
+#9 [5/5] COPY --chown=185 target/quarkus-app/quarkus/ /deployments/quarkus/
+#9 DONE 0.1s
+
+#10 exporting to image
+#10 exporting layers
+#10 exporting layers 2.6s done
+#10 exporting manifest sha256:ca3e315822789bfb090800e3bd80de554c9b8473dfeb929dcc628183628b99e6 0.0s done
+#10 exporting config sha256:7714f245657930a22ef02c0de029b88b003a6e8429ef74ba6f2d5ff603f39560 0.0s done
+#10 exporting attestation manifest sha256:e968bdf10c146a13da5835d5148b3e14d8fad3c03349e95a1c82a6b1204a9cc4 0.0s done
+#10 exporting manifest list sha256:ef6dabe51333b434675c01a4ee240aaa9ddbb77b9a9f9a7a99f944a603d43b3c
+#10 exporting manifest list sha256:ef6dabe51333b434675c01a4ee240aaa9ddbb77b9a9f9a7a99f944a603d43b3c 0.0s done
+#10 naming to docker.io/library/bibliotheque-api:1.0 done
+#10 unpacking to docker.io/library/bibliotheque-api:1.0
+#10 unpacking to docker.io/library/bibliotheque-api:1.0 12.0s done
+#10 DONE 14.8s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/w9z7z8a5i1aiveqkc9mfno3xf

@@ -1,0 +1,3 @@
+SERVICE   STATUS                    PORTS
+api       Up 24 seconds             0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+oracle    Up 57 seconds (healthy)   

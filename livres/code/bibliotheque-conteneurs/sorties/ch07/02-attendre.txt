@@ -1,0 +1,13 @@
+Waiting for deployment "oracle" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "oracle" rollout to finish: 0 of 1 updated replicas are available...
+deployment "oracle" successfully rolled out
+Waiting for deployment "api" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "api" rollout to finish: 1 of 2 updated replicas are available...
+deployment "api" successfully rolled out
+NAME                        READY   STATUS    RESTARTS      AGE
+pod/api-5979dfbf7c-7dfmh    1/1     Running   3 (90s ago)   4m17s
+pod/api-5979dfbf7c-jqs2j    1/1     Running   3 (90s ago)   4m17s
+pod/oracle-689664f6-rcs7w   1/1     Running   0             4m17s
+
+NAME                                   STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/oracle-donnees   Bound    pvc-588ecb67-0a82-4450-b95d-c32ade598abc   5Gi        RWO            hostpath       <unset>                 4m18s

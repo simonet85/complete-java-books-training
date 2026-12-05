@@ -1,0 +1,5 @@
+NAME                          READY   STATUS    RESTARTS   AGE
+pod/oracle-6c69bcb47d-vbgj2   1/1     Running   0          2m40s
+
+NAME             TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE
+service/oracle   ClusterIP   10.101.145.144   <none>        1521/TCP   2m40s

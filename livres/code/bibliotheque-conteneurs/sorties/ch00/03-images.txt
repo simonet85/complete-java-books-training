@@ -1,0 +1,2 @@
+IMAGE                                ID             DISK USAGE   CONTENT SIZE   EXTRA
+gvenzl/oracle-xe:21-slim-faststart   f82bccdf6020       5.92GB         1.23GB   U    

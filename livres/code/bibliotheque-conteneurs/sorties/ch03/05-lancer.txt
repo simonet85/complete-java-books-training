@@ -1,0 +1,4 @@
+ea57fe65d48fe6a101f6789f8adddc8d1540faf1f66efcec89e6147000abd960
+2026-12-05 18:37:06,309 INFO  [io.quarkus] (main) bibliotheque-api 1.0.0 on JVM (powered by Quarkus 3.27.6.1) started in 10.674s. Listening on: http:/
+2026-12-05 18:37:06,310 INFO  [io.quarkus] (main) Profile prod activated. 
+2026-12-05 18:37:06,310 INFO  [io.quarkus] (main) Installed features: [agroal, cdi, hibernate-orm, hibernate-orm-panache, hibernate-validator, jdbc-or

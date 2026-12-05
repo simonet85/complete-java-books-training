@@ -1,0 +1,2 @@
+pod "oracle" deleted from bibliotheque namespace
+No resources found in bibliotheque namespace.

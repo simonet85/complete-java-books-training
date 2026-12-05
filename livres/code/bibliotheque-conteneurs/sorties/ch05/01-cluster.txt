@@ -1,0 +1,3 @@
+NAME             STATUS   ROLES           AGE   VERSION
+docker-desktop   Ready    control-plane   88m   v1.36.1
+namespace/bibliotheque created

@@ -1,0 +1,7 @@
+deployment.apps/api scaled
+Waiting for deployment "api" rollout to finish: 2 of 3 updated replicas are available...
+deployment "api" successfully rolled out
+NAME                   READY   STATUS    RESTARTS      AGE
+api-5979dfbf7c-5ljkx   1/1     Running   4 (46s ago)   4m7s
+api-5979dfbf7c-77rds   1/1     Running   0             16s
+api-5979dfbf7c-fvngb   1/1     Running   4 (56s ago)   4m8s

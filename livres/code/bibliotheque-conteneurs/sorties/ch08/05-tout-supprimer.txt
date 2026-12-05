@@ -1,0 +1,8 @@
+namespace "bibliotheque" deleted
+configmap "api-config" deleted from bibliotheque namespace
+secret "identifiants-oracle" deleted from bibliotheque namespace
+service "api" deleted from bibliotheque namespace
+service "oracle" deleted from bibliotheque namespace
+persistentvolumeclaim "oracle-donnees" deleted from bibliotheque namespace
+deployment.apps "api" deleted from bibliotheque namespace
+deployment.apps "oracle" deleted from bibliotheque namespace

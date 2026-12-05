@@ -1,0 +1,35 @@
+# La bibliothèque complète : Oracle + l'API, lancées ensemble par « docker compose up ».
+name: bibliotheque
+
+services:
+
+  oracle:
+    image: gvenzl/oracle-xe:21-slim-faststart
+    environment:
+      ORACLE_PASSWORD: bibliotheque_system      # mot de passe de SYS et SYSTEM
+      APP_USER: bibliotheque                    # utilisateur créé au premier démarrage
+      APP_USER_PASSWORD: bibliotheque
+    volumes:
+      - donnees:/opt/oracle/oradata             # les fichiers de la base survivent au conteneur
+    healthcheck:                                # « en bonne santé » = la base répond
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  api:
+    build: ./api                                # construite à partir de api/Dockerfile
+    image: bibliotheque-api:1.0
+    environment:
+      QUARKUS_DATASOURCE_JDBC_URL: jdbc:oracle:thin:@//oracle:1521/XEPDB1   # « oracle » = le service
+      QUARKUS_DATASOURCE_USERNAME: bibliotheque
+      QUARKUS_DATASOURCE_PASSWORD: bibliotheque
+    ports:
+      - "8080:8080"
+    depends_on:
+      oracle:
+        condition: service_healthy              # attendre que la base soit prête
+
+volumes:
+  donnees:

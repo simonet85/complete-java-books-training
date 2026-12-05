@@ -1,0 +1,4 @@
+namespace/bibliotheque created
+secret/identifiants-oracle created
+deployment.apps/oracle created
+service/oracle created

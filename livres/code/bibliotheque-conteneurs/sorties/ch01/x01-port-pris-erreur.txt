@@ -1,0 +1,4 @@
+822f6e0177b1cb02f6d479c77ec77c6cc920ffed2034e929794b7cd9dfb7ae06
+docker: Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint bibliotheque-oracle-2 (2491a8200715ffdd5084481412e8c329be561264a25fd07a9dd4b4d9a3a0fdc7): Bind for 0.0.0.0:1523 failed: port is already allocated
+
+Run 'docker run --help' for more information

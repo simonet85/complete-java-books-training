@@ -1,0 +1,20 @@
+# Un Pod : le plus petit objet que Kubernetes fait tourner (ici, un seul conteneur Oracle).
+apiVersion: v1
+kind: Pod
+metadata:
+  name: oracle
+  labels:
+    app: oracle
+spec:
+  containers:
+    - name: oracle
+      image: gvenzl/oracle-xe:21-slim-faststart
+      env:
+        - name: ORACLE_PASSWORD
+          value: bibliotheque_system
+        - name: APP_USER
+          value: bibliotheque
+        - name: APP_USER_PASSWORD
+          value: bibliotheque
+      ports:
+        - containerPort: 1521

@@ -1,0 +1,6 @@
+2026-12-05T18:27:31.792450+00:00
+Pluggable database XEPDB1 opened read write
+Starting background process CJQ0
+2026-12-05T18:27:32.138692+00:00
+CJQ0 started with pid=63, OS id=216 
+Completed: ALTER DATABASE OPEN

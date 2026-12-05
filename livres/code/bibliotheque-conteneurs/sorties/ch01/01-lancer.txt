@@ -1,0 +1,3 @@
+0379e5535f555fb3f65ec2b51e11b2f87140a7fd9da096e6c3de80f3c1e4aabb
+CONTAINER ID   IMAGE                                COMMAND                  CREATED                  STATUS                  PORTS                                         NAMES
+0379e5535f55   gvenzl/oracle-xe:21-slim-faststart   "container-entrypoin…"   Less than a second ago   Up Less than a second   0.0.0.0:1523->1521/tcp, [::]:1523->1521/tcp   bibliotheque-oracle

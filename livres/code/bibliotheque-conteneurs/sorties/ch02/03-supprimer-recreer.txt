@@ -1,0 +1,6 @@
+bibliotheque-oracle
+874db6a986427940b519692264d6f7d858cd19c06893ea958d7ccf9ca143257a
+
+TEXTE
+--------------------------------------------------------------------------------
+écrit avant la suppression du conteneur

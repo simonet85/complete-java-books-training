@@ -1,0 +1,8 @@
+# La configuration de l'API, hors de l'image : une ConfigMap, lue comme variables d'environnement.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: api-config
+data:
+  QUARKUS_DATASOURCE_JDBC_URL: jdbc:oracle:thin:@//oracle:1521/XEPDB1
+  QUARKUS_DATASOURCE_USERNAME: bibliotheque

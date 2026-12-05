@@ -9,7 +9,7 @@ Livres PDF en français, avec TP, exercices ★, mini-projets et corrigés, auto
 | 3. UML et modélisation | `livres/UML_et_modelisation.pdf` | validé |
 | 4. SQL et Oracle (21c XE, SQL écrit pour 19c) | `livres/SQL_et_Oracle.pdf` | validé |
 | 5. JPA approfondi (Hibernate 7.1, Oracle 21c XE) | `livres/JPA_approfondi.pdf` | **écrit, à valider** |
-| 6. Docker et Kubernetes | — | à faire |
+| 6. Docker et Kubernetes (Docker Desktop, Kubernetes 1.36) | `livres/Docker_et_Kubernetes.pdf` | **écrit, à valider** |
 
 Hors série : `Java_EE_introduction_complete.pdf`, livre compagnon de l'article « A Complete Introduction to Java EE » (jessym.com).
 
@@ -18,7 +18,7 @@ Hors série : `Java_EE_introduction_complete.pdf`, livre compagnon de l'article 
 ```
 livres/
   build.py, book.css          markdown -> HTML -> PDF (Edge headless), charte commune
-  core-java.md, quarkus.md, uml.md, sql.md, jpa.md     sources assemblées (produites, à ne pas éditer)
+  core-java.md, quarkus.md, uml.md, sql.md, jpa.md, conteneurs.md     sources assemblées (produites, à ne pas éditer)
   sources-<tome>/             gabarit <tome>.src.md + assemble.py (insère le code testé)
   code/
     bibliotheque/             tome 1 (Maven)
@@ -26,6 +26,7 @@ livres/
     bibliotheque-uml/         tome 3 (25 tests)
     bibliotheque-sql/         tome 4 : schema.sql, donnees.sql, chapitres/chNN/*.sql, sorties/, executer.py
     bibliotheque-jpa/         tome 5 : entités, services, un test par chapitre + corrigés, sorties/ (SQL réel d'Hibernate)
+    bibliotheque-conteneurs/  tome 6 : api/ (l'API du tome 2 sur Oracle, Dockerfile), compose.yaml, k8s/, chapitres/chNN/*.sh, executer.py, sorties/
 ```
 
 Le gabarit contient des marqueurs (`@@file`, `@@frag`, `@@uml`, `@@req`…) que `assemble.py` remplace par le code et les sorties réelles : on ne recopie jamais du code à la main dans le texte.
@@ -69,6 +70,11 @@ rm code/bibliotheque-jpa/sorties/*.txt
 (cd code/bibliotheque-jpa && mvn test)
 python sources-jpa/assemble.py sources-jpa/jpa.src.md jpa.md
 python build.py jpa.md JPA_approfondi.pdf
+
+# tome 6 : Docker Desktop avec Kubernetes activé (mode kubeadm) ; environ 40 minutes
+(cd code/bibliotheque-conteneurs && python executer.py)
+python sources-conteneurs/assemble.py sources-conteneurs/conteneurs.src.md conteneurs.md
+python build.py conteneurs.md Docker_et_Kubernetes.pdf
 ```
 
 ## Reprendre le tome JPA
@@ -82,7 +88,16 @@ python build.py jpa.md JPA_approfondi.pdf
 - un test par chapitre (`AtelierTest`, `EntitesTest`, `CycleDeVieTest`, `RelationsTest`, `ChargementTest`, `RequetesTest`, `ConcurrenceTest`, `BaseExistanteTest`, `SyntheseTest`) et les corrigés (`CorrigesTest`, `CorrigesPlsqlTest`) : 56 tests, tous verts sur Oracle 21c XE ;
 - texte : `livres/sources-jpa/jpa.src.md` + `assemble.py` (marqueurs `@@file`, `@@frag`, `@@sql nom` = SQL réel de `sorties/nom.txt`, mis en lignes) ; PDF de 55 pages.
 
-**Reste à faire :** relecture et validation du tome 5, puis tome 6 (Docker et Kubernetes).
+**Reste à faire :** relecture et validation du tome 5.
+
+## Tome 6 : Docker et Kubernetes
+
+- Projet `livres/code/bibliotheque-conteneurs` : l'API du tome 2 passée sur Oracle (`quarkus-jdbc-oracle`, `smallrye-health`, `GET /version`), configurée par variables d'environnement ; image `bibliotheque-api:1.0` (et 1.1 au chapitre 8).
+- Chaque commande du livre est un script `chapitres/chNN/NN-nom.sh` ; `executer.py` les lance dans Git Bash et écrit les sorties réelles dans `sorties/` ; `remise-a-zero.sh` supprime tout ce que le livre crée (jamais `biblio-oracle`) avant chaque chapitre. Les lignes `# @cache` (attentes) sont exécutées mais pas imprimées.
+- Points appris à l'exécution, gardés dans le livre : `./mvnw` ne marche pas avec `MSYS_NO_PATHCONV=1` (d'où `env -u`) ; un PVC Kubernetes arrive vide, contrairement à un volume Docker, d'où l'`initContainer` qui copie la base de l'image `faststart` ; sans `preStop`, une requête peut tomber sur un Pod qui s'arrête pendant une mise à jour.
+- Kubernetes de Docker Desktop en mode **kubeadm** (`KubernetesMode` dans `settings-store.json`) : il partage les images de Docker ; en mode kind, il faudrait les recopier.
+
+**Reste à faire :** relecture et validation du tome 6.
 
 **Règles retenues :**
 

@@ -1,0 +1,8 @@
+# Toute la bibliothèque en une commande : kubectl apply -k k8s/final
+namespace: bibliotheque         # chaque objet est placé dans ce namespace
+resources:
+  - namespace.yaml
+  - secret.yaml
+  - api-config.yaml
+  - oracle.yaml
+  - api.yaml

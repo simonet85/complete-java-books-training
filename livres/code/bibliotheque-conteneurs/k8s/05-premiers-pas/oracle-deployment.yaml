@@ -1,0 +1,27 @@
+# Un Deployment : « je veux UN Pod Oracle, toujours ». Kubernetes le recrée s'il disparaît.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: oracle
+spec:
+  replicas: 1
+  selector:                     # les Pods qui appartiennent à ce Deployment...
+    matchLabels:
+      app: oracle
+  template:                     # ... et le modèle pour en créer de nouveaux
+    metadata:
+      labels:
+        app: oracle
+    spec:
+      containers:
+        - name: oracle
+          image: gvenzl/oracle-xe:21-slim-faststart
+          env:
+            - name: ORACLE_PASSWORD
+              value: bibliotheque_system
+            - name: APP_USER
+              value: bibliotheque
+            - name: APP_USER_PASSWORD
+              value: bibliotheque
+          ports:
+            - containerPort: 1521

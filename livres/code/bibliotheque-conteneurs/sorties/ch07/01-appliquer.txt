@@ -1,0 +1,8 @@
+namespace/bibliotheque created
+configmap/api-config created
+secret/identifiants-oracle created
+service/api created
+service/oracle created
+persistentvolumeclaim/oracle-donnees created
+deployment.apps/api created
+deployment.apps/oracle created

@@ -1,0 +1,3 @@
+# Ce que « docker build » n'envoie pas au moteur : tout, sauf l'application compilée.
+*
+!target/quarkus-app/

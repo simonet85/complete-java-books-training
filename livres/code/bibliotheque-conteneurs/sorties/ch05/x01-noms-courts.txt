@@ -1,0 +1,8 @@
+NAME                                SHORTNAMES   APIVERSION                        NAMESPACED   KIND
+configmaps                          cm           v1                                true         ConfigMap
+namespaces                          ns           v1                                false        Namespace
+persistentvolumeclaims              pvc          v1                                true         PersistentVolumeClaim
+pods                                po           v1                                true         Pod
+secrets                                          v1                                true         Secret
+services                            svc          v1                                true         Service
+deployments                         deploy       apps/v1                           true         Deployment

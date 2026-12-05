@@ -1,0 +1,7 @@
+Waiting for deployment "oracle" rollout to finish: 0 of 1 updated replicas are available...
+deployment "oracle" successfully rolled out
+NAME                    READY   STATUS    RESTARTS        AGE
+api-5979dfbf7c-7dfmh    1/1     Running   3 (2m41s ago)   5m28s
+api-5979dfbf7c-jqs2j    1/1     Running   3 (2m41s ago)   5m28s
+oracle-689664f6-dnt2j   1/1     Running   0               64s
+[{"isbn":"9782070408504","titre":"Candide","auteur":"Voltaire","genre":"conte","annee":1759},{"isbn":"9782253004226","titre":"Germinal","auteur":"Émile Zola","genre":"roman","annee":1885}]

@@ -1,0 +1,7 @@
+{"version":"1.0","conteneur":"api-5979dfbf7c-5ljkx"}
+{"version":"1.1","conteneur":"api-59bbd6bc8b-6flz6"}
+{"version":"1.1","conteneur":"api-59bbd6bc8b-jkzfq"}
+deployment.apps/api 
+REVISION  CHANGE-CAUSE
+1         <none>
+2         <none>

@@ -1,0 +1,9 @@
+deployment.apps/oracle created
+NAME                     READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/oracle   1/1     1            1           5s
+
+NAME                              DESIRED   CURRENT   READY   AGE
+replicaset.apps/oracle-6fd848fb   1         1         1       5s
+
+NAME                        READY   STATUS    RESTARTS   AGE
+pod/oracle-6fd848fb-nj9rf   1/1     Running   0          5s

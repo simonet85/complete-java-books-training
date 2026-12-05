@@ -1,0 +1,6 @@
+#4 [1/5] FROM registry.access.redhat.com/ubi9/openjdk-17-runtime:1.23@sha256:fa3c2446421eb01846d5eb6e32af1c6d5e86cfbd9e068e5006de4bcd129d7ac2
+#6 [2/5] COPY --chown=185 target/quarkus-app/lib/ /deployments/lib/
+#6 CACHED
+#7 [3/5] COPY --chown=185 target/quarkus-app/*.jar /deployments/
+#8 [4/5] COPY --chown=185 target/quarkus-app/app/ /deployments/app/
+#9 [5/5] COPY --chown=185 target/quarkus-app/quarkus/ /deployments/quarkus/

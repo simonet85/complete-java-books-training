@@ -1,0 +1,6 @@
+bibliotheque-oracle
+NAMES                 STATUS
+bibliotheque-oracle   Exited (137) Less than a second ago
+bibliotheque-oracle
+NAMES                 STATUS                  PORTS
+bibliotheque-oracle   Up Less than a second   0.0.0.0:1523->1521/tcp, [::]:1523->1521/tcp

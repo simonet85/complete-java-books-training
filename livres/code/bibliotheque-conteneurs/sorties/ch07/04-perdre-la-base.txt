@@ -1,0 +1,7 @@
+pod "oracle-689664f6-rcs7w" deleted from bibliotheque namespace
+NAME                    READY   STATUS    RESTARTS        AGE
+api-5979dfbf7c-7dfmh    0/1     Running   3 (2m22s ago)   5m9s
+api-5979dfbf7c-jqs2j    0/1     Running   3 (2m22s ago)   5m9s
+oracle-689664f6-dnt2j   0/1     Running   0               45s
+api-5979dfbf7c-7dfmh    Readiness probe failed: HTTP probe failed with statuscode: 503
+api-5979dfbf7c-jqs2j    Readiness probe failed: HTTP probe failed with statuscode: 503

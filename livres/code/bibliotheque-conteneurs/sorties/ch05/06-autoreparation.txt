@@ -1,0 +1,3 @@
+pod "oracle-6fd848fb-nj9rf" deleted from bibliotheque namespace
+NAME                    READY   STATUS    RESTARTS   AGE
+oracle-6fd848fb-8vlbj   1/1     Running   0          33s
