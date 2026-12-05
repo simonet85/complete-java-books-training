@@ -49,13 +49,13 @@ class BaseExistanteTest extends BaseDeTest {
             emprunter.setParameter(2, 1L); // L'Étranger
             emprunter.execute();
         });
+        JournalSql.enregistrer("ch07-procedure");
 
         Emprunt nouveau = emf().callInTransaction(em -> em.createQuery(
                 "select e from Emprunt e join fetch e.exemplaire where e.membre.id = 6", Emprunt.class)
                 .getSingleResult());
         assertEquals("ETR-001", nouveau.exemplaire().codeBarre());
         assertEquals(LocalDate.of(2026, 12, 31), nouveau.finPrevue());
-        JournalSql.enregistrer("ch07-procedure");
     }
 
     @Test

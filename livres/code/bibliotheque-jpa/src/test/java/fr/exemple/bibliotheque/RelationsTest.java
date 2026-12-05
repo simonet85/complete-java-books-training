@@ -59,10 +59,10 @@ class RelationsTest extends BaseDeTest {
     @Test
     void supprimerUnLivreSupprimeSesExemplaires() {
         emf().runInTransaction(em -> em.remove(em.find(Livre.class, 10L))); // Les Contes d'Amadou Koumba
-
-        assertNull(emf().callInTransaction(em -> em.find(Exemplaire.class, 15L)));
-        assertEquals(2, nombreDe("delete")); // l'exemplaire, puis le livre
         JournalSql.enregistrer("ch03-remove-cascade");
+
+        assertEquals(2, nombreDe("delete")); // l'exemplaire, puis le livre
+        assertNull(emf().callInTransaction(em -> em.find(Exemplaire.class, 15L)));
     }
 
     @Test

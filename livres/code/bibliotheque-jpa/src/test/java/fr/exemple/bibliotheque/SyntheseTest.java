@@ -47,13 +47,13 @@ class SyntheseTest extends BaseDeTest {
     @Test
     void rendreMetLaPremiereReservationADisposition() {
         emf().runInTransaction(em -> new ServiceEmprunt(em, HORLOGE).rendre(12L)); // GER-001 revient
+        JournalSql.enregistrer("ch08-rendre");
 
         Reservation jean = emf().callInTransaction(em -> em.find(Reservation.class, 1L));
         Reservation koffi = emf().callInTransaction(em -> em.find(Reservation.class, 2L));
         assertEquals(EtatReservation.DISPONIBLE, jean.etat());
         assertEquals(LocalDate.of(2026, 12, 17), jean.limiteRetrait());
         assertEquals(EtatReservation.EN_ATTENTE, koffi.etat()); // il reste dans la file
-        JournalSql.enregistrer("ch08-rendre");
     }
 
     @Test

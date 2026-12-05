@@ -8,7 +8,7 @@ Livres PDF en français, avec TP, exercices ★, mini-projets et corrigés, auto
 | 2. Apprendre Quarkus (3.27 LTS, PostgreSQL) | `livres/Apprendre_Quarkus.pdf` | validé |
 | 3. UML et modélisation | `livres/UML_et_modelisation.pdf` | validé |
 | 4. SQL et Oracle (21c XE, SQL écrit pour 19c) | `livres/SQL_et_Oracle.pdf` | validé |
-| 5. JPA approfondi | — | **en cours** (projet `livres/code/bibliotheque-jpa`) |
+| 5. JPA approfondi (Hibernate 7.1, Oracle 21c XE) | `livres/JPA_approfondi.pdf` | **écrit, à valider** |
 | 6. Docker et Kubernetes | — | à faire |
 
 Hors série : `Java_EE_introduction_complete.pdf`, livre compagnon de l'article « A Complete Introduction to Java EE » (jessym.com).
@@ -18,14 +18,14 @@ Hors série : `Java_EE_introduction_complete.pdf`, livre compagnon de l'article 
 ```
 livres/
   build.py, book.css          markdown -> HTML -> PDF (Edge headless), charte commune
-  core-java.md, quarkus.md, uml.md, sql.md     sources assemblées (produites, à ne pas éditer)
+  core-java.md, quarkus.md, uml.md, sql.md, jpa.md     sources assemblées (produites, à ne pas éditer)
   sources-<tome>/             gabarit <tome>.src.md + assemble.py (insère le code testé)
   code/
     bibliotheque/             tome 1 (Maven)
     bibliotheque-quarkus/     tome 2
     bibliotheque-uml/         tome 3 (25 tests)
     bibliotheque-sql/         tome 4 : schema.sql, donnees.sql, chapitres/chNN/*.sql, sorties/, executer.py
-    bibliotheque-jpa/         tome 5, en cours
+    bibliotheque-jpa/         tome 5 : entités, services, un test par chapitre + corrigés, sorties/ (SQL réel d'Hibernate)
 ```
 
 Le gabarit contient des marqueurs (`@@file`, `@@frag`, `@@uml`, `@@req`…) que `assemble.py` remplace par le code et les sorties réelles : on ne recopie jamais du code à la main dans le texte.
@@ -64,8 +64,11 @@ python build.py sql.md SQL_et_Oracle.pdf
 python sources-uml/assemble.py sources-uml/uml.src.md uml.md
 python build.py uml.md UML_et_modelisation.pdf
 
-# tome 5 : les tests ont besoin du conteneur biblio-oracle
+# tome 5 : les tests ont besoin du conteneur biblio-oracle ; ils écrivent sorties/
+rm code/bibliotheque-jpa/sorties/*.txt
 (cd code/bibliotheque-jpa && mvn test)
+python sources-jpa/assemble.py sources-jpa/jpa.src.md jpa.md
+python build.py jpa.md JPA_approfondi.pdf
 ```
 
 ## Reprendre le tome JPA
@@ -75,7 +78,11 @@ python build.py uml.md UML_et_modelisation.pdf
 - projet Maven `livres/code/bibliotheque-jpa` : Java 17, Hibernate ORM 7.1.36 (Jakarta Persistence 3.2, celui de Quarkus 3.27), ojdbc11 ;
 - entités du modèle de référence, mappées sur le schéma du tome SQL en mode `validate` : `Livre` (avec `Isbn` + `IsbnConverter`, `@Version`), `Exemplaire`, `Personne`, `Membre`, `Bibliothecaire`, `Emprunt` (état calculé), `Reservation` (`@Enumerated(STRING)`), `EmpruntEtat` (vue, `@Immutable`) ;
 - `ServiceEmprunt` (verrou pessimiste sur le membre) et `ServiceReservation` (la règle du trigger du tome SQL, en Java) ;
-- tests : `BaseDeTest` remet la base à zéro avant chaque test (`schema.sql` et `donnees.sql` lus directement dans `bibliotheque-sql`, puis `ajouts-jpa.sql`) ; `JournalSql` note le SQL envoyé par Hibernate et l'écrit dans `sorties/` ; un seul test pour l'instant (`AtelierTest`), vert.
+- tests : `BaseDeTest` remet la base à zéro avant chaque test (`schema.sql` et `donnees.sql` lus directement dans `bibliotheque-sql`, puis `ajouts-jpa.sql`) ; `JournalSql` note le SQL envoyé par Hibernate et l'écrit dans `sorties/` ;
+- un test par chapitre (`AtelierTest`, `EntitesTest`, `CycleDeVieTest`, `RelationsTest`, `ChargementTest`, `RequetesTest`, `ConcurrenceTest`, `BaseExistanteTest`, `SyntheseTest`) et les corrigés (`CorrigesTest`, `CorrigesPlsqlTest`) : 56 tests, tous verts sur Oracle 21c XE ;
+- texte : `livres/sources-jpa/jpa.src.md` + `assemble.py` (marqueurs `@@file`, `@@frag`, `@@sql nom` = SQL réel de `sorties/nom.txt`, mis en lignes) ; PDF de 55 pages.
+
+**Reste à faire :** relecture et validation du tome 5, puis tome 6 (Docker et Kubernetes).
 
 **Règles retenues :**
 

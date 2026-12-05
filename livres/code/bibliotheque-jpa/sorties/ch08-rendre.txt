@@ -3,5 +3,3 @@ select e1_0.id,e1_0.code_barre,e1_0.livre_id from exemplaire e1_0 where e1_0.id=
 select r1_0.id,r1_0.date_reservation,r1_0.etat,r1_0.limite_retrait,r1_0.livre_id,r1_0.membre_id from reservation r1_0 where r1_0.livre_id=? and r1_0.etat=? order by r1_0.date_reservation fetch first ? rows only
 update emprunt set debut=?,exemplaire_id=?,fin_prevue=?,membre_id=?,retour=? where id=?
 update reservation set date_reservation=?,etat=?,limite_retrait=?,livre_id=?,membre_id=? where id=?
-select r1_0.id,r1_0.date_reservation,r1_0.etat,r1_0.limite_retrait,r1_0.livre_id,r1_0.membre_id from reservation r1_0 where r1_0.id=?
-select r1_0.id,r1_0.date_reservation,r1_0.etat,r1_0.limite_retrait,r1_0.livre_id,r1_0.membre_id from reservation r1_0 where r1_0.id=?
