@@ -1,0 +1,1 @@
+select p1_0.nom,l1_0.titre,e1_0.fin_prevue from emprunt e1_0 join membre m1_0 on m1_0.id=e1_0.membre_id join personne p1_0 on p1_0.id=m1_0.personne_id join exemplaire e2_0 on e2_0.id=e1_0.exemplaire_id join livre l1_0 on l1_0.id=e2_0.livre_id where e1_0.retour is null and e1_0.fin_prevue<? order by e1_0.fin_prevue

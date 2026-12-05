@@ -1,0 +1,2 @@
+select m1_0.id,m1_0.adhesion,m1_0.numero_carte,m1_0.personne_id from membre m1_0 where m1_0.id=? for update of m1_0.id
+select m1_0.id,m1_0.adhesion,m1_0.numero_carte,m1_0.personne_id from membre m1_0 where m1_0.id=? for update of m1_0.id nowait

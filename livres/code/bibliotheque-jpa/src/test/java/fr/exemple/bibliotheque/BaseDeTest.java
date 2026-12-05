@@ -75,6 +75,21 @@ public abstract class BaseDeTest {
         return emf;
     }
 
+    /** La cause première d'une exception : souvent l'erreur Oracle (ORA-xxxxx). */
+    protected static Throwable racine(Throwable t) {
+        while (t.getCause() != null && t.getCause() != t) {
+            t = t.getCause();
+        }
+        return t;
+    }
+
+    /** Nombre de requêtes notées par JournalSql qui commencent par ce mot (select, insert...). */
+    protected static long nombreDe(String motCle) {
+        return JournalSql.requetes().stream()
+                .filter(sql -> sql.strip().toLowerCase().startsWith(motCle))
+                .count();
+    }
+
     /** Découpe un script SQL*Plus simple : une instruction par « ; » en fin de ligne. */
     static List<String> instructions(String ressource) {
         List<String> resultat = new ArrayList<>();

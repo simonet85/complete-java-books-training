@@ -1,0 +1,5 @@
+select l1_0.id,l1_0.annee,l1_0.auteur,l1_0.genre,l1_0.isbn,l1_0.titre,l1_0.version from livre l1_0 where l1_0.id=?
+select e1_0.livre_id,e1_0.id,e1_0.code_barre from exemplaire e1_0 where e1_0.livre_id=? order by e1_0.code_barre
+delete from exemplaire where id=?
+delete from livre where id=? and version=?
+select e1_0.id,e1_0.code_barre,e1_0.livre_id from exemplaire e1_0 where e1_0.id=?

@@ -1,0 +1,4 @@
+select r1_0.id,r1_0.date_reservation,r1_0.etat,r1_0.limite_retrait,r1_0.livre_id,r1_0.membre_id from reservation r1_0 where r1_0.id=?
+select e1_0.id,e1_0.debut,e1_0.exemplaire_id,e1_0.fin_prevue,e1_0.membre_id,e1_0.retour from emprunt e1_0 where e1_0.id=?
+update emprunt set debut=?,exemplaire_id=?,fin_prevue=?,membre_id=?,retour=? where id=?
+select r1_0.id,r1_0.date_reservation,r1_0.etat,r1_0.limite_retrait,r1_0.livre_id,r1_0.membre_id from reservation r1_0 where r1_0.id=?

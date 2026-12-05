@@ -1,0 +1,1 @@
+insert into livre (annee,auteur,genre,isbn,titre,version,id) values (?,?,?,?,?,?,default)

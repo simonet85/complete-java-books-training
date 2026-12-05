@@ -1,0 +1,1 @@
+select e1_0.id,e1_0.debut,e1_0.exemplaire_id,e1_0.fin_prevue,e1_0.membre_id,m1_0.id,m1_0.adhesion,m1_0.numero_carte,m1_0.personne_id,p1_0.id,p1_0.email,p1_0.nom,e1_0.retour from emprunt e1_0 join membre m1_0 on m1_0.id=e1_0.membre_id join personne p1_0 on p1_0.id=m1_0.personne_id where e1_0.retour is null order by e1_0.id

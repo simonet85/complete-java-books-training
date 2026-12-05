@@ -1,0 +1,4 @@
+select l1_0.id,l1_0.annee,l1_0.auteur,l1_0.genre,l1_0.isbn,l1_0.titre,l1_0.version from livre l1_0 where l1_0.id=?
+select l1_0.id,l1_0.annee,l1_0.auteur,l1_0.genre,l1_0.isbn,l1_0.titre,l1_0.version from livre l1_0 where l1_0.id=?
+update livre set annee=?,auteur=?,genre=?,isbn=?,titre=?,version=? where id=? and version=?
+update livre set annee=?,auteur=?,genre=?,isbn=?,titre=?,version=? where id=? and version=?

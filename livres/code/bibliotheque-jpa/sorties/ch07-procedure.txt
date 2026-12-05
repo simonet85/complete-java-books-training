@@ -1,0 +1,2 @@
+{call emprunter(?,?)}
+select e1_0.id,e1_0.debut,e1_0.exemplaire_id,e2_0.id,e2_0.code_barre,e2_0.livre_id,e1_0.fin_prevue,e1_0.membre_id,e1_0.retour from emprunt e1_0 join exemplaire e2_0 on e2_0.id=e1_0.exemplaire_id where e1_0.membre_id=6

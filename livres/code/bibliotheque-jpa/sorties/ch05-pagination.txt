@@ -1,0 +1,1 @@
+select l1_0.titre from livre l1_0 order by l1_0.id offset ? rows fetch first ? rows only
