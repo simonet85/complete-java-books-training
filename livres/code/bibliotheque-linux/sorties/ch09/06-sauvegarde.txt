@@ -1,0 +1,7 @@
+NEXT                        LEFT          LAST PASSED UNIT                       ACTIVATES
+Mon 2026-12-07 02:30:00 CET 3h 20min left -    -      sauvegarde-catalogue.timer sauvegarde-catalogue.service
+
+1 timers listed.
+Pass --all to see loaded but inactive timers, too.
+Dec 06 23:09:58 serveur sauvegarde.sh[544]: archive créée : /var/backups/catalogue/sauvegarde-20261206-230958.tar.gz (4.0K)
+sauvegarde-20261206-230958.tar.gz

@@ -1,0 +1,7 @@
+active
+USER           PID   RSS CMD
+catalogue      495 48092 /usr/bin/java -Xmx128m -jar /opt/catalogue/catalogue.jar
+total 4
+-rw-r--r-- 1 root root 3527 Dec  6 23:09 catalogue-1.1.jar
+lrwxrwxrwx 1 root root   32 Dec  6 23:09 catalogue.jar -> /opt/catalogue/catalogue-1.1.jar
+Dec 06 23:09:57 serveur java[495]: 2026-12-06 23:09:57 GET /sante 200

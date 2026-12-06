@@ -1,0 +1,5 @@
+/home/awa/livres.csv
+/etc/resolv.conf
+/home/awa/.bashrc
+/home/awa/catalogue-1.0.jar
+/home/awa/acces.log

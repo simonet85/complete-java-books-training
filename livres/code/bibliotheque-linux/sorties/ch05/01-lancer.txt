@@ -1,0 +1,2 @@
+2026-12-06 23:06:55 catalogue 1.0 démarré sur le port 8080, données : /home/awa/livres.csv, processus 3784
+ok, version 1.0

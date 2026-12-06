@@ -1,0 +1,2 @@
+Created symlink /etc/systemd/system/multi-user.target.wants/catalogue.service → /etc/systemd/system/catalogue.service.
+enabled

@@ -1,0 +1,6 @@
+ 23:07:02 up  5:37,  0 user,  load average: 22.69, 14.40, 10.26
+               total        used        free      shared  buff/cache   available
+Mem:            4415        2878         184         986        2517        1537
+Swap:           8192         820        7371
+overlay        1007G   18G  938G   2% /
+2

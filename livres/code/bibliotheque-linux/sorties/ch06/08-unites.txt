@@ -1,0 +1,5 @@
+  catalogue.service        loaded active running Le catalogue de la bibliothèque (version d essai)
+  cron.service             loaded active running Regular background program processing daemon
+  dbus.service             loaded active running D-Bus System Message Bus
+  ssh.service              loaded active running OpenBSD Secure Shell server
+  systemd-journald.service loaded active running Journal Service

@@ -1,0 +1,4 @@
+openjdk-17-jre-headless - OpenJDK Java runtime, using Hotspot JIT (headless)
+openjdk-17-jre-headless:
+  Installed: (none)
+  Candidate: 17.0.21.1+2-1~deb12u1

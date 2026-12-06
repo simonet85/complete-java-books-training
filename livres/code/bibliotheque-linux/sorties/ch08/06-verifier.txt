@@ -1,0 +1,4 @@
+2026-12-06 23:08:36 ok : ok, version 1.0
+tout va bien
+2026-12-06 23:08:36 ÉCHEC : http://localhost:9999/sante ne répond pas
+alerte : le catalogue ne répond pas

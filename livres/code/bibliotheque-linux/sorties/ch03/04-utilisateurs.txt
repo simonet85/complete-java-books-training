@@ -1,0 +1,2 @@
+bibliothecaires:x:1002:awa,koffi
+uid=1001(koffi) gid=1001(koffi) groups=1001(koffi),1002(bibliothecaires)

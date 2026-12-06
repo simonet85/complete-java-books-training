@@ -1,0 +1,4 @@
+Dec 06 23:07:14 serveur systemd[1]: catalogue.service: Main process exited, code=killed, status=9/KILL
+Dec 06 23:07:16 serveur systemd[1]: catalogue.service: Scheduled restart job, restart counter is at 1.
+Dec 06 23:07:16 serveur java[3995]: 2026-12-06 23:07:16 catalogue 1.0 démarré sur le port 8080, données : /home/awa/livres.csv, processus 3995
+active

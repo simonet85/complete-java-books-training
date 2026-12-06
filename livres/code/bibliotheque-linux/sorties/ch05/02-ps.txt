@@ -1,0 +1,7 @@
+3784 java -jar catalogue-1.0.jar
+    PID    PPID USER       RSS     ELAPSED COMMAND
+   3784       1 awa      49304       00:02 java
+UID          PID    PPID  C STIME TTY          TIME CMD
+root           1       0  0 23:04 ?        00:00:00 /sbin/init
+root          29       1  0 23:04 ?        00:00:00 /lib/systemd/systemd-journald
+root          45       1  0 23:04 ?        00:00:00 /usr/sbin/cron -f

@@ -1,0 +1,4 @@
+HOME=/home/awa
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+CATALOGUE_PORT=9090
+ok, version 1.0

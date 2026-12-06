@@ -1,0 +1,4 @@
+/var/log
+/var
+/home/awa
+/home/awa/scripts

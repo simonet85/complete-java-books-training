@@ -1,0 +1,24 @@
+bin
+boot
+dev
+etc
+home
+lib
+lib64
+media
+mnt
+opt
+proc
+root
+run
+sbin
+srv
+sys
+tmp
+usr
+var
+drwxr-xr-x 1 root root 4096 Dec  6 23:04 /etc
+drwxr-xr-x 1 root root 4096 Dec  6 22:53 /home
+drwxr-xr-x 2 root root 4096 Nov 23 01:00 /opt
+drwxrwxrwt 1 root root 4096 Dec  6 23:05 /tmp
+drwxr-xr-x 1 root root 4096 Dec  6 22:53 /var/log

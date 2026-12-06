@@ -1,0 +1,4 @@
+[Service]
+SuccessExitStatus=143
+Dec 06 23:08:16 serveur systemd[1]: catalogue.service: Deactivated successfully.
+Dec 06 23:08:16 serveur systemd[1]: Stopped catalogue.service - Le catalogue de la bibliothèque (version d essai).

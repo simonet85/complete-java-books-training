@@ -1,0 +1,4 @@
+Dec 06 23:08:02 serveur systemd[1]: catalogue.service: Main process exited, code=exited, status=143/n/a
+Dec 06 23:08:02 serveur systemd[1]: catalogue.service: Failed with result 'exit-code'.
+Dec 06 23:08:02 serveur systemd[1]: Stopped catalogue.service - Le catalogue de la bibliothèque (version d essai).
+Dec 06 23:08:03 serveur systemd[1]: catalogue.service: Consumed 2.261s CPU time.

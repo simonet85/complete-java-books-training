@@ -1,0 +1,4 @@
+172.19.0.2      serveur
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 0.076/1.011/1.947/0.935 ms
+ok, version 1.0

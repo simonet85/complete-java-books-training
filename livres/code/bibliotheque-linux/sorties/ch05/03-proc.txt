@@ -1,0 +1,6 @@
+CATALOGUE_DONNEES=livres.csv
+Name:	java
+State:	S (sleeping)
+VmRSS:	   49304 kB
+Threads:	21
+/home/awa

@@ -1,0 +1,4 @@
+drwxrws--- 2 awa bibliothecaires 4096 Dec  6 23:05 /srv/partage
+total 4
+-rw-r----- 1 awa bibliothecaires 19 Dec  6 23:05 achats.txt
+acheter : Germinal

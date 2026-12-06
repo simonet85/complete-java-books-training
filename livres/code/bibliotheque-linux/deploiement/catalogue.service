@@ -1,0 +1,25 @@
+# Le catalogue, installé comme un vrai service (chapitre 9).
+[Unit]
+Description=Le catalogue de la bibliothèque
+After=network.target
+
+[Service]
+# un utilisateur à lui, sans mot de passe ni shell : s'il est piraté, il ne peut presque rien
+User=catalogue
+Group=catalogue
+EnvironmentFile=/etc/catalogue/catalogue.env
+# un service ne reçoit pas l'environnement de votre session : sans LANG, Java écrit « ? » à la place des accents
+Environment=LANG=C.UTF-8
+ExecStart=/usr/bin/java -Xmx128m -jar /opt/catalogue/catalogue.jar
+# Java finit avec le code 143 quand on lui demande de s'arrêter (signal TERM) : c'est un arrêt normal
+SuccessExitStatus=143
+Restart=on-failure
+RestartSec=2
+# protections : le service ne voit le disque qu'en lecture, sauf son dossier de données
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/catalogue
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

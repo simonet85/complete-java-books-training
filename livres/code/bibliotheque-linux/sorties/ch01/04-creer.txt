@@ -1,0 +1,5 @@
+atelier
+atelier/projets
+atelier/projets/livres.csv
+atelier/projets/catalogue
+atelier/projets/catalogue/notes.txt

@@ -1,0 +1,5 @@
+isbn;titre;auteur;annee;exemplaires
+9782070612758;Le Petit Prince;Antoine de Saint-Exupéry;1943;2
+Dec 06 23:07:10 serveur systemd[1]: Started catalogue.service - Le catalogue de la bibliothèque (version d essai).
+Dec 06 23:07:11 serveur java[3951]: 2026-12-06 23:07:11 catalogue 1.0 démarré sur le port 8080, données : /home/awa/livres.csv, processus 3951
+Dec 06 23:07:13 serveur java[3951]: 2026-12-06 23:07:13 GET /livres 200

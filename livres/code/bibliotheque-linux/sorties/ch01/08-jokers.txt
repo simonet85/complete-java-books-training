@@ -1,0 +1,7 @@
+acces.log
+livres.csv
+/etc/adduser.conf
+/etc/debconf.conf
+/etc/deluser.conf
+/etc/e2scrub.conf
+scripts/bonjour.sh scripts/fragile.sh scripts/sauvegarde.sh scripts/statuts.sh scripts/verifier.sh

@@ -1,0 +1,4 @@
+total 16
+drwx------ 2 awa awa 4096 Dec  6 23:08 .
+drwxr-xr-x 1 awa awa 4096 Dec  6 23:08 ..
+-rw------- 1 awa awa   91 Dec  6 23:08 authorized_keys

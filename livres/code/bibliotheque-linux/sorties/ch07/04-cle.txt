@@ -1,0 +1,4 @@
+Created directory '/home/awa/.ssh'.
+total 8
+-rw------- 1 awa awa 399 Dec  6 23:08 id_ed25519
+-rw-r--r-- 1 awa awa  91 Dec  6 23:08 id_ed25519.pub

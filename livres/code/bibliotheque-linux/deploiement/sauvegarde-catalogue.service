@@ -1,0 +1,6 @@
+[Unit]
+Description=Sauvegarde des données du catalogue
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/sauvegarde.sh /var/lib/catalogue /var/backups/catalogue

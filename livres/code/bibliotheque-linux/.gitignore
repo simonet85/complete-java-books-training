@@ -1,0 +1,4 @@
+catalogue/*.jar
+catalogue/build/
+# les données du tome 14 (journal d'accès pour les exercices)
+!donnees/acces.log

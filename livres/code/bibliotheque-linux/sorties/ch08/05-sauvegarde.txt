@@ -1,0 +1,12 @@
+archive créée : /home/awa/sauvegardes/sauvegarde-20261206-230831.tar.gz (4.0K)
+archive créée : /home/awa/sauvegardes/sauvegarde-20261206-230832.tar.gz (4.0K)
+archive créée : /home/awa/sauvegardes/sauvegarde-20261206-230833.tar.gz (4.0K)
+archive créée : /home/awa/sauvegardes/sauvegarde-20261206-230835.tar.gz (4.0K)
+ancienne archive supprimée : /home/awa/sauvegardes/sauvegarde-20261206-230831.tar.gz
+sauvegarde-20261206-230832.tar.gz
+sauvegarde-20261206-230833.tar.gz
+sauvegarde-20261206-230835.tar.gz
+atelier/
+atelier/projets/
+atelier/projets/catalogue/
+atelier/projets/catalogue/notes.txt

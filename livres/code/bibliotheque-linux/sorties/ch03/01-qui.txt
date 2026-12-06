@@ -1,0 +1,6 @@
+uid=1000(awa) gid=1000(awa) groups=1000(awa)
+root:x:0:0:root:/root:/bin/bash
+awa:x:1000:1000::/home/awa:/bin/bash
+-rwxr-xr-x 1 awa awa 374 Dec  6 22:52 livres.csv
+-rw-r----- 1 root shadow  574 Dec  6 22:53 /etc/shadow
+drwxr-xr-x 1 awa  awa    4096 Dec  6 23:05 /home/awa

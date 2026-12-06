@@ -1,0 +1,2 @@
+-rwxr--r-- 1 awa awa 455 Dec  6 22:57 scripts/bonjour.sh
+Bonsoir, Awa ! Il est 23:05 sur serveur.

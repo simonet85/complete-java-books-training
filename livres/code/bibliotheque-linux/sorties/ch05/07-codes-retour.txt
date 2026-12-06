@@ -1,0 +1,4 @@
+grep a trouvé : code 0
+grep n a rien trouvé : code 1
+ls a échoué : code 2
+Verne est au catalogue

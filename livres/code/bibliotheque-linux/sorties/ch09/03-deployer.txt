@@ -1,0 +1,4 @@
+1. envoi de catalogue-1.1.jar
+2. installation et redémarrage
+3. vérification
+   le serveur répond : ok, version 1.1

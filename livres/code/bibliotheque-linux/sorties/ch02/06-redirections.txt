@@ -1,0 +1,5 @@
+2
+Sun Dec  6 23:05:08 CET 2026
+code de ls : 2
+ls: cannot access 'fichier-absent': No such file or directory
+(message jeté)

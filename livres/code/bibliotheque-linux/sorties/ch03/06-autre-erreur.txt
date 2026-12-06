@@ -1,0 +1,1 @@
+cat: /srv/partage/achats.txt: Permission denied

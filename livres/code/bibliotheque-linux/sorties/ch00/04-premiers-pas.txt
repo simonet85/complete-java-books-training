@@ -1,0 +1,6 @@
+awa
+serveur
+Linux 6.6.87.2-microsoft-standard-WSL2
+PRETTY_NAME="Debian GNU/Linux 12 (bookworm)"
+/bin/bash
+2026-12-06 23:05

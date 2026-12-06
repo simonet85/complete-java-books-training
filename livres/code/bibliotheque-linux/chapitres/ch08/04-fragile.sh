@@ -1,0 +1,1 @@
+./scripts/fragile.sh || true

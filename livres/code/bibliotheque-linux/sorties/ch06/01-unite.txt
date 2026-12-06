@@ -1,0 +1,9 @@
+● catalogue.service - Le catalogue de la bibliothèque (version d essai)
+     Loaded: loaded (/etc/systemd/system/catalogue.service; disabled; preset: enabled)
+     Active: active (running) since Sun 2026-12-06 23:07:10 CET; 2s ago
+   Main PID: 3951 (java)
+      Tasks: 21 (limit: 5287)
+     Memory: 22.5M
+        CPU: 589ms
+     CGroup: /docker/7a730ae15113cf9818c1beac229a3bef56a28f60d83adc08f65bf51a0a66aa1a/system.slice/catalogue.service
+             └─3951 /usr/bin/java -jar /home/awa/catalogue-1.0.jar

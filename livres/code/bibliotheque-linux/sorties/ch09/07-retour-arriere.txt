@@ -1,0 +1,5 @@
+1. envoi de catalogue-1.0.jar
+2. installation et redémarrage
+3. vérification
+   le serveur répond : ok, version 1.0
+lrwxrwxrwx 1 root root 32 Dec  6 23:09 /opt/catalogue/catalogue.jar -> /opt/catalogue/catalogue-1.0.jar

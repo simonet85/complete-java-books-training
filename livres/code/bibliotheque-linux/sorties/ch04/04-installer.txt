@@ -1,0 +1,6 @@
+25
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment (build 17.0.21.1+2-1-deb12u1-Debian)
+OpenJDK 64-Bit Server VM (build 17.0.21.1+2-1-deb12u1-Debian, mixed mode, sharing)
+/usr/bin/java
+/usr/lib/jvm/java-17-openjdk-amd64/bin/java

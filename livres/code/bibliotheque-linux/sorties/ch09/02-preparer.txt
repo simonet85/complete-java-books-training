@@ -1,0 +1,4 @@
+Removed "/etc/systemd/system/multi-user.target.wants/catalogue.service".
+Created symlink /etc/systemd/system/multi-user.target.wants/catalogue.service → /etc/systemd/system/catalogue.service.
+Created symlink /etc/systemd/system/timers.target.wants/sauvegarde-catalogue.timer → /etc/systemd/system/sauvegarde-catalogue.timer.
+serveur prêt

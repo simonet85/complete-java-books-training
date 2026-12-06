@@ -18,6 +18,7 @@ Livres PDF en français, avec TP, exercices ★, mini-projets et corrigés, auto
 | 11. Messagerie et événements (Apache Kafka 4.4, Spring Boot 4.2) | `livres/Messagerie_et_evenements.pdf` | **écrit, à valider** |
 | 12. Spring AI (Spring AI 2.1, Claude, Spring Boot 4.2) | `livres/Spring_AI.pdf` | **écrit, à valider** |
 | 13. Merise (MCD, MLD, normalisation, MCT ; Oracle 21c XE) | `livres/Merise.pdf` | **écrit, à valider** |
+| 14. Linux (Debian 12, bash, systemd, SSH ; déploiement d'une application Java) | `livres/Linux.pdf` | **écrit, à valider** |
 
 Hors série : `Java_EE_introduction_complete.pdf`, livre compagnon de l'article « A Complete Introduction to Java EE » (jessym.com).
 
@@ -42,6 +43,7 @@ livres/
     bibliotheque-messagerie/  tome 11 : compose.yaml (Oracle + Kafka), bibliotheque/ (l'API qui publie, 13 tests), notifications/ (le lecteur, 2 tests), chapitres/, executer.py, sorties/
     bibliotheque-ia/          tome 12 : assistant/ (Spring AI + Claude : prompts, outils, mémoire, RAG sur reglement.md, 6 tests), chapitres/, executer.py, sorties/
     bibliotheque-merise/      tome 13 : outil/ (l'outil merise en Java 17 : dépendances, formes normales, MCD -> MLD -> SQL, dessins PlantUML, 13 tests), modeles/, sql/, diagrammes/, chapitres/, executer.py, sorties/
+    bibliotheque-linux/       tome 14 : serveur/Dockerfile (Debian 12 avec systemd), catalogue/ (petit serveur web Java 17), donnees/, scripts/ (bash), deploiement/ (unités systemd, préparation, déploiement par SSH), chapitres/, executer.py, sorties/
     bibliotheque-conteneurs/  tome 6 : api/ (l'API du tome 2 sur Oracle, Dockerfile), compose.yaml, k8s/, chapitres/chNN/*.sh, executer.py, sorties/
 ```
 
@@ -127,6 +129,11 @@ python build.py ia.md Spring_AI.pdf
 (cd code/bibliotheque-merise && python executer.py)
 python sources-merise/assemble.py sources-merise/merise.src.md merise.md
 python build.py merise.md Merise.pdf
+
+# tome 14 : Docker Desktop, Git Bash, Java 17 et Internet (apt installe Java dans le serveur) ; environ 5 minutes
+(cd code/bibliotheque-linux && python executer.py)
+python sources-linux/assemble.py sources-linux/linux.src.md linux.md
+python build.py linux.md Linux.pdf
 
 # tome 6 : Docker Desktop avec Kubernetes activé (mode kubeadm) ; environ 40 minutes
 (cd code/bibliotheque-conteneurs && python executer.py)
@@ -225,7 +232,16 @@ python build.py conteneurs.md Docker_et_Kubernetes.pdf
 
 **Reste à faire :** relecture et validation du tome 13.
 
-**Suite décidée (6 décembre 2026)** à partir des livres ajoutés à `Assets/` : tome 11 Messagerie et événements (Apache Kafka, écrit), tome 12 Spring AI (écrit), puis un tome Merise (écrit), un tome Linux, et un hors-série « Programmer avec un assistant IA (Claude Code) ». Le livre sur ChatGPT ne sert que de source.
+## Tome 14 : Linux
+
+- Projet `livres/code/bibliotheque-linux` : deux machines Debian 12 dans Docker, `serveur` (démarrée par systemd : `--privileged`, cgroups partagés, réservé à l'atelier) et `poste` (client SSH), sur le réseau `biblio-linux`.
+- Le catalogue : un serveur web Java 17 sans dépendance (`/sante`, `/livres`), construit par `catalogue/construire.sh VERSION` ; configuré par variables d'environnement, il journalise son arrêt propre (TERM).
+- `executer.py` joue `chapitres/chNN/*.sh` : par défaut dans le serveur (utilisateur awa) ; `#@ poste` sur le poste ; `#@ hote` dans Git Bash sous Windows. `remise-a-zero.sh` supprime les machines, le réseau et les JAR construits.
+- Points appris à l'exécution, gardés dans le livre : `javac -encoding UTF-8` sous Windows ; un service n'a pas `LANG` (`Environment=LANG=C.UTF-8`) ; la JVM finit en 143 après TERM (`SuccessExitStatus=143`) ; `ssh` lit l'entrée standard ; `MSYS_NO_PATHCONV=1` pour Docker dans Git Bash ; les fichiers copiés depuis Windows arrivent en `755`.
+
+**Reste à faire :** relecture et validation du tome 14.
+
+**Suite décidée (6 décembre 2026)** à partir des livres ajoutés à `Assets/` : tome 11 Messagerie et événements (Apache Kafka, écrit), tome 12 Spring AI (écrit), puis un tome Merise (écrit), un tome Linux (écrit), et un hors-série « Programmer avec un assistant IA (Claude Code) ». Le livre sur ChatGPT ne sert que de source.
 
 **Règles retenues :**
 

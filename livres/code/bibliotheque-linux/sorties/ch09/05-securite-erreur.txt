@@ -1,0 +1,1 @@
+touch: cannot touch '/opt/catalogue/pirate.txt': Permission denied
