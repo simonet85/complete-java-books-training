@@ -1,0 +1,11 @@
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Binding to target fr.exemple.bibliotheque.commun.BibliothequeProprietes failed:
+
+    Property: bibliotheque.maxEmprunts
+    Value: "0"
+    Origin: "bibliotheque.max-emprunts" from property source "commandLineArgs"
+    Reason: doit être supérieur ou égal à 1

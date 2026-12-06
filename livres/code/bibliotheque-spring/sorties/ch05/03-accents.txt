@@ -1,0 +1,14 @@
+{
+  "timestamp" : "2026-12-06T16:21:16.733Z",
+  "status" : 400,
+  "error" : "Bad Request",
+  "path" : "/membres"
+}
+HTTP 400
+JSON parse error: Invalid UTF-8 middle byte 0x22]
+{
+  "detail" : "email déjà utilisé : awa@exemple.fr",
+  "status" : 409,
+  "title" : "Conflict"
+}
+HTTP 409

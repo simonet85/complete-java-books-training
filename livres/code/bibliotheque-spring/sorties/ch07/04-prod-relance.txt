@@ -1,0 +1,1 @@
+[{"isbn":"9782070368228","titre":"La Peste","auteur":"Albert Camus","genre":"roman","annee":1947}]

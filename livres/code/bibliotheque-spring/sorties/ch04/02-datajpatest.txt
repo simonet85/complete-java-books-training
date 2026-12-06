@@ -1,0 +1,7 @@
+16:11:52.122 INFO  t.t.14.0 : Creating container for image: testcontainers/ryuk:0.14.0
+16:11:54.122 INFO  t.t.14.0 : Container testcontainers/ryuk:0.14.0 started in PT1.9995164S
+16:11:54.136 INFO  t.gvenzl/oracle-xe:21-slim-faststart : Creating container for image: gvenzl/oracle-xe:21-slim-faststart
+16:13:31.716 INFO  t.gvenzl/oracle-xe:21-slim-faststart : Container gvenzl/oracle-xe:21-slim-faststart started in PT1M37.5800583S
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 132.2 s -- in fr.exemple.bibliotheque.emprunt.EmpruntRepositoryTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

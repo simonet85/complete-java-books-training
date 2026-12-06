@@ -1,0 +1,3 @@
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>4.2.0.RELEASE</version>
+[FATAL] Non-resolvable parent POM for com.example:demo:0.0.1-SNAPSHOT: The following artifacts could not be resolved: org.springframework.boot:spring-

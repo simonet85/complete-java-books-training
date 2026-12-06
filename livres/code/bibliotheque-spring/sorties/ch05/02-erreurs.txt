@@ -1,0 +1,17 @@
+{
+  "detail" : "données invalides",
+  "status" : 400,
+  "title" : "Bad Request",
+  "champs" : {
+    "annee" : "doit être supérieur à 0",
+    "isbn" : "doit contenir 13 chiffres",
+    "titre" : "ne doit pas être vide"
+  }
+}
+HTTP 400
+{
+  "detail" : "Germinal est déjà emprunté",
+  "status" : 409,
+  "title" : "Conflict"
+}
+HTTP 409

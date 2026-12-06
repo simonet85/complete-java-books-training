@@ -1,0 +1,20 @@
+{
+  "id" : 1,
+  "isbn" : "9782253004226",
+  "titre" : "Germinal",
+  "idMembre" : 2,
+  "debut" : "2026-11-02",
+  "finPrevue" : "2026-11-23",
+  "retour" : "2026-12-01"
+}
+{
+  "idMembre" : 2,
+  "montant" : 4.00
+}
+[ ]
+{
+  "detail" : "l'emprunt n° 1 est déjà rendu",
+  "status" : 409,
+  "title" : "Conflict"
+}
+HTTP 409

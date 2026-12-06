@@ -1,0 +1,7 @@
+   PolitiqueStandard matched:
+      - @ConditionalOnProperty (bibliotheque.politique=standard) matched (OnPropertyCondition)
+
+--
+   PolitiqueClemente:
+      Did not match:
+         - @ConditionalOnProperty (bibliotheque.politique=clemente) did not find property 'bibliotheque.politique' (OnPropertyCondition)

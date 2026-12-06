@@ -1,0 +1,11 @@
+./.gitattributes
+./.gitignore
+./HELP.md
+./mvnw
+./mvnw.cmd
+./pom.xml
+./src/main/java/fr/exemple/bibliotheque/BibliothequeSpringApplication.java
+./src/main/resources/application.properties
+./src/test/java/fr/exemple/bibliotheque/BibliothequeSpringApplicationTests.java
+./src/test/java/fr/exemple/bibliotheque/TestBibliothequeSpringApplication.java
+./src/test/java/fr/exemple/bibliotheque/TestcontainersConfiguration.java

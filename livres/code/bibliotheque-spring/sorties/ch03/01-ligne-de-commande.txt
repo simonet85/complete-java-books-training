@@ -1,0 +1,6 @@
+201
+{
+  "detail" : "limite de 1 emprunts atteinte",
+  "status" : 409,
+  "title" : "Conflict"
+}

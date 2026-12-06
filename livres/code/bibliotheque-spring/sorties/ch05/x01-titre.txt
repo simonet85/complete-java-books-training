@@ -1,0 +1,7 @@
+[ {
+  "isbn" : "9782253096337",
+  "titre" : "Les Misérables",
+  "auteur" : "Victor Hugo",
+  "genre" : "roman",
+  "annee" : 1862
+} ]

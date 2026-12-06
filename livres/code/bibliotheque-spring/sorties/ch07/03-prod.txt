@@ -1,0 +1,5 @@
+15:58:51.310 INFO  f.e.b.BibliothequeSpringApplication : The following 1 profile is active: "prod"
+15:59:06.660 INFO  f.e.b.BibliothequeSpringApplication : Started BibliothequeSpringApplication in 16.433 seconds (process running for 17.57)
+[]
+201
+shutdown : 404

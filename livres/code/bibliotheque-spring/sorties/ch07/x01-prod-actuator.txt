@@ -1,0 +1,2 @@
+{"groups":["liveness","readiness"],"status":"UP"}
+metrics : 404

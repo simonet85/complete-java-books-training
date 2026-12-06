@@ -1,0 +1,6 @@
+Hibernate: select l1_0.id,l1_0.annee,l1_0.auteur,l1_0.genre,l1_0.isbn,l1_0.titre from livre l1_0 where l1_0.auteur=? order by l1_0.annee
+Hibernate: select l1_0.id,l1_0.annee,l1_0.auteur,l1_0.genre,l1_0.isbn,l1_0.titre from livre l1_0 where l1_0.isbn=?
+Hibernate: select m1_0.id,m1_0.email,m1_0.nom from membre m1_0 where m1_0.id=?
+Hibernate: select e1_0.id from emprunt e1_0 where e1_0.livre_id=? and e1_0.retour is null fetch first ? rows only
+Hibernate: select count(e1_0.id) from emprunt e1_0 where e1_0.membre_id=? and e1_0.retour is null
+Hibernate: insert into emprunt (debut,fin_prevue,livre_id,membre_id,retour,id) values (?,?,?,?,?,default)

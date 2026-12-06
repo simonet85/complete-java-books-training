@@ -11,6 +11,10 @@ Livres PDF en français, avec TP, exercices ★, mini-projets et corrigés, auto
 | 4. SQL et Oracle (21c XE, SQL écrit pour 19c) | `livres/SQL_et_Oracle.pdf` | validé |
 | 5. JPA approfondi (Hibernate 7.1, Oracle 21c XE) | `livres/JPA_approfondi.pdf` | **écrit, à valider** |
 | 6. Docker et Kubernetes (Docker Desktop, Kubernetes 1.36) | `livres/Docker_et_Kubernetes.pdf` | **écrit, à valider** |
+| 7. Interfaces web avec PrimeFaces (PrimeFaces 14, Quarkus 3.15) | `livres/PrimeFaces.pdf` | **écrit, à valider** |
+| 8. Terraform et Ansible (Terraform 1.17, Ansible 2.18) | `livres/Terraform_et_Ansible.pdf` | **écrit, à valider** |
+| 9. Intégration et livraison continues (GitLab CI via gitlab-ci-local, Jenkins LTS) | `livres/Integration_et_livraison_continues.pdf` | **écrit, à valider** |
+| 10. Spring Boot (4.2, Oracle 21c XE, Testcontainers) | `livres/Spring_Boot.pdf` | **écrit, à valider** |
 
 Hors série : `Java_EE_introduction_complete.pdf`, livre compagnon de l'article « A Complete Introduction to Java EE » (jessym.com).
 
@@ -19,7 +23,7 @@ Hors série : `Java_EE_introduction_complete.pdf`, livre compagnon de l'article 
 ```
 livres/
   build.py, book.css          markdown -> HTML -> PDF (Edge headless), charte commune
-  core-java.md, quarkus.md, uml.md, sql.md, jpa.md, conteneurs.md, git.md     sources assemblées (produites, à ne pas éditer)
+  core-java.md, quarkus.md, uml.md, sql.md, jpa.md, conteneurs.md, git.md, faces.md, infra.md, ci.md, spring.md     sources assemblées (produites, à ne pas éditer)
   sources-<tome>/             gabarit <tome>.src.md + assemble.py (insère le code testé)
   code/
     bibliotheque/             tome 1 (Maven)
@@ -28,6 +32,10 @@ livres/
     bibliotheque-sql/         tome 4 : schema.sql, donnees.sql, chapitres/chNN/*.sql, sorties/, executer.py
     bibliotheque-jpa/         tome 5 : entités, services, un test par chapitre + corrigés, sorties/ (SQL réel d'Hibernate)
     bibliotheque-git/         tome 0 : fichiers/ (versions des classes), chapitres/chNN/*.sh, executer.py (atelier isolé, dates fixes), verifier_raccourcis.py, sorties/
+    bibliotheque-faces/       tome 7 : écrans Faces/PrimeFaces sur les entités du tome 5, tests Playwright (Edge) qui prennent les captures (sorties/*.png)
+    bibliotheque-infra/       tome 8 : terraform/ (infra dans Docker), etapes/, serveur/ (image Debian + SSH), ansible/ (poste de contrôle, rôles api et repartiteur), chapitres/, executer.py, sorties/
+    bibliotheque-ci/          tome 9 : depot/ (core + api, .gitlab-ci.yml, Jenkinsfile), poste-gitlab/, jenkins/ (image, plugins, casc.yaml), chapitres/, executer.py, sorties/
+    bibliotheque-spring/      tome 10 : l'API du tome 2 en Spring Boot (compose.yaml = base de dev), 12 tests, chapitres/, executer.py, sorties/
     bibliotheque-conteneurs/  tome 6 : api/ (l'API du tome 2 sur Oracle, Dockerfile), compose.yaml, k8s/, chapitres/chNN/*.sh, executer.py, sorties/
 ```
 
@@ -78,6 +86,26 @@ python build.py jpa.md JPA_approfondi.pdf
 python sources-git/assemble.py sources-git/git.src.md git.md
 python build.py git.md Git_et_IntelliJ.pdf
 
+# tome 7 : base biblio-oracle démarrée ; les tests écrivent les captures dans sorties/
+(cd code/bibliotheque-faces && env -u MSYS_NO_PATHCONV ./mvnw test)
+python sources-faces/assemble.py sources-faces/faces.src.md faces.md
+python build.py faces.md PrimeFaces.pdf
+
+# tome 8 : Terraform dans C:\tools\terraform, l'API du tome 6 compilée ; environ 40 minutes
+(cd code/bibliotheque-infra && python executer.py)
+python sources-infra/assemble.py sources-infra/infra.src.md infra.md
+python build.py infra.md Terraform_et_Ansible.pdf
+
+# tome 9 : Docker Desktop et Java ; environ 15 minutes (premier lancement : images et dépendances Maven)
+(cd code/bibliotheque-ci && python executer.py)
+python sources-ci/assemble.py sources-ci/ci.src.md ci.md
+python build.py ci.md Integration_et_livraison_continues.pdf
+
+# tome 10 : Docker Desktop et Java 17 ; environ 25 minutes (deux démarrages d'Oracle d'environ 2 min 30)
+(cd code/bibliotheque-spring && python executer.py)
+python sources-spring/assemble.py sources-spring/spring.src.md spring.md
+python build.py spring.md Spring_Boot.pdf
+
 # tome 6 : Docker Desktop avec Kubernetes activé (mode kubeadm) ; environ 40 minutes
 (cd code/bibliotheque-conteneurs && python executer.py)
 python sources-conteneurs/assemble.py sources-conteneurs/conteneurs.src.md conteneurs.md
@@ -113,6 +141,42 @@ python build.py conteneurs.md Docker_et_Kubernetes.pdf
 - Sources : les livres Git et IntelliJ ajoutés à `Assets/` le 5 décembre 2026.
 
 **Reste à faire :** relecture et validation du tome 0.
+
+## Tome 7 : Interfaces web avec PrimeFaces
+
+- Projet `livres/code/bibliotheque-faces` : Jakarta Faces (MyFaces 4.1.0) + PrimeFaces 14 dans **Quarkus 3.15** (exception de version, dite dans le livre : les extensions PrimeFaces pour Quarkus 3.27+ exigent Java 21 ; la ligne `quarkus-primefaces` 3.14 est compilée pour Java 17). Entités et services du tome 5 recopiés sans changement ; base `biblio-oracle` (tomes 4 et 5).
+- 14 tests `@QuarkusTest` + Playwright (Edge installé, `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1`) : chaque test remet la base à zéro, pilote les écrans, vérifie et prend les captures du livre.
+- Points appris à l'exécution, gardés dans le livre : EL 5 ne lit pas les records (`#{x.titre()}`) ; `;jsessionid` dans les liens (corrigé par `web.xml`, suivi par cookie) ; tri français d'Oracle (l'apostrophe est ignorée) ; `fill` ne déclenche pas le filtre (`pressSequentially`) ; clés de configuration Faces sous leur nom d'origine.
+- Ordre des tomes suivants choisi : Terraform et Ansible, puis CI/CD (GitLab, Jenkins).
+
+**Reste à faire :** relecture et validation du tome 7.
+
+## Tome 8 : Terraform et Ansible
+
+- Projet `livres/code/bibliotheque-infra` : Terraform (fournisseurs `kreuzwerker/docker`, `tls`, `local`) crée dans Docker un réseau, Oracle (avec attente de santé), une paire de clés SSH, deux serveurs Debian « avec SSH » (`count`), un répartiteur, et écrit l'inventaire d'Ansible (`templatefile`). Ansible tourne dans un conteneur de contrôle (il ne s'installe pas sous Windows) et déploie l'API du tome 6 (supervisor) derrière nginx.
+- Points appris à l'exécution, gardés dans le livre : `ansible.cfg` ignoré dans un dossier monté depuis Windows (`ANSIBLE_CONFIG`) ; clé privée recopiée avec les bons droits dans le conteneur ; message `http2: … preface` de Docker Desktop à chaque `docker build` ; `destroy_grace_seconds` pour qu'Oracle s'arrête proprement (sinon `destroy` peut échouer).
+- Ne jamais versionner : `*.tfstate` (contient la clé privée et le mot de passe), `ansible/cles/`, l'inventaire généré, l'archive de l'API (51 Mo) — voir `bibliotheque-infra/.gitignore`.
+
+**Reste à faire :** relecture et validation du tome 8.
+
+## Tome 9 : Intégration et livraison continues
+
+- Projet `livres/code/bibliotheque-ci` : un dépôt d'atelier (`core/` du tome 1 avec ses 12 tests, `api/` du tome 6) et le même pipeline en `.gitlab-ci.yml` et en `Jenkinsfile` : compiler, tester (rapport JUnit), emballer, construire l'image.
+- GitLab sans serveur (trop lourd pour le poste) : `gitlab-ci-local` 4.77.1, dans un conteneur `poste-gitlab` (Node 24, git, rsync, client Docker). Jenkins réel : image `jenkins/jenkins:lts-jdk17` + Maven + client Docker, extensions (`plugins.txt`), configuration en code (`casc.yaml`, Job DSL), piloté par `jenkins-cli.jar`.
+- Points appris à l'exécution, gardés dans le livre : une tâche ne peut pas s'appeler `image` (mot réservé) ; cache recopié = 21 min, `--mount-cache` + `cache: []` = moins de 5 ; gitlab-ci-local ne voit que les fichiers suivis par Git ; Jenkins : adresse à configurer pour la CLI, `safe.directory` pour le dépôt monté, `--group-add 0` pour Docker, volume sur tout `/var/jenkins_home`.
+
+**Reste à faire :** relecture et validation du tome 9.
+
+## Tome 10 : Spring Boot
+
+- Projet `livres/code/bibliotheque-spring` (Spring Initializr, Boot 4.2.0, Java 17) : l'API du tome 2 (livres, membres, emprunts, retards, pénalités) en Spring Web MVC + Spring Data JPA + Bean Validation + Actuator, sur Oracle 21c XE. Base de développement : `compose.yaml` démarré par `spring-boot-docker-compose` (port 1523, `start-only`) ; base de test : Testcontainers + `@ServiceConnection` (image `gvenzl/oracle-xe:21-slim-faststart`, module `testcontainers-oracle-xe`).
+- 12 tests : unitaire (`PolitiqueRetardTest`), tranche web (`@WebMvcTest` + `@MockitoBean`), tranche données (`@DataJpaTest`), application complète (`@SpringBootTest` + `MockMvcTester`, date du jour fixée, `@RecordApplicationEvents`).
+- `executer.py` joue `chapitres/chNN/*.sh` (raccourcis `demarrer`/`arreter` dans `outils.sh`, arrêt propre par `/actuator/shutdown`, ouvert en développement seulement) et écrit `sorties/`.
+- Points appris à l'exécution, gardés dans le livre : `bootVersion=4.2.0.RELEASE` donne un pom inconstructible ; `application.properties` lu en ISO-8859-1 (écrire `\u00e8` pour è) ; `data.sql` sans `spring.sql.init.encoding=UTF-8` lu en Windows-1252 ; journal de Java 17 en Windows-1252 (`logging.charset.console=UTF-8`) ; `curl` de Git Bash envoie les accents en Windows-1252 (400 « Invalid UTF-8 », d'où `--data-binary @fichier`) ; conteneur de test partagé arrêté trop tôt (`@Bean(destroyMethod = "")`) ; `/actuator/health` détaillé montre le chemin du disque.
+
+**Reste à faire :** relecture et validation du tome 10.
+
+**Suite décidée (6 décembre 2026)** à partir des livres ajoutés à `Assets/` : tome 11 Messagerie et événements, tome 12 Spring AI (y intégrer les livres d'IA et de ML), puis un tome Merise, un tome Linux, et un hors-série « Programmer avec un assistant IA (Claude Code) ». Le livre sur ChatGPT ne sert que de source.
 
 **Règles retenues :**
 

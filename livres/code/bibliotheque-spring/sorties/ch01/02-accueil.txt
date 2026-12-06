@@ -1,0 +1,11 @@
+{
+  "application" : "bibliotheque-spring",
+  "message" : "Bienvenue à la bibliothèque"
+}
+{
+  "isbn" : "9782070360024",
+  "titre" : "L'Étranger",
+  "auteur" : "Albert Camus",
+  "genre" : "roman",
+  "annee" : 1942
+}

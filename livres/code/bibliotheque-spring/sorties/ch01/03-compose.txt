@@ -1,0 +1,2 @@
+SERVICE   IMAGE                                STATUS                   PORTS
+oracle    gvenzl/oracle-xe:21-slim-faststart   Up 2 minutes (healthy)   0.0.0.0:1523->1521/tcp, [::]:1523->1521/tcp

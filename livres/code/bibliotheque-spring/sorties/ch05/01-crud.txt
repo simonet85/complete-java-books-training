@@ -1,0 +1,17 @@
+HTTP/1.1 201 
+Location: /livres/9782070368228
+{
+  "isbn" : "9782070368228",
+  "titre" : "La Peste",
+  "auteur" : "Albert Camus",
+  "genre" : "chronique",
+  "annee" : 1947
+}
+HTTP 200
+HTTP 204
+{
+  "detail" : "aucun livre avec l'ISBN 9782070368228",
+  "status" : 404,
+  "title" : "Not Found"
+}
+HTTP 404

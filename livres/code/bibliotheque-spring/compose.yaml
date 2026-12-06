@@ -1,0 +1,16 @@
+# La base de développement. Inutile de la lancer : « ./mvnw spring-boot:run » le fait
+# (module spring-boot-docker-compose), lit le port et les identifiants, et y connecte l'application.
+services:
+  oracle:
+    image: gvenzl/oracle-xe:21-slim-faststart      # Oracle 21c XE, l'image de toute la série
+    environment:
+      ORACLE_PASSWORD: bibliotheque                # SYSTEM
+      APP_USER: bibliotheque                       # le compte de l'application, créé au 1er démarrage
+      APP_USER_PASSWORD: bibliotheque
+    ports:
+      - "1523:1521"                                # 1522 est pris par biblio-oracle (tomes 4, 5, 7)
+    healthcheck:                                   # « prête » seulement quand la base répond
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 30

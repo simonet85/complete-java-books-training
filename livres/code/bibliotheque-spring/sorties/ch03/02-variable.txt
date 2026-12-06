@@ -1,0 +1,9 @@
+{
+  "id" : 2,
+  "isbn" : "9782070360024",
+  "titre" : "L'Étranger",
+  "idMembre" : 1,
+  "debut" : "2026-12-01",
+  "finPrevue" : "2026-12-15",
+  "retour" : null
+}

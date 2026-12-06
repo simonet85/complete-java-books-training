@@ -1,0 +1,23 @@
+{
+  "id" : 3,
+  "nom" : "Fatou Diallo",
+  "email" : "fatou@exemple.fr"
+}
+{
+  "id" : 2,
+  "isbn" : "9782070408504",
+  "titre" : "Candide",
+  "idMembre" : 3,
+  "debut" : "2026-12-01",
+  "finPrevue" : "2026-12-22",
+  "retour" : null
+}
+[ {
+  "id" : 1,
+  "isbn" : "9782253004226",
+  "titre" : "Germinal",
+  "idMembre" : 2,
+  "debut" : "2026-11-02",
+  "finPrevue" : "2026-11-23",
+  "retour" : null
+} ]

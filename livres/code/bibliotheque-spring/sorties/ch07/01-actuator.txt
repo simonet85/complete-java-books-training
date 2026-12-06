@@ -1,0 +1,3 @@
+{"details":{"database":"Oracle","validationQuery":"isValid()"},"status":"UP"}
+{"bibliotheque":{"tome":"10","description":"La bibliothèque, en Spring Boot"}}
+{"availableTags":[],"description":"Emprunts effectués depuis le démarrage","measurements":[{"statistic":"COUNT","value":1.0}],"name":"bibliotheque.emprunts"}

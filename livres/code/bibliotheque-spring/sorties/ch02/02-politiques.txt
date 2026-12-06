@@ -1,0 +1,8 @@
+{
+  "idMembre" : 2,
+  "montant" : 4.00
+}
+{
+  "idMembre" : 2,
+  "montant" : 2.50
+}
