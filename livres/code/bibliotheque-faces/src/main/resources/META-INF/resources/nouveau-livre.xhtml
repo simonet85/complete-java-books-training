@@ -1,0 +1,41 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="primefaces"
+                template="/gabarit.xhtml">
+
+    <ui:define name="titre">Nouveau livre</ui:define>
+
+    <ui:define name="contenu">
+        <h:form id="livre">
+            <p:messages id="messages" showDetail="true" closable="true"/>
+
+            <p:panelGrid columns="2" layout="grid" columnClasses="ui-g-12 ui-md-3, ui-g-12 ui-md-9">
+                <p:outputLabel for="isbn" value="ISBN"/>
+                <p:inputText id="isbn" value="#{nouveauLivreVue.isbn}" required="true"
+                             requiredMessage="L'ISBN est obligatoire." placeholder="13 chiffres"/>
+
+                <p:outputLabel for="titre" value="Titre"/>
+                <p:inputText id="titre" value="#{nouveauLivreVue.titre}" required="true"
+                             requiredMessage="Le titre est obligatoire." maxlength="200"/>
+
+                <p:outputLabel for="auteur" value="Auteur"/>
+                <p:inputText id="auteur" value="#{nouveauLivreVue.auteur}" required="true"
+                             requiredMessage="L'auteur est obligatoire." maxlength="100"/>
+
+                <p:outputLabel for="genre" value="Genre"/>
+                <p:selectOneMenu id="genre" value="#{nouveauLivreVue.genre}">
+                    <f:selectItems value="#{nouveauLivreVue.genres}"/>
+                </p:selectOneMenu>
+
+                <p:outputLabel for="annee" value="Année"/>
+                <p:inputNumber id="annee" value="#{nouveauLivreVue.annee}" decimalPlaces="0"
+                               thousandSeparator="" minValue="1" maxValue="2100"/>
+            </p:panelGrid>
+
+            <p:commandButton id="ajouter" value="Ajouter au catalogue" icon="pi pi-check"
+                             action="#{nouveauLivreVue.ajouter}" update="@form"/>
+        </h:form>
+    </ui:define>
+</ui:composition>

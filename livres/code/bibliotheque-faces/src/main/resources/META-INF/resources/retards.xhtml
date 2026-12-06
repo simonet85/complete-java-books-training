@@ -1,0 +1,37 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="primefaces"
+                template="/gabarit.xhtml">
+
+    <ui:define name="titre">Retards</ui:define>
+
+    <ui:define name="contenu">
+        <p:dataTable id="retards" var="r" value="#{retardsVue.relances}"
+                     emptyMessage="Aucun emprunt en retard.">
+            <p:column headerText="Membre">#{r.nom()}</p:column>
+            <p:column headerText="Livre">#{r.titre()}</p:column>
+            <p:column headerText="Prévu le" style="width: 8rem">
+                <h:outputText value="#{r.finPrevue()}">
+                    <f:convertDateTime type="localDate" pattern="dd/MM/yyyy"/>
+                </h:outputText>
+            </p:column>
+            <p:column headerText="Retard" style="width: 8rem">
+                <p:tag value="#{r.jours()} j" severity="#{r.jours() gt 7 ? 'danger' : 'warning'}"/>
+            </p:column>
+            <p:column headerText="Pénalité" style="width: 8rem; text-align: right">
+                <h:outputText value="#{r.penalite()}">
+                    <f:convertNumber pattern="#,##0.00 €" locale="fr"/>
+                </h:outputText>
+            </p:column>
+
+            <f:facet name="footer">
+                Total des pénalités :
+                <h:outputText value="#{retardsVue.total}">
+                    <f:convertNumber pattern="#,##0.00 €" locale="fr"/>
+                </h:outputText>
+            </f:facet>
+        </p:dataTable>
+    </ui:define>
+</ui:composition>

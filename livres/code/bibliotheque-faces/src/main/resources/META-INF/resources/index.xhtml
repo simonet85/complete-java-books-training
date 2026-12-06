@@ -1,0 +1,16 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="primefaces"
+                template="/gabarit.xhtml">
+
+    <ui:define name="titre">Accueil</ui:define>
+
+    <ui:define name="contenu">
+        <p:panel header="Bienvenue à la bibliothèque">
+            <p>Nous sommes le <h:outputText value="#{accueil.aujourdhui}"/>.</p>
+            <p>Le catalogue compte <strong>#{accueil.nombreDeLivres}</strong> livres,
+               et <strong>#{accueil.empruntsEnCours}</strong> emprunts sont en cours.</p>
+        </p:panel>
+    </ui:define>
+</ui:composition>

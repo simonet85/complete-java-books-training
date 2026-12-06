@@ -1,0 +1,64 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="primefaces"
+                template="/gabarit.xhtml">
+
+    <ui:define name="titre">Guichet</ui:define>
+
+    <ui:define name="contenu">
+        <h:form id="guichet">
+            <p:messages id="messages" closable="true"/>
+
+            <p:panelGrid columns="2" layout="grid" columnClasses="ui-g-12 ui-md-3, ui-g-12 ui-md-9">
+                <p:outputLabel for="membre" value="Membre"/>
+                <p:selectOneMenu id="membre" value="#{guichetVue.membreId}">
+                    <f:selectItem itemLabel="— choisir —" noSelectionOption="true"/>
+                    <f:selectItems value="#{guichetVue.membres}" var="m"
+                                   itemValue="#{m.id()}" itemLabel="#{m.libelle()}"/>
+                    <!-- au changement : appel du bean en AJAX, puis mise à jour du tableau seul -->
+                    <p:ajax listener="#{guichetVue.membreChoisi}" update="emprunts"/>
+                </p:selectOneMenu>
+
+                <p:outputLabel for="livre" value="Livre"/>
+                <p:selectOneMenu id="livre" value="#{guichetVue.livreId}" filter="true"
+                                 filterMatchMode="contains">
+                    <f:selectItem itemLabel="— choisir —" noSelectionOption="true"/>
+                    <f:selectItems value="#{guichetVue.livres}" var="l"
+                                   itemValue="#{l.id()}" itemLabel="#{l.libelle()}"/>
+                </p:selectOneMenu>
+            </p:panelGrid>
+
+            <p:commandButton id="emprunter" value="Emprunter" icon="pi pi-book"
+                             action="#{guichetVue.emprunter}" update="messages emprunts"/>
+
+            <h3>Emprunts en cours</h3>
+            <p:dataTable id="emprunts" var="e" value="#{guichetVue.empruntsEnCours}"
+                         emptyMessage="Aucun emprunt en cours (ou aucun membre choisi).">
+                <p:column headerText="Livre">#{e.titre()}</p:column>
+                <p:column headerText="Exemplaire" style="width: 8rem">#{e.codeBarre()}</p:column>
+                <p:column headerText="À rendre le" style="width: 10rem">
+                    <h:outputText value="#{e.finPrevue()}">
+                        <f:convertDateTime type="localDate" pattern="dd/MM/yyyy"/>
+                    </h:outputText>
+                    <p:tag value="en retard" severity="danger" rendered="#{guichetVue.enRetard(e)}"
+                           style="margin-left: .5rem"/>
+                </p:column>
+                <p:column style="width: 8rem; text-align: center">
+                    <p:commandButton value="Rendre" icon="pi pi-replay" styleClass="ui-button-outlined"
+                                     action="#{guichetVue.rendre(e)}" update="guichet:messages guichet:emprunts">
+                        <p:confirm header="Rendre un livre" icon="pi pi-question-circle"
+                                   message="Enregistrer le retour de « #{e.titre()} » ?"/>
+                    </p:commandButton>
+                </p:column>
+            </p:dataTable>
+
+            <!-- la boîte de confirmation, partagée par tous les boutons qui ont un p:confirm -->
+            <p:confirmDialog global="true">
+                <p:commandButton value="Oui" type="button" styleClass="ui-confirmdialog-yes"/>
+                <p:commandButton value="Non" type="button" styleClass="ui-confirmdialog-no ui-button-flat"/>
+            </p:confirmDialog>
+        </h:form>
+    </ui:define>
+</ui:composition>

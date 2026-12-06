@@ -1,0 +1,45 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="primefaces"
+                template="/gabarit.xhtml">
+
+    <ui:define name="titre">Catalogue</ui:define>
+
+    <ui:define name="contenu">
+        <h:form id="catalogue">
+            <p:dataTable id="livres" var="livre" value="#{catalogueVue.livres}"
+                         filteredValue="#{catalogueVue.livresFiltres}"
+                         paginator="true" rows="5" rowKey="#{livre.id()}"
+                         paginatorTemplate="{CurrentPageReport} {PreviousPageLink} {PageLinks} {NextPageLink}"
+                         currentPageReportTemplate="page {currentPage} sur {totalPages}"
+                         emptyMessage="Aucun livre ne correspond.">
+
+                <p:column headerText="Titre" sortBy="#{livre.titre()}"
+                          filterBy="#{livre.titre()}" filterMatchMode="contains">
+                    <h:link value="#{livre.titre()}" outcome="/livre">
+                        <f:param name="id" value="#{livre.id()}"/>
+                    </h:link>
+                </p:column>
+
+                <p:column headerText="Auteur" sortBy="#{livre.auteur()}"
+                          filterBy="#{livre.auteur()}" filterMatchMode="contains">
+                    <h:outputText value="#{livre.auteur()}"/>
+                </p:column>
+
+                <p:column headerText="Genre" sortBy="#{livre.genre()}" style="width: 8rem">
+                    <h:outputText value="#{livre.genre()}"/>
+                </p:column>
+
+                <p:column headerText="Année" sortBy="#{livre.annee()}" style="width: 6rem">
+                    <h:outputText value="#{livre.annee()}"/>
+                </p:column>
+
+                <p:column headerText="Exemplaires" style="width: 8rem; text-align: center">
+                    <h:outputText value="#{livre.exemplaires()}"/>
+                </p:column>
+            </p:dataTable>
+        </h:form>
+    </ui:define>
+</ui:composition>

@@ -1,0 +1,39 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="primefaces"
+                template="/gabarit.xhtml">
+
+    <ui:define name="titre">#{ficheLivreVue.livre.titre()}</ui:define>
+
+    <ui:define name="metadata">
+        <f:metadata>
+            <f:viewParam name="id" value="#{ficheLivreVue.id}"/>   <!-- livre.xhtml?id=2 -->
+            <f:viewAction action="#{ficheLivreVue.charger}"/>
+        </f:metadata>
+    </ui:define>
+
+    <ui:define name="contenu">
+        <p:panel header="Fiche" rendered="#{ficheLivreVue.livre != null}">
+            <p>#{ficheLivreVue.livre.auteur()}, #{ficheLivreVue.livre.annee()} ·
+               genre : #{ficheLivreVue.livre.genre()} · ISBN #{ficheLivreVue.livre.isbn()}</p>
+
+            <p:dataTable id="exemplaires" var="x" value="#{ficheLivreVue.exemplaires}">
+                <p:column headerText="Exemplaire">#{x.codeBarre()}</p:column>
+                <p:column headerText="État">
+                    <p:tag value="disponible" severity="success" rendered="#{x.disponible()}"/>
+                    <p:tag value="sorti" severity="warning" rendered="#{not x.disponible()}"/>
+                </p:column>
+                <p:column headerText="Retour prévu">
+                    <h:outputText value="#{x.retourPrevu()}" rendered="#{not x.disponible()}">
+                        <f:convertDateTime type="localDate" pattern="dd/MM/yyyy"/>
+                    </h:outputText>
+                </p:column>
+            </p:dataTable>
+        </p:panel>
+
+        <p:messages rendered="#{ficheLivreVue.livre == null}"/>
+        <h:outputText value="Aucun livre ne porte ce numéro." rendered="#{ficheLivreVue.livre == null}"/>
+    </ui:define>
+</ui:composition>

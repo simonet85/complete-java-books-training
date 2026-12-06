@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<!-- Le gabarit commun : un en-tête avec le menu, puis le contenu de chaque page. -->
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="primefaces">
+<ui:insert name="metadata"/>   <!-- paramètres de page (f:metadata), s'il y en a -->
+<h:head>
+    <title>Bibliothèque · <ui:insert name="titre"/></title>
+    <style>
+        body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f4f6f8; }
+        .contenu { max-width: 1000px; margin: 20px auto; padding: 0 16px; }
+        h1 { color: #0f3a5f; font-size: 1.6rem; }
+    </style>
+</h:head>
+<h:body>
+    <h:form id="menu">
+        <p:menubar>
+            <p:menuitem value="Accueil" outcome="/index" icon="pi pi-home"/>
+            <p:menuitem value="Catalogue" outcome="/catalogue" icon="pi pi-book"/>
+            <p:menuitem value="Nouveau livre" outcome="/nouveau-livre" icon="pi pi-plus"/>
+            <p:menuitem value="Guichet" outcome="/guichet" icon="pi pi-users"/>
+            <p:menuitem value="Retards" outcome="/retards" icon="pi pi-clock"/>
+        </p:menubar>
+    </h:form>
+    <div class="contenu">
+        <h1><ui:insert name="titre"/></h1>
+        <p:messages id="messagesGlobaux" globalOnly="true" closable="true"/>
+        <ui:insert name="contenu"/>
+    </div>
+</h:body>
+</html>
