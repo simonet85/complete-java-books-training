@@ -1,0 +1,12 @@
+{
+  "livres" : [ {
+    "isbn" : "9782253008095",
+    "titre" : "Les Trois Mousquetaires",
+    "raison" : "Nous n'avons pas Harry Potter, mais ici aussi un jeune héros arrive dans un monde nouveau, se fait de fidèles amis et lutte avec eux contre un puissant ennemi."
+  }, {
+    "isbn" : "9782253010692",
+    "titre" : "Vingt mille lieues sous les mers",
+    "raison" : "C'est une grande aventure pleine de mystère et de merveilles, à bord du sous-marin secret du capitaine Nemo."
+  } ]
+}
+(aucune recommandation écartée)

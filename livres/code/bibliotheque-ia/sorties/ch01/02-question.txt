@@ -1,0 +1,6 @@
+{
+  "texte" : "Je suis désolé, je n'ai pas les horaires d'ouverture de la bibliothèque. Je vous conseille de regarder le site de la mairie ou l'affiche à l'entrée de la bibliothèque. Vous pouvez aussi téléphoner à l'accueil pour être sûr.",
+  "modele" : "claude-opus-5-5",
+  "jetonsEntree" : 168,
+  "jetonsSortie" : 136
+}

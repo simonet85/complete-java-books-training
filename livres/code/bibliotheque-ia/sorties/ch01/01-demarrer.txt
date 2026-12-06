@@ -1,0 +1,1 @@
+20:33:25.102 INFO  f.e.a.AssistantApplication : Started AssistantApplication in 13.315 seconds (process running for 14.606)

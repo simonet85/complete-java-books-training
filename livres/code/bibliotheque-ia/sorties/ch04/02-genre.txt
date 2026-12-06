@@ -1,0 +1,4 @@
+{
+  "texte" : "Je vous conseille \"Le Petit Prince\" d'Antoine de Saint-Exupéry : c'est l'histoire d'un aviateur perdu dans le désert qui rencontre un enfant venu d'une autre planète et qui lui parle d'amitié. Le catalogue indique qu'il est disponible. Nous avons aussi \"Candide\" de Voltaire, mais il raconte beaucoup de catastrophes et convient mieux à des lecteurs plus âgés."
+}
+20:33:56.223 INFO  f.e.a.o.OutilsCatalogue : outil chercherParGenre("conte") : 2 livre(s)

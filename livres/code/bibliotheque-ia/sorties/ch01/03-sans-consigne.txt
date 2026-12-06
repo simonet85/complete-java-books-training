@@ -1,0 +1,6 @@
+{
+  "texte" : "Je suis un assistant virtuel, donc **disponible 24 h/24 et 7 j/7** pour répondre à vos questions. 😊\n\nSi vous cherchez les horaires d'ouverture d'un **commerce, d'un service ou d'une entreprise en particulier**, je ne suis rattaché à aucune enseigne. Dites-moi lequel vous intéresse et je vous indiquerai où trouver ses horaires. En général, vous pouvez les consulter :\n- sur le site officiel de l'établissement,\n- sur Google Maps ou une application similaire,\n- en appelant directement l'établissement.",
+  "modele" : "claude-opus-5-5",
+  "jetonsEntree" : 20,
+  "jetonsSortie" : 271
+}

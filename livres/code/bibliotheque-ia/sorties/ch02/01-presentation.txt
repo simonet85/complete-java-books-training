@@ -1,0 +1,10 @@
+{
+  "titre" : "Le Petit Prince",
+  "pour" : "enfant",
+  "texte" : "Imagine un aviateur tombé en panne en plein désert, qui voit soudain arriver un drôle de petit garçon venu d'une autre planète ! Ensemble, ils vont parler d'amitié et de choses très importantes, et tu vas vite avoir envie de savoir ce que le Petit Prince a encore à lui apprendre."
+}
+{
+  "titre" : "Le Petit Prince",
+  "pour" : "adulte",
+  "texte" : "Perdu dans le désert, un aviateur rencontre un étrange petit garçon venu d'une autre planète, qui lui pose des questions toutes simples mais pleines de sens. Derrière ce conte qu'on croit réservé aux enfants, vous trouverez une belle réflexion sur l'amitié, qui parle surtout aux adultes que nous sommes devenus."
+}

@@ -1,0 +1,2 @@
+arreter
+echo "assistant arrêté"

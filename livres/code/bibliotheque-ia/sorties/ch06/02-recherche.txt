@@ -1,0 +1,11 @@
+20:33:22.243 INFO  f.e.a.r.Reglement : règlement : 10 articles indexés, vecteurs de 384 nombres
+[ {
+  "article" : "Article 5 — Prolongation",
+  "score" : 0.548
+}, {
+  "article" : "Article 7 — Réservations",
+  "score" : 0.516
+}, {
+  "article" : "Article 4 — Durée du prêt",
+  "score" : 0.467
+} ]

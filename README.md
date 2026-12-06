@@ -15,6 +15,8 @@ Livres PDF en français, avec TP, exercices ★, mini-projets et corrigés, auto
 | 8. Terraform et Ansible (Terraform 1.17, Ansible 2.18) | `livres/Terraform_et_Ansible.pdf` | **écrit, à valider** |
 | 9. Intégration et livraison continues (GitLab CI via gitlab-ci-local, Jenkins LTS) | `livres/Integration_et_livraison_continues.pdf` | **écrit, à valider** |
 | 10. Spring Boot (4.2, Oracle 21c XE, Testcontainers) | `livres/Spring_Boot.pdf` | **écrit, à valider** |
+| 11. Messagerie et événements (Apache Kafka 4.4, Spring Boot 4.2) | `livres/Messagerie_et_evenements.pdf` | **écrit, à valider** |
+| 12. Spring AI (Spring AI 2.1, Claude, Spring Boot 4.2) | `livres/Spring_AI.pdf` | **écrit, à valider** |
 
 Hors série : `Java_EE_introduction_complete.pdf`, livre compagnon de l'article « A Complete Introduction to Java EE » (jessym.com).
 
@@ -23,7 +25,7 @@ Hors série : `Java_EE_introduction_complete.pdf`, livre compagnon de l'article 
 ```
 livres/
   build.py, book.css          markdown -> HTML -> PDF (Edge headless), charte commune
-  core-java.md, quarkus.md, uml.md, sql.md, jpa.md, conteneurs.md, git.md, faces.md, infra.md, ci.md, spring.md     sources assemblées (produites, à ne pas éditer)
+  core-java.md, quarkus.md, uml.md, sql.md, jpa.md, conteneurs.md, git.md, faces.md, infra.md, ci.md, spring.md, messagerie.md     sources assemblées (produites, à ne pas éditer)
   sources-<tome>/             gabarit <tome>.src.md + assemble.py (insère le code testé)
   code/
     bibliotheque/             tome 1 (Maven)
@@ -36,6 +38,8 @@ livres/
     bibliotheque-infra/       tome 8 : terraform/ (infra dans Docker), etapes/, serveur/ (image Debian + SSH), ansible/ (poste de contrôle, rôles api et repartiteur), chapitres/, executer.py, sorties/
     bibliotheque-ci/          tome 9 : depot/ (core + api, .gitlab-ci.yml, Jenkinsfile), poste-gitlab/, jenkins/ (image, plugins, casc.yaml), chapitres/, executer.py, sorties/
     bibliotheque-spring/      tome 10 : l'API du tome 2 en Spring Boot (compose.yaml = base de dev), 12 tests, chapitres/, executer.py, sorties/
+    bibliotheque-messagerie/  tome 11 : compose.yaml (Oracle + Kafka), bibliotheque/ (l'API qui publie, 13 tests), notifications/ (le lecteur, 2 tests), chapitres/, executer.py, sorties/
+    bibliotheque-ia/          tome 12 : assistant/ (Spring AI + Claude : prompts, outils, mémoire, RAG sur reglement.md, 6 tests), chapitres/, executer.py, sorties/
     bibliotheque-conteneurs/  tome 6 : api/ (l'API du tome 2 sur Oracle, Dockerfile), compose.yaml, k8s/, chapitres/chNN/*.sh, executer.py, sorties/
 ```
 
@@ -106,6 +110,16 @@ python build.py ci.md Integration_et_livraison_continues.pdf
 python sources-spring/assemble.py sources-spring/spring.src.md spring.md
 python build.py spring.md Spring_Boot.pdf
 
+# tome 11 : Docker Desktop et Java 17 ; environ 35 minutes (Oracle et Kafka, puis les tests des deux projets)
+(cd code/bibliotheque-messagerie && python executer.py)
+python sources-messagerie/assemble.py sources-messagerie/messagerie.src.md messagerie.md
+python build.py messagerie.md Messagerie_et_evenements.pdf
+
+# tome 12 : Java 17 et une clé d'API Anthropic dans ANTHROPIC_API_KEY (appels payants, quelques centimes) ; environ 10 minutes
+(cd code/bibliotheque-ia && python executer.py)
+python sources-ia/assemble.py sources-ia/ia.src.md ia.md
+python build.py ia.md Spring_AI.pdf
+
 # tome 6 : Docker Desktop avec Kubernetes activé (mode kubeadm) ; environ 40 minutes
 (cd code/bibliotheque-conteneurs && python executer.py)
 python sources-conteneurs/assemble.py sources-conteneurs/conteneurs.src.md conteneurs.md
@@ -174,9 +188,27 @@ python build.py conteneurs.md Docker_et_Kubernetes.pdf
 - `executer.py` joue `chapitres/chNN/*.sh` (raccourcis `demarrer`/`arreter` dans `outils.sh`, arrêt propre par `/actuator/shutdown`, ouvert en développement seulement) et écrit `sorties/`.
 - Points appris à l'exécution, gardés dans le livre : `bootVersion=4.2.0.RELEASE` donne un pom inconstructible ; `application.properties` lu en ISO-8859-1 (écrire `\u00e8` pour è) ; `data.sql` sans `spring.sql.init.encoding=UTF-8` lu en Windows-1252 ; journal de Java 17 en Windows-1252 (`logging.charset.console=UTF-8`) ; `curl` de Git Bash envoie les accents en Windows-1252 (400 « Invalid UTF-8 », d'où `--data-binary @fichier`) ; conteneur de test partagé arrêté trop tôt (`@Bean(destroyMethod = "")`) ; `/actuator/health` détaillé montre le chemin du disque.
 
-**Reste à faire :** relecture et validation du tome 10.
+**Reste à faire :** relecture et validation du tome 10. Correction à faire : au chapitre 6, `@Bean(destroyMethod = "")` n'empêche pas l'arrêt du conteneur à la fin des tests (c'est alors Spring Boot qui l'arrête, voir le tome 11, chapitre 6) ; l'explication du livre est à revoir.
 
-**Suite décidée (6 décembre 2026)** à partir des livres ajoutés à `Assets/` : tome 11 Messagerie et événements, tome 12 Spring AI (y intégrer les livres d'IA et de ML), puis un tome Merise, un tome Linux, et un hors-série « Programmer avec un assistant IA (Claude Code) ». Le livre sur ChatGPT ne sert que de source.
+## Tome 11 : Messagerie et événements
+
+- Projet `livres/code/bibliotheque-messagerie` : `compose.yaml` (Oracle 21c XE et un courtier `apache/kafka:4.4.0` en mode KRaft) ; `bibliotheque/` (l'API du tome 10 qui publie `EMPRUNT`, `RETOUR` et `RETARD` dans le sujet `bibliotheque.emprunts`, 3 partitions, clé = membre, après validation de la transaction ; rappels `@Scheduled`) ; `notifications/` (Spring Initializr : `@KafkaListener` du groupe `notifications`, `DefaultErrorHandler` + `DeadLetterPublishingRecoverer` vers `bibliotheque.emprunts.erreurs`).
+- Tests : 13 dans `bibliotheque/` (les 12 du tome 10 et `PublicationKafkaTest`, Oracle et Kafka par Testcontainers), 2 dans `notifications/` (Awaitility, lettres mortes).
+- `executer.py` joue `chapitres/chNN/*.sh` (raccourcis `demarrer_bibliotheque`, `demarrer_notifications`, `arreter`, `kafka` dans `outils.sh`) et écrit `sorties/`.
+- Points appris à l'exécution, gardés dans le livre : Spring Boot ne démarre pas `compose.yaml` si un de ses services tourne déjà (Oracle absent, « skipping startup ») ; Git Bash convertit les chemins passés à `docker compose exec` (`MSYS_NO_PATHCONV=1`) ; `--timeout-ms` trop court pour rejoindre un groupe (`--max-messages`) ; en-tête `__TypeId__` retiré (`spring.json.add.type.headers=false`) ; Spring Boot supprime les conteneurs de test à la fin, au-delà des 30 s de Surefire (`forkedProcessExitTimeoutInSeconds`).
+
+**Reste à faire :** relecture et validation du tome 11.
+
+## Tome 12 : Spring AI
+
+- Projet `livres/code/bibliotheque-ia/assistant` (Spring Initializr, Spring Boot 4.2.0, Spring AI 2.1.0, modèle `claude-opus-5-5`) : catalogue de 12 livres en mémoire, consigne et gabarits dans `prompts/*.st`, réponses structurées (`entity`) vérifiées contre le catalogue, outils `@Tool`, mémoire de conversation, embeddings sur le poste (`all-MiniLM-L6-v2`, ONNX) et RAG sur `reglement.md` (10 articles écrits pour le livre), bibliothécaire final (outils + mémoire + RAG).
+- Tests : 6 (catalogue, faux `ChatModel` qui invente un ISBN, et 2 tests avec le vrai Claude, sautés sans clé).
+- La clé n'est jamais écrite dans le dépôt : `executer.py` s'arrête si `ANTHROPIC_API_KEY` est absente.
+- Points appris à l'exécution, gardés dans le livre : `defaultSystem(Resource)` lit en Windows-1252 sous Java 17 (passer `StandardCharsets.UTF_8`) ; `curl` envoie les accents en Windows-1252 (fichier UTF-8 et `--data-binary`) ; onnxruntime épinglé en 1.18.0 (la DLL C++ de Java 17) ; dossier fixe pour le modèle d'embeddings ; un modèle d'embeddings anglais rapproche mal les phrases françaises (conversation du chapitre 8).
+
+**Reste à faire :** relecture et validation du tome 12.
+
+**Suite décidée (6 décembre 2026)** à partir des livres ajoutés à `Assets/` : tome 11 Messagerie et événements (Apache Kafka, écrit), tome 12 Spring AI (écrit), puis un tome Merise, un tome Linux, et un hors-série « Programmer avec un assistant IA (Claude Code) ». Le livre sur ChatGPT ne sert que de source.
 
 **Règles retenues :**
 

@@ -1,0 +1,8 @@
+{
+  "conversation" : "-",
+  "texte" : "Bonjour Awa, bienvenue à la bibliothèque ! Je n'ai pas le catalogue sous les yeux, alors je préfère ne pas te donner de titre au hasard, mais je peux t'aider à chercher des contes dedans. Quels contes aimes-tu le plus : les contes de fées, les contes d'Afrique, les contes avec des animaux ou d'autres ?"
+}
+{
+  "conversation" : "-",
+  "texte" : "Je ne connais pas votre nom, car vous ne me l'avez pas dit. Vous pouvez me le donner si vous voulez. Je peux aussi vous aider à trouver un livre."
+}

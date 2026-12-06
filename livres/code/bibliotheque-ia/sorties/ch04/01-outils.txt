@@ -1,0 +1,6 @@
+{
+  "texte" : "Oui, vous pouvez emprunter « Les Misérables » de Victor Hugo aujourd'hui. C'est l'histoire d'un ancien prisonnier qui veut devenir un homme bon, pendant qu'un policier le poursuit. Notre autre livre de Victor Hugo, « Notre-Dame de Paris », est déjà emprunté en ce moment."
+}
+20:33:50.328 INFO  f.e.a.o.OutilsCatalogue : outil chercherParAuteur("Hugo") : 2 livre(s)
+20:33:52.447 INFO  f.e.a.o.OutilsCatalogue : outil disponibilite("9782253096337") : Les Misérables est disponible
+20:33:52.451 INFO  f.e.a.o.OutilsCatalogue : outil disponibilite("9782253009689") : Notre-Dame de Paris est déjà emprunté

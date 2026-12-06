@@ -1,0 +1,3 @@
+{
+  "texte" : "Je suis désolé, le règlement que j'ai sous les yeux ne dit rien sur les animaux. Je ne peux donc pas vous répondre sans risquer de me tromper. Je vous conseille de demander directement à l'accueil de la bibliothèque avant de venir avec votre chien."
+}

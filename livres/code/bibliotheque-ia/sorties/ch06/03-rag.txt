@@ -1,0 +1,6 @@
+{
+  "texte" : "La bibliothèque est ouverte du mardi au samedi, de 9 heures à 18 heures. Elle est fermée le dimanche, le lundi et les jours fériés."
+}
+{
+  "texte" : "Oui, vous pouvez prolonger votre prêt une seule fois, de sept jours, si personne d'autre n'a réservé le livre. Faites la demande à l'accueil ou par courriel, avant la date de retour. Le prêt normal dure vingt et un jours."
+}

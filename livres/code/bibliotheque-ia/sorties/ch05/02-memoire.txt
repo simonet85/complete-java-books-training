@@ -1,0 +1,12 @@
+{
+  "conversation" : "awa",
+  "texte" : "Bonjour Awa, je suis content de te rencontrer ! Les contes, c'est un très beau choix. Tu préfères les contes de fées, les contes d'animaux ou les contes d'Afrique, et quel âge as-tu, pour que je cherche dans notre catalogue des livres qui te plairont ?"
+}
+{
+  "conversation" : "awa",
+  "texte" : "Tu t'appelles Awa, et tu m'as dit que tu adores les contes. Veux-tu que je t'aide à trouver un conte dans notre bibliothèque ?"
+}
+{
+  "conversation" : "koffi",
+  "texte" : "Je ne connais pas votre nom, car vous ne me l'avez pas dit. Si vous voulez, vous pouvez me le donner. Je peux aussi vous aider à trouver un livre."
+}

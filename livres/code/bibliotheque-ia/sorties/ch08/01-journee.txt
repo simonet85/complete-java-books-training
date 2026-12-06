@@ -1,0 +1,11 @@
+{
+  "texte" : "Bonjour Fatou ! Oui, « Le Petit Prince » d'Antoine de Saint-Exupéry est disponible aujourd'hui. Vous pouvez venir l'emprunter du mardi au samedi, de 9 heures à 18 heures."
+}
+{
+  "texte" : "Je suis désolé Fatou, je n'ai pas l'information sur la durée du prêt. Je sais seulement que chaque jour de retard coûte cinquante centimes par livre. Pour connaître la durée exacte, demandez à l'accueil quand vous viendrez chercher le livre."
+}
+{
+  "texte" : "Votre prénom est Fatou. Si vous rendez le livre en retard, chaque jour de retard coûte cinquante centimes, et vous ne pourrez plus emprunter tant que vous n'aurez pas payé. Je me corrige aussi : je vous ai dit tout à l'heure que je ne connaissais pas la durée du prêt, mais le règlement dit qu'un livre est prêté pour vingt et un jours."
+}
+20:35:30.874 INFO  f.e.a.o.OutilsCatalogue : outil chercherParAuteur("Saint-Exupéry") : 1 livre(s)
+20:35:31.960 INFO  f.e.a.o.OutilsCatalogue : outil disponibilite("9782070612758") : Le Petit Prince est disponible

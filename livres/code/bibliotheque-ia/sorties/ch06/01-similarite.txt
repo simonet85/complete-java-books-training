@@ -1,0 +1,3 @@
+  "similarite" : 0.548
+  "similarite" : 0.376
+  "similarite" : 0.364

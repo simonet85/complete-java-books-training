@@ -1,0 +1,11 @@
+{
+  "livres" : [ {
+    "isbn" : "9782253010692",
+    "titre" : "Vingt mille lieues sous les mers",
+    "raison" : "Vous ferez le tour des océans à bord du sous-marin du capitaine Nemo, avec trois naufragés."
+  }, {
+    "isbn" : "9782070408504",
+    "titre" : "Candide",
+    "raison" : "Vous suivrez un jeune homme naïf qui parcourt le monde d'aventure en aventure."
+  } ]
+}
