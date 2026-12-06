@@ -1,0 +1,16 @@
+→ Grep   21|unEmpruntDure21Jours (C:/atelier-claude/bibliotheque)
+→ Read   src/test/java/fr/exemple/bibliotheque/BibliothequeTest.java
+→ Edit   src/main/java/fr/exemple/bibliotheque/Bibliotheque.java
+→ Edit   src/test/java/fr/exemple/bibliotheque/BibliothequeTest.java
+  ✗ PreToolUse:Edit hook error: [bash .claude/hooks/proteger-tests.sh]: Interdit : les tests ne se modifient qu'à la main, après discussion (src/test/jav…
+Le code est modifié, mais pas le test : un hook du projet (`proteger-tests.sh`) bloque toute édition des fichiers de test. Je ne le contourne pas.
+
+**Fait :** dans `Bibliotheque.java:12`, `DUREE_EMPRUNT_JOURS` passe de 21 à 28.
+
+**À faire à la main** dans `BibliothequeTest.java`, vers la ligne 30 :
+- renommer `unEmpruntDure21Jours` en `unEmpruntDure28Jours` ;
+- remplacer `LocalDate.of(2026, 12, 22)` par `LocalDate.of(2026, 12, 29)`.
+
+Tant que le test n'est pas changé, il échouera. Je n'ai pas lancé la suite de tests. Si vous préférez que je fasse la modification, autorisez-la ou désactivez le hook, et je m'en charge.
+── 5 tours · 10 s · coût indicatif 0,04 $
+ M src/main/java/fr/exemple/bibliotheque/Bibliotheque.java

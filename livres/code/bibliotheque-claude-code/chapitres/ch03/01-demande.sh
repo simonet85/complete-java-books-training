@@ -1,0 +1,1 @@
+claude -p "Un adhérent peut prolonger un emprunt en cours une seule fois, de 14 jours, s'il n'a aucun retard. Ajoute cette règle à Bibliotheque (méthode prolonger), avec ses tests JUnit, puis lance les tests." --permission-mode acceptEdits --allowedTools "Bash(mvn *)"

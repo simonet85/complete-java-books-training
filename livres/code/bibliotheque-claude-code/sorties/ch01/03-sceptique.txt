@@ -1,0 +1,26 @@
+→ Grep   aUnRetard
+→ Read   src/main/java/fr/exemple/bibliotheque/Bibliotheque.java
+→ Read   src/test/java/fr/exemple/bibliotheque/BibliothequeTest.java
+Il me faut `estEnRetard` dans Emprunt.
+→ Grep   estEnRetard|joursDeRetard (src/main)
+**Non, il ne peut plus emprunter, et ce n'est pas raisonnable.**
+
+**Ce que fait le code**
+- `aUnRetard` (`Bibliotheque.java:81`) parcourt tous les emprunts de l'adhérent, rendus ou non. Elle renvoie vrai si `estEnRetard` l'est pour l'un d'eux.
+- Pour un emprunt rendu, `estEnRetard` (`Emprunt.java:40`) compare la date de retour effective à la date prévue. Il ne tient pas compte d'`aujourdhui`.
+- Un livre rendu avec 2 jours de retard donne donc un emprunt définitivement « en retard ».
+- `emprunter` (`Bibliotheque.java:43`) refuse alors tout nouvel emprunt, même un an après, avec le message « a un emprunt en retard ».
+
+**Pourquoi c'est déraisonnable**
+- **Pas de réhabilitation.** Il n'y a ni délai de prescription ni remise à zéro. Une seule erreur bloque l'adhérent à vie, pour 2 jours de retard.
+- **Le message est faux.** Il dit « a un emprunt en retard », alors que plus rien n'est dû. Le livre est rendu depuis un an.
+- **Le blocage n'a plus d'effet.** Une règle de ce type sert à faire rendre les livres. Une fois le livre rendu, elle ne peut plus rien obtenir, et elle ne fait que punir.
+- **Le commentaire contredit l'intention.** Il dit « ou s'il l'a rendu en retard », donc le comportement est voulu. Mais le test ne couvre que le cas du livre non rendu (`BibliothequeTest.java:70`). Rien ne vérifie que ce blocage permanent est souhaité.
+- **Les deux sens de « en retard » sont mélangés.** `enRetard()` filtre bien sur `!estRendu()`, donc la liste des retards en cours est correcte. `aUnRetard` n'a pas ce filtre, et c'est elle qui produit le blocage.
+
+**Pistes, si vous voulez changer cela**
+- Ne bloquer que pour les emprunts non rendus, avec le même filtre que `enRetard`. C'est le plus simple.
+- Ou bloquer pendant une période après un retard, par exemple 30 jours après le rendu, si vous voulez garder un effet dissuasif.
+
+Je n'ai rien modifié.
+── 5 tours · 13 s · coût indicatif 0,06 $

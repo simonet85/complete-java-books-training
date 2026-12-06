@@ -1,0 +1,11 @@
+ src/main/java/fr/exemple/bibliotheque/Bibliotheque.java    |  7 +++++++
+ .../java/fr/exemple/bibliotheque/BibliothequeTest.java     | 14 ++++++++++++++
+ 2 files changed, 21 insertions(+)
+LocalDate.now() dans src/main : 0
++
++    /** Les emprunts non rendus en retard de plus de 7 jours (strictement). */
++    public List<Emprunt> enRetardDePlusDeSeptJours(LocalDate aujourdhui) {
++        return emprunts.stream()
++                .filter(e -> !e.estRendu() && e.joursDeRetard(aujourdhui) > 7)
++                .toList();
++    }

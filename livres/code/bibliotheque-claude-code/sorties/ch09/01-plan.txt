@@ -1,0 +1,49 @@
+Je commence par lire le code existant.
+→ Glob   src/**/*.java
+→ Read   src/main/java/fr/exemple/bibliotheque/Bibliotheque.java
+→ Read   src/main/java/fr/exemple/bibliotheque/Emprunt.java
+→ Read   src/main/java/fr/exemple/bibliotheque/Adherent.java
+→ Read   src/test/java/fr/exemple/bibliotheque/BibliothequeTest.java
+→ Write  plans/nouvelle-r-gle-un-elegant-oasis-of-f184dcd4-eacc-4434-a4aa-6572981347fa.md
+Voici le plan (aussi écrit dans `plans/nouvelle-r-gle-un-elegant-oasis-of-f184dcd4-eacc-4434-a4aa-6572981347fa.md`). Je n'ai écrit aucun code.
+
+## Constat
+- `Emprunt.joursDeRetard(LocalDate)` existe déjà.
+- `Bibliotheque` porte tout l'état.
+- Il n'y a ni notion d'argent ni paiement.
+- `prolonger`, cité dans CLAUDE.md, n'existe pas dans le code.
+
+## Classes et méthodes touchées
+**`Emprunt`**
+- Ajouter `public long amende(LocalDate aujourdhui)`. Elle renvoie `min(joursDeRetard × 20, 500)` en centimes.
+
+**`Bibliotheque`**
+- Ajouter les constantes `AMENDE_PAR_JOUR = 20`, `AMENDE_PLAFOND_PAR_EMPRUNT = 500` et `SEUIL_BLOCAGE = 1000`. Elles sont en centimes, de type `long`.
+- Ajouter un état `Map<String, Long>` des centimes déjà payés par adhérent.
+- Ajouter `public long montantDu(String numeroAdherent, LocalDate date)`. C'est la somme des amendes des emprunts rendus, moins ce qui est payé.
+- Ajouter `public void payer(String numeroAdherent, long centimes)`. Elle lève `EmpruntImpossibleException` si l'adhérent est inconnu ou si le montant est ≤ 0.
+- Dans `emprunter`, ajouter un contrôle `montantDu > 1000` qui lève `EmpruntImpossibleException`. Il vient après le contrôle de retard existant.
+
+`Livre`, `Adherent` et l'exception ne changent pas. Chaque méthode publique ajoutée aura un Javadoc d'une ligne en français, et les dates restent des paramètres.
+
+## Tests à écrire
+Ils vont dans `BibliothequeTest`, sans toucher aux tests existants.
+1. Un livre rendu à temps coûte 0.
+2. Trois jours de retard coûtent 60 centimes.
+3. Le plafond s'applique : 25 jours donnent 500 et 40 jours donnent 500.
+4. Le dû est la somme sur plusieurs emprunts rendus en retard.
+5. Avec exactement 1000 centimes dus, l'adhérent peut encore emprunter, car le seuil est strict.
+6. Avec plus de 1000 centimes dus (par exemple 3 emprunts plafonnés, soit 1500), `emprunter` lève l'exception.
+7. Après un `payer` qui ramène le dû à 1000 ou moins, l'emprunt redevient possible.
+8. Un paiement partiel puis complet fonctionne. Un montant ≤ 0 ou un adhérent inconnu lève l'exception.
+9. Un autre adhérent n'est pas bloqué.
+
+Vérification : `mvn -q test` ne doit rien afficher, puis le skill `revue` avant le commit.
+
+## Questions à trancher avant de coder
+1. **Collision avec une règle existante.** `aUnRetard` compte aussi les emprunts rendus en retard, et `emprunter` (ligne 43) s'en sert pour bloquer. Un adhérent qui a rendu un livre en retard est donc déjà bloqué définitivement. Le seuil de 10 € n'aurait alors aucun effet pour lui. Je propose de restreindre `aUnRetard` aux emprunts non rendus. Les tests actuels ne le couvrent pas, mais c'est un changement de règle métier. Qu'en pensez-vous ?
+2. **Livre en retard et pas encore rendu.** Mon plan ne compte que les emprunts rendus, car la règle dit « rendu en retard ». Voulez-vous que l'amende court déjà pendant le retard ?
+3. **Paiement.** Faut-il refuser de payer plus que le dû ?
+
+Dites-moi comment trancher ces trois points, et je lance l'implémentation.
+── 7 tours · 32 s · coût indicatif 0,11 $

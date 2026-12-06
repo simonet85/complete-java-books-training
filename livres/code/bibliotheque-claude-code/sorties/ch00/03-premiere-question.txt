@@ -1,0 +1,14 @@
+→ Bash   ls -a && cat README* 2>/dev/null | head -40 && git ls-files | head -50
+→ Bash   cd src/main/java/fr/exemple/bibliotheque && cat Bibliotheque.java Emprunt.java | head -120
+  ✗ This Bash command contains multiple operations. The following part requires approval: cd src/main/java/fr/exemple/bibliotheque && cat Bibliotheque.ja…
+→ Read   src/main/java/fr/exemple/bibliotheque/Bibliotheque.java
+Ce projet est une petite bibliothèque Java (Maven) qui gère les prêts de livres. Il n'a pas d'interface, seulement la logique métier.
+
+- **Modèle :** `Livre` (ISBN, titre, nombre d'exemplaires), `Adherent` et `Emprunt`.
+- **Règles de prêt (`Bibliotheque`) :**
+  - un prêt dure 21 jours, avec 3 emprunts simultanés au maximum par adhérent ;
+  - un prêt est refusé si le livre ou l'adhérent est inconnu, s'il n'y a plus d'exemplaire, ou si l'adhérent a un retard ;
+  - dans ces cas, `EmpruntImpossibleException` est levée.
+- **Fonctions :** emprunter, rendre, compter les exemplaires disponibles, lister les emprunts en cours d'un adhérent et les emprunts en retard.
+- **Tests :** des tests JUnit se trouvent dans `BibliothequeTest`.
+── 4 tours · 9 s · coût indicatif 0,04 $

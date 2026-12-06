@@ -1,0 +1,47 @@
+→ Glob   **/*
+→ Read   src/main/java/fr/exemple/bibliotheque/Bibliotheque.java
+→ Read   src/main/java/fr/exemple/bibliotheque/Livre.java
+→ Read   src/main/java/fr/exemple/bibliotheque/Adherent.java
+→ Read   src/main/java/fr/exemple/bibliotheque/Emprunt.java
+→ Read   src/main/java/fr/exemple/bibliotheque/EmpruntImpossibleException.java
+# Explication du code
+
+C'est un petit projet Java (Maven) de gestion de prêts pour une bibliothèque, dans le package `fr.exemple.bibliotheque`.
+
+## Les classes
+
+- **`Livre`** est un `record` avec `isbn`, `titre`, `auteur` et `exemplaires`. Il valide ses données à la construction. L'ISBN doit compter exactement 13 chiffres, et il faut au moins 1 exemplaire.
+- **`Adherent`** est un `record` avec `numero` et `nom`. C'est une personne inscrite qui peut emprunter.
+- **`Emprunt`** représente un prêt. Il garde le livre, l'adhérent, la date de début, la date de retour prévue et la date de retour réelle. Cette dernière est `null` tant que le livre n'est pas rendu.
+  - `estEnRetard(date)` renvoie vrai si le livre a été rendu après la date prévue, ou s'il n'est pas rendu et que la date prévue est dépassée.
+  - `joursDeRetard(date)` renvoie le nombre de jours de retard, ou 0 s'il n'y en a pas.
+  - `rendre(date)` enregistre le retour. Elle lève une exception si l'emprunt est déjà rendu. Elle n'est visible que dans le package, donc on passe par `Bibliotheque`.
+- **`EmpruntImpossibleException`** est une exception non vérifiée (`RuntimeException`). Elle est levée quand une règle interdit un emprunt ou un retour.
+- **`Bibliotheque`** contient les règles de prêt. Elle stocke les livres et les adhérents dans des `Map` indexées par ISBN et par numéro, et les emprunts dans une `List`.
+
+## Règles de `Bibliotheque`
+
+Les constantes sont une durée de prêt de **21 jours** et un maximum de **3 emprunts** simultanés.
+
+`emprunter(isbn, numeroAdherent, date)` vérifie dans cet ordre :
+1. que le livre existe,
+2. que l'adhérent existe,
+3. qu'il reste un exemplaire disponible,
+4. que l'adhérent a moins de 3 emprunts en cours,
+5. que l'adhérent n'a aucun retard.
+
+Si tout est bon, elle crée l'`Emprunt` avec un retour prévu à `date + 21 jours`. Sinon elle lève `EmpruntImpossibleException` avec un message explicite.
+
+Les autres méthodes :
+- `rendre(...)` cherche le premier emprunt non rendu correspondant au livre et à l'adhérent, puis le marque rendu. Elle lève une exception s'il n'y en a pas.
+- `disponibles(isbn)` renvoie le nombre d'exemplaires moins le nombre d'emprunts non rendus de ce livre.
+- `empruntsEnCours(numero)` liste les emprunts non rendus d'un adhérent.
+- `aUnRetard(numero, date)` vérifie si un des emprunts de l'adhérent est en retard.
+- `enRetard(date)` liste tous les emprunts non rendus dont la date de retour est dépassée.
+
+## Point à noter
+
+`aUnRetard` regarde **tous** les emprunts de l'adhérent, y compris ceux déjà rendus. Un emprunt rendu en retard, même il y a longtemps, bloque donc définitivement les nouveaux emprunts de cet adhérent. Le commentaire de la méthode le dit ("ou s'il l'a rendu en retard"). Si ce n'est pas voulu, il faudrait limiter la vérification aux emprunts en cours.
+
+Je n'ai pas lu `BibliothequeTest.java` ni `pom.xml`. Je peux les expliquer aussi si vous voulez.
+── 7 tours · 13 s · coût indicatif 0,06 $

@@ -1,0 +1,23 @@
+Je regarde d'abord le code existant pour ne poser que des questions utiles.
+→ Glob   **/*
+→ Bash   git ls-files | head -100
+→ Read   src/main/java/fr/exemple/bibliotheque/Bibliotheque.java
+→ Read   src/main/java/fr/exemple/bibliotheque/Livre.java
+→ Read   src/main/java/fr/exemple/bibliotheque/Emprunt.java
+→ Read   src/main/java/fr/exemple/bibliotheque/Adherent.java
+Le code est en mémoire, sans persistance ni notification. Voici les questions qui changent vraiment la conception.
+
+1. **Que se passe-t-il au retour d'un exemplaire ?** Le livre est-il mis de côté pour le premier de la file pendant un délai, par exemple 7 jours ? S'il ne vient pas, passe-t-on au suivant ? Ou bien le livre redevient-il simplement empruntable par tous, la file servant seulement d'information ?
+
+2. **Les règles actuelles s'appliquent-elles aux réservations ?**
+   - Un adhérent qui a un retard peut-il réserver ?
+   - Un adhérent qui a déjà 3 emprunts peut-il réserver ?
+   - Peut-il réserver un livre qu'il a déjà emprunté, ou le réserver deux fois ?
+   - Y a-t-il une limite du nombre de réservations par adhérent ?
+
+3. **Quand peut-on réserver ?** Seulement si `disponibles(isbn) == 0`, comme vous l'avez décrit ? Dans ce cas, une réservation sur un livre qui redevient disponible est-elle automatiquement transformée en emprunt, ou refusée ? Et que faire d'un livre disponible, mais mis de côté pour un autre réservataire ? Les autres adhérents le voient-ils comme disponible ?
+
+4. **Comment annuler et faire expirer ?** Un adhérent peut-il annuler sa réservation ? Une réservation a-t-elle une durée de vie maximale, par exemple 30 jours sans exemplaire retourné ?
+
+5. **Quelle forme donner à l'API ?** Je propose de rester dans `Bibliotheque`, avec une classe `Reservation` et une file FIFO par ISBN. Les méthodes seraient `reserver(isbn, numeroAdherent, date)`, `annulerReservation(...)` et `reservations(isbn)`. Les erreurs passeraient par `EmpruntImpossibleException`, ou par une nouvelle `ReservationImpossibleException` si vous préférez. Cela vous convient-il ? Faut-il aussi des tests dans `BibliothequeTest` ?
+── 7 tours · 12 s · coût indicatif 0,06 $

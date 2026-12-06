@@ -1,0 +1,32 @@
+→ Skill  revue
+→ Bash   git status --short && git diff && ls plans && mvn -q test 2>&1 | tail -30
+  ✗ This Bash command contains multiple operations. The following part requires approval: git status --short && git diff && ls plans && mvn -q test 2>&1
+→ Bash   git diff
+→ Bash   git status --short
+→ Glob   plans/**
+→ Bash   mvn -q test 2>&1 | tail -30
+  ✗ This Bash command contains multiple operations. The following part requires approval: mvn -q test 2>&1
+→ Read   plans/nouvelle-r-gle-un-elegant-oasis-of-f184dcd4-eacc-4434-a4aa-6572981347fa.md
+→ Bash   mvn -q test
+  ✗ This command requires approval
+Je n'ai pas pu lancer `mvn -q test` : la commande attend une approbation. Voici donc la revue sur le diff seul.
+
+| Gravité | Fichier | Remarque |
+|---|---|---|
+| à corriger | `Bibliotheque.java` (`aUnRetard`) | Changement de règle métier : un livre rendu en retard ne bloque plus l'adhérent. Le plan le signalait comme point à trancher, mais je n'y vois aucune décision. Aucun test existant ne le couvre. |
+| à corriger | `Bibliotheque.java` (`montantDu`) | Seuls les emprunts rendus comptent. Un livre encore dehors et en retard n'a pas d'amende, mais `aUnRetard` bloque quand même. Le point 2 du plan est resté ouvert. |
+| à corriger | tests | `payer` avec un montant supérieur au dû est refusé, ce que le plan notait « à confirmer ». Il manque aussi un test qui vérifie que payer exactement le dû solde la dette (le test 8 en couvre une partie). |
+| à corriger | tests | Aucun test pour `emprunter` avec un adhérent ou un livre inconnu, après l'ajout du contrôle `montantDu`. `montantDu` n'est pas non plus testé pour un adhérent inconnu : il renvoie 0 sans erreur. |
+| détail | `Emprunt.java` | `AMENDE_PAR_JOUR` et `AMENDE_PLAFOND` sont dans `Emprunt`, alors que le plan les plaçait dans `Bibliotheque`. Une seule source, donc c'est acceptable. |
+| détail | `BibliothequeTest.java` | Plusieurs tests (`lesAmendesDUnAdherent…`, `unLivreRenduEnRetardEtSolde…`) n'ont aucune assertion explicite : ils passent s'il n'y a pas d'exception. Un `assertDoesNotThrow` serait plus lisible. |
+| détail | `plans/` | Dossier non suivi par git. Décidez s'il doit être commité ou ignoré. |
+
+Points conformes :
+- Les montants sont en `long`, en centimes.
+- Il n'y a pas de `LocalDate.now()` dans `src/main`.
+- Chaque méthode publique ajoutée a une Javadoc d'une ligne.
+- Aucun test existant n'est modifié.
+- Le `pom.xml` est inchangé.
+
+**Verdict : à reprendre.** Les décisions sur `aUnRetard` et sur les livres non rendus doivent être prises, et `mvn -q test` n'a pas été exécuté. Je ne peux pas déclarer ce travail fini sans cette exécution. Voulez-vous m'autoriser à lancer `mvn -q test` ?
+── 10 tours · 16 s · coût indicatif 0,08 $

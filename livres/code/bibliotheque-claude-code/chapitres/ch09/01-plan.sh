@@ -1,0 +1,1 @@
+claude -p "Nouvelle règle : un livre rendu en retard coûte 0,20 euro par jour de retard, plafonné à 5 euros par emprunt ; un adhérent qui doit plus de 10 euros ne peut plus emprunter tant qu'il n'a pas payé. Propose un plan : classes et méthodes touchées, tests à écrire. N'écris pas de code." --permission-mode plan --settings '{"plansDirectory": "plans"}'

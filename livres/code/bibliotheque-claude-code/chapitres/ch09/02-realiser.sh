@@ -1,0 +1,1 @@
+claude --continue -p "Le plan me convient. Si une règle existante change, je l'accepte, et tu peux adapter les tests qu'elle concerne : dis lesquels. Réalise le plan, tests compris, et lance les tests." --permission-mode acceptEdits --allowedTools "Bash(mvn *)"

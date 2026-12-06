@@ -1,0 +1,7 @@
+session : c8b318a2...
+Livre connu (ISBN existant)
+Adhérent connu (inscrit)
+Au moins un exemplaire disponible
+Moins de EMPRUNTS_MAXIMUM emprunts en cours
+Aucun emprunt en retard
+── 1 tours · 2 s · coût indicatif 0,04 $

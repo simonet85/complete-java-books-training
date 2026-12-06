@@ -1,0 +1,4 @@
+[ERROR] /C:/atelier-claude/bibliotheque/src/test/java/fr/exemple/bibliotheque/ReservationTest.java:[32,35] cannot find symbol
+[ERROR] /C:/atelier-claude/bibliotheque/src/test/java/fr/exemple/bibliotheque/ReservationTest.java:[39,21] cannot find symbol
+[ERROR] /C:/atelier-claude/bibliotheque/src/test/java/fr/exemple/bibliotheque/ReservationTest.java:[40,21] cannot find symbol
+[ERROR] /C:/atelier-claude/bibliotheque/src/test/java/fr/exemple/bibliotheque/ReservationTest.java:[41,59] cannot find symbol

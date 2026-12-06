@@ -1,0 +1,23 @@
+Je vérifie d'abord `emprunter` et `aUnRetard` dans le code existant, parce que deux remarques en dépendent.
+→ Read   src/main/java/fr/exemple/bibliotheque/Bibliotheque.java
+**Relecture : 5 remarques**
+
+1. **Doublon de la recherche d'emprunt** (`Bibliotheque.java:65-71`). Le bloc stream + `orElseThrow` est copié mot pour mot depuis `rendre` (l.53-59), message compris. Extrais une méthode privée `empruntEnCours(isbn, numeroAdherent)` et utilise-la dans les deux méthodes. Sinon, le prochain changement de règle ne sera fait qu'à un endroit.
+
+2. **`findFirst` avec plusieurs exemplaires du même livre.** `emprunter` n'interdit pas à un adhérent d'emprunter deux exemplaires du même ISBN (il ne contrôle que la disponibilité et le plafond de 3). Dans ce cas, `prolonger` prend toujours le premier emprunt. S'il est déjà prolongé, tu obtiens « emprunt déjà prolongé » alors que le second est encore prolongeable. Soit tu interdis le doublon à l'emprunt, soit tu choisis explicitement l'emprunt à prolonger (par exemple le premier non prolongé). Dans les deux cas, ajoute un test.
+
+3. **Garde-fou manquant dans `Emprunt.prolonger`** (`Emprunt.java:31`). La méthode vérifie « déjà prolongé » mais pas `estRendu()`. Elle est limitée au package, donc le risque est faible. L'invariant « on ne prolonge qu'un emprunt en cours » ne tient pourtant que grâce au filtre de l'appelant, alors que la règle « une seule fois » est, elle, protégée dans `Emprunt`. Mets les deux règles au même endroit.
+
+4. **Les tests d'échec sont trop faibles.**
+   - `onNeProlongePasQuandOnEstEnRetard`, `onNeProlongePasQuandUnAutreEmpruntEstEnRetard` et `onNeProlongePasUnEmpruntInexistantOuRendu` n'assertent que le type de l'exception. Ils passeraient aussi si l'échec venait d'une autre cause, par exemple un emprunt introuvable.
+   - Aucun ne vérifie que l'état est intact après le refus (`estProlonge()` à faux, `retourPrevu` inchangée).
+   - Le dernier test mélange deux scénarios (jamais emprunté, puis rendu). Sépare-les : en cas d'échec, tu sauras lequel casse.
+   - Il manque le cas limite où la date vaut exactement `retourPrevu`. C'est le jour où on n'est pas encore en retard, et c'est là que se glissent les erreurs `isAfter` / `!isBefore`.
+
+5. **Nommage et messages.**
+   - `EmpruntImpossibleException` pour un refus de prolongation est trompeur, car l'emprunt existe déjà. Une `ProlongationImpossibleException`, ou une classe mère commune, serait plus claire.
+   - Le message de retard utilise `adherent().nom()`, alors que le message « aucun emprunt » utilise le numéro. Choisis une convention.
+   - La Javadoc écrit « 14 jours » en dur alors que la constante `DUREE_PROLONGATION_JOURS` existe. Le test code lui aussi `2027-01-05` en dur. Écris plutôt `LE_1ER_DECEMBRE.plusDays(DUREE_EMPRUNT_JOURS + DUREE_PROLONGATION_JOURS)`.
+
+Rien d'autre ne m'a paru bloquant. L'ordre des contrôles (retard avant « déjà prolongé ») est cohérent avec `emprunter`, et `retourPrevu` non finale se justifie.
+── 2 tours · 24 s · coût indicatif 0,08 $

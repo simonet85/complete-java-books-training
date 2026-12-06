@@ -1,0 +1,16 @@
+→ Read   src/main/java/fr/exemple/bibliotheque/Bibliotheque.java
+→ Read   src/main/java/fr/exemple/bibliotheque/Emprunt.java
+→ Bash   grep -n "enRetard\|@BeforeEach\|void \|import\|LocalDate.of" src/test/java/fr/exemple/bibliotheque/Bibliotheq…
+→ Bash   sed -n 14,30p src/test/java/fr/exemple/bibliotheque/BibliothequeTest.java; sed -n 60,70p src/test/java/fr/exe…
+Retour prévu le 22/12 ; 7 jours de retard = 29/12 (pas inclus), 30/12 = 8 jours (inclus).
+→ Edit   src/main/java/fr/exemple/bibliotheque/Bibliotheque.java
+→ Edit   src/test/java/fr/exemple/bibliotheque/BibliothequeTest.java
+→ Bash   mvn -q test 2>&1 | tail -20
+J'ai ajouté `Bibliotheque.enRetardDePlusDeSeptJours(LocalDate aujourdhui)`. `mvn -q test` passe, sans aucune erreur.
+
+La méthode renvoie les emprunts non rendus dont le retard dépasse strictement 7 jours. Avec un retour prévu le 22/12, un emprunt est listé à partir du 30/12 (8 jours de retard) mais pas le 29/12 (7 jours). Elle suit le comportement de `enRetard()` : un emprunt déjà rendu, même en retard, n'apparaît pas. La date vient du paramètre, jamais de l'horloge.
+
+J'ai aussi ajouté deux tests dans `BibliothequeTest`, sans toucher aux tests existants. L'un vérifie le seuil de 7 jours, l'autre qu'un emprunt rendu n'est pas listé.
+
+Si tu veux inclure aussi les emprunts rendus en retard, ou rendre le seuil de 7 jours configurable, dis-le-moi.
+── 8 tours · 23 s · coût indicatif 0,08 $

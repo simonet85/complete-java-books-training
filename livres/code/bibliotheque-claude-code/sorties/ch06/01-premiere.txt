@@ -1,0 +1,6 @@
+→ Glob   **/Emprunt.java
+→ Read   src/main/java/fr/exemple/bibliotheque/Emprunt.java
+Le retard se calcule à partir d'une date de fin de référence : la date de rendu si le livre est rendu, sinon la date du jour passée en paramètre.
+Il y a retard quand cette date est strictement postérieure à `retourPrevu` (`estEnRetard`).
+Le nombre de jours de retard est `ChronoUnit.DAYS.between(retourPrevu, fin)`, ou 0 s'il n'y a pas de retard (`joursDeRetard`).
+── 3 tours · 5 s · coût indicatif 0,03 $

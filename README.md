@@ -19,6 +19,7 @@ Livres PDF en français, avec TP, exercices ★, mini-projets et corrigés, auto
 | 12. Spring AI (Spring AI 2.1, Claude, Spring Boot 4.2) | `livres/Spring_AI.pdf` | **écrit, à valider** |
 | 13. Merise (MCD, MLD, normalisation, MCT ; Oracle 21c XE) | `livres/Merise.pdf` | **écrit, à valider** |
 | 14. Linux (Debian 12, bash, systemd, SSH ; déploiement d'une application Java) | `livres/Linux.pdf` | **écrit, à valider** |
+| Hors-série. Programmer avec un assistant IA (Claude Code 2.1, Claude Sonnet, Java 17) | `livres/Programmer_avec_Claude_Code.pdf` | **écrit, à valider** |
 
 Hors série : `Java_EE_introduction_complete.pdf`, livre compagnon de l'article « A Complete Introduction to Java EE » (jessym.com).
 
@@ -27,7 +28,7 @@ Hors série : `Java_EE_introduction_complete.pdf`, livre compagnon de l'article 
 ```
 livres/
   build.py, book.css          markdown -> HTML -> PDF (Edge headless), charte commune
-  core-java.md, quarkus.md, uml.md, sql.md, jpa.md, conteneurs.md, git.md, faces.md, infra.md, ci.md, spring.md, messagerie.md     sources assemblées (produites, à ne pas éditer)
+  core-java.md, quarkus.md, uml.md, sql.md, jpa.md, conteneurs.md, git.md, faces.md, infra.md, ci.md, spring.md, messagerie.md, ia.md, merise.md, linux.md, assistant.md     sources assemblées (produites, à ne pas éditer)
   sources-<tome>/             gabarit <tome>.src.md + assemble.py (insère le code testé)
   code/
     bibliotheque/             tome 1 (Maven)
@@ -45,6 +46,7 @@ livres/
     bibliotheque-merise/      tome 13 : outil/ (l'outil merise en Java 17 : dépendances, formes normales, MCD -> MLD -> SQL, dessins PlantUML, 13 tests), modeles/, sql/, diagrammes/, chapitres/, executer.py, sorties/
     bibliotheque-linux/       tome 14 : serveur/Dockerfile (Debian 12 avec systemd), catalogue/ (petit serveur web Java 17), donnees/, scripts/ (bash), deploiement/ (unités systemd, préparation, déploiement par SSH), chapitres/, executer.py, sorties/
     bibliotheque-conteneurs/  tome 6 : api/ (l'API du tome 2 sur Oracle, Dockerfile), compose.yaml, k8s/, chapitres/chNN/*.sh, executer.py, sorties/
+    bibliotheque-claude-code/ hors-série : projet/ (le cœur de la bibliothèque, 6 tests), ressources/ (test écrit d'avance, règles d'équipe, réglages, hook, skill), chapitres/, sorties/ (sessions transcrite), executer.py, outils.sh, transcrire.py
 ```
 
 Le gabarit contient des marqueurs (`@@file`, `@@frag`, `@@uml`, `@@req`…) que `assemble.py` remplace par le code et les sorties réelles : on ne recopie jamais du code à la main dans le texte.
@@ -134,6 +136,11 @@ python build.py merise.md Merise.pdf
 (cd code/bibliotheque-linux && python executer.py)
 python sources-linux/assemble.py sources-linux/linux.src.md linux.md
 python build.py linux.md Linux.pdf
+
+# hors-série Claude Code : Claude Code installé et connecté (abonnement ou ANTHROPIC_API_KEY), Git Bash, Java 17 ; appels payants si API (environ 2 $) ; environ 20 minutes
+(cd code/bibliotheque-claude-code && python executer.py)
+python sources-assistant/assemble.py sources-assistant/assistant.src.md assistant.md
+python build.py assistant.md Programmer_avec_Claude_Code.pdf
 
 # tome 6 : Docker Desktop avec Kubernetes activé (mode kubeadm) ; environ 40 minutes
 (cd code/bibliotheque-conteneurs && python executer.py)
@@ -241,7 +248,17 @@ python build.py conteneurs.md Docker_et_Kubernetes.pdf
 
 **Reste à faire :** relecture et validation du tome 14.
 
-**Suite décidée (6 décembre 2026)** à partir des livres ajoutés à `Assets/` : tome 11 Messagerie et événements (Apache Kafka, écrit), tome 12 Spring AI (écrit), puis un tome Merise (écrit), un tome Linux (écrit), et un hors-série « Programmer avec un assistant IA (Claude Code) ». Le livre sur ChatGPT ne sert que de source.
+## Hors-série : Programmer avec un assistant IA (Claude Code)
+
+- Projet `livres/code/bibliotheque-claude-code` : le cœur de la bibliothèque en Java 17 pur (livres, adhérents, emprunts, règles de prêt, 6 tests JUnit), puis les évolutions menées avec Claude Code : prolongation, réservations, correction d'un bogue, amendes de retard.
+- `ressources/` : ce que le livre ajoute au projet (un `ReservationTest` écrit d'avance, `regles-equipe.md`, les deux `settings*.json`, le hook `proteger-tests.sh`, le skill `revue/SKILL.md`, le `CLAUDE.md` de synthèse).
+- 44 scripts `chapitres/chNN/*.sh` (et autant de sorties) jouent les commandes du livre, dont une trentaine de sessions `claude` réelles (Claude Code 2.1.337, Claude Sonnet, réglages du projet seulement) ; `outils.sh` fixe les options du banc, `transcrire.py` met la sortie `stream-json` en forme, `sorties/` contient les sessions retenues par le livre.
+- `executer.py` rejoue chaque chapitre dans une copie de travail isolée et écrit `sorties/` ; l'assemblage (`sources-assistant/assemble.py`) insère commandes et sorties ; le PDF fait 54 pages.
+- Points appris à l'exécution, gardés dans le livre : un modèle ne répond pas deux fois pareil (le livre montre une exécution réelle et apprend à vérifier) ; en `-p`, un refus de permission est définitif ; `--continue` ne relit pas un fichier déjà lu ; un hook protège les tests mieux qu'une consigne ; les questions d'un plan laissées sans réponse sont tranchées par l'assistant.
+
+**Reste à faire :** relecture et validation du hors-série.
+
+**Suite décidée (6 décembre 2026)** à partir des livres ajoutés à `Assets/` : tome 11 Messagerie et événements (Apache Kafka, écrit), tome 12 Spring AI (écrit), puis un tome Merise (écrit), un tome Linux (écrit), et un hors-série « Programmer avec un assistant IA (Claude Code) » (écrit). Le livre sur ChatGPT ne sert que de source.
 
 **Règles retenues :**
 

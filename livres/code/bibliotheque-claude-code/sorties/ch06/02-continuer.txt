@@ -1,0 +1,2 @@
+Non. `estEnRetard` utilise `fin.isAfter(retourPrevu)`, qui est strict. Un livre rendu le jour prévu a donc `fin` égal à `retourPrevu`, `isAfter` renvoie `false`, et `joursDeRetard` renvoie 0.
+── 1 tours · 2 s · coût indicatif 0,04 $

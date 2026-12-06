@@ -1,0 +1,7 @@
+ M src/main/java/fr/exemple/bibliotheque/Bibliotheque.java
+ M src/main/java/fr/exemple/bibliotheque/Emprunt.java
+ M src/test/java/fr/exemple/bibliotheque/BibliothequeTest.java
+ .../java/fr/exemple/bibliotheque/Bibliotheque.java | 17 +++++++++
+ src/main/java/fr/exemple/bibliotheque/Emprunt.java | 13 ++++++-
+ .../fr/exemple/bibliotheque/BibliothequeTest.java  | 43 ++++++++++++++++++++++
+ 3 files changed, 72 insertions(+), 1 deletion(-)

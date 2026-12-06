@@ -1,0 +1,21 @@
+→ Grep   Reservation
+→ Glob   **/*
+→ Read   src/test/java/fr/exemple/bibliotheque/ReservationTest.java
+→ Read   src/main/java/fr/exemple/bibliotheque/Bibliotheque.java
+→ Read   src/main/java/fr/exemple/bibliotheque/Livre.java
+→ Read   src/main/java/fr/exemple/bibliotheque/Adherent.java
+→ Read   src/main/java/fr/exemple/bibliotheque/Emprunt.java
+→ Edit   src/main/java/fr/exemple/bibliotheque/Bibliotheque.java
+→ Edit   src/main/java/fr/exemple/bibliotheque/Bibliotheque.java
+→ Edit   src/main/java/fr/exemple/bibliotheque/Bibliotheque.java
+→ Bash   mvn -q test 2>&1 | tail -40
+→ Bash   mvn test 2>&1 | grep -E "Tests run|BUILD"
+Les 10 tests passent : les 4 de `ReservationTest` et les 6 de `BibliothequeTest`. Je n'ai modifié aucun test. Tout le code ajouté est dans `Bibliotheque.java`.
+
+- **File d'attente :** une file par livre, tenue dans une nouvelle map `reservations`.
+- **`reserver(isbn, numeroAdherent)` :** refuse un livre ou un adhérent inconnu. Elle refuse aussi un livre encore disponible, avec le message « … est disponible : empruntez-le ». Enfin, elle refuse qu'un même adhérent réserve deux fois le même livre.
+- **`reservations(isbn)` :** renvoie une copie de la liste des numéros d'adhérents, dans l'ordre des réservations.
+- **`emprunter` :** si une file existe, seul le premier de la file peut emprunter. Les autres reçoivent « … est réservé pour <nom> ». Une fois l'emprunt fait, le premier sort de la file.
+
+Cette règle ne regarde pas le nombre d'exemplaires. Si un livre a plusieurs exemplaires et qu'une file existe, seul le premier de la file peut emprunter, même s'il reste des exemplaires libres. Les tests n'utilisent qu'un exemplaire, donc ce cas n'est pas couvert. Dites-moi si vous voulez une règle plus fine.
+── 13 tours · 34 s · coût indicatif 0,09 $

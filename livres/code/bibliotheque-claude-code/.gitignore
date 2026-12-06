@@ -1,0 +1,3 @@
+projet/target/
+# les sessions brutes (stream-json) : elles décrivent aussi la configuration de la machine
+brut/

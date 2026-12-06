@@ -1,0 +1,22 @@
+→ Glob   **/*
+→ Read   src/main/java/fr/exemple/bibliotheque/Bibliotheque.java
+→ Read   src/main/java/fr/exemple/bibliotheque/Livre.java
+→ Read   src/test/java/fr/exemple/bibliotheque/BibliothequeTest.java
+→ Write  plans/ajoute-une-m-thode-qui-velvety-curry-of-75454b89-f49b-4038-bb38-b06a528b6dbd.md
+→ ToolSearch select:ExitPlanMode
+J'ai écrit le plan, mais je ne peux pas demander votre validation avec l'outil prévu pour ça (`ExitPlanMode` n'est pas disponible ici). Je n'ai modifié aucun code.
+
+**Plan**
+- **Méthode :** ajouter `livresDe(String auteur)` dans `Bibliotheque.java`. Elle filtre `livres.values()` sur `auteur` sans tenir compte de la casse, trie par titre et renvoie une `List<Livre>`. Le tri rend le résultat stable, car la `HashMap` n'a pas d'ordre. Un auteur inconnu donne une liste vide. Il faut aussi ajouter l'import `java.util.Comparator`.
+- **Tests dans `BibliothequeTest.java` :**
+  - deux livres de Victor Hugo sont renvoyés, triés par titre ;
+  - un auteur inconnu donne une liste vide ;
+  - `"albert camus"` retrouve *L'Étranger*.
+- **Vérification :** lancer `mvn test`.
+
+Le plan complet est dans `plans/ajoute-une-m-thode-qui-velvety-curry-of-75454b89-f49b-4038-bb38-b06a528b6dbd.md`.
+
+Voulez-vous que je l'applique ? Le nom `livresDe` et la correspondance exacte sur le nom complet vous conviennent-ils ?
+── 7 tours · 15 s · coût indicatif 0,08 $
+ajoute-une-m-thode-qui-velvety-curry-of-75454b89-f49b-4038-bb38-b06a528b6dbd.md
+fichiers Java modifiés : 0

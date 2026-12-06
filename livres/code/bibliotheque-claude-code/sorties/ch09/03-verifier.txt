@@ -1,0 +1,10 @@
+ M src/main/java/fr/exemple/bibliotheque/Bibliotheque.java
+ M src/main/java/fr/exemple/bibliotheque/Emprunt.java
+ M src/test/java/fr/exemple/bibliotheque/BibliothequeTest.java
+?? plans/
+ .../java/fr/exemple/bibliotheque/Bibliotheque.java | 34 +++++++-
+ src/main/java/fr/exemple/bibliotheque/Emprunt.java | 10 +++
+ .../fr/exemple/bibliotheque/BibliothequeTest.java  | 95 ++++++++++++++++++++++
+ 3 files changed, 138 insertions(+), 1 deletion(-)
+Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.179 s -- in fr.exemple.bibliotheque.BibliothequeTest
+double dans src/main : 0

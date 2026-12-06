@@ -1,0 +1,66 @@
+diff --git a/src/main/java/fr/exemple/bibliotheque/Bibliotheque.java b/src/main/java/fr/exemple/bibliotheque/Bibliotheque.java
+index 99c5791..b3cfbca 100644
+--- a/src/main/java/fr/exemple/bibliotheque/Bibliotheque.java
++++ b/src/main/java/fr/exemple/bibliotheque/Bibliotheque.java
+@@ -11,6 +11,7 @@ public class Bibliotheque {
+ 
+     public static final int DUREE_EMPRUNT_JOURS = 21;
+     public static final int EMPRUNTS_MAXIMUM = 3;
++    public static final int DUREE_PROLONGATION_JOURS = 14;
+ 
+     private final Map<String, Livre> livres = new HashMap<>();
+     private final Map<String, Adherent> adherents = new HashMap<>();
+@@ -59,6 +60,22 @@ public class Bibliotheque {
+         emprunt.rendre(date);
+     }
+ 
++    /** Prolonge de 14 jours un emprunt en cours, une seule fois, si l'adhérent n'a aucun retard. */
++    public Emprunt prolonger(String isbn, String numeroAdherent, LocalDate date) {
++        Emprunt emprunt = emprunts.stream()
++                .filter(e -> !e.estRendu())
++                .filter(e -> e.livre().isbn().equals(isbn))
++                .filter(e -> e.adherent().numero().equals(numeroAdherent))
++                .findFirst()
++                .orElseThrow(() -> new EmpruntImpossibleException("aucun emprunt en cours de " + isbn
++                        + " par " + numeroAdherent));
++        if (aUnRetard(numeroAdherent, date)) {
++            throw new EmpruntImpossibleException(emprunt.adherent().nom() + " a un emprunt en retard");
++        }
++        emprunt.prolonger(DUREE_PROLONGATION_JOURS);
++        return emprunt;
++    }
++
+     /** Le nombre d'exemplaires d'un livre qui sont en rayon. */
+     public int disponibles(String isbn) {
+         Livre livre = livres.get(isbn);
+diff --git a/src/main/java/fr/exemple/bibliotheque/Emprunt.java b/src/main/java/fr/exemple/bibliotheque/Emprunt.java
+index 64b92f2..aedb3ac 100644
+--- a/src/main/java/fr/exemple/bibliotheque/Emprunt.java
++++ b/src/main/java/fr/exemple/bibliotheque/Emprunt.java
+@@ -9,7 +9,8 @@ public class Emprunt {
+     private final Livre livre;
+     private final Adherent adherent;
+     private final LocalDate debut;
+-    private final LocalDate retourPrevu;
++    private LocalDate retourPrevu;
++    private boolean prolonge;
+     private LocalDate rendu;
+ 
+     public Emprunt(Livre livre, Adherent adherent, LocalDate debut, LocalDate retourPrevu) {
+@@ -25,6 +26,16 @@ public class Emprunt {
+     public LocalDate retourPrevu() { return retourPrevu; }
+     public LocalDate rendu() { return rendu; }
+ 
++    public boolean estProlonge() { return prolonge; }
++
++    void prolonger(int jours) {
++        if (prolonge) {
++            throw new EmpruntImpossibleException("emprunt déjà prolongé");
++        }
++        this.retourPrevu = retourPrevu.plusDays(jours);
++        this.prolonge = true;
++    }
++
+     public boolean estRendu() {
+         return rendu != null;
+     }

@@ -1,0 +1,16 @@
+→ Grep   emprunter (C:/atelier-claude/bibliotheque)
+→ Read   src/main/java/fr/exemple/bibliotheque/Bibliotheque.java
+**Ordre de vérification** dans `Bibliotheque.emprunter` (`Bibliotheque.java:27-49`) :
+
+1. Livre inconnu : lignes 28-31, message `livre inconnu : <isbn>`.
+2. Adhérent inconnu : lignes 32-35, message `adhérent inconnu : <numéro>`.
+3. Aucun exemplaire disponible : lignes 36-38, message `plus d'exemplaire disponible : <titre>`.
+4. Plafond de 3 emprunts en cours : lignes 39-42, message `<nom> a déjà 3 emprunts`.
+5. Retard : lignes 43-45, message `<nom> a un emprunt en retard`.
+
+Si toutes les vérifications passent, l'emprunt est créé et enregistré (lignes 46-48).
+
+**Adhérent avec 3 emprunts et un retard :** il reçoit le message de la règle 4, soit `<nom> a déjà 3 emprunts`. Ce message est levé aux lignes 40-41 (`EMPRUNTS_MAXIMUM = 3`, ligne 13). Le contrôle de retard (ligne 43) n'est jamais atteint, car l'exception interrompt la méthode avant.
+
+Ce résultat suppose que le livre demandé existe et qu'il reste au moins un exemplaire. Sinon, c'est l'un des messages des règles 1 à 3 qui sort en premier.
+── 3 tours · 8 s · coût indicatif 0,04 $

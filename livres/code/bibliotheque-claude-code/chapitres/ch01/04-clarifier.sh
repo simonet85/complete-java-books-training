@@ -1,0 +1,1 @@
+claude -p "Je veux ajouter les réservations : un adhérent réserve un livre dont aucun exemplaire n'est disponible. Avant d'écrire quoi que ce soit, pose-moi les questions qui manquent pour le faire correctement, cinq au plus."

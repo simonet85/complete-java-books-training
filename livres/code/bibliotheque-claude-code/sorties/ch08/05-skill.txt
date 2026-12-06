@@ -1,0 +1,18 @@
+→ Skill  revue
+→ Bash   git diff && git status --short && cat CLAUDE.md 2>/dev/null
+  ✗ Exit code 1 diff --git a/src/main/java/fr/exemple/bibliotheque/Bibliotheque.java b/src/main/java/fr/exemple/bibliotheque/Bibliotheque.java index 99c5…
+→ Bash   grep -rn "21\|DUREE_EMPRUNT\|28" src | head -30
+→ Bash   sed -n 25,45p src/test/java/fr/exemple/bibliotheque/BibliothequeTest.java; sed -n 60,90p src/test/java/fr/exe…
+| Gravité | Fichier | Remarque |
+|---|---|---|
+| bloquant | `src/main/java/fr/exemple/bibliotheque/Bibliotheque.java:12` | `DUREE_EMPRUNT_JOURS` passe de 21 à 28 sans mise à jour des tests. `unEmpruntDure21Jours` attend un retour le 22/12 et obtiendra le 29/12, donc il échoue. |
+| bloquant | `src/test/java/fr/exemple/bibliotheque/BibliothequeTest.java:30` | Le test porte le nom « 21 jours » et attend le 22/12. Il faut le renommer et corriger la date attendue (29/12). Le hook protège les tests, donc cette modification est à faire par vous. |
+| à corriger | `src/test/java/fr/exemple/bibliotheque/BibliothequeTest.java:60-75` | Les tests de retard supposent l'ancienne durée. Le 25/12 est un retard de 3 jours avec 21 jours, mais plus avec 28 (retour prévu le 29/12). Les deux tests de retard échoueront aussi. |
+| à corriger | `src/test/java/fr/exemple/bibliotheque/BibliothequeTest.java` | Il n'y a pas de test de cas limite sur le nouveau délai : le jour même du retour prévu (pas en retard) et le lendemain (en retard). |
+| détail | `CLAUDE.md` | Le fichier n'existe pas, donc aucune règle d'équipe n'a pu être vérifiée. |
+| détail | `.claude/skills/` | Ce dossier n'est pas suivi par git. Ne l'ajoutez pas au commit de ce changement s'il n'en fait pas partie. |
+
+Je n'ai pas lancé les tests, j'ai déduit les échecs à la lecture. Le code ne manipule aucun montant, donc la règle sur `double` ne s'applique pas ici.
+
+**Verdict : à reprendre.**
+── 6 tours · 12 s · coût indicatif 0,05 $

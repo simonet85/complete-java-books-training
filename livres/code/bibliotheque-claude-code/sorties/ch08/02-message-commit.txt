@@ -1,0 +1,3 @@
+Passer la limite d'emprunts de 3 à 5 par adhérent
+
+La constante EMPRUNTS_MAXIMUM de la classe Bibliotheque passe de 3 à 5, ce qui permet à chaque adhérent d'avoir davantage de livres empruntés en même temps.

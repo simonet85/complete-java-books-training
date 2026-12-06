@@ -1,0 +1,24 @@
+→ Grep   estEnRetard (C:/atelier-claude/bibliotheque)
+→ Glob   **/*
+→ Read   src/main/java/fr/exemple/bibliotheque/Emprunt.java
+→ Read   src/main/java/fr/exemple/bibliotheque/Bibliotheque.java
+→ Read   src/test/java/fr/exemple/bibliotheque/BibliothequeTest.java
+→ Edit   src/test/java/fr/exemple/bibliotheque/BibliothequeTest.java
+→ Bash   mvn -q test 2>&1 | tail -30
+Les deux nouveaux tests échouent, comme prévu. Je corrige maintenant.
+→ Edit   src/main/java/fr/exemple/bibliotheque/Emprunt.java
+→ Bash   mvn -q test 2>&1 | tail -30; echo exit=$?
+  ✗ A variable in this command can't be checked before it runs
+→ Bash   mvn test 2>&1 | grep -E "Tests run|BUILD"
+**Cause :** dans `Emprunt.estEnRetard` (`Emprunt.java:42`), le test était `!fin.isBefore(retourPrevu)`. Il revient à écrire « fin ≥ date prévue », donc un livre rendu *exactement* le jour prévu comptait comme en retard. Koffi a rendu le livre le 22 décembre, jour prévu. Le lendemain, `aUnRetard` voyait un emprunt en retard et `emprunter` refusait le nouveau prêt. La même erreur touchait un livre non rendu le jour de l'échéance.
+
+**Correction :** `fin.isAfter(retourPrevu)`. Le retard ne commence que le lendemain de la date prévue. `joursDeRetard` en profite aussi, car il s'appuie sur `estEnRetard`.
+
+**Tests**, dans `BibliothequeTest` :
+- `unLivreRenduLeJourPrevuNEstPasEnRetard` reproduit le cas de Koffi : rendu le 22, nouvel emprunt le 23.
+- `unEmpruntNonRenduLeJourPrevuNEstPasEnRetard` couvre le cas limite d'un livre non rendu le jour de l'échéance.
+
+Avant la correction, ces deux tests échouaient (2 échecs sur 8). Après la correction, les 8 tests passent et le build est en succès.
+
+Je n'ai rien commité.
+── 11 tours · 34 s · coût indicatif 0,10 $

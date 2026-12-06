@@ -1,0 +1,1 @@
+claude -p "Le test ReservationTest décrit une nouvelle règle. Écris le code qui le fait passer, sans modifier ce test ni les autres, puis lance les tests." --permission-mode acceptEdits --allowedTools "Bash(mvn *)"

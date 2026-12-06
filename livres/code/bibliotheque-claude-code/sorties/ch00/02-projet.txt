@@ -1,0 +1,9 @@
+/c/atelier-claude/bibliotheque
+566280b État de départ
+src/main/java/fr/exemple/bibliotheque/Adherent.java
+src/main/java/fr/exemple/bibliotheque/Bibliotheque.java
+src/main/java/fr/exemple/bibliotheque/Emprunt.java
+src/main/java/fr/exemple/bibliotheque/EmpruntImpossibleException.java
+src/main/java/fr/exemple/bibliotheque/Livre.java
+src/test/java/fr/exemple/bibliotheque/BibliothequeTest.java
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.171 s -- in fr.exemple.bibliotheque.BibliothequeTest

@@ -1,0 +1,21 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Commands
+
+Maven project (Java 17, JUnit 5, no other dependencies; no README or lint config).
+
+- Build + run all tests: `mvn test`
+- Single test class: `mvn test -Dtest=BibliothequeTest`
+- Single test method: `mvn test -Dtest=BibliothequeTest#nomDeLaMethode`
+
+## Architecture
+
+Small in-memory domain library (package `fr.exemple.bibliotheque`), no persistence, no `main`. Code, identifiers, comments and exception messages are in French; keep to that.
+
+- `Bibliotheque` is the only stateful class and holds all lending rules: it owns the maps of `Livre` (by ISBN) and `Adherent` (by numéro) and the list of `Emprunt`. Availability is never stored; `disponibles()` is computed as `exemplaires` minus unreturned loans.
+- `emprunter()` checks, in order: unknown book, unknown member, no copy available, `EMPRUNTS_MAXIMUM` (3) reached, member has a late loan (`aUnRetard`). Loan length is `DUREE_EMPRUNT_JOURS` (21). All failures throw `EmpruntImpossibleException`.
+- `Emprunt` is a mutable loan; `rendre()` is package-private so returns must go through `Bibliotheque.rendre()`. Lateness (`estEnRetard`, `joursDeRetard`) uses the return date if returned, otherwise the date passed in. A loan returned late still counts as a delay in `aUnRetard`, so it keeps blocking new loans (only `enRetard()` filters to unreturned ones).
+- `Livre` and `Adherent` are records; `Livre` validates a 13-digit ISBN and at least 1 copy in its compact constructor.
+- "Today" is always passed in as a `LocalDate` parameter, never read from the clock; keep it that way for testability.

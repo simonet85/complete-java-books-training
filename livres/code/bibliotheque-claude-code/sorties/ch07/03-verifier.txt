@@ -1,0 +1,43 @@
+diff --git a/src/main/java/fr/exemple/bibliotheque/Emprunt.java b/src/main/java/fr/exemple/bibliotheque/Emprunt.java
+index c47ea06..64b92f2 100644
+--- a/src/main/java/fr/exemple/bibliotheque/Emprunt.java
++++ b/src/main/java/fr/exemple/bibliotheque/Emprunt.java
+@@ -39,7 +39,7 @@ public class Emprunt {
+     /** En retard : rendu après la date prévue, ou pas encore rendu alors que la date est passée. */
+     public boolean estEnRetard(LocalDate aujourdhui) {
+         LocalDate fin = estRendu() ? rendu : aujourdhui;
+-        return !fin.isBefore(retourPrevu);
++        return fin.isAfter(retourPrevu);
+     }
+ 
+     /** Le nombre de jours de retard (0 si l'emprunt n'est pas en retard). */
+diff --git a/src/test/java/fr/exemple/bibliotheque/BibliothequeTest.java b/src/test/java/fr/exemple/bibliotheque/BibliothequeTest.java
+index 0db2820..6718f6e 100644
+--- a/src/test/java/fr/exemple/bibliotheque/BibliothequeTest.java
++++ b/src/test/java/fr/exemple/bibliotheque/BibliothequeTest.java
+@@ -67,6 +67,24 @@ class BibliothequeTest {
+                 .joursDeRetard(LocalDate.of(2026, 12, 25)));
+     }
+ 
++    @Test
++    void unLivreRenduLeJourPrevuNEstPasEnRetard() {
++        bibliotheque.emprunter(PETIT_PRINCE, "A002", LE_1ER_DECEMBRE);
++        LocalDate jourPrevu = LocalDate.of(2026, 12, 22);
++        bibliotheque.rendre(PETIT_PRINCE, "A002", jourPrevu);
++
++        LocalDate lendemain = jourPrevu.plusDays(1);
++        assertFalse(bibliotheque.aUnRetard("A002", lendemain));
++        Emprunt emprunt = bibliotheque.emprunter(PETIT_PRINCE, "A002", lendemain);
++        assertEquals(0, emprunt.joursDeRetard(lendemain));
++    }
++
++    @Test
++    void unEmpruntNonRenduLeJourPrevuNEstPasEnRetard() {
++        Emprunt emprunt = bibliotheque.emprunter(PETIT_PRINCE, "A002", LE_1ER_DECEMBRE);
++        assertFalse(emprunt.estEnRetard(LocalDate.of(2026, 12, 22)));
++    }
++
+     @Test
+     void unAdherentEnRetardNePeutPlusEmprunter() {
+         bibliotheque.emprunter(PETIT_PRINCE, "A002", LE_1ER_DECEMBRE);
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.148 s -- in fr.exemple.bibliotheque.BibliothequeTest

@@ -1,0 +1,24 @@
+→ Glob   **/*.java
+→ Glob   {pom.xml,build.gradle*}
+→ Read   src/main/java/fr/exemple/bibliotheque/Bibliotheque.java
+→ Read   src/main/java/fr/exemple/bibliotheque/Emprunt.java
+→ Read   src/main/java/fr/exemple/bibliotheque/EmpruntImpossibleException.java
+→ Read   src/test/java/fr/exemple/bibliotheque/BibliothequeTest.java
+→ Bash   cd C:/atelier-claude/bibliotheque && python - <<'E' p='src/main/java/fr/exemple/bibliotheque/Emprunt.java' s=…
+  ✗ This Bash command contains multiple operations. The following part requires approval: cd C:/atelier-claude/bibliotheque && python - <<'E' p='src/main…
+→ Edit   src/main/java/fr/exemple/bibliotheque/Emprunt.java
+→ Edit   src/main/java/fr/exemple/bibliotheque/Emprunt.java
+→ Edit   src/main/java/fr/exemple/bibliotheque/Bibliotheque.java
+→ Edit   src/main/java/fr/exemple/bibliotheque/Bibliotheque.java
+→ Edit   src/test/java/fr/exemple/bibliotheque/BibliothequeTest.java
+→ Bash   cd C:/atelier-claude/bibliotheque && mvn test 2>&1 | tail -30
+J'ai ajouté `prolonger` à `Bibliotheque`, avec 5 nouveaux tests JUnit. Les 11 tests passent, les 6 existants comme les 5 nouveaux (`mvn test`, BUILD SUCCESS).
+
+- **`prolonger(isbn, numeroAdherent, date)`** (dans `Bibliotheque`): elle repousse de 14 jours (`DUREE_PROLONGATION_JOURS`) l'emprunt en cours et renvoie cet emprunt. Elle lève `EmpruntImpossibleException` dans trois cas:
+  - il n'y a aucun emprunt en cours pour ce livre et cet adhérent;
+  - l'adhérent a un retard à la date donnée, sur n'importe lequel de ses emprunts, y compris un livre rendu en retard (même règle que pour `emprunter`);
+  - l'emprunt a déjà été prolongé.
+- **`Emprunt`**: `retourPrevu` n'est plus `final`. Un indicateur `prolonge` est ajouté, avec `estProlonge()` et `prolonger(int)`.
+- **Base du calcul**: les 14 jours s'ajoutent à la date de retour prévue actuelle, pas à la date du jour. Un emprunt du 1er décembre, prévu le 22 décembre, prolongé le 11 décembre, est donc dû le 5 janvier 2027. Dites-moi si vous préférez compter à partir de la date de prolongation.
+- **Tests**: ils couvrent la prolongation normale, la seconde prolongation refusée, le retard sur l'emprunt lui-même, le retard sur un autre emprunt de l'adhérent, et l'emprunt inexistant ou déjà rendu.
+── 14 tours · 39 s · coût indicatif 0,14 $

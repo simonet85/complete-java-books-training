@@ -1,0 +1,39 @@
+→ Edit   src/main/java/fr/exemple/bibliotheque/Emprunt.java
+→ Edit   src/main/java/fr/exemple/bibliotheque/Emprunt.java
+→ Edit   src/main/java/fr/exemple/bibliotheque/Bibliotheque.java
+→ Edit   src/main/java/fr/exemple/bibliotheque/Bibliotheque.java
+→ Edit   src/main/java/fr/exemple/bibliotheque/Bibliotheque.java
+→ Edit   src/test/java/fr/exemple/bibliotheque/BibliothequeTest.java
+→ Bash   mvn -q test 2>&1 | tail -30
+Les amendes de retard sont en place. `mvn -q test` n'affiche rien, donc tous les tests passent, les 6 anciens et les 11 nouveaux.
+
+**Code**
+- **`Emprunt`**: j'ai ajouté `amende(LocalDate)`, qui vaut 20 centimes par jour de retard, plafonnés à 500 centimes. Les constantes `AMENDE_PAR_JOUR` et `AMENDE_PLAFOND` sont dans cette classe.
+- **`Bibliotheque`**:
+  - `montantDu(String)` additionne les amendes des emprunts rendus et retire ce qui a été payé.
+  - `payer(String, long)` enregistre un paiement.
+  - `emprunter` refuse maintenant quand le dû dépasse `SEUIL_BLOCAGE`, soit 1000 centimes. Le seuil est strict : exactement 10 € dus n'empêchent pas d'emprunter.
+- **Écarts avec le plan**:
+  - `montantDu` n'a pas de paramètre date. Les amendes ne portent que sur les emprunts rendus, donc la date de rendu suffit.
+  - `payer` refuse un montant ≤ 0, un adhérent inconnu ou un paiement supérieur au dû.
+  - Un livre encore en retard et non rendu n'est pas compté dans l'amende, comme prévu.
+
+**Règle existante modifiée**
+- `aUnRetard` ne regarde plus que les emprunts non rendus. Avant, un adhérent qui avait rendu un livre en retard était bloqué définitivement. Maintenant, seuls un livre encore gardé en retard ou plus de 10 € dus bloquent.
+- **Aucun test existant n'a eu besoin d'être modifié.** Le seul test lié, `unAdherentEnRetardNePeutPlusEmprunter`, porte sur un livre non rendu et passe tel quel.
+
+**Nouveaux tests** (`BibliothequeTest`)
+- Livre rendu à temps : 0 centime d'amende.
+- 3 jours de retard : 60 centimes.
+- Plafond à 500 centimes, vérifié avec 25 et 40 jours de retard.
+- Somme des amendes sur plusieurs emprunts.
+- Exactement 1000 centimes dus : l'adhérent peut encore emprunter.
+- 1500 centimes dus : l'emprunt est refusé, avec le message d'erreur vérifié.
+- Un paiement qui ramène le dû à 1000 centimes ou moins rend l'emprunt possible.
+- Paiement partiel puis complet.
+- Paiements invalides refusés.
+- Un adhérent endetté ne bloque pas les autres.
+- Un livre rendu en retard ne bloque plus l'adhérent (cas du changement de `aUnRetard`).
+
+Je n'ai rien commité. Voulez-vous lancer le skill `revue` avant de le faire ?
+── 8 tours · 42 s · coût indicatif 0,21 $

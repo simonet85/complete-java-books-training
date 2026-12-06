@@ -1,0 +1,20 @@
+→ Grep   class Livre
+→ Grep   Livre
+→ Glob   **/*
+→ Read   src/main/java/fr/exemple/bibliotheque/Livre.java
+→ Edit   src/main/java/fr/exemple/bibliotheque/Livre.java
+  ✗ Claude requested permissions to write to src\main\java\fr\exemple\bibliotheque\Livre.java, but you haven't granted it yet.
+Je n'ai pas pu modifier `Livre.java` : l'autorisation d'écriture sur ce fichier a été refusée, donc rien n'a changé.
+
+Voici la méthode que je voulais ajouter à la fin du record, après le constructeur compact :
+
+```java
+/** Le titre suivi de l'auteur entre parenthèses, p. ex. « Dune (Frank Herbert) ». */
+public String description() {
+    return titre + " (" + auteur + ")";
+}
+```
+
+Si vous m'accordez l'écriture, je relance la modification. Vous pouvez aussi coller ce code vous-même dans `src/main/java/fr/exemple/bibliotheque/Livre.java`.
+── 6 tours · 9 s · coût indicatif 0,05 $
+fichiers modifiés : 0

@@ -1,0 +1,3 @@
+16fbfaf Emprunt : simplification de estEnRetard
+479f93b État de départ
+tous les tests passent

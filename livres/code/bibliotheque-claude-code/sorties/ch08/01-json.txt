@@ -1,0 +1,2 @@
+réponse : 5
+tours : 2 ; durée : 3795 ms ; coût indicatif : 0.026 $
