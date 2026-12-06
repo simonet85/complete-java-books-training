@@ -1,0 +1,14 @@
+règle 1 : l'entité MEMBRE devient la table MEMBRE, de clé primaire num_membre
+règle 1 : l'entité SALLE devient la table SALLE, de clé primaire num_salle
+règle 1 : l'entité ATELIER devient la table ATELIER, de clé primaire num_atelier
+règle 1 : l'entité ANIMATEUR devient la table ANIMATEUR, de clé primaire num_animateur
+règle 2 : SE_TENIR (ATELIER 1,1) disparaît ; la table ATELIER reçoit la clé étrangère num_salle, obligatoire
+règle 4 : l'association ANIMER (1,n – 0,n) devient la table ANIMER, de clé primaire num_atelier, num_animateur
+règle 4 : l'association INSCRIRE (0,n – 0,n) devient la table INSCRIRE, de clé primaire num_membre, num_atelier
+
+MEMBRE ([num_membre], nom_membre)
+SALLE ([num_salle], nom_salle, places)
+ATELIER ([num_atelier], theme, date_atelier, #num_salle)
+ANIMATEUR ([num_animateur], nom_animateur)
+ANIMER ([#num_atelier, #num_animateur])
+INSCRIRE ([#num_membre, #num_atelier], date_inscription_atelier)

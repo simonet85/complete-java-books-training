@@ -1,0 +1,39 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam ArrowColor #1F3A5F
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #1F3A5F
+}
+skinparam usecase {
+  BackgroundColor #EEF3FA
+  BorderColor #1F3A5F
+}
+left to right direction
+rectangle "<b>MEMBRE</b>\n----\n<u>num_membre</u>\nnom_membre\nprenom_membre\ntelephone\ndate_inscription" as MEMBRE
+rectangle "<b>LIVRE</b>\n----\n<u>isbn</u>\ntitre\nannee" as LIVRE
+rectangle "<b>EXEMPLAIRE</b>\n----\n<u>code_barre</u>\netat" as EXEMPLAIRE
+rectangle "<b>AUTEUR</b>\n----\n<u>num_auteur</u>\nnom_auteur\nprenom_auteur" as AUTEUR
+rectangle "<b>EDITEUR</b>\n----\n<u>num_editeur</u>\nnom_editeur" as EDITEUR
+rectangle "<b>EMPRUNT</b>\n----\n<u>num_emprunt</u>\ndate_emprunt\ndate_retour" as EMPRUNT
+usecase "<b>CORRESPONDRE</b>" as CORRESPONDRE
+usecase "<b>ECRIRE</b>" as ECRIRE
+usecase "<b>PUBLIER</b>" as PUBLIER
+usecase "<b>FAIRE</b>" as FAIRE
+usecase "<b>CONCERNER</b>" as CONCERNER
+usecase "<b>REPONDRE_DE</b>" as REPONDRE_DE
+EXEMPLAIRE -- CORRESPONDRE : "1,1"
+LIVRE -- CORRESPONDRE : "1,n"
+LIVRE -- ECRIRE : "1,n"
+AUTEUR -- ECRIRE : "1,n"
+LIVRE -- PUBLIER : "1,1"
+EDITEUR -- PUBLIER : "0,n"
+EMPRUNT -- FAIRE : "1,1"
+MEMBRE -- FAIRE : "0,n"
+EMPRUNT -- CONCERNER : "1,1"
+EXEMPLAIRE -- CONCERNER : "0,n"
+MEMBRE -- REPONDRE_DE : "0,1\n(enfant)"
+MEMBRE -- REPONDRE_DE : "0,n\n(responsable)"
+@enduml

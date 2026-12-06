@@ -1,0 +1,2 @@
+1 clé(s) candidate(s) pour 14 attributs :
+  {num_membre, code_barre, date_emprunt}

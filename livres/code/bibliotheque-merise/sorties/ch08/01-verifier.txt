@@ -1,0 +1,4 @@
+7 entité(s), 8 association(s) : aucun problème
+règle 4 : l'association RESERVER (0,n – 0,n) devient la table RESERVER, de clé primaire num_membre, isbn
+règle 3 : SANCTIONNER (PENALITE 1,1) disparaît ; la table PENALITE reçoit la clé étrangère num_emprunt, obligatoire et unique
+RESERVER ([#num_membre, #isbn], date_reservation)

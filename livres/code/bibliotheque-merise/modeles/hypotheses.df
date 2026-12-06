@@ -1,0 +1,7 @@
+# Dépendances supposées en lisant les fiches d'emprunt : à mettre à l'épreuve des données
+num_membre -> nom_membre, telephone
+nom_membre -> num_membre        # deux membres ne portent-ils jamais le même nom ?
+code_barre -> isbn
+isbn -> titre
+titre -> isbn                   # deux livres n'ont-ils jamais le même titre ?
+code_barre -> num_membre        # un exemplaire n'est-il emprunté que par un seul membre ?

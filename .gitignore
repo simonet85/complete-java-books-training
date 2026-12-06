@@ -10,5 +10,6 @@ __pycache__/
 *.log
 livres/*.html
 livres/sources-uml/diagrammes/svg/
+livres/sources-merise/svg/
 .idea/
 *.iml

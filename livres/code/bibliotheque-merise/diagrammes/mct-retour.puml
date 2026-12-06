@@ -1,0 +1,28 @@
+@startuml
+' MCT du retour et du paiement (chapitre 8, dessiné à la main)
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam ArrowColor #1F3A5F
+skinparam usecase {
+  BackgroundColor #EEF3FA
+  BorderColor #1F3A5F
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #1F3A5F
+}
+usecase "<b>c</b>\nLivre rendu" as C
+rectangle "Synchronisation : <b>c</b>\n----\n<b>ENREGISTRER LE RETOUR</b>\n- noter la date de retour\n- compter les jours au-delà de J + 21\n----\n<b>à temps</b>      <b>en retard</b> : pénalité de 0,50 € par jour" as O1
+usecase "Exemplaire\nen rayon" as R1
+usecase "<b>d</b>\nPénalité due" as D
+usecase "<b>e</b>\nPaiement présenté" as E
+rectangle "Synchronisation : <b>d ET e</b>\n----\n<b>ENCAISSER LA PÉNALITÉ</b>\n- noter la date de paiement\n----\n<b>toujours</b>" as O2
+usecase "Membre de nouveau\nautorisé à emprunter" as R2
+C --> O1
+O1 --> R1 : à temps\nou en retard
+O1 --> D : en retard
+D --> O2
+E --> O2
+O2 --> R2 : toujours
+@enduml

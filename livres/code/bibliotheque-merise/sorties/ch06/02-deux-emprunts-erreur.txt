@@ -1,0 +1,6 @@
+1 row created.
+
+INSERT INTO emprunter VALUES (101, 'EX-0001', DATE '2026-12-01', NULL)
+*
+ERROR at line 1:
+ORA-00001: unique constraint (MERISE.PK_EMPRUNTER) violated

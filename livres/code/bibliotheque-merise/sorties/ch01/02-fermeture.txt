@@ -1,0 +1,4 @@
+{code_barre}+ = {code_barre, isbn, etat, titre, annee, num_editeur, nom_editeur}
+il manque 7 attribut(s) sur 14
+{num_membre, code_barre}+ = {num_membre, nom_membre, prenom_membre, telephone, date_inscription, code_barre, isbn, etat, titre, annee, num_editeur, nom_editeur}
+il manque 2 attribut(s) sur 14

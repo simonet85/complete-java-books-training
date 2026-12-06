@@ -1,0 +1,44 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam ArrowColor #1F3A5F
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #1F3A5F
+}
+skinparam usecase {
+  BackgroundColor #EEF3FA
+  BorderColor #1F3A5F
+}
+left to right direction
+rectangle "num_membre" as a0
+rectangle "nom_membre" as a1
+rectangle "prenom_membre" as a2
+rectangle "telephone" as a3
+rectangle "date_inscription" as a4
+rectangle "code_barre" as a5
+rectangle "isbn" as a6
+rectangle "etat" as a7
+rectangle "titre" as a8
+rectangle "annee" as a9
+rectangle "num_editeur" as a10
+rectangle "nom_editeur" as a11
+rectangle "date_emprunt" as a12
+rectangle "date_retour" as a13
+a0 --> a1
+a0 --> a2
+a0 --> a3
+a0 --> a4
+a5 --> a6
+a5 --> a7
+a6 --> a8
+a6 --> a9
+a6 --> a10
+a10 --> a11
+usecase "num_membre, code_barre, date_emprunt" as s0
+a0 .. s0
+a5 .. s0
+a12 .. s0
+s0 --> a13
+@enduml

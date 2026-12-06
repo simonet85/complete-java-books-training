@@ -1,0 +1,2 @@
+{isbn}+ = {isbn, titre, annee, num_editeur, nom_editeur}
+il manque 9 attribut(s) sur 14

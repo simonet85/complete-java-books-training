@@ -1,0 +1,28 @@
+-- Réglages de session du livre : dates en ISO, lignes de 100 caractères, messages courts.
+SET SQLBLANKLINES ON
+SET LINESIZE 100
+SET PAGESIZE 200
+SET TAB OFF
+SET FEEDBACK OFF
+SET SERVEROUTPUT ON
+SET NULL "(null)"
+ALTER SESSION SET NLS_DATE_FORMAT = 'YYYY-MM-DD';
+ALTER SESSION SET NLS_NUMERIC_CHARACTERS = ',.';
+SET FEEDBACK ON
+COLUMN titre         FORMAT A32
+COLUMN nom_membre    FORMAT A12
+COLUMN nom_auteur    FORMAT A12
+COLUMN nom_editeur   FORMAT A16
+COLUMN code_barre    FORMAT A10
+COLUMN isbn          FORMAT A13
+COLUMN etat          FORMAT A8
+COLUMN telephone     FORMAT A14
+COLUMN auteurs       FORMAT A30
+COLUMN responsable   FORMAT A12
+COLUMN membre        FORMAT A16
+COLUMN enfant        FORMAT A8
+COLUMN table_name    FORMAT A12
+COLUMN column_name   FORMAT A18
+COLUMN constraint_name FORMAT A30
+COLUMN constraint_type FORMAT A4
+COLUMN montant       FORMAT 990D00

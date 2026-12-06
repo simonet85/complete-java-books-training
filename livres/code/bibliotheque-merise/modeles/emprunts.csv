@@ -1,0 +1,7 @@
+num_membre;nom_membre;telephone;code_barre;isbn;titre;date_emprunt;date_retour
+101;Diallo;0701020304;EX-0001;9782070612758;Le Petit Prince;2026-09-02;2026-09-18
+102;Kouassi;0505060708;EX-0002;9782253096337;Les Misérables;2026-09-02;2026-09-25
+103;Diallo;0102030405;EX-0003;9782253010692;Vingt mille lieues sous les mers;2026-09-05;
+101;Diallo;0701020304;EX-0004;9782070409228;Les Misérables;2026-09-10;2026-09-30
+104;Traoré;0708091011;EX-0001;9782070612758;Le Petit Prince;2026-09-20;
+102;Kouassi;0505060708;EX-0005;9782253009689;Notre-Dame de Paris;2026-09-21;

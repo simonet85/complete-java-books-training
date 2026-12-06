@@ -1,0 +1,24 @@
+@startuml
+' MCT de l'emprunt (dessiné à la main) : événements, synchronisation, opération, résultats
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam ArrowColor #1F3A5F
+skinparam usecase {
+  BackgroundColor #EEF3FA
+  BorderColor #1F3A5F
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #1F3A5F
+}
+usecase "<b>a</b>\nDemande d'emprunt\n(membre, exemplaire)" as A
+usecase "<b>b</b>\nExemplaire présenté\nau comptoir" as B
+rectangle "Synchronisation : <b>a ET b</b>\n----\n<b>ENREGISTRER L'EMPRUNT</b>\n- vérifier le membre et l'exemplaire\n- vérifier les emprunts en cours du membre\n- vérifier que l'exemplaire est en rayon\n- créer l'emprunt ; retour prévu à J + 21\n----\n<b>accepté</b> : toutes les règles respectées      <b>refusé</b> : sinon" as O
+usecase "Emprunt enregistré,\ndate de retour donnée" as R1
+usecase "Refus motivé" as R2
+A --> O
+B --> O
+O --> R1 : accepté
+O --> R2 : refusé
+@enduml

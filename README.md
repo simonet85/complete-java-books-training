@@ -17,6 +17,7 @@ Livres PDF en français, avec TP, exercices ★, mini-projets et corrigés, auto
 | 10. Spring Boot (4.2, Oracle 21c XE, Testcontainers) | `livres/Spring_Boot.pdf` | **écrit, à valider** |
 | 11. Messagerie et événements (Apache Kafka 4.4, Spring Boot 4.2) | `livres/Messagerie_et_evenements.pdf` | **écrit, à valider** |
 | 12. Spring AI (Spring AI 2.1, Claude, Spring Boot 4.2) | `livres/Spring_AI.pdf` | **écrit, à valider** |
+| 13. Merise (MCD, MLD, normalisation, MCT ; Oracle 21c XE) | `livres/Merise.pdf` | **écrit, à valider** |
 
 Hors série : `Java_EE_introduction_complete.pdf`, livre compagnon de l'article « A Complete Introduction to Java EE » (jessym.com).
 
@@ -40,6 +41,7 @@ livres/
     bibliotheque-spring/      tome 10 : l'API du tome 2 en Spring Boot (compose.yaml = base de dev), 12 tests, chapitres/, executer.py, sorties/
     bibliotheque-messagerie/  tome 11 : compose.yaml (Oracle + Kafka), bibliotheque/ (l'API qui publie, 13 tests), notifications/ (le lecteur, 2 tests), chapitres/, executer.py, sorties/
     bibliotheque-ia/          tome 12 : assistant/ (Spring AI + Claude : prompts, outils, mémoire, RAG sur reglement.md, 6 tests), chapitres/, executer.py, sorties/
+    bibliotheque-merise/      tome 13 : outil/ (l'outil merise en Java 17 : dépendances, formes normales, MCD -> MLD -> SQL, dessins PlantUML, 13 tests), modeles/, sql/, diagrammes/, chapitres/, executer.py, sorties/
     bibliotheque-conteneurs/  tome 6 : api/ (l'API du tome 2 sur Oracle, Dockerfile), compose.yaml, k8s/, chapitres/chNN/*.sh, executer.py, sorties/
 ```
 
@@ -119,6 +121,12 @@ python build.py messagerie.md Messagerie_et_evenements.pdf
 (cd code/bibliotheque-ia && python executer.py)
 python sources-ia/assemble.py sources-ia/ia.src.md ia.md
 python build.py ia.md Spring_AI.pdf
+
+# tome 13 : Java 17 et le conteneur Oracle biblio-oracle du tome 4 ; environ 1 minute
+# (les dessins demandent plantuml-1.2026.10.jar dans ~/.m2, voir sources-merise/assemble.py)
+(cd code/bibliotheque-merise && python executer.py)
+python sources-merise/assemble.py sources-merise/merise.src.md merise.md
+python build.py merise.md Merise.pdf
 
 # tome 6 : Docker Desktop avec Kubernetes activé (mode kubeadm) ; environ 40 minutes
 (cd code/bibliotheque-conteneurs && python executer.py)
@@ -208,7 +216,16 @@ python build.py conteneurs.md Docker_et_Kubernetes.pdf
 
 **Reste à faire :** relecture et validation du tome 12.
 
-**Suite décidée (6 décembre 2026)** à partir des livres ajoutés à `Assets/` : tome 11 Messagerie et événements (Apache Kafka, écrit), tome 12 Spring AI (écrit), puis un tome Merise, un tome Linux, et un hors-série « Programmer avec un assistant IA (Claude Code) ». Le livre sur ChatGPT ne sert que de source.
+## Tome 13 : Merise
+
+- Projet `livres/code/bibliotheque-merise` : l'outil `merise` (Java 17, Maven, sans dépendance ; 13 tests JUnit) calcule fermetures, clés candidates, couverture minimale, forme normale (1FN à FNBC), décomposition en 3FN par synthèse, met des dépendances à l'épreuve d'un CSV, vérifie un MCD (homonymes, ternaires, rôles...), applique les règles de passage MCD → MLD, écrit le SQL Oracle et dessine le MCD et le graphe des dépendances en PlantUML.
+- `modeles/` : fiche d'emprunt (`.df`, `emprunts.csv`), MCD premier jet, version 1 (EMPRUNTER n,n, le piège), version 2 (entité EMPRUNT, réflexive REPONDRE_DE), solution JOUR, version complète (RESERVER, PENALITE) ; `sql/` : anomalies d'une table à plat, données, compléments du MPD, procédures `emprunter` / `rendre` / `payer` (règles d'émission des MCT).
+- `executer.py` joue `chapitres/chNN/*.sh` dans Oracle (utilisateur `merise`, recréé par `remise-a-zero.sh`) ; tout script non `-erreur` échoue s'il affiche une erreur Oracle.
+- Les diagrammes de flux et de MCT sont dessinés à la main (`diagrammes/flux.puml`, `mct-*.puml`) ; les autres sont produits par l'outil.
+
+**Reste à faire :** relecture et validation du tome 13.
+
+**Suite décidée (6 décembre 2026)** à partir des livres ajoutés à `Assets/` : tome 11 Messagerie et événements (Apache Kafka, écrit), tome 12 Spring AI (écrit), puis un tome Merise (écrit), un tome Linux, et un hors-série « Programmer avec un assistant IA (Claude Code) ». Le livre sur ChatGPT ne sert que de source.
 
 **Règles retenues :**
 

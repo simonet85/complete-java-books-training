@@ -1,0 +1,8 @@
+accepté : emprunt 1000, retour prévu le 2026-12-26
+refusé : l'exemplaire EX-0006 est déjà emprunté
+accepté : emprunt 1001, retour prévu le 2026-12-26
+refusé : l'exemplaire EX-0099 n'existe pas
+refusé : le membre 104 a déjà 3 emprunts en cours
+rendu : emprunt 4, avec 55 jours de retard
+refusé : l'exemplaire EX-0001 n'est pas emprunté
+accepté : emprunt 1002, retour prévu le 2026-12-26

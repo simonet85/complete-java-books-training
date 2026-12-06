@@ -1,0 +1,6 @@
+clé(s) : {num_membre, code_barre, date_emprunt}
+forme normale : 1FN
+  - nom_membre, prenom_membre, telephone, date_inscription dépendent de num_membre, une partie seulement de la clé (num_membre, code_barre, date_emprunt)
+  - isbn, etat, titre, annee, num_editeur, nom_editeur dépendent de code_barre, une partie seulement de la clé (num_membre, code_barre, date_emprunt)
+  - titre, annee, num_editeur dépendent de isbn, qui n'est pas une clé (dépendance transitive)
+  - nom_editeur dépend de num_editeur, qui n'est pas une clé (dépendance transitive)

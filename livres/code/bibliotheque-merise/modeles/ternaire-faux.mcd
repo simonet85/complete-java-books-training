@@ -1,0 +1,11 @@
+# Une ternaire mal construite : un exemplaire n'est emprunté qu'une fois dans toute sa vie ?
+entite MEMBRE
+  *num_membre       NUMBER(6)
+entite EXEMPLAIRE
+  *code_barre       VARCHAR2(10)
+entite JOUR
+  *date_emprunt     DATE
+association EMPRUNTER
+  - MEMBRE     0,n
+  - EXEMPLAIRE 0,1
+  - JOUR       0,n

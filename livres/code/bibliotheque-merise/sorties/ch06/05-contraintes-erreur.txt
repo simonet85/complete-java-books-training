@@ -1,0 +1,16 @@
+INSERT INTO exemplaire VALUES ('EX-0099', 'bon', '9780000000000')
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (MERISE.FK_EXEMPLAIRE_ISBN) violated - parent key not found
+
+
+INSERT INTO livre (isbn, annee, num_editeur) VALUES ('9782253004226', 1844, 2)
+*
+ERROR at line 1:
+ORA-01400: cannot insert NULL into ("MERISE"."LIVRE"."TITRE")
+
+
+INSERT INTO membre VALUES (101, 'Koné', 'Ali', NULL, DATE '2026-11-01', NULL)
+*
+ERROR at line 1:
+ORA-00001: unique constraint (MERISE.PK_MEMBRE) violated

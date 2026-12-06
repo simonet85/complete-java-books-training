@@ -1,0 +1,20 @@
+règle 1 : l'entité MEMBRE devient la table MEMBRE, de clé primaire num_membre
+règle 1 : l'entité LIVRE devient la table LIVRE, de clé primaire isbn
+règle 1 : l'entité EXEMPLAIRE devient la table EXEMPLAIRE, de clé primaire code_barre
+règle 1 : l'entité AUTEUR devient la table AUTEUR, de clé primaire num_auteur
+règle 1 : l'entité EDITEUR devient la table EDITEUR, de clé primaire num_editeur
+règle 1 : l'entité EMPRUNT devient la table EMPRUNT, de clé primaire num_emprunt
+règle 2 : CORRESPONDRE (EXEMPLAIRE 1,1) disparaît ; la table EXEMPLAIRE reçoit la clé étrangère isbn, obligatoire
+règle 4 : l'association ECRIRE (1,n – 1,n) devient la table ECRIRE, de clé primaire isbn, num_auteur
+règle 2 : PUBLIER (LIVRE 1,1) disparaît ; la table LIVRE reçoit la clé étrangère num_editeur, obligatoire
+règle 2 : FAIRE (EMPRUNT 1,1) disparaît ; la table EMPRUNT reçoit la clé étrangère num_membre, obligatoire
+règle 2 : CONCERNER (EMPRUNT 1,1) disparaît ; la table EMPRUNT reçoit la clé étrangère code_barre, obligatoire
+règle 2 : REPONDRE_DE (MEMBRE 0,1) disparaît ; la table MEMBRE reçoit la clé étrangère num_membre_responsable, facultative
+
+MEMBRE ([num_membre], nom_membre, prenom_membre, telephone, date_inscription, #num_membre_responsable)
+AUTEUR ([num_auteur], nom_auteur, prenom_auteur)
+EDITEUR ([num_editeur], nom_editeur)
+LIVRE ([isbn], titre, annee, #num_editeur)
+EXEMPLAIRE ([code_barre], etat, #isbn)
+EMPRUNT ([num_emprunt], date_emprunt, date_retour, #num_membre, #code_barre)
+ECRIRE ([#isbn, #num_auteur])

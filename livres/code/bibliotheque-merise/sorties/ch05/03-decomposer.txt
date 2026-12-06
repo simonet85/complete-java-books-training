@@ -1,0 +1,6 @@
+5 relation(s) en 3FN :
+  R1 ([num_membre], nom_membre, prenom_membre, telephone, date_inscription)
+  R2 ([code_barre], isbn, etat)
+  R3 ([isbn], titre, annee, num_editeur)
+  R4 ([num_editeur], nom_editeur)
+  R5 ([num_membre, code_barre, date_emprunt], date_retour)

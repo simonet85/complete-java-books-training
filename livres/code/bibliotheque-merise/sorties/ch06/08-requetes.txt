@@ -1,0 +1,22 @@
+MEMBRE           TITRE                            DATE_EMPRU
+---------------- -------------------------------- ----------
+Moussa Diallo    Vingt mille lieues sous les mers 2026-09-05
+Fatou Traoré     Le Petit Prince                  2026-09-20
+Koffi Kouassi    Notre-Dame de Paris              2026-09-21
+Awa Diallo       Les Misérables                   2026-12-01
+
+4 rows selected.
+
+
+ENFANT   RESPONSABLE
+-------- ------------
+Moussa   Awa Diallo
+
+1 row selected.
+
+
+ISBN          TITRE
+------------- --------------------------------
+9782070409228 Les Misérables
+
+1 row selected.

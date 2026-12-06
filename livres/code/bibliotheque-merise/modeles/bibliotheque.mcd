@@ -1,0 +1,43 @@
+# MCD de la bibliothèque, version 2 : l'emprunt devient une entité ; un enfant a un membre responsable
+entite MEMBRE
+  *num_membre       NUMBER(6)
+  nom_membre        VARCHAR2(40)
+  prenom_membre     VARCHAR2(40)
+  telephone         VARCHAR2(20) ?
+  date_inscription  DATE
+entite LIVRE
+  *isbn             VARCHAR2(13)
+  titre             VARCHAR2(80)
+  annee             NUMBER(4)
+entite EXEMPLAIRE
+  *code_barre       VARCHAR2(10)
+  etat              VARCHAR2(10)
+entite AUTEUR
+  *num_auteur       NUMBER(6)
+  nom_auteur        VARCHAR2(40)
+  prenom_auteur     VARCHAR2(40) ?
+entite EDITEUR
+  *num_editeur      NUMBER(4)
+  nom_editeur       VARCHAR2(40)
+entite EMPRUNT
+  *num_emprunt      NUMBER(8)
+  date_emprunt      DATE
+  date_retour       DATE ?
+association CORRESPONDRE
+  - EXEMPLAIRE 1,1
+  - LIVRE      1,n
+association ECRIRE
+  - LIVRE  1,n
+  - AUTEUR 1,n
+association PUBLIER
+  - LIVRE   1,1
+  - EDITEUR 0,n
+association FAIRE
+  - EMPRUNT    1,1
+  - MEMBRE     0,n
+association CONCERNER
+  - EMPRUNT    1,1
+  - EXEMPLAIRE 0,n
+association REPONDRE_DE
+  - MEMBRE 0,1 enfant
+  - MEMBRE 0,n responsable

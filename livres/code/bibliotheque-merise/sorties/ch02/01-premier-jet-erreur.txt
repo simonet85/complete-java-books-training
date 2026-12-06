@@ -1,0 +1,4 @@
+5 entité(s), 4 association(s) : 3 problème(s)
+  - la propriété nom apparaît dans MEMBRE et dans AUTEUR : une propriété n'appartient qu'à un seul objet (renommez-la)
+  - la propriété prenom apparaît dans MEMBRE et dans AUTEUR : une propriété n'appartient qu'à un seul objet (renommez-la)
+  - la propriété nom apparaît dans MEMBRE et dans EDITEUR : une propriété n'appartient qu'à un seul objet (renommez-la)

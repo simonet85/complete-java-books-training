@@ -1,0 +1,32 @@
+@startuml
+' Diagramme des flux : qui échange quoi avec la bibliothèque (dessiné à la main)
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam ArrowColor #1F3A5F
+skinparam usecase {
+  BackgroundColor #EEF3FA
+  BorderColor #1F3A5F
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #1F3A5F
+  BorderStyle dashed
+}
+left to right direction
+usecase "Membre" as M
+rectangle "Bibliothèque (le domaine étudié)" {
+  usecase "Accueil" as A
+  usecase "Gestion\ndes prêts" as G
+}
+usecase "Fournisseur" as F
+M --> A : 1. demande d'emprunt
+A --> G : 2. emprunt à enregistrer
+G --> A : 3. accord ou refus
+A --> M : 4. livre prêté ou refus motivé
+M --> A : 5. livre rendu
+G --> M : 6. lettre de relance
+M --> A : 7. paiement de la pénalité
+G --> F : 8. commande de livres
+F --> G : 9. livraison
+@enduml

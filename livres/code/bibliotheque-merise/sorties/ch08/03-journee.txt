@@ -1,0 +1,14 @@
+accepté : emprunt 1000, retour prévu le 2026-12-01
+rendu : emprunt 1000, 4 jours de retard, pénalité de 2,00 €
+refusé : pénalité impayée de 2,00 €
+payée : pénalité 1
+accepté : emprunt 1001, retour prévu le 2026-12-26
+refusé : ce livre est réservé par un autre membre
+réservation levée
+accepté : emprunt 1002, retour prévu le 2026-12-26
+
+NUM_PENALITE MONTANT DATE_PAIEM NUM_EMPRUNT
+------------ ------- ---------- -----------
+           1    2,00 2026-12-05        1000
+
+1 row selected.

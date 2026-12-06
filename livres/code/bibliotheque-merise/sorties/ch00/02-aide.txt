@@ -1,0 +1,16 @@
+Usage : merise COMMANDE FICHIER [ARGUMENT]
+
+Sur un fichier de dépendances fonctionnelles (.df) :
+  fermeture   FICHIER.df "a, b"      les attributs que a et b déterminent
+  cles        FICHIER.df             les clés candidates
+  couverture  FICHIER.df             la couverture minimale
+  forme       FICHIER.df             la forme normale atteinte, et pourquoi
+  decomposer  FICHIER.df             une décomposition en 3FN
+  eprouver    FICHIER.df DONNEES.csv chaque dépendance face à des données réelles
+  graphe      FICHIER.df             le graphe des dépendances (PlantUML)
+
+Sur un modèle conceptuel (.mcd) :
+  verifier    FICHIER.mcd            les règles de construction du MCD
+  dessin      FICHIER.mcd            le MCD (PlantUML)
+  mld         FICHIER.mcd            le modèle logique, et les règles appliquées
+  sql         FICHIER.mcd            le modèle physique pour Oracle

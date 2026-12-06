@@ -1,0 +1,10 @@
+6 ligne(s) de données
+  tenue   num_membre → nom_membre, telephone
+  FAUSSE  nom_membre → num_membre
+           lignes 2 et 4 : même nom_membre (Diallo), mais num_membre différent (101 / 103)
+  tenue   code_barre → isbn
+  tenue   isbn → titre
+  FAUSSE  titre → isbn
+           lignes 3 et 5 : même titre (Les Misérables), mais isbn différent (9782253096337 / 9782070409228)
+  FAUSSE  code_barre → num_membre
+           lignes 2 et 6 : même code_barre (EX-0001), mais num_membre différent (101 / 104)

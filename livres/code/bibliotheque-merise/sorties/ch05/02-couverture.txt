@@ -1,0 +1,7 @@
+couverture minimale (11 dépendances élémentaires, regroupées par source) :
+  num_membre → nom_membre, prenom_membre, telephone, date_inscription
+  code_barre → isbn, etat
+  isbn → titre, annee, num_editeur
+  num_editeur → nom_editeur
+  num_membre, code_barre, date_emprunt → date_retour
+écartée : isbn, code_barre → etat (se déduit des autres)

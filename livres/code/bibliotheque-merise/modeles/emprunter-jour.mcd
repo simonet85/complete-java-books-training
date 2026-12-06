@@ -1,0 +1,12 @@
+# L'autre solution : une entité JOUR, et une association ternaire
+entite MEMBRE
+  *num_membre       NUMBER(6)
+entite EXEMPLAIRE
+  *code_barre       VARCHAR2(10)
+entite JOUR
+  *date_emprunt     DATE
+association EMPRUNTER
+  - MEMBRE     0,n
+  - EXEMPLAIRE 0,n
+  - JOUR       0,n
+  date_retour       DATE ?

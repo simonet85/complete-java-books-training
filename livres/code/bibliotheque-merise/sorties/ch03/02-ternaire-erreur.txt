@@ -1,0 +1,2 @@
+3 entité(s), 1 association(s) : 1 problème(s)
+  - l'association EMPRUNTER a 3 pattes dont une de cardinalité maximale 1 : décomposez-la en associations binaires

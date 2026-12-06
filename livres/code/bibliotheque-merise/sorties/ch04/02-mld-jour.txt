@@ -1,0 +1,2 @@
+EMPRUNTER ([#num_membre, #code_barre, #date_emprunt], date_retour)
+EMPRUNTER ([#num_membre, #code_barre], date_emprunt, date_retour)

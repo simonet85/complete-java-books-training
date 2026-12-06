@@ -1,0 +1,4 @@
+# Les ateliers du samedi : une salle, à un créneau, accueille un atelier, animé par un animateur.
+# Chaque animateur travaille toujours dans la même salle.
+salle, creneau -> animateur
+animateur -> salle

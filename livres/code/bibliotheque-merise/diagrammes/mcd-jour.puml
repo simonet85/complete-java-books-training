@@ -1,0 +1,22 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam ArrowColor #1F3A5F
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #1F3A5F
+}
+skinparam usecase {
+  BackgroundColor #EEF3FA
+  BorderColor #1F3A5F
+}
+left to right direction
+rectangle "<b>MEMBRE</b>\n----\n<u>num_membre</u>" as MEMBRE
+rectangle "<b>EXEMPLAIRE</b>\n----\n<u>code_barre</u>" as EXEMPLAIRE
+rectangle "<b>JOUR</b>\n----\n<u>date_emprunt</u>" as JOUR
+usecase "<b>EMPRUNTER</b>\n----\ndate_retour" as EMPRUNTER
+MEMBRE -- EMPRUNTER : "0,n"
+EXEMPLAIRE -- EMPRUNTER : "0,n"
+JOUR -- EMPRUNTER : "0,n"
+@enduml

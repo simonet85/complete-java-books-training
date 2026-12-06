@@ -1,0 +1,18 @@
+Table created.
+
+
+TITRE                            AUTEURS
+-------------------------------- ------------------------------
+Les Trois Mousquetaires          Alexandre Dumas
+La Dame aux camélias             Alexandre Dumas fils
+
+2 rows selected.
+
+
+TITRE                            NB_AUTEURS
+-------------------------------- ----------
+Les Trois Mousquetaires                   1
+La Dame aux camélias                      1
+Guide du lecteur                          2
+
+3 rows selected.

@@ -1,0 +1,5 @@
+clé(s) : {salle, creneau}  {creneau, animateur}
+forme normale : 3FN
+  - animateur → salle : animateur n'est pas une clé
+1 relation(s) en 3FN :
+  R1 ([salle, creneau], animateur)

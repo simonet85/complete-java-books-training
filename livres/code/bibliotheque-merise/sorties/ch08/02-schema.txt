@@ -1,0 +1,59 @@
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+    LIVRES EXEMPLAIRES    MEMBRES   EMPRUNTS
+---------- ----------- ---------- ----------
+         5           6          4          6
+
+1 row selected.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Sequence created.
+
+
+Index created.
+
+
+Index created.
+
+
+Sequence created.
+
+
+Procedure created.
+
+
+Procedure created.
+
+
+Procedure created.

@@ -1,0 +1,4 @@
+# Exercice du chapitre 5 : une table qui mélange livres et auteurs
+isbn -> titre
+num_auteur -> nom_auteur
+isbn, num_auteur -> rang_auteur      # 1er auteur, 2e auteur...

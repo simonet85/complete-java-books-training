@@ -1,0 +1,8 @@
+clé(s) : {isbn, num_auteur}
+forme normale : 1FN
+  - titre dépend de isbn, une partie seulement de la clé (isbn, num_auteur)
+  - nom_auteur dépend de num_auteur, une partie seulement de la clé (isbn, num_auteur)
+3 relation(s) en 3FN :
+  R1 ([isbn], titre)
+  R2 ([num_auteur], nom_auteur)
+  R3 ([isbn, num_auteur], rang_auteur)

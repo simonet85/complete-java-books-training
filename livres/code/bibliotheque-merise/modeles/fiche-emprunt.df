@@ -1,0 +1,7 @@
+# Les dépendances de la fiche d'emprunt, après l'épreuve des données
+num_membre -> nom_membre, prenom_membre, telephone, date_inscription
+code_barre -> isbn, etat
+isbn -> titre, annee, num_editeur
+num_editeur -> nom_editeur
+isbn, code_barre -> etat        # écrite trop large : isbn n'y sert à rien
+num_membre, code_barre, date_emprunt -> date_retour

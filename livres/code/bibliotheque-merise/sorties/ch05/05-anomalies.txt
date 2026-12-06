@@ -1,0 +1,22 @@
+Table created.
+
+
+1 row updated.
+
+
+NUM_MEMBRE TELEPHONE
+---------- --------------
+       101 0799999999
+       101 0701020304
+
+2 rows selected.
+
+
+1 row deleted.
+
+
+LIGNES_DU_MEMBRE_104
+--------------------
+                   0
+
+1 row selected.

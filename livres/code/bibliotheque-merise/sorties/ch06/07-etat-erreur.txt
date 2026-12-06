@@ -1,0 +1,10 @@
+INSERT INTO exemplaire VALUES ('EX-0008', 'cassé', '9782070612758')
+*
+ERROR at line 1:
+ORA-02290: check constraint (MERISE.CK_EXEMPLAIRE_ETAT) violated
+
+
+UPDATE emprunt SET date_retour = DATE '2026-08-01' WHERE num_emprunt = 3
+*
+ERROR at line 1:
+ORA-02290: check constraint (MERISE.CK_EMPRUNT_DATES) violated

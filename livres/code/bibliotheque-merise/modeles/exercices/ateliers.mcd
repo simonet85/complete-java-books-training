@@ -1,0 +1,25 @@
+# Mini-projet du chapitre 4 : les ateliers du samedi
+entite MEMBRE
+  *num_membre       NUMBER(6)
+  nom_membre        VARCHAR2(40)
+entite SALLE
+  *num_salle        NUMBER(3)
+  nom_salle         VARCHAR2(30)
+  places            NUMBER(3)
+entite ATELIER
+  *num_atelier      NUMBER(6)
+  theme             VARCHAR2(60)
+  date_atelier      DATE
+entite ANIMATEUR
+  *num_animateur    NUMBER(4)
+  nom_animateur     VARCHAR2(40)
+association SE_TENIR
+  - ATELIER 1,1
+  - SALLE   0,n
+association ANIMER
+  - ATELIER   1,n
+  - ANIMATEUR 0,n
+association INSCRIRE
+  - MEMBRE  0,n
+  - ATELIER 0,n
+  date_inscription_atelier DATE

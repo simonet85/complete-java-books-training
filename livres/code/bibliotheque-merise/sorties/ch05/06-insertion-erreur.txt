@@ -1,0 +1,4 @@
+VALUES (NULL, NULL, 'EX-0006', '9782253004226', 'Le Comte de Monte-Cristo', NULL)
+        *
+ERROR at line 2:
+ORA-01400: cannot insert NULL into ("MERISE"."FICHE_EMPRUNT"."NUM_MEMBRE")
