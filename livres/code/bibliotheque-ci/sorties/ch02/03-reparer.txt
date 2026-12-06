@@ -1,0 +1,9 @@
+[main 9e009b2] Revert "Emprunts : quatre au lieu de trois"
+ Date: Sun Dec 6 13:35:22 2026 +0000
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+9e009b2 Revert "Emprunts : quatre au lieu de trois"
+3c9a195 Emprunts : quatre au lieu de trois
+3305ed2 La bibliothèque : le cœur Java et son API
+tester > [INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
+tester > [INFO] BUILD SUCCESS
+ PASS  tester

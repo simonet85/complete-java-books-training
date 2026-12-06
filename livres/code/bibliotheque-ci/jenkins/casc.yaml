@@ -1,0 +1,36 @@
+# La configuration de Jenkins, en code (extension « Configuration as Code »).
+jenkins:
+  systemMessage: "Jenkins de la bibliothèque"
+  numExecutors: 2
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: admin
+          password: "${MOT_DE_PASSE_ADMIN}"     # variable d'environnement du conteneur
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+
+# La tâche de pipeline, créée au démarrage (extension « Job DSL ») :
+# elle lit le Jenkinsfile du dépôt.
+jobs:
+  - script: >
+      pipelineJob('bibliotheque') {
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote { url('file:///depot') }
+                branch('*/main')
+              }
+            }
+            scriptPath('Jenkinsfile')
+          }
+        }
+      }
+
+# L'adresse de Jenkins : exigée, entre autres, par sa ligne de commande (jenkins-cli.jar).
+unclassified:
+  location:
+    url: "http://localhost:8090/"

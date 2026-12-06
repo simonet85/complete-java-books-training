@@ -1,0 +1,4 @@
+REPOSITORY         TAG        SIZE
+bibliotheque-api   9e009b2b   624MB
+bibliotheque-api   1.0        624MB
+bibliotheque-api   1.1        624MB

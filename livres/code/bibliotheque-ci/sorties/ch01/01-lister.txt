@@ -1,0 +1,15 @@
+Unable to retrieve default remote branch, falling back to `main`. The default remote branch can be set via `git remote set-head origin <default_branch>`
+  Command failed with exit code 128: git symbolic-ref --short refs/remotes/origin/HEAD
+
+fatal: ref refs/remotes/origin/HEAD is not a symbolic ref
+Using fallback git remote data
+  Command failed with exit code 2: git remote get-url origin
+
+error: No such remote 'origin'
+parsing and downloads finished in 248 ms.
+json schema validated in 702 ms
+name              description  stage       when        allow_failure  environment  needs
+compiler                       construire  on_success  false                     
+tester                         tester      on_success  false                     
+emballer                       emballer    on_success  false                     
+construire-image               image       on_success  false                     

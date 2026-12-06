@@ -1,0 +1,38 @@
+// Le pipeline de la bibliothèque pour Jenkins : les mêmes étapes que .gitlab-ci.yml.
+pipeline {
+    agent any
+
+    stages {
+        stage('Construire') {
+            steps {
+                sh 'mvn -B -q -f core/pom.xml compile'
+            }
+        }
+        stage('Tester') {
+            steps {
+                sh 'mvn -B -f core/pom.xml test'
+            }
+            post {
+                always {
+                    junit 'core/target/surefire-reports/TEST-*.xml'   // le rapport, même en cas d'échec
+                }
+            }
+        }
+        stage('Emballer') {
+            steps {
+                sh 'mvn -B -q -f api/pom.xml package'
+                archiveArtifacts artifacts: 'api/target/quarkus-app/quarkus-run.jar'
+            }
+        }
+        stage('Image') {
+            steps {
+                sh "docker build -q -t bibliotheque-api:jenkins-${env.BUILD_NUMBER} api"
+            }
+        }
+    }
+
+    post {
+        success { echo 'La bibliothèque est construite, testée et emballée.' }
+        failure { echo 'Échec : lire le journal de l\'étape en rouge.' }
+    }
+}

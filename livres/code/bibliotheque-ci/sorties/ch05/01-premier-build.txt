@@ -1,0 +1,18 @@
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] { (Construire)
++ mvn -B -q -f core/pom.xml compile
+[Pipeline] { (Tester)
++ mvn -B -f core/pom.xml test
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Finished at: 2026-12-06T13:39:11Z
+Recording test results
+[Pipeline] { (Emballer)
++ mvn -B -q -f api/pom.xml package
+Archiving artifacts
+[Pipeline] { (Image)
++ docker build -q -t bibliotheque-api:jenkins-1 api
+sha256:4a6ca7e908fc3b5804477c012e97bc824d74f8dd2c756f5937dd7197512e7080
+[Pipeline] { (Declarative: Post Actions)
+La bibliothèque est construite, testée et emballée.
+Finished: SUCCESS
+Completed bibliotheque #1 : SUCCESS

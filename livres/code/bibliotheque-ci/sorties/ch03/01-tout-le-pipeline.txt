@@ -1,0 +1,15 @@
+parsing and downloads finished in 117 ms.
+compiler         starting maven:3.9-eclipse-temurin-17 (construire)
+compiler         finished in 10 s
+tester           starting maven:3.9-eclipse-temurin-17 (tester)
+tester           finished in 13 s
+emballer         starting maven:3.9-eclipse-temurin-17 (emballer)
+emballer         finished in 30 s
+construire-image starting docker:27-cli (image)
+construire-image > sha256:1351d498832ff90af937477d1a2a1f7af3fe917c6510f306b8e7d94e987c38e4
+construire-image finished in 24 s
+pipeline finished in 1.69 min
+ PASS  compiler        
+ PASS  tester          
+ PASS  emballer        
+ PASS  construire-image

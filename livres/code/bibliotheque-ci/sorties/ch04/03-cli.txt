@@ -1,0 +1,4 @@
+Authenticated as: admin
+Authorities:
+  authenticated
+bibliotheque

@@ -1,0 +1,7 @@
+parsing and downloads finished in 115 ms.
+tester > [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.224 s -- in bibliotheque.service.ServiceEmpruntTest
+tester > [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.072 s -- in bibliotheque.outils.CalendrierTest
+tester > [INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
+tester > [INFO] BUILD SUCCESS
+tester finished in 15 s
+ PASS  tester

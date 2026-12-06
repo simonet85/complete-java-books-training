@@ -1,0 +1,15 @@
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] { (Construire)
+[Pipeline] { (Tester)
+[ERROR] Tests run: 8, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.317 s <<< FAILURE! -- in bibliotheque.service.ServiceEmpruntTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.031 s -- in bibliotheque.outils.CalendrierTest
+[ERROR] Tests run: 12, Failures: 1, Errors: 0, Skipped: 0
+[INFO] Finished at: 2026-12-06T13:43:37Z
+[Pipeline] { (Emballer)
+Stage "Emballer" skipped due to earlier failure(s)
+[Pipeline] { (Image)
+Stage "Image" skipped due to earlier failure(s)
+[Pipeline] { (Declarative: Post Actions)
+Échec : lire le journal de l'étape en rouge.
+Finished: FAILURE
+Completed bibliotheque #2 : FAILURE

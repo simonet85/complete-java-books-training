@@ -1,0 +1,17 @@
+Unable to retrieve default remote branch, falling back to `main`. The default remote branch can be set via `git remote set-head origin <default_branch>`
+  Command failed with exit code 128: git symbolic-ref --short refs/remotes/origin/HEAD
+
+fatal: ref refs/remotes/origin/HEAD is not a symbolic ref
+Using fallback git remote data
+  Command failed with exit code 2: git remote get-url origin
+
+error: No such remote 'origin'
+parsing and downloads finished in 123 ms.
+json schema validated in 608 ms
+compiler starting maven:3.9-eclipse-temurin-17 (construire)
+compiler copied to docker volumes in 4.1 s
+compiler mounting cache for path .m2/repository
+compiler $ mvn -B -q -f core/pom.xml compile
+compiler finished in 13 s
+
+ PASS  compiler

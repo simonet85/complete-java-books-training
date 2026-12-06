@@ -1,0 +1,40 @@
+# Le pipeline de la bibliothèque pour GitLab CI : quatre étapes, dans l'ordre.
+stages: [construire, tester, emballer, image]
+
+# Pour toutes les tâches, sauf indication contraire : Maven et Java 17.
+default:
+  image: maven:3.9-eclipse-temurin-17
+  cache:                                   # le dépôt Maven, gardé d'une tâche à l'autre
+    key: maven
+    paths: [.m2/repository]
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+
+compiler:
+  stage: construire
+  script:
+    - mvn -B -q -f core/pom.xml compile
+
+tester:
+  stage: tester
+  script:
+    - mvn -B -f core/pom.xml test
+  artifacts:
+    when: always                           # le rapport, même si un test échoue
+    reports:
+      junit: core/target/surefire-reports/TEST-*.xml
+
+emballer:
+  stage: emballer
+  script:
+    - mvn -B -q -f api/pom.xml package
+  artifacts:
+    paths: [api/target/quarkus-app/]       # transmis à l'étape suivante
+
+construire-image:                          # pas « image » : c'est un mot réservé de GitLab CI
+  stage: image
+  image: docker:27-cli                     # un client Docker, sans Maven
+  cache: []                                # pas besoin du dépôt Maven ici
+  script:
+    - docker build -q -t bibliotheque-api:$CI_COMMIT_SHORT_SHA api
