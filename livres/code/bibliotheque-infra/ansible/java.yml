@@ -1,0 +1,10 @@
+# Un premier playbook : une seule tâche, sur le groupe api.
+
+- name: Installer Java sur les serveurs de l'API
+  hosts: api
+  become: true
+  tasks:
+    - name: Installer Java 17
+      ansible.builtin.apt:
+        name: openjdk-17-jre-headless
+        update_cache: true

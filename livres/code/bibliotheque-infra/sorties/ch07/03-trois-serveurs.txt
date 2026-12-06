@@ -1,0 +1,14 @@
+  # docker_container.api[2] will be created
+  # local_file.inventaire must be replaced
+Plan: 2 to add, 0 to change, 1 to destroy.
+local_file.inventaire: Destruction complete after 0s
+docker_container.api[2]: Creation complete after 9s
+local_file.inventaire: Creation complete after 0s
+# Écrit par Terraform (inventaire.tftpl) : ne pas modifier à la main.
+[api]
+infra-api-1
+infra-api-2
+infra-api-3
+
+[repartiteur]
+infra-repartiteur

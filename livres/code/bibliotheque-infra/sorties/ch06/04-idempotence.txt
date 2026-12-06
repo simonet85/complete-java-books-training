@@ -1,0 +1,3 @@
+infra-api-1                : ok=6    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+infra-api-2                : ok=6    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+infra-repartiteur          : ok=5    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   

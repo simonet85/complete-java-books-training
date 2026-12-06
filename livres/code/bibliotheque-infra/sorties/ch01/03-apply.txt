@@ -1,0 +1,7 @@
+docker_network.essai: Creating...
+docker_volume.essai: Creation complete after 0s [id=bibliotheque-essai-donnees]
+docker_network.essai: Creation complete after 2s [id=aba025cfaab644dd46d566a607503cabd8b33eca73b8750ccab988e3fc82b7fc]
+
+Apply complete! Resources: 2 added, 0 changed, 0 destroyed.
+NETWORK ID     NAME                 DRIVER    SCOPE
+aba025cfaab6   bibliotheque-essai   bridge    local

@@ -1,0 +1,7 @@
+# Produits par Terraform et par le livre : jamais dans Git
+.terraform/
+*.tfstate
+*.tfstate.backup
+ansible/cles/
+ansible/inventaire.ini
+ansible/roles/api/files/*.tar.gz

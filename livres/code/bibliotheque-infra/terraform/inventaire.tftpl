@@ -1,0 +1,8 @@
+# Écrit par Terraform (inventaire.tftpl) : ne pas modifier à la main.
+[api]
+%{ for nom in api ~}
+${nom}
+%{ endfor ~}
+
+[repartiteur]
+${repartiteur}

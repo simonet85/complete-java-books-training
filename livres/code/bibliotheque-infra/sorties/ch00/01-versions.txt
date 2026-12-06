@@ -1,0 +1,4 @@
+Terraform v1.17.3
+on windows_amd64
+
+Docker : moteur 29.8.2

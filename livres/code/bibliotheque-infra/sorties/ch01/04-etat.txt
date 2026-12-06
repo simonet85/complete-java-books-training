@@ -1,0 +1,12 @@
+docker_network.essai
+docker_volume.essai
+# docker_network.essai:
+resource "docker_network" "essai" {
+    attachable  = false
+    driver      = "bridge"
+    id          = "aba025cfaab644dd46d566a607503cabd8b33eca73b8750ccab988e3fc82b7fc"
+    ingress     = false
+    internal    = false
+    ipam_driver = "default"
+    ipv6        = false
+    name        = "bibliotheque-essai"

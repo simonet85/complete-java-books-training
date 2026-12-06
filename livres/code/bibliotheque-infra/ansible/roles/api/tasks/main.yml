@@ -1,0 +1,31 @@
+# Le rôle « api » : Java, l'application, et supervisor pour la faire tourner.
+
+- name: Installer Java 17 et supervisor
+  ansible.builtin.apt:
+    name: [openjdk-17-jre-headless, supervisor]
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Créer le dossier de l'application
+  ansible.builtin.file:
+    path: /opt/bibliotheque
+    state: directory
+    owner: deploy
+
+- name: Copier et décompresser l'application
+  ansible.builtin.unarchive:
+    src: bibliotheque-api.tar.gz          # cherché dans roles/api/files/
+    dest: /opt/bibliotheque
+    owner: deploy
+  notify: Redémarrer l'API
+
+- name: Décrire le service à supervisor
+  ansible.builtin.template:
+    src: bibliotheque-api.conf.j2         # cherché dans roles/api/templates/
+    dest: /etc/supervisor/conf.d/bibliotheque-api.conf
+  notify: Redémarrer l'API
+
+- name: Démarrer supervisor
+  ansible.builtin.command: service supervisor start
+  args:
+    creates: /var/run/supervisord.pid     # rien à faire s'il tourne déjà

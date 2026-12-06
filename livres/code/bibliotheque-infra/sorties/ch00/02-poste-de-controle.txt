@@ -1,0 +1,11 @@
+2026/12/06 11:29:29 http2: server: error reading preface from client //./pipe/dockerDesktopLinuxEngine: file has already been closed
+sha256:5982c7b1bce51bdc502429710e0f388d0baaad68863a326b545008f516bb43d4
+ansible [core 2.18.20]
+  config file = None
+  configured module search path = ['/root/.ansible/plugins/modules', '/usr/share/ansible/plugins/modules']
+  ansible python module location = /usr/local/lib/python3.12/site-packages/ansible
+  ansible collection location = /root/.ansible/collections:/usr/share/ansible/collections
+  executable location = /usr/local/bin/ansible
+  python version = 3.12.16 (main, Nov 24 2026, 05:00:06) [GCC 14.2.0] (/usr/local/bin/python3.12)
+  jinja version = 3.1.6
+  libyaml = True

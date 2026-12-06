@@ -1,0 +1,12 @@
+  # docker_container.api[0] will be created
+  # docker_container.api[1] will be created
+  # docker_container.oracle will be created
+  # docker_container.repartiteur will be created
+  # docker_image.oracle will be created
+  # docker_image.serveur will be created
+  # docker_network.bibliotheque will be created
+  # docker_volume.oracle will be created
+  # local_file.inventaire will be created
+  # local_sensitive_file.cle_privee will be created
+  # tls_private_key.deploy will be created
+Plan: 11 to add, 0 to change, 0 to destroy.

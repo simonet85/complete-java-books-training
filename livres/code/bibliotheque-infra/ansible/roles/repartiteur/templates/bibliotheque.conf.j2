@@ -1,0 +1,13 @@
+# Écrit par Ansible (roles/repartiteur/templates) : ne pas modifier sur le serveur.
+upstream bibliotheque_api {
+{% for serveur in groups['api'] %}
+    server {{ serveur }}:8080;
+{% endfor %}
+}
+
+server {
+    listen 80;
+    location / {
+        proxy_pass http://bibliotheque_api;
+    }
+}

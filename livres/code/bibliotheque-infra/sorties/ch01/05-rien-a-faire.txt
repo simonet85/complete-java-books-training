@@ -1,0 +1,7 @@
+docker_volume.essai: Refreshing state... [id=bibliotheque-essai-donnees]
+docker_network.essai: Refreshing state... [id=aba025cfaab644dd46d566a607503cabd8b33eca73b8750ccab988e3fc82b7fc]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.

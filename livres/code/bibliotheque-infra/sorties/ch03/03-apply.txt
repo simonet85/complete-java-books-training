@@ -1,0 +1,17 @@
+tls_private_key.deploy: Creation complete after 0s
+local_sensitive_file.cle_privee: Creation complete after 0s
+docker_volume.oracle: Creation complete after 0s
+docker_network.bibliotheque: Creation complete after 3s
+docker_image.oracle: Creation complete after 3s
+docker_image.serveur: Creation complete after 36s
+docker_container.api[1]: Creation complete after 27s
+docker_container.api[0]: Creation complete after 27s
+docker_container.repartiteur: Creation complete after 27s
+local_file.inventaire: Creation complete after 0s
+docker_container.oracle: Creation complete after 6m35s
+Apply complete! Resources: 11 added, 0 changed, 0 destroyed.
+adresse = "http://localhost:8088"
+serveurs_api = [
+  "infra-api-1",
+  "infra-api-2",
+]

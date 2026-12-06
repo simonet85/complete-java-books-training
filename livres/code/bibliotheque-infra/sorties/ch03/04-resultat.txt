@@ -1,0 +1,12 @@
+# Écrit par Terraform (inventaire.tftpl) : ne pas modifier à la main.
+[api]
+infra-api-1
+infra-api-2
+
+[repartiteur]
+infra-repartiteur
+NAMES               STATUS                        PORTS
+infra-repartiteur   Up 5 minutes                  0.0.0.0:8088->80/tcp
+infra-api-2         Up 5 minutes                  22/tcp
+infra-api-1         Up 5 minutes                  22/tcp
+infra-oracle        Up About a minute (healthy)   

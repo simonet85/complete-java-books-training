@@ -1,0 +1,5 @@
+# Variables communes à tous les serveurs.
+version: "1.0"                           # affichée par GET /version
+oracle_url: "jdbc:oracle:thin:@//infra-oracle:1521/XEPDB1"
+oracle_utilisateur: bibliotheque
+oracle_mot_de_passe: bibliotheque        # en vrai : chiffré avec ansible-vault (chapitre 6)

@@ -1,0 +1,54 @@
+PLAY [Serveurs de l'API] *******************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [infra-api-1]
+ok: [infra-api-2]
+
+TASK [api : Installer Java 17 et supervisor] ***********************************
+changed: [infra-api-1]
+changed: [infra-api-2]
+
+TASK [api : Créer le dossier de l'application] *********************************
+changed: [infra-api-2]
+changed: [infra-api-1]
+
+TASK [api : Copier et décompresser l'application] ******************************
+changed: [infra-api-2]
+changed: [infra-api-1]
+
+TASK [api : Décrire le service à supervisor] ***********************************
+changed: [infra-api-1]
+changed: [infra-api-2]
+
+TASK [api : Démarrer supervisor] ***********************************************
+changed: [infra-api-2]
+changed: [infra-api-1]
+
+RUNNING HANDLER [api : Redémarrer l'API] ***************************************
+changed: [infra-api-2]
+changed: [infra-api-1]
+
+PLAY [Répartiteur de charge] ***************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [infra-repartiteur]
+
+TASK [repartiteur : Installer nginx] *******************************************
+changed: [infra-repartiteur]
+
+TASK [repartiteur : Retirer le site par défaut] ********************************
+changed: [infra-repartiteur]
+
+TASK [repartiteur : Configurer la répartition] *********************************
+changed: [infra-repartiteur]
+
+TASK [repartiteur : Démarrer nginx] ********************************************
+changed: [infra-repartiteur]
+
+RUNNING HANDLER [repartiteur : Recharger nginx] ********************************
+changed: [infra-repartiteur]
+
+PLAY RECAP *********************************************************************
+infra-api-1                : ok=7    changed=6    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+infra-api-2                : ok=7    changed=6    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+infra-repartiteur          : ok=6    changed=5    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   

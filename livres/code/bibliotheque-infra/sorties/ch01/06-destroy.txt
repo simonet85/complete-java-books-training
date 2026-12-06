@@ -1,0 +1,5 @@
+docker_network.essai: Destroying... [id=aba025cfaab644dd46d566a607503cabd8b33eca73b8750ccab988e3fc82b7fc]
+docker_volume.essai: Destruction complete after 2s
+docker_network.essai: Destruction complete after 2s
+
+Destroy complete! Resources: 2 destroyed.

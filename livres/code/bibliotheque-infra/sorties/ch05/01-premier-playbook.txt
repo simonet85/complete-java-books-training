@@ -1,0 +1,13 @@
+PLAY [Installer Java sur les serveurs de l'API] ********************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [infra-api-1]
+ok: [infra-api-2]
+
+TASK [Installer Java 17] *******************************************************
+changed: [infra-api-2]
+changed: [infra-api-1]
+
+PLAY RECAP *********************************************************************
+infra-api-1                : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+infra-api-2                : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   

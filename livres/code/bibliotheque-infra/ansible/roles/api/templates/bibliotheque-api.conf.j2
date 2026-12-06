@@ -1,0 +1,9 @@
+; Écrit par Ansible (roles/api/templates) : ne pas modifier sur le serveur.
+[program:bibliotheque-api]
+command=java -jar /opt/bibliotheque/quarkus-app/quarkus-run.jar
+user=deploy
+autorestart=true
+startretries=10
+environment=QUARKUS_DATASOURCE_JDBC_URL="{{ oracle_url }}",QUARKUS_DATASOURCE_USERNAME="{{ oracle_utilisateur }}",QUARKUS_DATASOURCE_PASSWORD="{{ oracle_mot_de_passe }}",BIBLIOTHEQUE_VERSION="{{ version }}"
+stdout_logfile=/var/log/bibliotheque-api.log
+redirect_stderr=true

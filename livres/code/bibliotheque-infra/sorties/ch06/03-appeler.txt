@@ -1,0 +1,5 @@
+{"version":"1.0","conteneur":"196ec62b267c"}
+{"version":"1.0","conteneur":"9c56e3886cb7"}
+{"version":"1.0","conteneur":"196ec62b267c"}
+{"version":"1.0","conteneur":"9c56e3886cb7"}
+{"isbn":"9782253004226","titre":"Germinal","auteur":"Émile Zola","genre":"roman","annee":1885}

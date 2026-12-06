@@ -1,0 +1,13 @@
+infra-repartiteur | CHANGED | rc=0 >>
+# Écrit par Ansible (roles/repartiteur/templates) : ne pas modifier sur le serveur.
+upstream bibliotheque_api {
+    server infra-api-1:8080;
+    server infra-api-2:8080;
+}
+
+server {
+    listen 80;
+    location / {
+        proxy_pass http://bibliotheque_api;
+    }
+}

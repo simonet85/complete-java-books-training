@@ -1,0 +1,11 @@
+# Le playbook complet : chaque groupe de serveurs reçoit son rôle.
+
+- name: Serveurs de l'API
+  hosts: api
+  become: true                 # les tâches s'exécutent en root (sudo)
+  roles: [api]
+
+- name: Répartiteur de charge
+  hosts: repartiteur
+  become: true
+  roles: [repartiteur]

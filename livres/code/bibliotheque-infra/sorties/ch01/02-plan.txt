@@ -1,0 +1,28 @@
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # docker_network.essai will be created
+  + resource "docker_network" "essai" {
+      + driver      = (known after apply)
+      + id          = (known after apply)
+      + internal    = (known after apply)
+      + ipam_driver = "default"
+      + name        = "bibliotheque-essai"
+      + options     = (known after apply)
+      + scope       = (known after apply)
+
+      + ipam_config (known after apply)
+    }
+
+  # docker_volume.essai will be created
+  + resource "docker_volume" "essai" {
+      + driver     = (known after apply)
+      + id         = (known after apply)
+      + mountpoint = (known after apply)
+      + name       = "bibliotheque-essai-donnees"
+    }
+
+Plan: 2 to add, 0 to change, 0 to destroy.

@@ -1,0 +1,13 @@
+local_file.inventaire: Destruction complete after 0s
+local_sensitive_file.cle_privee: Destruction complete after 0s
+docker_container.repartiteur: Destruction complete after 2s
+docker_container.api[2]: Destruction complete after 5s
+docker_container.api[1]: Destruction complete after 8s
+docker_container.api[0]: Destruction complete after 8s
+tls_private_key.deploy: Destruction complete after 0s
+docker_image.serveur: Destruction complete after 5s
+docker_container.oracle: Destruction complete after 31s
+docker_image.oracle: Destruction complete after 0s
+docker_volume.oracle: Destruction complete after 3s
+docker_network.bibliotheque: Destruction complete after 3s
+Destroy complete! Resources: 12 destroyed.

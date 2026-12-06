@@ -1,0 +1,19 @@
+TASK [Gathering Facts] *********************************************************
+TASK [api : Installer Java 17 et supervisor] ***********************************
+TASK [api : Créer le dossier de l'application] *********************************
+TASK [api : Copier et décompresser l'application] ******************************
+TASK [api : Décrire le service à supervisor] ***********************************
+changed: [infra-api-2]
+changed: [infra-api-1]
+TASK [api : Démarrer supervisor] ***********************************************
+RUNNING HANDLER [api : Redémarrer l'API] ***************************************
+changed: [infra-api-1]
+changed: [infra-api-2]
+TASK [Gathering Facts] *********************************************************
+TASK [repartiteur : Installer nginx] *******************************************
+TASK [repartiteur : Retirer le site par défaut] ********************************
+TASK [repartiteur : Configurer la répartition] *********************************
+TASK [repartiteur : Démarrer nginx] ********************************************
+infra-api-1                : ok=7    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+infra-api-2                : ok=7    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+infra-repartiteur          : ok=5    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   

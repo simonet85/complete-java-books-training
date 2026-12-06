@@ -1,0 +1,38 @@
+docker_network.essai: Refreshing state... [id=64ff578e53b1be8ba6b1968c2dee8b216abab7c0e94a5e3d52079b4f32faca37]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+-/+ destroy and then create replacement
+
+Terraform will perform the following actions:
+
+  # docker_network.essai must be replaced
+-/+ resource "docker_network" "essai" {
+      - attachable   = false -> null
+      ~ driver       = "bridge" -> (known after apply)
+      ~ id           = "64ff578e53b1be8ba6b1968c2dee8b216abab7c0e94a5e3d52079b4f32faca37" -> (known after apply)
+      - ingress      = false -> null
+      ~ internal     = false -> (known after apply)
+      - ipam_options = {} -> null
+      - ipv6         = false -> null
+      ~ name         = "bibliotheque-essai" -> "bibliotheque-autre" # forces replacement
+      ~ options      = {
+          - "com.docker.network.enable_ipv4" = "true"
+          - "com.docker.network.enable_ipv6" = "false"
+        } -> (known after apply)
+      ~ scope        = "local" -> (known after apply)
+        # (1 unchanged attribute hidden)
+
+      ~ ipam_config (known after apply)
+      - ipam_config {
+          - aux_address = {} -> null
+          - gateway     = "172.19.0.1" -> null
+          - subnet      = "172.19.0.0/16" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+Plan: 1 to add, 0 to change, 1 to destroy.
+
+Changes to Outputs:
+  ~ identifiant_du_reseau = "64ff578e53b1be8ba6b1968c2dee8b216abab7c0e94a5e3d52079b4f32faca37" -> (known after apply)

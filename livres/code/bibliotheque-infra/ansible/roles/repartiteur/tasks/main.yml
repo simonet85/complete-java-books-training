@@ -1,0 +1,24 @@
+# Le rôle « repartiteur » : nginx répartit les requêtes entre les serveurs du groupe api.
+
+- name: Installer nginx
+  ansible.builtin.apt:
+    name: nginx
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Retirer le site par défaut
+  ansible.builtin.file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+  notify: Recharger nginx
+
+- name: Configurer la répartition
+  ansible.builtin.template:
+    src: bibliotheque.conf.j2
+    dest: /etc/nginx/conf.d/bibliotheque.conf
+  notify: Recharger nginx
+
+- name: Démarrer nginx
+  ansible.builtin.command: service nginx start
+  args:
+    creates: /run/nginx.pid

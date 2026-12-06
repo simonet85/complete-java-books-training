@@ -1,0 +1,12 @@
+infra-api-1 | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}
+infra-api-2 | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}
+infra-repartiteur | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}

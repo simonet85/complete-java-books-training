@@ -1,0 +1,2 @@
+- name: Recharger nginx
+  ansible.builtin.command: service nginx reload
