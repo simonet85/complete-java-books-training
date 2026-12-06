@@ -1,0 +1,5 @@
+--- 8081
+18:39:59.028 INFO  [ntainer#0-0-C-1] f.e.n.Notificateur : [partition 2, position 1] membre 2 : vous avez emprunté « Les Misérables », à rendre le 2026-12-22
+18:39:59.072 INFO  [ntainer#0-0-C-1] f.e.n.Notificateur : [partition 2, position 2] membre 3 : vous avez emprunté « Candide », à rendre le 2026-12-22
+--- 8082
+18:39:59.214 INFO  [ntainer#0-0-C-1] f.e.n.Notificateur : [partition 0, position 1] membre 1 : vous avez emprunté « Notre-Dame de Paris », à rendre le 2026-12-22

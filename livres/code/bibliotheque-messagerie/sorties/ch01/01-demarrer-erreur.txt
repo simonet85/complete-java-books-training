@@ -1,0 +1,3 @@
+18:35:34.064 INFO  [           main] o.s.b.d.c.l.DockerComposeLifecycleManager : There are already Docker Compose services running, skipping startup
+Failed to configure a DataSource: 'url' attribute is not specified and no embedded datasource could be configured.
+Reason: Failed to determine a suitable driver class

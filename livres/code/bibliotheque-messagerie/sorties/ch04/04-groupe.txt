@@ -1,0 +1,4 @@
+TOPIC                  PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG
+bibliotheque.emprunts  0          2               2               0
+bibliotheque.emprunts  1          -               0               -
+bibliotheque.emprunts  2          3               3               0

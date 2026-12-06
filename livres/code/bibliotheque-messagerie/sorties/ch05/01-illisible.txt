@@ -1,0 +1,1 @@
+18:40:45.199 WARN  [ntainer#0-0-C-1] f.e.n.KafkaConfiguration : [partition 1, position 0] vers bibliotheque.emprunts.erreurs : StreamReadException

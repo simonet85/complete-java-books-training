@@ -1,0 +1,8 @@
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 143.5 s -- in fr.exemple.bibliotheque.BibliothequeApiTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.867 s -- in fr.exemple.bibliotheque.BibliothequeSpringApplicationTests
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.338 s -- in fr.exemple.bibliotheque.emprunt.EmpruntRepositoryTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in fr.exemple.bibliotheque.emprunt.PolitiqueRetardTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.294 s -- in fr.exemple.bibliotheque.livre.LivreControllerTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.594 s -- in fr.exemple.bibliotheque.PublicationKafkaTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

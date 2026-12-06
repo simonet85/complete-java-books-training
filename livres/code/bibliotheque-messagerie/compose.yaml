@@ -1,0 +1,26 @@
+# L'atelier du tome 11 : Oracle (comme au tome 10) et un courtier Kafka.
+# « ./mvnw spring-boot:run » dans bibliotheque/ démarre ce fichier (spring.docker.compose.file).
+services:
+  oracle:
+    image: gvenzl/oracle-xe:21-slim-faststart
+    environment:
+      ORACLE_PASSWORD: bibliotheque
+      APP_USER: bibliotheque
+      APP_USER_PASSWORD: bibliotheque
+    ports:
+      - "1523:1521"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  kafka:
+    image: apache/kafka:4.4.0          # un courtier seul, en mode KRaft (sans ZooKeeper)
+    ports:
+      - "9092:9092"                    # l'image annonce l'adresse localhost:9092 : même port des deux côtés
+    healthcheck:                       # prêt quand le courtier répond à un client
+      test: ["CMD", "/opt/kafka/bin/kafka-broker-api-versions.sh", "--bootstrap-server", "localhost:9092"]
+      interval: 10s
+      timeout: 10s
+      retries: 30

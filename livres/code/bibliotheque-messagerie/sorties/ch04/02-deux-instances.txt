@@ -1,0 +1,2 @@
+18:39:51.427 INFO  [ntainer#0-0-C-1] o.s.k.l.KafkaMessageListenerContainer : notifications: partitions assigned: [bibliotheque.emprunts-2]
+18:39:51.419 INFO  [ntainer#0-0-C-1] o.s.k.l.KafkaMessageListenerContainer : notifications: partitions assigned: [bibliotheque.emprunts-0, bibliotheque.emprunts-1]

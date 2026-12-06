@@ -1,0 +1,4 @@
+201
+18:38:17.532 INFO  [nio-8080-exec-2] f.e.b.e.AuditEmprunts : audit : emprunt n° 2, transaction en cours : true
+18:38:17.532 INFO  [         task-1] f.e.b.e.AccuseReception : accusé de réception pour le membre 1 : L'Étranger, à rendre le 2026-12-22 (transaction : false)
+18:38:17.545 INFO  [nio-8080-exec-2] f.e.b.e.JournalEmprunts : journal : emprunt n° 2 validé, 1 emprunts depuis le démarrage

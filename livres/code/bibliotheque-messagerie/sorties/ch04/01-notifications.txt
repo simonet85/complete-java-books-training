@@ -1,0 +1,3 @@
+18:39:35.431 INFO  [ntainer#0-0-C-1] o.s.k.l.KafkaMessageListenerContainer : notifications: partitions assigned: [bibliotheque.emprunts-0, bibliotheque.emprunts-1, bibliotheque.emprunts-2]
+18:39:35.634 INFO  [ntainer#0-0-C-1] f.e.n.Notificateur : [partition 2, position 0] membre 2 : merci d'avoir rendu « Germinal » (8 jours de retard)
+18:39:35.636 INFO  [ntainer#0-0-C-1] f.e.n.Notificateur : [partition 0, position 0] membre 1 : vous avez emprunté « L'Étranger », à rendre le 2026-12-22

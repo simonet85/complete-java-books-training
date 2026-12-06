@@ -1,0 +1,13 @@
+ Network bibliotheque-messagerie_default Creating 
+ Network bibliotheque-messagerie_default Creating 
+ Network bibliotheque-messagerie_default Created 
+ Network bibliotheque-messagerie_default Created 
+ Container bibliotheque-messagerie-kafka-1 Creating 
+ Container bibliotheque-messagerie-kafka-1 Created 
+ Container bibliotheque-messagerie-kafka-1 Starting 
+ Container bibliotheque-messagerie-kafka-1 Started 
+ Container bibliotheque-messagerie-kafka-1 Waiting 
+ Container bibliotheque-messagerie-kafka-1 Healthy 
+SERVICE   IMAGE                STATUS                    PORTS
+kafka     apache/kafka:4.4.0   Up 15 seconds (healthy)   0.0.0.0:9092->9092/tcp, [::]:9092->9092/tcp
+4.4.0

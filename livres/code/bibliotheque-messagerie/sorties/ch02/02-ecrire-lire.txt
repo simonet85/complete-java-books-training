@@ -1,0 +1,5 @@
+Created topic essais.
+Partition:0	Offset:0	awa	bonjour
+Partition:0	Offset:1	awa	à bientôt
+Partition:1	Offset:0	moussa	au revoir
+Processed a total of 3 messages

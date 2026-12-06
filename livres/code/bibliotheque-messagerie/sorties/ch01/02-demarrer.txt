@@ -1,0 +1,5 @@
+ Container bibliotheque-messagerie-kafka-1 Running 
+ Container bibliotheque-messagerie-kafka-1 Healthy 
+ Container bibliotheque-messagerie-oracle-1 Healthy 
+18:37:52.465 INFO  [           main] o.s.b.d.c.l.DockerComposeLifecycleManager : There are already Docker Compose services running, skipping startup
+18:38:15.448 INFO  [           main] f.e.b.BibliothequeSpringApplication : Started BibliothequeSpringApplication in 25.261 seconds (process running for 26.175)

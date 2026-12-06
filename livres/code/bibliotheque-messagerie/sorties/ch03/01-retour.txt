@@ -1,0 +1,3 @@
+200
+18:38:17.935 INFO  [eque-producer-1] f.e.b.e.PublicationKafka : message EMPRUNT n° 2 envoyé : partition 0, position 0
+18:39:07.172 INFO  [eque-producer-1] f.e.b.e.PublicationKafka : message RETOUR n° 1 envoyé : partition 2, position 0
