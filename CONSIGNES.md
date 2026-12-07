@@ -67,6 +67,8 @@ Ordre proposé, ajustable ; un tome reste terminé (tests exécutés, texte, PDF
 
 Le cloud AWS réel n'est pas retenu : LocalStack permet de l'enseigner sans compte payant ni déploiement distant, conformément à la règle des sorties réelles.
 
+**Placement des sources (décidé le 7 décembre 2026)** : *Les réseaux informatiques par la pratique* (Launay) donne un **tome numéroté** (17), car la compétence sert ensuite à l'observabilité, à Kubernetes et à la sécurité. *JUnit in Action* (Tudose) est **fondu dans le tome 20** (chapitres JUnit 5 approfondi, puis PIT, jqwik, ArchUnit, Pact), sans hors-série dédié. Un hors-série reste réservé aux ouvrages transverses ou compagnons (Java EE, Claude Code).
+
 ## Méthode de travail (ne pas s'en écarter)
 
 - **Un tome à la fois**, avec un compte rendu **« vérifié / non vérifié »**, puis validation avant le suivant.
