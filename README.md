@@ -295,7 +295,7 @@ python build.py conteneurs.md Docker_et_Kubernetes.pdf
 
 **Suite décidée (6 décembre 2026)** à partir des livres ajoutés à `Assets/` : tome 11 Messagerie et événements (Apache Kafka, écrit), tome 12 Spring AI (écrit), puis un tome Merise (écrit), un tome Linux (écrit), et un hors-série « Programmer avec un assistant IA (Claude Code) » (écrit). Le livre sur ChatGPT ne sert que de source. Le tome 15 Sécurité (Spring Security et Keycloak) est écrit ensuite. Le tome 16 (Angular et Spring Boot, d'après Duldulao) est écrit après.
 
-**Feuille de route (7 décembre 2026)** : les tomes 17 à 30 sont planifiés dans `CONSIGNES.md` — observabilité, algorithmes/entretiens/agilité, tests avancés, résilience, DDD et architecture hexagonale, Spring avancé, performance JVM, conception d'API, bases avancées, cloud avec LocalStack, Kubernetes avancé, qualité et dette, Maven/Gradle avancés, puis Flutter (d'après le livre ENI).
+**Feuille de route (7 décembre 2026)** : les tomes 17 à 31 sont planifiés dans `CONSIGNES.md` — réseaux informatiques, observabilité, algorithmes/entretiens/agilité, tests avancés (d'après *JUnit in Action*), résilience, DDD et architecture hexagonale, Spring avancé, performance JVM, conception d'API, bases avancées, cloud avec LocalStack, Kubernetes avancé, qualité et dette, Maven/Gradle avancés, puis Flutter (d'après le livre ENI).
 
 **Règles retenues :**
 
