@@ -1,0 +1,4 @@
+En-tête envoyé par l'intercepteur :
+GET http://localhost:8091/livres
+Authorization : Bearer eyJhbGciOiJSUzI1NiIsInR5c... (1074 caractères)
+capture : sorties\ch07\03-entete.png

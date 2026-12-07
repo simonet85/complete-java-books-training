@@ -1,0 +1,5 @@
+Pré-vol CORS, comme le ferait le navigateur depuis http://localhost:4200 :
+HTTP/1.1 200 
+Access-Control-Allow-Origin: http://localhost:4200
+Access-Control-Allow-Methods: GET,POST,PUT,DELETE
+Access-Control-Allow-Headers: authorization

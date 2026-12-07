@@ -1,0 +1,5 @@
+Enregistrer un formulaire vide :
+erreur de validation : un ISBN compte 13 chiffres
+erreur de validation : le titre est obligatoire
+erreur de validation : l'auteur est obligatoire
+capture : sorties\ch04\01-vide.png

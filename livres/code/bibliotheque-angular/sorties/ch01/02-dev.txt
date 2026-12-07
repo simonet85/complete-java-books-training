@@ -1,0 +1,3 @@
+Angular est servi sur http://localhost:4200 ; les données viennent de http://localhost:8091.
+catalogue : 5 livres - L'Étranger | Germinal | Candide | Les Misérables | Notre-Dame de Paris
+capture : sorties\ch01\03-catalogue.png

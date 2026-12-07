@@ -19,6 +19,8 @@ Livres PDF en français, avec TP, exercices ★, mini-projets et corrigés, auto
 | 12. Spring AI (Spring AI 2.1, Claude, Spring Boot 4.2) | `livres/Spring_AI.pdf` | **écrit, à valider** |
 | 13. Merise (MCD, MLD, normalisation, MCT ; Oracle 21c XE) | `livres/Merise.pdf` | **écrit, à valider** |
 | 14. Linux (Debian 12, bash, systemd, SSH ; déploiement d'une application Java) | `livres/Linux.pdf` | **écrit, à valider** |
+| 15. Sécurité (Spring Boot 4.2, Spring Security 7, Keycloak 26.4) | `livres/Securite.pdf` | **écrit, à valider** |
+| 16. Angular et Spring Boot (Angular 22, TypeScript 6, Spring Boot 4.2, Keycloak 26.4) | `livres/Angular_et_Spring_Boot.pdf` | **écrit, à valider** |
 | Hors-série. Programmer avec un assistant IA (Claude Code 2.1, Claude Sonnet, Java 17) | `livres/Programmer_avec_Claude_Code.pdf` | **écrit, à valider** |
 
 Hors série : `Java_EE_introduction_complete.pdf`, livre compagnon de l'article « A Complete Introduction to Java EE » (jessym.com).
@@ -28,7 +30,7 @@ Hors série : `Java_EE_introduction_complete.pdf`, livre compagnon de l'article 
 ```
 livres/
   build.py, book.css          markdown -> HTML -> PDF (Edge headless), charte commune
-  core-java.md, quarkus.md, uml.md, sql.md, jpa.md, conteneurs.md, git.md, faces.md, infra.md, ci.md, spring.md, messagerie.md, ia.md, merise.md, linux.md, securite.md, assistant.md     sources assemblées (produites, à ne pas éditer)
+  core-java.md, quarkus.md, uml.md, sql.md, jpa.md, conteneurs.md, git.md, faces.md, infra.md, ci.md, spring.md, messagerie.md, ia.md, merise.md, linux.md, securite.md, angular.md, assistant.md     sources assemblées (produites, à ne pas éditer)
   sources-<tome>/             gabarit <tome>.src.md + assemble.py (insère le code testé)
   code/
     bibliotheque/             tome 1 (Maven)
@@ -46,6 +48,7 @@ livres/
     bibliotheque-merise/      tome 13 : outil/ (l'outil merise en Java 17 : dépendances, formes normales, MCD -> MLD -> SQL, dessins PlantUML, 13 tests), modeles/, sql/, diagrammes/, chapitres/, executer.py, sorties/
     bibliotheque-linux/       tome 14 : serveur/Dockerfile (Debian 12 avec systemd), catalogue/ (petit serveur web Java 17), donnees/, scripts/ (bash), deploiement/ (unités systemd, préparation, déploiement par SSH), chapitres/, executer.py, sorties/
     bibliotheque-securite/    tome 15 : l'API du tome 10 protégée (Keycloak 26 dans compose.yaml, resource server JWT, rôles et appartenance, 25 tests dont un test Keycloak par Testcontainers), chapitres/, executer.py, sorties/
+    bibliotheque-angular/     tome 16 : l'interface Angular 22 (web/, json-server pour la partie 1) et l'API Spring Boot 4.2 qui la sert (api/, Keycloak 26 et Oracle 21c XE dans api/compose.yaml), chapitres/, executer.py, captures.py (Playwright), lancer.py, sorties/
     bibliotheque-conteneurs/  tome 6 : api/ (l'API du tome 2 sur Oracle, Dockerfile), compose.yaml, k8s/, chapitres/chNN/*.sh, executer.py, sorties/
     bibliotheque-claude-code/ hors-série : projet/ (le cœur de la bibliothèque, 6 tests), ressources/ (test écrit d'avance, règles d'équipe, réglages, hook, skill), chapitres/, sorties/ (sessions transcrite), executer.py, outils.sh, transcrire.py
 ```
@@ -57,8 +60,9 @@ Le gabarit contient des marqueurs (`@@file`, `@@frag`, `@@uml`, `@@req`…) que 
 Prérequis :
 
 - JDK 17 et Maven 3.9 ;
-- Python 3.12 avec `pip install markdown pygments pypdf pypdfium2 pillow numpy` ;
-- Microsoft Edge (le chemin est dans `livres/build.py`, constante `EDGE`, à adapter hors Windows) ;
+- Node.js 26 et npm (tome 16) ;
+- Python 3.12 avec `pip install markdown pygments pypdf pypdfium2 pillow numpy playwright` ;
+- Microsoft Edge (le chemin est dans `livres/build.py`, constante `EDGE`, à adapter hors Windows) ; les captures du tome 16 pilotent Edge via Playwright (`python -m playwright install msedge`) ;
 - Docker ;
 - pour le tome UML seulement : PlantUML, via l'extension VS Code `jebbs.plantuml` (chemin du jar dans `livres/sources-uml/assemble.py`).
 
@@ -142,6 +146,12 @@ python build.py linux.md Linux.pdf
 (cd code/bibliotheque-securite && python executer.py)
 python sources-securite/assemble.py sources-securite/securite.src.md securite.md
 python build.py securite.md Securite.pdf
+
+# tome 16 : Node 26, Java 17, Docker Desktop, Edge (captures Playwright) ; environ 25 minutes (première fois : npm install et images Oracle/Keycloak) ; interface sur 4200, API sur 8091
+(cd code/bibliotheque-angular/web && npm install)
+(cd code/bibliotheque-angular && python executer.py)
+python sources-angular/assemble.py sources-angular/angular.src.md angular.md
+python build.py angular.md Angular_et_Spring_Boot.pdf
 
 # hors-série Claude Code : Claude Code installé et connecté (abonnement ou ANTHROPIC_API_KEY), Git Bash, Java 17 ; appels payants si API (environ 2 $) ; environ 20 minutes
 (cd code/bibliotheque-claude-code && python executer.py)
@@ -264,6 +274,15 @@ python build.py conteneurs.md Docker_et_Kubernetes.pdf
 
 **Reste à faire :** relecture et validation du tome 15.
 
+## Tome 16 : Angular et Spring Boot
+
+- Projet `livres/code/bibliotheque-angular`, en deux parties. **Partie 1** : l'interface Angular 22 (CLI 22.3, TypeScript 6, composants autonomes, signaux, `@if`/`@for`, formulaires réactifs, routeur en mode hash, tests Vitest/jsdom) travaille d'abord sur un simulateur json-server. **Partie 2** : l'API Spring Boot 4.2 (resource server JWT, Spring Security 7) prend la place du simulateur sur le même port 8091, avec Keycloak 26.4 (realm `bibliotheque`, client public `bibliotheque-api`) et Oracle 21c XE.
+- `web/` : l'application (pages liste, détail, ajouter, connexion, inconnu ; services `Livres` et `Auth` ; garde et intercepteur fonctionnels ; production servie en chemin relatif). `api/` : l'API (contrôleur, dépôt, ProblemDetail, CORS, `keycloak/realm-bibliotheque.json`, `compose.yaml`). `lancer.py` détache les serveurs ; `captures.py` pilote Edge pour les captures ; `executer.py` joue `chapitres/chNN/*.sh`, json-server et `ng serve` en partie 1, conteneurs, API et jar en partie 2.
+- 59 pages, sorties réelles par `executer.py` et captures Playwright ; le code complet est dans le dépôt, les extraits du livre sont produits par `assemble.py`.
+- Points appris à l'exécution, gardés dans le livre : json-server écoute sur le port de l'API (8091 ; le 3000 par défaut est pris par Docker Desktop) ; les serveurs sont détachés (`DETACHED_PROCESS`) et n'héritent pas des tubes du pipeline, ils écrivent leurs journaux dans des fichiers — Spring Boot 4 forke un JVM dont la sortie n'atteint pas le fichier de Python, d'où `LOGGING_FILE_NAME` ; `spring-boot:run` cache le nom de la classe dans un `@argfile`, d'où l'arrêt de l'arbre par PID (`taskkill /T`) ; l'aide Docker Compose de Spring ne démarre pas Keycloak si le projet tourne déjà en partie, d'où le démarrage explicite d'Oracle et de Keycloak ; `webOrigins` du realm autorise 4200 **et** 8091 (le jar sert l'interface) ; le jar doit recevoir l'URL d'Oracle en environnement (`lancer.py jar`), l'aide Compose ne s'activant pas dans un jar ; `Get-NetTCPConnection` renvoie 1 sans écouteur (`|| true`) ; les captures démarrent `ng serve` si besoin ; `ng build` et Vitest sont filtrés de leur chemin absolu par `sed`.
+
+**Reste à faire :** relecture et validation du tome 16.
+
 ## Hors-série : Programmer avec un assistant IA (Claude Code)
 
 - Projet `livres/code/bibliotheque-claude-code` : le cœur de la bibliothèque en Java 17 pur (livres, adhérents, emprunts, règles de prêt, 6 tests JUnit), puis les évolutions menées avec Claude Code : prolongation, réservations, correction d'un bogue, amendes de retard.
@@ -274,7 +293,7 @@ python build.py conteneurs.md Docker_et_Kubernetes.pdf
 
 **Reste à faire :** relecture et validation du hors-série.
 
-**Suite décidée (6 décembre 2026)** à partir des livres ajoutés à `Assets/` : tome 11 Messagerie et événements (Apache Kafka, écrit), tome 12 Spring AI (écrit), puis un tome Merise (écrit), un tome Linux (écrit), et un hors-série « Programmer avec un assistant IA (Claude Code) » (écrit). Le livre sur ChatGPT ne sert que de source. Le tome 15 Sécurité (Spring Security et Keycloak) est écrit ensuite.
+**Suite décidée (6 décembre 2026)** à partir des livres ajoutés à `Assets/` : tome 11 Messagerie et événements (Apache Kafka, écrit), tome 12 Spring AI (écrit), puis un tome Merise (écrit), un tome Linux (écrit), et un hors-série « Programmer avec un assistant IA (Claude Code) » (écrit). Le livre sur ChatGPT ne sert que de source. Le tome 15 Sécurité (Spring Security et Keycloak) est écrit ensuite. Le tome 16 (Angular et Spring Boot, d'après Duldulao) est écrit après.
 
 **Règles retenues :**
 

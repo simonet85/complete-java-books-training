@@ -1,0 +1,6 @@
+Page d'accueil servie par Spring :
+GET /       -> HTTP 200
+<title>Bibliothèque</title>
+
+L'API, elle, reste protégée :
+GET /livres -> HTTP 401

@@ -1,0 +1,38 @@
+json-server répond sur le port de l'API :
+[
+  {
+    "isbn": "9782070360024",
+    "titre": "L'Étranger",
+    "auteur": "Albert Camus",
+    "genre": "roman",
+    "annee": 1942
+  },
+  {
+    "isbn": "9782253004226",
+    "titre": "Germinal",
+    "auteur": "Émile Zola",
+    "genre": "roman",
+    "annee": 1885
+  },
+  {
+    "isbn": "9782070408504",
+    "titre": "Candide",
+    "auteur": "Voltaire",
+    "genre": "conte",
+    "annee": 1759
+  },
+  {
+    "isbn": "9782253096337",
+    "titre": "Les Misérables",
+    "auteur": "Victor Hugo",
+    "genre": "roman",
+    "annee": 1862
+  },
+  {
+    "isbn": "9782253009689",
+    "titre": "Notre-Dame de Paris",
+    "auteur": "Victor Hugo",
+    "genre": "roman",
+    "annee": 1831
+  }
+]

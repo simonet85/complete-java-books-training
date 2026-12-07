@@ -50,6 +50,7 @@ th { background: #e6eef6; }
 /* Figures */
 figure { margin: 2mm 0 4mm; text-align: center; page-break-inside: avoid; }
 figure svg { max-width: 100%; height: auto; }
+figure img { max-width: 100%; height: auto; border: 1px solid #c9d1da; }
 figure.uml svg { max-height: 165mm; }
 figcaption { font-size: 9pt; color: #555; font-style: italic; margin-top: 1mm; }
 

@@ -1,0 +1,24 @@
+
+> web@0.0.0 build
+> ng build
+
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-K7YH6KX4.js    | main          | 275.88 kB |                74.26 kB
+styles-ALMOU7XL.css | styles        | 718 bytes |               718 bytes
+
+                    | Initial total | 276.60 kB |                74.98 kB
+
+Lazy chunk files    | Names         |  Raw size | Estimated transfer size
+chunk-X-e_IIUc.js   | -             |  47.05 kB |                10.17 kB
+chunk-ni4xsbuu.js   | ajouter       |   2.93 kB |                 1.17 kB
+chunk-IFEVJH4C.js   | connexion     |   2.54 kB |                 1.15 kB
+chunk-CqkoOggD.js   | detail        |   2.21 kB |                 1.08 kB
+chunk-CNwcK5oB.js   | liste         |   1.87 kB |               891 bytes
+chunk-B9dHqp_S.js   | inconnu       | 482 bytes |               482 bytes
+
+Application bundle generation complete. [1.991 seconds] - 2026-12-07T12:47:45.212Z
+
+Output location: dist\web
+

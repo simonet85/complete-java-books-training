@@ -1,0 +1,2 @@
+Mock arrêté. Le catalogue Angular n'a plus personne à qui parler :
+curl -> HTTP 000

@@ -1,0 +1,19 @@
+<header>
+  <strong>Bibliothèque</strong>
+  <nav>
+    <a routerLink="/livres" routerLinkActive="actif">Catalogue</a>
+    @if (auth.bibliothecaire()) {
+      <a routerLink="/ajouter" routerLinkActive="actif">Ajouter</a>
+    }
+    @if (auth.compte(); as compte) {
+      <span class="compte">{{ compte }}</span>
+      <button type="button" (click)="auth.deconnecter()">Déconnexion</button>
+    } @else {
+      <a routerLink="/connexion" routerLinkActive="actif">Connexion</a>
+    }
+  </nav>
+</header>
+
+<main>
+  <router-outlet />
+</main>

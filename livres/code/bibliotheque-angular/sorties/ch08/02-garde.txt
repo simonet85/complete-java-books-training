@@ -1,0 +1,5 @@
+Koffi demande directement /ajouter :
+adresse après la garde : http://localhost:4200/#/connexion?retour=%2Fajouter
+page affichée : Connexion
+navigation : Catalogue | koffi | Déconnexion
+capture : sorties\ch08\02-garde.png

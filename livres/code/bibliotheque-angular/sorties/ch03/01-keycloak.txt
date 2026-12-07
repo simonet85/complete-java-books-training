@@ -1,0 +1,6 @@
+Démarrage de Keycloak (realm bibliotheque) :
+ Container api-keycloak-1 Started 
+
+Configuration publiée :
+émetteur : http://localhost:8180/realms/bibliotheque
+jetons   : http://localhost:8180/realms/bibliotheque/protocol/openid-connect/token

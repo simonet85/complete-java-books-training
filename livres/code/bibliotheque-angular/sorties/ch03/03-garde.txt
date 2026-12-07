@@ -1,0 +1,4 @@
+Sans jeton, /ajouter redirige vers la connexion :
+adresse après la garde : http://localhost:4200/#/connexion?retour=%2Fajouter
+page affichée : Connexion
+capture : sorties\ch03\03-garde.png

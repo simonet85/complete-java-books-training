@@ -1,0 +1,5 @@
+Puis il supprime La Peste :
+après suppression : 5 livres - Candide | Germinal | Les Misérables | L'Étranger | Notre-Dame de Paris
+capture : sorties\ch08\05-supprime.png
+
+Livres au catalogue : 5

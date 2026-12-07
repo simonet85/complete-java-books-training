@@ -1,0 +1,37 @@
+<h1>Catalogue</h1>
+
+@if (livres.chargement()) {
+  <p class="info">Chargement…</p>
+} @else if (livres.erreur(); as erreur) {
+  <p class="erreur">{{ erreur }}</p>
+  <p><a routerLink="/connexion">Se connecter</a></p>
+} @else {
+  <table>
+    <thead>
+      <tr>
+        <th>Titre</th>
+        <th>Auteur</th>
+        <th>Année</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (livre of livres.liste(); track livre.isbn) {
+        <tr>
+          <td><a [routerLink]="['/livres', livre.isbn]">{{ livre.titre }}</a></td>
+          <td>{{ livre.auteur }}</td>
+          <td>{{ livre.annee }}</td>
+          <td>
+            @if (auth.bibliothecaire()) {
+              <button type="button" (click)="supprimer(livre.isbn)">Supprimer</button>
+            }
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="4">Aucun livre au catalogue.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}

@@ -1,0 +1,3 @@
+La fiche d'un livre, lue authentifiée :
+L'Étranger | Auteur | Albert Camus | Genre | roman | Année | 1942 | ISBN | 9782070360024 | Retour au catalogue
+capture : sorties\ch07\04-detail.png

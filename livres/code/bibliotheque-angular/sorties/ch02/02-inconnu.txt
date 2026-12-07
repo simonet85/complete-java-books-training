@@ -1,0 +1,3 @@
+Une adresse qui n'existe pas :
+Page inconnue |  | Cette adresse ne correspond à aucune page du catalogue. |  | Retour au catalogue
+capture : sorties\ch02\02-inconnu.png

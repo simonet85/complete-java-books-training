@@ -1,0 +1,20 @@
+@let vue = etat();
+
+@if (vue.erreur; as erreur) {
+  <p class="erreur">{{ erreur }}</p>
+} @else if (vue.livre; as livre) {
+  <h1>{{ livre.titre }}</h1>
+  <dl>
+    <dt>Auteur</dt>
+    <dd>{{ livre.auteur }}</dd>
+    <dt>Genre</dt>
+    <dd>{{ livre.genre }}</dd>
+    <dt>Année</dt>
+    <dd>{{ livre.annee }}</dd>
+    <dt>ISBN</dt>
+    <dd>{{ livre.isbn }}</dd>
+  </dl>
+  <a routerLink="/livres">Retour au catalogue</a>
+} @else {
+  <p class="info">Chargement…</p>
+}

@@ -1,0 +1,3 @@
+L'application complète, servie par le jar sur le port 8091 :
+application servie par Spring : 5 livres - Candide | Germinal | Les Misérables | L'Étranger | Notre-Dame de Paris
+capture : sorties\ch09\06-spa.png

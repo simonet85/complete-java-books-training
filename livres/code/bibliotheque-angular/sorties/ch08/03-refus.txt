@@ -1,0 +1,10 @@
+POST avec le jeton de koffi (adhérent) :
+HTTP/1.1 403 
+Content-Type: application/problem+json
+
+{
+  "detail": "vos droits ne permettent pas cette operation",
+  "instance": "/livres",
+  "status": 403,
+  "title": "acces refuse"
+}

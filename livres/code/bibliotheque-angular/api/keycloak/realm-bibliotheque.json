@@ -1,0 +1,60 @@
+{
+  "realm": "bibliotheque",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "roles": {
+    "realm": [
+      { "name": "BIBLIOTHECAIRE", "description": "Gère le catalogue et les prêts" },
+      { "name": "ADHERENT", "description": "Emprunte des livres pour lui-même" }
+    ]
+  },
+  "users": [
+    {
+      "username": "bibliothecaire",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "biblio@exemple.fr",
+      "firstName": "Biblio",
+      "lastName": "Thécaire",
+      "credentials": [{ "type": "password", "value": "bibliothecaire", "temporary": false }],
+      "realmRoles": ["BIBLIOTHECAIRE"]
+    },
+    {
+      "username": "awa",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "awa@exemple.fr",
+      "firstName": "Awa",
+      "lastName": "Koné",
+      "credentials": [{ "type": "password", "value": "awa", "temporary": false }],
+      "realmRoles": ["ADHERENT"]
+    },
+    {
+      "username": "koffi",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "koffi@exemple.fr",
+      "firstName": "Koffi",
+      "lastName": "Yao",
+      "credentials": [{ "type": "password", "value": "koffi", "temporary": false }],
+      "realmRoles": ["ADHERENT"]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "bibliotheque-api",
+      "webOrigins": ["http://localhost:4200", "http://localhost:8091"],
+      "name": "API de la bibliothèque",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "defaultClientScopes": ["profile", "email", "roles"]
+    }
+  ]
+}

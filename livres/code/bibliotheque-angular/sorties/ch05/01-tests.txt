@@ -1,0 +1,19 @@
+
+> web@0.0.0 test
+> ng test --watch=false
+
+❯ Building...
+✔ Building...
+Application bundle generation complete. [1.411 seconds] - 2026-12-07T12:48:11.527Z
+
+
+ RUN  v5.1.2 web
+
+ ✓ |web| src/app/core/livres.spec.ts (3 tests) 18ms
+ ✓ |web| src/app/app.spec.ts (2 tests) 49ms
+
+ Test Files  2 passed (2)
+      Tests  5 passed (5)
+   Start at  12:48:11
+   Duration  1.76s (environment 63%, setup 30%, import 3%, transform 2%, tests 2%, worker 1%)
+

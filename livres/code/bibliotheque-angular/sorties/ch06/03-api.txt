@@ -1,0 +1,4 @@
+Journal de démarrage :
+2026-12-07T12:29:58.882Z  INFO 98872 --- [bibliotheque-angular] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8091 (http) with context path '/'
+
+Santé de l'API : UP

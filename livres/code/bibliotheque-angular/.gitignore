@@ -1,0 +1,6 @@
+# Livrables construits
+web/node_modules/
+web/dist/
+api/target/
+api/src/main/resources/static/
+atelier/

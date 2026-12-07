@@ -1,0 +1,4 @@
+Koffi (adhérent) se connecte :
+navigation : Catalogue | koffi | Déconnexion
+boutons Supprimer affichés : 0
+capture : sorties\ch08\01-koffi.png

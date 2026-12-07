@@ -1,0 +1,5 @@
+Suppression de Bel-Ami :
+après suppression : 5 livres - L'Étranger | Germinal | Candide | Les Misérables | Notre-Dame de Paris
+capture : sorties\ch04\03-supprime.png
+
+Livres au catalogue : 5

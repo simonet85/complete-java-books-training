@@ -4,13 +4,13 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 
 ## Où en est la série
 
-- Tomes 0 à 15 et un hors-série « Programmer avec un assistant IA (Claude Code) » : **tous écrits**.
-- Tomes 1 à 4 validés ; tomes 0 et 5 à 15 et hors-série **écrits, à valider** (leurs PDF sont dans `livres/`).
+- Tomes 0 à 16 et un hors-série « Programmer avec un assistant IA (Claude Code) » : **tous écrits**.
+- Tomes 1 à 4 validés ; tomes 0 et 5 à 16 et hors-série **écrits, à valider** (leurs PDF sont dans `livres/`).
 - Dépôt : `https://github.com/simonet85/complete-java-books-training.git`, branche `main`.
-- Tout est poussé : 17 PDF suivis par Git (dont `Programmer_avec_Claude_Code.pdf` et `Securite.pdf`), `README.md` et `index.html` à jour.
+- Tout est poussé : 18 PDF suivis par Git (dont `Programmer_avec_Claude_Code.pdf`, `Securite.pdf` et `Angular_et_Spring_Boot.pdf`), `README.md` et `index.html` à jour.
 - Les `.html` des livres ne sont pas versionnés (fichiers générés, voir `.gitignore`).
 
-**En attente :** relecture/validation des tomes 5 à 15 et du hors-série. Correction connue : tome 10, chapitre 6, l'explication de `@Bean(destroyMethod = "")` est à revoir (voir `README.md`, section tome 10).
+**En attente :** relecture/validation des tomes 5 à 16 et du hors-série. Correction connue : tome 10, chapitre 6, l'explication de `@Bean(destroyMethod = "")` est à revoir (voir `README.md`, section tome 10).
 
 ## Tome 15 écrit : Sécurité
 
@@ -23,9 +23,20 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 
 **Reste à faire :** relecture et validation du tome 15.
 
+## Tome 16 écrit : Angular et Spring Boot
+
+**Sujet :** l'interface de la bibliothèque en Angular, puis l'API Spring Boot qui la sert (d'après Duldulao, *Spring Boot and Angular*, cité en annexe C sans reprise de contenu).
+
+- Projet `livres/code/bibliotheque-angular`, en deux parties. Partie 1 : Angular 22.3, TypeScript 6, composants autonomes et signaux, routeur en mode hash, formulaire réactif, tests Vitest/jsdom, catalogue servi par json-server sur le port de l'API (8091), `ng serve` sur 4200.
+- Partie 2 : l'API Spring Boot 4.2 / Spring Security 7 prend la place du simulateur sur 8091 ; Keycloak 26.4 (realm `bibliotheque`, 4200 et 8091 en `webOrigins`) et Oracle 21c XE ; 401 et 403 en ProblemDetail, CORS et pré-vol, jeton injecté par un intercepteur, rôles, jar qui sert l'interface et l'API depuis la même origine.
+- 59 pages, sorties réelles et 10 captures Playwright ; les extraits du texte sont produits par `assemble.py` (`@@frag`).
+- Points durs consignés dans `README.md` : serveurs détachés et journaux fichiers (`LOGGING_FILE_NAME` car Spring Boot 4 forke un JVM), arrêt par PID (`@argfile` de `spring-boot:run`), Keycloak non démarré par l'aide Compose si le projet tourne déjà, jar avec URL d'Oracle en environnement, code de sortie de `Get-NetTCPConnection`, captures qui démarrent `ng serve`, chemins absolus filtrés dans les sorties de `ng build` et de Vitest.
+
+**Reste à faire :** relecture et validation du tome 16.
+
 ## Prochain tome retenu : à définir
 
-**Alternatives si la priorité change :** front Angular (titre « full stack »), observabilité (Micrometer, OpenTelemetry, Grafana), cloud AWS (le plus coûteux à exécuter).
+**Alternatives si la priorité change :** observabilité (Micrometer, OpenTelemetry, Grafana), cloud AWS (le plus coûteux à exécuter).
 
 ## Méthode de travail (ne pas s'en écarter)
 
@@ -42,7 +53,8 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 Prérequis :
 
 - JDK 17 et Maven 3.9 ;
-- Python 3.12 : `pip install markdown pygments pypdf pypdfium2 pillow numpy` ;
+- Node.js 26 (interface du tome 16) ;
+- Python 3.12 : `pip install markdown pygments pypdf pypdfium2 pillow numpy playwright` (plus `python -m playwright install msedge` pour les captures du tome 16) ;
 - Microsoft Edge pour le PDF : la constante `EDGE` de `livres/build.py` est un chemin Windows, à adapter sur un autre système ;
 - Docker ;
 - Git Bash sous Windows ;
@@ -100,7 +112,7 @@ Assets/                    livres de référence, jamais publiés
 
 1. `git pull` et lire `README.md`.
 2. Vérifier l'état : `git status` doit être propre, `main` à jour avec `origin/main`.
-3. Choisir le tome (sécurité par défaut) et l'écrire **en entier** : code, tests exécutés, sorties réelles, texte, PDF.
+3. Choisir le tome (voir « Prochain tome retenu ») et l'écrire **en entier** : code, tests exécutés, sorties réelles, texte, PDF.
 4. Mettre à jour `README.md` et `index.html`.
 5. Compte rendu **vérifié / non vérifié**, puis commit et `git push origin main`.
 6. Attendre la validation avant de commencer le tome suivant.

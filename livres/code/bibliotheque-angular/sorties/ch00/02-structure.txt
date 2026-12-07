@@ -1,0 +1,33 @@
+Sources de l'application :
+web/src/app/app.config.ts
+web/src/app/app.css
+web/src/app/app.html
+web/src/app/app.routes.ts
+web/src/app/app.spec.ts
+web/src/app/app.ts
+web/src/app/core/auth.ts
+web/src/app/core/bibliothecaire.ts
+web/src/app/core/jeton.ts
+web/src/app/core/livre.ts
+web/src/app/core/livres.spec.ts
+web/src/app/core/livres.ts
+web/src/app/pages/ajouter.html
+web/src/app/pages/ajouter.ts
+web/src/app/pages/connexion.html
+web/src/app/pages/connexion.ts
+web/src/app/pages/detail.html
+web/src/app/pages/detail.ts
+web/src/app/pages/inconnu.ts
+web/src/app/pages/liste.html
+web/src/app/pages/liste.ts
+web/src/environments/environment.production.ts
+web/src/environments/environment.ts
+web/src/index.html
+web/src/main.ts
+web/src/styles.css
+
+Fichiers de configuration :
+web/angular.json
+web/db.json
+web/package.json
+web/tsconfig.json

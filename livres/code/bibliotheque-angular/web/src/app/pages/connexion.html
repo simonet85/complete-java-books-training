@@ -1,0 +1,26 @@
+@if (auth.compte(); as compte) {
+  <h1>Connexion</h1>
+  <p>Vous êtes connecté en tant que <strong>{{ compte }}</strong>.</p>
+  <p>Rôles : {{ auth.roles().join(', ') }}</p>
+  <button type="button" (click)="auth.deconnecter()">Déconnexion</button>
+} @else {
+  <h1>Connexion</h1>
+  <p class="info">Compte bibliothécaire : <code>bibliothecaire</code>, mot de passe <code>bibliothecaire</code>.</p>
+
+  <form [formGroup]="formulaire" (ngSubmit)="connecter()">
+    <label>
+      Compte
+      <input formControlName="compte" autocomplete="username" />
+    </label>
+    <label>
+      Mot de passe
+      <input type="password" formControlName="motDePasse" autocomplete="current-password" />
+    </label>
+
+    @if (erreur(); as erreur) {
+      <p class="erreur">{{ erreur }}</p>
+    }
+
+    <button type="submit" [disabled]="enCours()">Se connecter</button>
+  </form>
+}

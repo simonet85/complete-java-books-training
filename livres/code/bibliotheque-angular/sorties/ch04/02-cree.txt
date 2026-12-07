@@ -1,0 +1,6 @@
+Création de Bel-Ami :
+ligne créée : Bel-Ami	Guy de Maupassant	1885	Supprimer
+capture : sorties\ch04\02-cree.png
+
+Vérification du côté de json-server :
+Bel-Ami

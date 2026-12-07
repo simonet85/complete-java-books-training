@@ -1,0 +1,10 @@
+     482  chunk-B9dHqp_S.js
+    1871  chunk-CNwcK5oB.js
+    2207  chunk-CqkoOggD.js
+    2538  chunk-IFEVJH4C.js
+    2931  chunk-ni4xsbuu.js
+   47054  chunk-X-e_IIUc.js
+   15086  favicon.ico
+     854  index.html
+  275879  main-K7YH6KX4.js
+     718  styles-ALMOU7XL.css

@@ -1,0 +1,4 @@
+Connexion du bibliothécaire :
+navigation : Catalogue | Ajouter | bibliothecaire | Déconnexion
+catalogue : 5 livres, boutons Supprimer : 5
+capture : sorties\ch03\04-connecte.png

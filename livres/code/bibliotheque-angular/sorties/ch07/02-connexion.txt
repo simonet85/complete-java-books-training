@@ -1,0 +1,3 @@
+Connexion, puis catalogue servi par Spring :
+catalogue via Spring : 5 livres - Candide | Germinal | Les Misérables | L'Étranger | Notre-Dame de Paris
+capture : sorties\ch07\02-connecte.png

@@ -1,0 +1,5 @@
+ Container api-oracle-1 Started 
+ Container api-keycloak-1 Started 
+Oracle et Keycloak sont prêts :
+healthy
+realm exposé : http://localhost:8180/realms/bibliotheque

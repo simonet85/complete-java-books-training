@@ -1,0 +1,51 @@
+<h1>Ajouter un livre</h1>
+
+<form [formGroup]="formulaire" (ngSubmit)="enregistrer()">
+  <label>
+    ISBN (13 chiffres)
+    <input formControlName="isbn" />
+  </label>
+  @if (formulaire.controls.isbn.touched && formulaire.controls.isbn.invalid) {
+    <p class="erreur">un ISBN compte 13 chiffres</p>
+  }
+
+  <label>
+    Titre
+    <input formControlName="titre" />
+  </label>
+  @if (formulaire.controls.titre.touched && formulaire.controls.titre.invalid) {
+    <p class="erreur">le titre est obligatoire</p>
+  }
+
+  <label>
+    Auteur
+    <input formControlName="auteur" />
+  </label>
+  @if (formulaire.controls.auteur.touched && formulaire.controls.auteur.invalid) {
+    <p class="erreur">l'auteur est obligatoire</p>
+  }
+
+  <label>
+    Genre
+    <select formControlName="genre">
+      <option value="roman">roman</option>
+      <option value="conte">conte</option>
+      <option value="poesie">poésie</option>
+      <option value="theatre">théâtre</option>
+    </select>
+  </label>
+
+  <label>
+    Année
+    <input type="number" formControlName="annee" />
+  </label>
+  @if (formulaire.controls.annee.touched && formulaire.controls.annee.invalid) {
+    <p class="erreur">année attendue entre 1500 et 2100</p>
+  }
+
+  @if (erreur(); as erreur) {
+    <p class="erreur">{{ erreur }}</p>
+  }
+
+  <button type="submit">Enregistrer</button>
+</form>

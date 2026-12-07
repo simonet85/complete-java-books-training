@@ -1,0 +1,3 @@
+Le catalogue Angular, maintenant que json-server a disparu :
+message affiché : Catalogue |  | un jeton d'acces valide est necessaire |  | Se connecter
+capture : sorties\ch06\06-erreur-401.png

@@ -1,0 +1,6 @@
+Le bibliothécaire crée La Peste dans l'interface :
+ligne créée : La Peste	Albert Camus	1947	Supprimer
+capture : sorties\ch08\04-cree.png
+
+Vérification par l'API :
+La Peste - Albert Camus

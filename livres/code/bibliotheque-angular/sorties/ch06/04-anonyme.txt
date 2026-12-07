@@ -1,0 +1,11 @@
+Sans jeton :
+HTTP/1.1 401 
+WWW-Authenticate: Bearer
+Content-Type: application/problem+json
+
+{
+  "detail": "un jeton d'acces valide est necessaire",
+  "instance": "/livres",
+  "status": 401,
+  "title": "authentification requise"
+}

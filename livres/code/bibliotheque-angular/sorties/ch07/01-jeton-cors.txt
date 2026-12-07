@@ -1,0 +1,4 @@
+Demande de jeton avec l'origine du navigateur :
+HTTP/1.1 200 OK
+Access-Control-Allow-Origin: http://localhost:4200
+Content-Type: application/json

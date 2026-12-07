@@ -1,0 +1,33 @@
+# L'environnement de développement : la base Oracle et le serveur d'identité Keycloak.
+# Inutile de les lancer : « ./mvnw spring-boot:run » démarre compose.yaml (module
+# spring-boot-docker-compose), attend qu'Oracle réponde et y connecte l'application.
+services:
+  oracle:
+    image: gvenzl/oracle-xe:21-slim-faststart      # Oracle 21c XE, l'image de toute la série
+    environment:
+      ORACLE_PASSWORD: bibliotheque                # SYSTEM
+      APP_USER: bibliotheque                       # le compte de l'application, créé au 1er démarrage
+      APP_USER_PASSWORD: bibliotheque
+    ports:
+      - "1523:1521"                                # 1522 est pris par biblio-oracle (tomes 4, 5, 7)
+    healthcheck:                                   # « prête » seulement quand la base répond
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.4.0        # le fournisseur OAuth2/OIDC
+    command: ["start-dev", "--import-realm"]       # mode développement, realm importé au démarrage
+    environment:
+      # les valeurs viennent de .env (ignoré par Git) ; les défauts ne servent qu'en atelier
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN:-admin}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_MOT_DE_PASSE:-admin}
+    volumes:
+      - ./keycloak:/opt/keycloak/data/import:ro    # realm-bibliotheque.json importé au 1er démarrage
+    ports:
+      - "8180:8080"                                # 8080 est déjà pris par l'application
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080"]
+      interval: 5s
+      timeout: 3s
+      retries: 60

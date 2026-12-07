@@ -1,0 +1,3 @@
+Rôles portés par chaque jeton :
+bibliothecaire : BIBLIOTHECAIRE
+koffi : ADHERENT

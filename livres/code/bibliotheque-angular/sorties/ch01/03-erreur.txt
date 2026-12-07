@@ -1,0 +1,4 @@
+Mock arrêté : le catalogue signale l'échec réseau.
+message affiché : Catalogue |  | l'API ne répond pas |  | Se connecter
+capture : sorties\ch01\04-erreur.png
+Mock relancé.
