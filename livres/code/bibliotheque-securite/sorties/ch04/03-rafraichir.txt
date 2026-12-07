@@ -1,0 +1,3 @@
+jeton obtenu    : Bearer - valable 300 s
+refresh token   : oui
+jeton renouvele : Bearer - valable 300 s

@@ -1,0 +1,5 @@
+issuer : http://localhost:8180/realms/bibliotheque
+authorization_endpoint : http://localhost:8180/realms/bibliotheque/protocol/openid-connect/auth
+token_endpoint : http://localhost:8180/realms/bibliotheque/protocol/openid-connect/token
+end_session_endpoint : http://localhost:8180/realms/bibliotheque/protocol/openid-connect/logout
+jwks_uri : http://localhost:8180/realms/bibliotheque/protocol/openid-connect/certs

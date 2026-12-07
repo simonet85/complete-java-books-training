@@ -28,7 +28,7 @@ Hors série : `Java_EE_introduction_complete.pdf`, livre compagnon de l'article 
 ```
 livres/
   build.py, book.css          markdown -> HTML -> PDF (Edge headless), charte commune
-  core-java.md, quarkus.md, uml.md, sql.md, jpa.md, conteneurs.md, git.md, faces.md, infra.md, ci.md, spring.md, messagerie.md, ia.md, merise.md, linux.md, assistant.md     sources assemblées (produites, à ne pas éditer)
+  core-java.md, quarkus.md, uml.md, sql.md, jpa.md, conteneurs.md, git.md, faces.md, infra.md, ci.md, spring.md, messagerie.md, ia.md, merise.md, linux.md, securite.md, assistant.md     sources assemblées (produites, à ne pas éditer)
   sources-<tome>/             gabarit <tome>.src.md + assemble.py (insère le code testé)
   code/
     bibliotheque/             tome 1 (Maven)
@@ -45,6 +45,7 @@ livres/
     bibliotheque-ia/          tome 12 : assistant/ (Spring AI + Claude : prompts, outils, mémoire, RAG sur reglement.md, 6 tests), chapitres/, executer.py, sorties/
     bibliotheque-merise/      tome 13 : outil/ (l'outil merise en Java 17 : dépendances, formes normales, MCD -> MLD -> SQL, dessins PlantUML, 13 tests), modeles/, sql/, diagrammes/, chapitres/, executer.py, sorties/
     bibliotheque-linux/       tome 14 : serveur/Dockerfile (Debian 12 avec systemd), catalogue/ (petit serveur web Java 17), donnees/, scripts/ (bash), deploiement/ (unités systemd, préparation, déploiement par SSH), chapitres/, executer.py, sorties/
+    bibliotheque-securite/    tome 15 : l'API du tome 10 protégée (Keycloak 26 dans compose.yaml, resource server JWT, rôles et appartenance, 25 tests dont un test Keycloak par Testcontainers), chapitres/, executer.py, sorties/
     bibliotheque-conteneurs/  tome 6 : api/ (l'API du tome 2 sur Oracle, Dockerfile), compose.yaml, k8s/, chapitres/chNN/*.sh, executer.py, sorties/
     bibliotheque-claude-code/ hors-série : projet/ (le cœur de la bibliothèque, 6 tests), ressources/ (test écrit d'avance, règles d'équipe, réglages, hook, skill), chapitres/, sorties/ (sessions transcrite), executer.py, outils.sh, transcrire.py
 ```
@@ -136,6 +137,11 @@ python build.py merise.md Merise.pdf
 (cd code/bibliotheque-linux && python executer.py)
 python sources-linux/assemble.py sources-linux/linux.src.md linux.md
 python build.py linux.md Linux.pdf
+
+# tome 15 : Docker Desktop, Git Bash et Java 17 ; environ 15 minutes (première fois : images Oracle et Keycloak) ; l'API écoute sur 8090
+(cd code/bibliotheque-securite && python executer.py)
+python sources-securite/assemble.py sources-securite/securite.src.md securite.md
+python build.py securite.md Securite.pdf
 
 # hors-série Claude Code : Claude Code installé et connecté (abonnement ou ANTHROPIC_API_KEY), Git Bash, Java 17 ; appels payants si API (environ 2 $) ; environ 20 minutes
 (cd code/bibliotheque-claude-code && python executer.py)
@@ -248,6 +254,16 @@ python build.py conteneurs.md Docker_et_Kubernetes.pdf
 
 **Reste à faire :** relecture et validation du tome 14.
 
+## Tome 15 : Sécurité
+
+- Projet `livres/code/bibliotheque-securite` (copie du tome 10, Spring Boot 4.2.0, Spring Security 7, Java 17) : l'API devient *resource server* OAuth2 ; les jetons JWT viennent d'un Keycloak 26.4.0 lancé par `compose.yaml` (`start-dev --import-realm`, realm `bibliotheque` dans `keycloak/realm-bibliotheque.json`, port 8180). Client public `bibliotheque-api` ; rôles `BIBLIOTHECAIRE` et `ADHERENT` ; comptes `bibliothecaire`, `awa`, `koffi` (mot de passe = identifiant, atelier seulement).
+- `securite/` : chaîne de filtres sans session ni CSRF, convertisseur `realm_access.roles` → `ROLE_*`, `UtilisateurCourant` (claim `preferred_username` → `Membre.identifiant`), refus au format *problem+json*. `@PreAuthorize` sur les écritures et sur l'appartenance (emprunter/rendre, pénalités) ; la règle est doublée dans `ServiceEmprunt` (`verifierProprietaire`).
+- 25 tests : 12 du tome 10, 10 de `SecuriteApiTest` (jeton simulé `jwt()`, 401/403/201, propriétaire), 3 de `KeycloakTest` (GenericContainer Keycloak, import du realm, vrai échange mot de passe, validation JWKS). `SecuriteTestConfiguration` fournit un `JwtDecoder` inutilisé pour les tests sans fournisseur ; `spring.docker.compose.enabled=false` sous Surefire.
+- 45 pages, sorties réelles par `executer.py` (application démarrée avec `--bibliotheque.aujourdhui=2026-12-01`).
+- Points appris à l'exécution, gardés dans le livre : l'API écoute sur **8090** (8080 occupé par un autre projet du poste) ; `remise-a-zero.sh` ne peut plus arrêter l'application par `/actuator/shutdown` sans jeton, et doit filtrer les processus par ligne de commande — or `spring-boot:run` met son classpath dans un `@argfile`, d'où le test sur `BibliothequeSpringApplication` plutôt que sur le chemin du projet ; `grep UP` sur la sonde acceptait un statut global `DOWN` (composant `UP`), remplacé par une lecture JSON du champ `status` ; en tranche `@WebMvcTest`, la chaîne par défaut garde le CSRF (`with(csrf())`) ; `BigDecimal` zéro est lu comme entier par JsonPath (`isEqualTo(0)`) ; deux tests partageant un ISBN dans la même base se gênent (`KeycloakTest` a désormais le sien).
+
+**Reste à faire :** relecture et validation du tome 15.
+
 ## Hors-série : Programmer avec un assistant IA (Claude Code)
 
 - Projet `livres/code/bibliotheque-claude-code` : le cœur de la bibliothèque en Java 17 pur (livres, adhérents, emprunts, règles de prêt, 6 tests JUnit), puis les évolutions menées avec Claude Code : prolongation, réservations, correction d'un bogue, amendes de retard.
@@ -258,7 +274,7 @@ python build.py conteneurs.md Docker_et_Kubernetes.pdf
 
 **Reste à faire :** relecture et validation du hors-série.
 
-**Suite décidée (6 décembre 2026)** à partir des livres ajoutés à `Assets/` : tome 11 Messagerie et événements (Apache Kafka, écrit), tome 12 Spring AI (écrit), puis un tome Merise (écrit), un tome Linux (écrit), et un hors-série « Programmer avec un assistant IA (Claude Code) » (écrit). Le livre sur ChatGPT ne sert que de source.
+**Suite décidée (6 décembre 2026)** à partir des livres ajoutés à `Assets/` : tome 11 Messagerie et événements (Apache Kafka, écrit), tome 12 Spring AI (écrit), puis un tome Merise (écrit), un tome Linux (écrit), et un hors-série « Programmer avec un assistant IA (Claude Code) » (écrit). Le livre sur ChatGPT ne sert que de source. Le tome 15 Sécurité (Spring Security et Keycloak) est écrit ensuite.
 
 **Règles retenues :**
 

@@ -1,0 +1,2 @@
+DELETE La Peste (bibliothecaire) : 204
+GET La Peste (adherent)           : 404

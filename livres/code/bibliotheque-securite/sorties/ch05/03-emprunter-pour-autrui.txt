@@ -1,0 +1,6 @@
+{
+    "detail": "vos droits ne permettent pas cette operation",
+    "instance": "/emprunts",
+    "status": 403,
+    "title": "acces refuse"
+}

@@ -1,0 +1,4 @@
+sans jeton                     : 401
+Awa supprime un livre          : 403
+Awa lit les pénalités de Koffi : 403
+Koffi liste les retards        : 403

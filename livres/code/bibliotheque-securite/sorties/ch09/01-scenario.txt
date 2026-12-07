@@ -1,0 +1,14 @@
+1. le bibliothécaire crée La Peste :
+   HTTP 201
+2. Awa l'emprunte pour elle-même :
+{
+    "id": 2,
+    "isbn": "9782070368228",
+    "titre": "La Peste",
+    "idMembre": 1,
+    "debut": "2026-12-01",
+    "finPrevue": "2026-12-22",
+    "retour": null
+}
+3. Awa rend le livre :
+   HTTP 200

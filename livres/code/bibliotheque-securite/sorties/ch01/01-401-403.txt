@@ -1,0 +1,4 @@
+sans jeton                 : 401
+jeton adhérent, GET        : 200
+jeton adhérent, POST       : 403
+jeton bibliothécaire, POST : 201

@@ -1,0 +1,4 @@
+echo "sans jeton                 : $(curl -s -o /dev/null -w '%{http_code}' localhost:8090/livres)"
+echo "jeton adhérent, GET        : $(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $(jeton awa)" localhost:8090/livres)"
+echo "jeton adhérent, POST       : $(curl -s -o /dev/null -w '%{http_code}' -X POST -H "Authorization: Bearer $(jeton awa)" -H 'Content-Type: application/json' -d '{"isbn": "9782070368228", "titre": "La Peste", "auteur": "Albert Camus", "annee": 1947}' localhost:8090/livres)"
+echo "jeton bibliothécaire, POST : $(curl -s -o /dev/null -w '%{http_code}' -X POST -H "Authorization: Bearer $(jeton bibliothecaire)" -H 'Content-Type: application/json' -d '{"isbn": "9782070368228", "titre": "La Peste", "auteur": "Albert Camus", "annee": 1947}' localhost:8090/livres)"

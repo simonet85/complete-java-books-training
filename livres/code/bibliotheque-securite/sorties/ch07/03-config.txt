@@ -1,0 +1,2 @@
+src/main/resources/application-prod.properties:7:spring.security.oauth2.resourceserver.jwt.issuer-uri=${BIBLIOTHEQUE_ISSUER}
+src/main/resources/application.properties:27:spring.security.oauth2.resourceserver.jwt.issuer-uri=${BIBLIOTHEQUE_ISSUER:http://localhost:8180/realms/bibliotheque}

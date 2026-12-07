@@ -1,0 +1,5 @@
+algorithme : RS256
+compte     : awa
+roles      : ['ADHERENT']
+emetteur   : http://localhost:8180/realms/bibliotheque
+expire le  : 1796638554

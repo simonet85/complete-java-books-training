@@ -4,25 +4,26 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 
 ## Où en est la série
 
-- Tomes 0 à 14 et un hors-série « Programmer avec un assistant IA (Claude Code) » : **tous écrits**.
-- Tomes 1 à 4 validés ; tomes 0 et 5 à 14 et hors-série **écrits, à valider** (leurs PDF sont dans `livres/`).
+- Tomes 0 à 15 et un hors-série « Programmer avec un assistant IA (Claude Code) » : **tous écrits**.
+- Tomes 1 à 4 validés ; tomes 0 et 5 à 15 et hors-série **écrits, à valider** (leurs PDF sont dans `livres/`).
 - Dépôt : `https://github.com/simonet85/complete-java-books-training.git`, branche `main`.
-- Tout est poussé : 16 PDF suivis par Git (dont `Programmer_avec_Claude_Code.pdf`), `README.md` et `index.html` à jour.
+- Tout est poussé : 17 PDF suivis par Git (dont `Programmer_avec_Claude_Code.pdf` et `Securite.pdf`), `README.md` et `index.html` à jour.
 - Les `.html` des livres ne sont pas versionnés (fichiers générés, voir `.gitignore`).
 
-**En attente :** relecture/validation des tomes 5 à 14 et du hors-série. Correction connue : tome 10, chapitre 6, l'explication de `@Bean(destroyMethod = "")` est à revoir (voir `README.md`, section tome 10).
+**En attente :** relecture/validation des tomes 5 à 15 et du hors-série. Correction connue : tome 10, chapitre 6, l'explication de `@Bean(destroyMethod = "")` est à revoir (voir `README.md`, section tome 10).
 
-## Prochain tome retenu : Sécurité
+## Tome 15 écrit : Sécurité
 
-**Sujet :** protéger l'API de la bibliothèque (tomes 10 et 11) avec Spring Security.
+**Sujet :** protéger l'API de la bibliothèque (tome 10) avec Spring Security.
 
-- Spring Boot 4.2, Java 17, Spring Security 7.
-- Authentification OAuth2/OIDC avec un fournisseur Keycloak dans Docker ; l'API devient *resource server* et valide des JWT.
-- Rôles et droits : bibliothécaire (gestion des livres, prêts), adhérent (ses emprunts, ses réservations) ; `@PreAuthorize`, filtrage des données par propriétaire.
-- Règles métier dans le service, jamais seulement dans le contrôleur.
-- OWASP Top 10 appliqué à l'exemple : contrôle d'accès, injection (JPA paramétré), mauvaise configuration, secrets hors du dépôt, journalisation.
-- Tests : `spring-security-test` (JWT simulé) et un test complet avec Keycloak (Testcontainers), en plus des tests métier.
-- Chapitres proposés : 0 atelier ; 1 authentification vs autorisation, chaîne de filtres ; 2 ressource protégée par JWT ; 3 rôles et sécurité des méthodes ; 4 Keycloak et OIDC ; 5 droits sur les données (ownership) ; 6 OWASP et injection ; 7 secrets et configuration ; 8 tester la sécurité ; 9 synthèse (API complète protégée).
+- Projet `livres/code/bibliotheque-securite` : Spring Boot 4.2, Java 17, Spring Security 7 ; API *resource server* OAuth2 validant des JWT ; Keycloak 26.4.0 dans `compose.yaml` (realm importé, client public, comptes d'atelier).
+- Rôles `BIBLIOTHECAIRE` / `ADHERENT`, `@PreAuthorize`, appartenance des données (claim `preferred_username` → `Membre.identifiant`, règle doublée dans le service), OWASP, secrets hors du dépôt.
+- 25 tests dont un test complet avec Keycloak (Testcontainers) ; 45 pages, sorties réelles.
+- Points durs consignés dans `README.md` : port **8090** (8080 souvent occupé), arrêt brutal filtré par ligne de commande (`@argfile` de `spring-boot:run`), sonde de disponibilité lue en JSON, CSRF en tranche `@WebMvcTest`, ISBN distinct entre tests qui partagent la base.
+
+**Reste à faire :** relecture et validation du tome 15.
+
+## Prochain tome retenu : à définir
 
 **Alternatives si la priorité change :** front Angular (titre « full stack »), observabilité (Micrometer, OpenTelemetry, Grafana), cloud AWS (le plus coûteux à exécuter).
 

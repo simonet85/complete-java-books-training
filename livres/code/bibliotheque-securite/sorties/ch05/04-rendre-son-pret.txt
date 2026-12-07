@@ -1,0 +1,10 @@
+Awa rend le pret de Koffi : 403
+{
+    "id": 1,
+    "isbn": "9782253004226",
+    "titre": "Germinal",
+    "idMembre": 2,
+    "debut": "2026-11-02",
+    "finPrevue": "2026-11-23",
+    "retour": "2026-12-01"
+}

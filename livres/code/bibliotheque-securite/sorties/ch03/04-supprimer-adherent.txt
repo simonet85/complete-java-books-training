@@ -1,0 +1,2 @@
+DELETE Les Fleurs du mal (adherent) : 403
+GET Les Fleurs du mal (adherent)    : 200
