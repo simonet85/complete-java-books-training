@@ -34,9 +34,37 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 
 **Reste à faire :** relecture et validation du tome 16.
 
-## Prochain tome retenu : à définir
+## Feuille de route des tomes 17 à 30 (décidée le 7 décembre 2026)
 
-**Alternatives si la priorité change :** observabilité (Micrometer, OpenTelemetry, Grafana), cloud AWS (le plus coûteux à exécuter).
+Ordre proposé, ajustable ; un tome reste terminé (tests exécutés, texte, PDF, compte rendu) avant le suivant.
+
+**Consolider le back-end**
+
+- **17. Observabilité** — Actuator et Micrometer, journaux JSON, OpenTelemetry, Prometheus, Grafana, traces Angular → API → Oracle ; tout en Docker.
+- **18. Algorithmes, entretiens techniques et agilité** — structures et complexité en Java, exercices type entretien, Scrum/Kanban, user stories, estimation ; format sans projet fil rouge, exercices rédigés (non exécutés, et dits comme tels).
+- **19. Tests avancés** — mutation (PIT), property-based (jqwik), ArchUnit, contrats (Pact), sur la bibliothèque.
+- **20. Résilience et systèmes distribués** — Resilience4j (circuit breaker, retry, bulkhead), idempotence, outbox, sagas ; prolonge Kafka (tome 11).
+
+**Architecture et performance**
+
+- **21. DDD et architecture hexagonale** — domaine, agrégats, ports/adaptateurs ; refactoriser la bibliothèque ; lien avec Merise et UML.
+- **22. Spring avancé** — AOP, transactions et propagation, cache Redis, Spring Batch, planification.
+- **23. Performance JVM** — JMH, JFR, async-profiler, Gatling ou k6, réglage du GC ; mesures réelles.
+- **24. Conception d'API** — OpenAPI/springdoc, versioning, HATEOAS, gRPC et GraphQL ; contrats et compatibilité.
+
+**Données, cloud et delivery**
+
+- **25. Bases avancées** — plans d'exécution et index, partitionnement Oracle, Redis, MongoDB ou Elasticsearch.
+- **26. Cloud avec LocalStack** — S3, SQS, Lambda, DynamoDB et IAM simulés ; aucun compte AWS.
+- **27. Kubernetes avancé** — Helm, RBAC, ingress, autoscaling, sondes, jobs ; prolonge le tome 6.
+- **28. Qualité et dette technique** — SonarQube, SpotBugs, Checkstyle, refactoring guidé et revue.
+- **29. Maven et Gradle avancés** — multi-modules, BOM, profils, publication.
+
+**Ouverture mobile**
+
+- **30. Flutter et Dart** — une application mobile de la bibliothèque (catalogue, emprunts, notifications) qui consomme l'API Spring ; source ENI (`Assets/eni flutter application mobile avec dart.pdf`), citée en annexe C sans reprise de contenu ; exécution locale (bureau Windows ou émulateur) et `flutter test`.
+
+Le cloud AWS réel n'est pas retenu : LocalStack permet de l'enseigner sans compte payant ni déploiement distant, conformément à la règle des sorties réelles.
 
 ## Méthode de travail (ne pas s'en écarter)
 
@@ -54,6 +82,7 @@ Prérequis :
 
 - JDK 17 et Maven 3.9 ;
 - Node.js 26 (interface du tome 16) ;
+- Flutter SDK et un émulateur Android, ou le bureau Windows, pour le tome 30 ;
 - Python 3.12 : `pip install markdown pygments pypdf pypdfium2 pillow numpy playwright` (plus `python -m playwright install msedge` pour les captures du tome 16) ;
 - Microsoft Edge pour le PDF : la constante `EDGE` de `livres/build.py` est un chemin Windows, à adapter sur un autre système ;
 - Docker ;
@@ -112,7 +141,7 @@ Assets/                    livres de référence, jamais publiés
 
 1. `git pull` et lire `README.md`.
 2. Vérifier l'état : `git status` doit être propre, `main` à jour avec `origin/main`.
-3. Choisir le tome (voir « Prochain tome retenu ») et l'écrire **en entier** : code, tests exécutés, sorties réelles, texte, PDF.
+3. Choisir le tome (voir « Feuille de route ») et l'écrire **en entier** : code, tests exécutés, sorties réelles, texte, PDF.
 4. Mettre à jour `README.md` et `index.html`.
 5. Compte rendu **vérifié / non vérifié**, puis commit et `git push origin main`.
 6. Attendre la validation avant de commencer le tome suivant.
