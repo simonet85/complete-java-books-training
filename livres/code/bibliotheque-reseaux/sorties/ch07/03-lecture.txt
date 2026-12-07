@@ -1,0 +1,28 @@
+plus de capture en cours
+26 /tmp/capture.txt
+tcpdump: data link type LINUX_SLL2
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on any, link-type LINUX_SLL2 (Linux cooked v2), snapshot length 262144 bytes
+23:01:40.946333 eth0  In  IP 172.30.0.11.49932 > 172.30.0.10.8080: Flags [S], seq 882503891, win 64240, options [mss 1460,sackOK,TS val 3630591249 ecr 0,nop,wscale 7], length 0
+23:01:40.946356 eth0  Out IP 172.30.0.10.8080 > 172.30.0.11.49932: Flags [S.], seq 3121720511, ack 882503892, win 65160, options [mss 1460,sackOK,TS val 1187278690 ecr 3630591249,nop,wscale 7], length 0
+23:01:40.946380 eth0  In  IP 172.30.0.11.49932 > 172.30.0.10.8080: Flags [.], ack 1, win 502, options [nop,nop,TS val 3630591249 ecr 1187278690], length 0
+23:01:40.946547 eth0  In  IP 172.30.0.11.49932 > 172.30.0.10.8080: Flags [P.], seq 1:102, ack 1, win 502, options [nop,nop,TS val 3630591249 ecr 1187278690], length 101: HTTP: GET /sante HTTP/1.1
+23:01:40.946553 eth0  Out IP 172.30.0.10.8080 > 172.30.0.11.49932: Flags [.], ack 102, win 509, options [nop,nop,TS val 1187278690 ecr 3630591249], length 0
+23:01:40.979417 eth0  Out IP 172.30.0.10.8080 > 172.30.0.11.49932: Flags [P.], seq 1:118, ack 102, win 509, options [nop,nop,TS val 1187278723 ecr 3630591249], length 117: HTTP: HTTP/1.1 200 OK
+23:01:40.979475 eth0  In  IP 172.30.0.11.49932 > 172.30.0.10.8080: Flags [.], ack 118, win 502, options [nop,nop,TS val 3630591282 ecr 1187278723], length 0
+23:01:40.980523 eth0  Out IP 172.30.0.10.8080 > 172.30.0.11.49932: Flags [P.], seq 118:134, ack 102, win 509, options [nop,nop,TS val 1187278724 ecr 3630591282], length 16: HTTP
+23:01:40.980574 eth0  In  IP 172.30.0.11.49932 > 172.30.0.10.8080: Flags [.], ack 134, win 502, options [nop,nop,TS val 3630591283 ecr 1187278724], length 0
+23:01:40.980857 eth0  In  IP 172.30.0.11.49932 > 172.30.0.10.8080: Flags [F.], seq 102, ack 134, win 502, options [nop,nop,TS val 3630591284 ecr 1187278724], length 0
+23:01:40.987986 eth0  Out IP 172.30.0.10.8080 > 172.30.0.11.49932: Flags [F.], seq 134, ack 103, win 509, options [nop,nop,TS val 1187278732 ecr 3630591284], length 0
+23:01:40.988038 eth0  In  IP 172.30.0.11.49932 > 172.30.0.10.8080: Flags [.], ack 135, win 502, options [nop,nop,TS val 3630591291 ecr 1187278732], length 0
+23:01:41.023696 eth0  In  IP 172.30.0.11.49934 > 172.30.0.10.8080: Flags [S], seq 2424062686, win 64240, options [mss 1460,sackOK,TS val 3630591326 ecr 0,nop,wscale 7], length 0
+23:01:41.023714 eth0  Out IP 172.30.0.10.8080 > 172.30.0.11.49934: Flags [S.], seq 2477979056, ack 2424062687, win 65160, options [mss 1460,sackOK,TS val 1187278767 ecr 3630591326,nop,wscale 7], length 0
+23:01:41.023736 eth0  In  IP 172.30.0.11.49934 > 172.30.0.10.8080: Flags [.], ack 1, win 502, options [nop,nop,TS val 3630591327 ecr 1187278767], length 0
+23:01:41.025060 eth0  In  IP 172.30.0.11.49934 > 172.30.0.10.8080: Flags [P.], seq 1:103, ack 1, win 502, options [nop,nop,TS val 3630591328 ecr 1187278767], length 102: HTTP: GET /livres HTTP/1.1
+23:01:41.025077 eth0  Out IP 172.30.0.10.8080 > 172.30.0.11.49934: Flags [.], ack 103, win 509, options [nop,nop,TS val 1187278769 ecr 3630591328], length 0
+23:01:41.031797 eth0  Out IP 172.30.0.10.8080 > 172.30.0.11.49934: Flags [P.], seq 1:119, ack 103, win 509, options [nop,nop,TS val 1187278776 ecr 3630591328], length 118: HTTP: HTTP/1.1 200 OK
+23:01:41.031854 eth0  In  IP 172.30.0.11.49934 > 172.30.0.10.8080: Flags [.], ack 119, win 502, options [nop,nop,TS val 3630591335 ecr 1187278776], length 0
+23:01:41.032919 eth0  Out IP 172.30.0.10.8080 > 172.30.0.11.49934: Flags [P.], seq 119:493, ack 103, win 509, options [nop,nop,TS val 1187278777 ecr 3630591335], length 374: HTTP
+20 packets captured
+30 packets received by filter
+0 packets dropped by kernel

@@ -1,0 +1,6 @@
+192.168.1.130/26 -> réseau 192.168.1.128, diffusion 192.168.1.191, 62 hôtes
+10.20.0.0/8 -> réseau 10.0.0.0, diffusion 10.255.255.255, 16777214 hôtes
+172.30.0.0/24 -> réseau 172.30.0.0, diffusion 172.30.0.255, 254 hôtes
+172.30.0.10 appartient à 172.30.0.0/24 : vrai
+172.30.1.10 appartient à 172.30.0.0/24 : faux
+tous les contrôles passent

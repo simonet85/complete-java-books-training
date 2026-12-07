@@ -1,0 +1,1 @@
+LISTEN 0      50                 *:9000             *:*    users:(("java",pid=94,fd=5))

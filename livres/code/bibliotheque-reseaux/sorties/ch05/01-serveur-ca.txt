@@ -1,0 +1,7 @@
+Certificate request self-signature ok
+subject=CN = catalogue.bibliotheque.test
+Certificate was added to keystore
+subject=CN = catalogue.bibliotheque.test
+issuer=CN = CA de la bibliotheque
+X509v3 Subject Alternative Name: 
+    DNS:catalogue.bibliotheque.test

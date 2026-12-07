@@ -1,0 +1,8 @@
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      50                 *:8081            *:*    users:(("java",pid=263,fd=5))
+LISTEN 0      50                 *:8080             *:*    users:(("java",pid=157,fd=5))
+9782070612758;Le Petit Prince;Antoine de Saint-Exupéry;1943;2
+9782070612758;Le Petit Prince;Antoine de Saint-Exupéry;1943;2
+9782070612758;Le Petit Prince;Antoine de Saint-Exupéry;1943;2
+9782070612758;Le Petit Prince;Antoine de Saint-Exupéry;1943;2
+2026/12/07 23:01:31 [error] 311#311: *31 connect() failed (111: Connection refused) while connecting to upstream, client: 127.0.0.1, server: _, request: "GET /livres HTTP/1.1", upstream: "http://127.0.0.1:8081/livres", host: "127.0.0.1:8082"

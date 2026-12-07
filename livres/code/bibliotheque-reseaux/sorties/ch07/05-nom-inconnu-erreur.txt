@@ -1,0 +1,2 @@
+;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 19967
+curl: (6) Could not resolve host: inconnu.bibliotheque.test

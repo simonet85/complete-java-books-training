@@ -1,0 +1,9 @@
+172.30.0.10
+nameserver 172.30.0.10
+options edns0
+172.30.0.10     catalogue.bibliotheque.test
+172.30.0.10     serveur
+catalogue.bibliotheque.test -> 1 adresse(s), nom canonique catalogue.bibliotheque.test
+  172.30.0.10
+www.bibliotheque.test -> 1 adresse(s), nom canonique catalogue.bibliotheque.test
+  172.30.0.10

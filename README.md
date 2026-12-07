@@ -21,6 +21,7 @@ Livres PDF en français, avec TP, exercices ★, mini-projets et corrigés, auto
 | 14. Linux (Debian 12, bash, systemd, SSH ; déploiement d'une application Java) | `livres/Linux.pdf` | **écrit, à valider** |
 | 15. Sécurité (Spring Boot 4.2, Spring Security 7, Keycloak 26.4) | `livres/Securite.pdf` | **écrit, à valider** |
 | 16. Angular et Spring Boot (Angular 22, TypeScript 6, Spring Boot 4.2, Keycloak 26.4) | `livres/Angular_et_Spring_Boot.pdf` | **écrit, à valider** |
+| 17. Réseaux (IP, routes, DNS, HTTP, TLS, nginx, tcpdump ; deux machines Debian 12) | `livres/Reseaux.pdf` | **écrit, à valider** |
 | Hors-série. Programmer avec un assistant IA (Claude Code 2.1, Claude Sonnet, Java 17) | `livres/Programmer_avec_Claude_Code.pdf` | **écrit, à valider** |
 
 Hors série : `Java_EE_introduction_complete.pdf`, livre compagnon de l'article « A Complete Introduction to Java EE » (jessym.com).
@@ -49,6 +50,7 @@ livres/
     bibliotheque-linux/       tome 14 : serveur/Dockerfile (Debian 12 avec systemd), catalogue/ (petit serveur web Java 17), donnees/, scripts/ (bash), deploiement/ (unités systemd, préparation, déploiement par SSH), chapitres/, executer.py, sorties/
     bibliotheque-securite/    tome 15 : l'API du tome 10 protégée (Keycloak 26 dans compose.yaml, resource server JWT, rôles et appartenance, 25 tests dont un test Keycloak par Testcontainers), chapitres/, executer.py, sorties/
     bibliotheque-angular/     tome 16 : l'interface Angular 22 (web/, json-server pour la partie 1) et l'API Spring Boot 4.2 qui la sert (api/, Keycloak 26 et Oracle 21c XE dans api/compose.yaml), chapitres/, executer.py, captures.py (Playwright), lancer.py, sorties/
+    bibliotheque-reseaux/     tome 17 : Dockerfile (Debian 12 : iproute2, dig, nc, tcpdump, nginx, dnsmasq, OpenJDK 17), deux machines serveur/client sur 172.30.0.0/24, catalogue/ (l'API du tome 14 + /entetes), outils/ (sous-réseaux, écho, résolveur, client HTTPS), chapitres/, executer.py, sorties/
     bibliotheque-conteneurs/  tome 6 : api/ (l'API du tome 2 sur Oracle, Dockerfile), compose.yaml, k8s/, chapitres/chNN/*.sh, executer.py, sorties/
     bibliotheque-claude-code/ hors-série : projet/ (le cœur de la bibliothèque, 6 tests), ressources/ (test écrit d'avance, règles d'équipe, réglages, hook, skill), chapitres/, sorties/ (sessions transcrite), executer.py, outils.sh, transcrire.py
 ```
@@ -152,6 +154,11 @@ python build.py securite.md Securite.pdf
 (cd code/bibliotheque-angular && python executer.py)
 python sources-angular/assemble.py sources-angular/angular.src.md angular.md
 python build.py angular.md Angular_et_Spring_Boot.pdf
+
+# tome 17 : Docker Desktop, Git Bash, Java 17 et Internet (apt installe les outils dans l'image) ; environ 5 minutes
+(cd code/bibliotheque-reseaux && python executer.py)
+python sources-reseaux/assemble.py sources-reseaux/reseaux.src.md reseaux.md
+python build.py reseaux.md Reseaux.pdf
 
 # hors-série Claude Code : Claude Code installé et connecté (abonnement ou ANTHROPIC_API_KEY), Git Bash, Java 17 ; appels payants si API (environ 2 $) ; environ 20 minutes
 (cd code/bibliotheque-claude-code && python executer.py)
@@ -283,6 +290,16 @@ python build.py conteneurs.md Docker_et_Kubernetes.pdf
 
 **Reste à faire :** relecture et validation du tome 16.
 
+## Tome 17 : Réseaux
+
+- Projet `livres/code/bibliotheque-reseaux` : une image Debian 12 (iproute2, dnsutils, netcat, tcpdump, openssl, nginx, dnsmasq, OpenJDK 17) et deux machines sur le réseau Docker `biblio-reseaux` (172.30.0.0/24) : `serveur` 172.30.0.10, `client` 172.30.0.11.
+- Le catalogue du tome 14, enrichi d'une route `/entetes` ; deux instances (8080 avec `livres.csv`, 8081 avec `livres-2.csv`) ; nginx termine TLS (443, CA locale, certificat au SAN `DNS:catalogue.bibliotheque.test`, magasin PKCS12 pour Java), puis répartit en HTTP (8082) avec `X-Forwarded-For` et `X-Forwarded-Proto`. dnsmasq sert `catalogue.bibliotheque.test` et l'alias `www`.
+- `outils/` : `SousReseau` (réseau, diffusion, hôtes, contrôles), `ServeurEcho`/`ClientEcho`, `Resolveur`, `ClientHttps` (magasin de confiance Java).
+- `executer.py` joue `chapitres/chNN/*.sh` : par défaut dans le serveur (utilisateur awa), `#@ client` sur le client, `#@ hote` dans Git Bash ; `remise-a-zero.sh` supprime machines, réseau et JAR. Les démarrages attendent le port (`until ss ...`) au lieu d'un `sleep` fixe.
+- Points appris à l'exécution, gardés dans le livre : `sudo` ferme les descripteurs hérités (le fichier du SAN est écrit dans `/tmp`, une substitution de processus ne survivrait pas) ; `sudo ss -lntp` ne montre pas le processus dans le conteneur, `ss` lancé par son propriétaire si ; `fuser` échoue sur `/proc` et l'arrêt se fait par `ss` + `cut` + `kill` ; les journaux nginx sont en `640 www-data:adm` (`sudo tail`) ; `head -1` d'un CSV montre l'en-tête, d'où `sed -n 2p` pour voir la répartition ; dnsmasq répond `SERVFAIL` (pas `NXDOMAIN`) à un nom absent quand le DNS de Docker refuse le domaine ; Docker DNS ne chaîne pas un CNAME vers un nom synthétique par `address=`, d'où `host-record` + `cname`.
+
+**Reste à faire :** relecture et validation du tome 17.
+
 ## Hors-série : Programmer avec un assistant IA (Claude Code)
 
 - Projet `livres/code/bibliotheque-claude-code` : le cœur de la bibliothèque en Java 17 pur (livres, adhérents, emprunts, règles de prêt, 6 tests JUnit), puis les évolutions menées avec Claude Code : prolongation, réservations, correction d'un bogue, amendes de retard.
@@ -295,7 +312,7 @@ python build.py conteneurs.md Docker_et_Kubernetes.pdf
 
 **Suite décidée (6 décembre 2026)** à partir des livres ajoutés à `Assets/` : tome 11 Messagerie et événements (Apache Kafka, écrit), tome 12 Spring AI (écrit), puis un tome Merise (écrit), un tome Linux (écrit), et un hors-série « Programmer avec un assistant IA (Claude Code) » (écrit). Le livre sur ChatGPT ne sert que de source. Le tome 15 Sécurité (Spring Security et Keycloak) est écrit ensuite. Le tome 16 (Angular et Spring Boot, d'après Duldulao) est écrit après.
 
-**Feuille de route (7 décembre 2026)** : les tomes 17 à 31 sont planifiés dans `CONSIGNES.md` — réseaux informatiques, observabilité, algorithmes/entretiens/agilité, tests avancés (d'après *JUnit in Action*), résilience, DDD et architecture hexagonale, Spring avancé, performance JVM, conception d'API, bases avancées, cloud avec LocalStack, Kubernetes avancé, qualité et dette, Maven/Gradle avancés, puis Flutter (d'après le livre ENI).
+**Feuille de route (7 décembre 2026)** : le tome 17 Réseaux est écrit (d'après Launay) ; les tomes 18 à 31 sont planifiés dans `CONSIGNES.md` — observabilité, algorithmes/entretiens/agilité, tests avancés (d'après *JUnit in Action*), résilience, DDD et architecture hexagonale, Spring avancé, performance JVM, conception d'API, bases avancées, cloud avec LocalStack, Kubernetes avancé, qualité et dette, Maven/Gradle avancés, puis Flutter (d'après le livre ENI).
 
 **Règles retenues :**
 

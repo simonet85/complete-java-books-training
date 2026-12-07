@@ -1,0 +1,4 @@
+client  Up 2 seconds
+serveur  Up 9 seconds
+/serveur  172.30.0.10
+/client  172.30.0.11

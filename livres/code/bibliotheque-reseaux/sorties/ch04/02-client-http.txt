@@ -1,0 +1,10 @@
+ok, version 1.0
+HTTP/1.1 200 OK
+Date: Mon, 07 Dec 2026 22:00:59 GMT
+Content-type: text/plain; charset=utf-8
+Content-length: 374
+
+isbn;titre;auteur;annee;exemplaires
+9782070612758;Le Petit Prince;Antoine de Saint-Exupéry;1943;2
+9782253096337;Les Misérables;Victor Hugo;1862;1
+404

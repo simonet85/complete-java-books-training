@@ -1,0 +1,4 @@
+Accept: */*
+Host: catalogue.bibliotheque.test:8080
+User-agent: curl/7.88.1
+X-client: atelier

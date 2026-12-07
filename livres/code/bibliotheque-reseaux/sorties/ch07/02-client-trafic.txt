@@ -1,0 +1,4 @@
+ok, version 1.0
+isbn;titre;auteur;annee;exemplaires
+9782070612758;Le Petit Prince;Antoine de Saint-Exupéry;1943;2
+Connection to catalogue.bibliotheque.test (172.30.0.10) 8080 port [tcp/http-alt] succeeded!

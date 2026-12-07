@@ -1,0 +1,2 @@
+-rwxr-xr-x 1 awa awa 1168 Dec  7 23:01 ca.crt
+-rwxr-xr-x 1 awa awa 1190 Dec  7 23:01 truststore.p12

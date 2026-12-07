@@ -1,0 +1,16 @@
+PING 172.30.0.10 (172.30.0.10) 56(84) bytes of data.
+64 bytes from 172.30.0.10: icmp_seq=1 ttl=64 time=0.712 ms
+64 bytes from 172.30.0.10: icmp_seq=2 ttl=64 time=0.121 ms
+
+--- 172.30.0.10 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+rtt min/avg/max/mdev = 0.121/0.416/0.712/0.295 ms
+172.30.0.10 dev eth0 lladdr be:75:8c:5b:7d:6f REACHABLE 
+PING serveur (172.30.0.10) 56(84) bytes of data.
+64 bytes from serveur.biblio-reseaux (172.30.0.10): icmp_seq=1 ttl=64 time=1.41 ms
+64 bytes from serveur.biblio-reseaux (172.30.0.10): icmp_seq=2 ttl=64 time=0.087 ms
+
+--- serveur ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1008ms
+rtt min/avg/max/mdev = 0.087/0.747/1.408/0.660 ms
+172.30.0.10 dev eth0 lladdr be:75:8c:5b:7d:6f REACHABLE 

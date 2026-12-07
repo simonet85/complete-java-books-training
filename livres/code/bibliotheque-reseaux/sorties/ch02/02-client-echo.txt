@@ -1,0 +1,11 @@
+connecté à /172.30.0.10:9000 depuis 172.30.0.11
+envoyé : bonjour
+reçu : reçu : bonjour
+reçu : au revoir
+connexion fermée par le serveur
+connecté à serveur/172.30.0.10:9000 depuis 172.30.0.11
+envoyé : un livre, deux lecteurs
+reçu : reçu : un livre, deux lecteurs
+reçu : au revoir
+connexion fermée par le serveur
+Connection to 172.30.0.10 9000 port [tcp/*] succeeded!

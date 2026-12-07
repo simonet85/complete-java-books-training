@@ -1,0 +1,13 @@
+172.30.0.10     catalogue.bibliotheque.test
+9782070612758;Le Petit Prince;Antoine de Saint-Exupéry;1943;2
+9782070612758;Le Petit Prince;Antoine de Saint-Exupéry;1943;2
+9782253004226;Le Rouge et le Noir;Stendhal;1830;1
+9782070612758;Le Petit Prince;Antoine de Saint-Exupéry;1943;2
+HTTP/2 200
+Accept: */*
+Connection: close
+Host: catalogue.bibliotheque.test
+User-agent: curl/7.88.1
+X-client: atelier
+X-forwarded-for: 172.30.0.11
+X-forwarded-proto: https

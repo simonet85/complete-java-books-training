@@ -1,0 +1,6 @@
+* Connected to catalogue.bibliotheque.test (172.30.0.10) port 8080 (#0)
+> GET /sante HTTP/1.1
+< HTTP/1.1 200 OK
+* Re-using existing connection #0 with host catalogue.bibliotheque.test
+> GET /livres HTTP/1.1
+< HTTP/1.1 200 OK

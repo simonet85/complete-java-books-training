@@ -1,0 +1,13 @@
+subject=CN = catalogue.bibliotheque.test
+issuer=CN = CA de la bibliotheque
+Verification: OK
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+X509v3 Subject Alternative Name: 
+    DNS:catalogue.bibliotheque.test
+ok, version 1.0
+HTTP/2 200
+GET https://catalogue.bibliotheque.test/livres
+code : 200
+type : text/plain; charset=utf-8
+chiffrement : TLS_AES_256_GCM_SHA384
+première ligne du corps : isbn;titre;auteur;annee;exemplaires

@@ -1,0 +1,4 @@
+local 127.0.0.1 dev lo src 127.0.0.1 uid 1000 
+    cache <local> 
+172.30.0.10 dev eth0 src 172.30.0.11 uid 1000 
+    cache 

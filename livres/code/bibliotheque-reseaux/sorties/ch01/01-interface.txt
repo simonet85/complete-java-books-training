@@ -1,0 +1,8 @@
+eth0@if73        UP             172.30.0.11/24 
+2: eth0@if73: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default  link-netnsid 0
+    inet 172.30.0.11/24 brd 172.30.0.255 scope global eth0
+       valid_lft forever preferred_lft forever
+default via 172.30.0.1 dev eth0 
+172.30.0.0/24 dev eth0 proto kernel scope link src 172.30.0.11 
+172.30.0.10 dev eth0 src 172.30.0.11 uid 1000 
+    cache 

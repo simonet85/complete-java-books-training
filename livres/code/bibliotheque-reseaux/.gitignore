@@ -1,0 +1,4 @@
+catalogue/catalogue-*.jar
+outils/outils-reseau.jar
+outils/build/
+.copie-tls/

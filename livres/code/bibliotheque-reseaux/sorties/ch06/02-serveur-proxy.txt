@@ -1,0 +1,8 @@
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+2026/12/07 23:01:22 [notice] 309#309: signal process started
+LISTEN 0      511          0.0.0.0:8082       0.0.0.0:*                                 
+9782070612758;Le Petit Prince;Antoine de Saint-Exupéry;1943;2
+9782070612758;Le Petit Prince;Antoine de Saint-Exupéry;1943;2
+9782253004226;Le Rouge et le Noir;Stendhal;1830;1
+9782070612758;Le Petit Prince;Antoine de Saint-Exupéry;1943;2

@@ -1,0 +1,6 @@
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+2026/12/07 23:02:17 [notice] 432#432: signal process started
+LISTEN 0      511          0.0.0.0:443        0.0.0.0:*                                 
+LISTEN 0      50                 *:8081             *:*    users:(("java",pid=375,fd=5))
+LISTEN 0      50                 *:8080             *:*    users:(("java",pid=157,fd=5))
