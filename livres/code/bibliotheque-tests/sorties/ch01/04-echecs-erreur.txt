@@ -1,0 +1,12 @@
+ÉCHEC   AssertionsDemo.unDelaiTropCourtEchoue
+ÉCHEC   AssertionsDemo.assertAllRassembleLesEchecs
+
+2 tests : 0 réussis, 2 en échec, 0 ignorés
+
+--- AssertionsDemo.unDelaiTropCourtEchoue
+execution timed out after 50 ms
+
+--- AssertionsDemo.assertAllRassembleLesEchecs
+livre (2 failures)
+ org.opentest4j.AssertionFailedError: titre attendu ==> expected: <Candide> but was: <Germinal>
+ org.opentest4j.AssertionFailedError: année attendue ==> expected: <1900> but was: <1885>

@@ -1,0 +1,7 @@
+OK      CalendrierProprietesTest.laDateDeRetourNEstJamaisUnDimanche
+OK      CalendrierProprietesTest.chaqueJourAUnHoraire
+OK      CalendrierProprietesTest.leRetardNEstJamaisNegatif
+OK      CalendrierProprietesTest.leRetardEstNulSiLeRetourEstALaDateOuAvant
+OK      CalendrierProprietesTest.laDateDeRetourSEcarteDAuPlusUnJour
+
+5 tests : 5 réussis, 0 en échec, 0 ignorés

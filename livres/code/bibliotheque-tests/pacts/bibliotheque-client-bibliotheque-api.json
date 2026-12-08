@@ -1,0 +1,57 @@
+{
+  "consumer": {
+    "name": "bibliotheque-client"
+  },
+  "interactions": [
+    {
+      "description": "une demande du livre 111",
+      "providerStates": [
+        {
+          "name": "le catalogue contient Germinal"
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "path": "/livres/111"
+      },
+      "response": {
+        "body": {
+          "auteur": "Zola",
+          "disponible": true,
+          "isbn": "111",
+          "titre": "Germinal"
+        },
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "status": 200
+      }
+    },
+    {
+      "description": "une demande d'un ISBN absent",
+      "providerStates": [
+        {
+          "name": "le catalogue ne contient pas l'ISBN 999"
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "path": "/livres/999"
+      },
+      "response": {
+        "status": 404
+      }
+    }
+  ],
+  "metadata": {
+    "pact-jvm": {
+      "version": "4.7.7"
+    },
+    "pactSpecification": {
+      "version": "3.0.0"
+    }
+  },
+  "provider": {
+    "name": "bibliotheque-api"
+  }
+}

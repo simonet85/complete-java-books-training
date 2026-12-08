@@ -1,0 +1,10 @@
+OK      ValidateurParametreTest.laLongueurDuTitreEstBornee(int, int)[1]
+OK      ValidateurParametreTest.laLongueurDuTitreEstBornee(int, int)[2]
+OK      ValidateurParametreTest.laLongueurDuTitreEstBornee(int, int)[3]
+OK      ValidateurParametreTest.unTitreBlancEstRefuse(String)[1]
+OK      ValidateurParametreTest.unTitreBlancEstRefuse(String)[2]
+OK      ValidateurParametreTest.unTitreBlancEstRefuse(String)[3]
+OK      ValidateurParametreTest.unTitreBlancEstRefuse(String)[4]
+OK      ValidateurParametreTest.unTitreBlancEstRefuse(String)[5]
+
+8 tests : 8 réussis, 0 en échec, 0 ignorés

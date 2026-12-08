@@ -1,0 +1,10 @@
+set +e
+mvnq clean test -Dtest=ArchitectureDemo >/dev/null 2>&1
+code=$?
+set -e
+python rapport.py
+if [ "$code" -eq 0 ]; then
+    echo "la règle aurait dû être violée"
+    exit 1
+fi
+exit 0

@@ -1,0 +1,19 @@
+ÉCHEC   ServeurIncompletPact.verifierLeContrat(PactVerificationContext)[1]
+OK      ServeurIncompletPact.verifierLeContrat(PactVerificationContext)[2]
+
+2 tests : 1 réussis, 1 en échec, 0 ignorés
+
+--- ServeurIncompletPact.verifierLeContrat(PactVerificationContext)[1]
+bibliotheque-client - Upon une demande du livre 111 
+Failures:
+
+1) Verifying a pact between bibliotheque-client and bibliotheque-api - une demande du livre 111 has a matching body
+
+    1.1) body: $ Actual map is missing the following keys: auteur
+
+        {
+          "auteur": "Zola",
+          "disponible": true,
+          "isbn": "111",
+          "titre": "Germinal"
+        }

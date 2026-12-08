@@ -1,0 +1,6 @@
+OK      CalendrierParametreTest.retardsCalcules()[1]
+OK      CalendrierParametreTest.retardsCalcules()[2]
+OK      CalendrierParametreTest.retardsCalcules()[3]
+OK      CalendrierParametreTest.retardsCalcules()[4]
+
+4 tests : 4 réussis, 0 en échec, 0 ignorés

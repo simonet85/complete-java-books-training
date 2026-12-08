@@ -1,0 +1,11 @@
+OK      ArchitectureTest.leDomaineResteIndependant
+OK      ArchitectureTest.leDepotNeConnaitQueLeDomaine
+OK      ArchitectureTest.lesOutilsSontAutonomes
+OK      ArchitectureTest.laValidationEstAutonome
+OK      ArchitectureTest.leServiceAssembleLesCouches
+OK      ArchitectureTest.leContratResteUnAdaptateur
+OK      ArchitectureTest.jacksonNeFuitPasHorsDuContrat
+OK      ArchitectureTest.aucunCadreDePersistanceDansLeCoeur
+OK      ArchitectureTest.pasDeCycleEntrePaquets
+
+9 tests : 9 réussis, 0 en échec, 0 ignorés

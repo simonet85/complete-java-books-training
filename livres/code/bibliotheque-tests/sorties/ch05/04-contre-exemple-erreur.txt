@@ -1,0 +1,6 @@
+ÉCHEC   ProprieteFausse.laDateDeRetourNeBougeJamais
+
+1 tests : 0 réussis, 1 en échec, 0 ignorés
+
+--- ProprieteFausse.laDateDeRetourNeBougeJamais
+début=2026-01-01, jours=3 ==> expected: <2026-01-04> but was: <2026-01-05>

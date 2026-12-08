@@ -1,0 +1,8 @@
+OK      PolitiqueProprietesTest.laPolitiqueStandardEstLineaire
+OK      PolitiqueProprietesTest.laPolitiqueEtudianteResteEntreZeroEtCinq
+OK      PolitiqueProprietesTest.unePenaliteNEstJamaisNegative
+OK      ServiceProprietesTest.unLivreRenduEstToujoursDisponible
+OK      ServiceProprietesTest.laLimiteDeTroisEmpruntsEstRespectee
+OK      ServiceProprietesTest.lesPenalitesSontToujoursPositives
+
+6 tests : 6 réussis, 0 en échec, 0 ignorés

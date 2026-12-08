@@ -1,0 +1,5 @@
+Classe bibliotheque.outils.Calendrier : 4 mutations, 3 tuées, 0 survivantes, 1 non couvertes
+Score de mutation : 75 %   force des tests : 100 %
+
+Non couvertes :
+  ligne 25  horaires             replaced return value with "" for bibliotheque/outils/Calendrier::horaires (EmptyObjectReturnValsMutator)

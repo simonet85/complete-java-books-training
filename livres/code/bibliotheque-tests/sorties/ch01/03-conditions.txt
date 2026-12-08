@@ -1,0 +1,5 @@
+IGNORÉ  ConditionsTest.uneHypotheseFausseAbandonneLeTest
+IGNORÉ  ConditionsTest.pasEncoreImplemente
+OK      ConditionsTest.seulementSurJava17OuPlus
+
+3 tests : 1 réussis, 0 en échec, 2 ignorés

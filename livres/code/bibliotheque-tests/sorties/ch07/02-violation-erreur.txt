@@ -1,0 +1,16 @@
+ÉCHEC   ArchitectureDemo.lesOutilsSansJavaTime
+
+1 tests : 0 réussis, 1 en échec, 0 ignorés
+
+--- ArchitectureDemo.lesOutilsSansJavaTime
+Architecture Violation [Priority: MEDIUM] - Rule 'no classes that reside in a package '..outils..' should depend on classes that reside in a package 'java.time..'' was violated (16 times):
+Method <bibliotheque.outils.Calendrier.dateRetour(java.time.LocalDate, int)> calls method <java.time.LocalDate.getDayOfWeek()> in (Calendrier.java:15)
+Method <bibliotheque.outils.Calendrier.dateRetour(java.time.LocalDate, int)> calls method <java.time.LocalDate.plusDays(long)> in (Calendrier.java:14)
+Method <bibliotheque.outils.Calendrier.dateRetour(java.time.LocalDate, int)> calls method <java.time.LocalDate.plusDays(long)> in (Calendrier.java:15)
+Method <bibliotheque.outils.Calendrier.dateRetour(java.time.LocalDate, int)> gets field <java.time.DayOfWeek.SUNDAY> in (Calendrier.java:15)
+Method <bibliotheque.outils.Calendrier.dateRetour(java.time.LocalDate, int)> has parameter of type <java.time.LocalDate> in (Calendrier.java:0)
+Method <bibliotheque.outils.Calendrier.dateRetour(java.time.LocalDate, int)> has return type <java.time.LocalDate> in (Calendrier.java:0)
+Method <bibliotheque.outils.Calendrier.horaires(java.time.DayOfWeek)> calls method <java.time.DayOfWeek.ordinal()> in (Calendrier.java:25)
+Method <bibliotheque.outils.Calendrier.horaires(java.time.DayOfWeek)> has parameter of type <java.time.DayOfWeek> in (Calendrier.java:0)
+Method <bibliotheque.outils.Calendrier.joursDeRetard(java.time.LocalDate, java.time.LocalDate)> calls method <java.time.temporal.ChronoUnit.between(java.time.temporal.Temporal, java.time.temporal.Temporal)> in (Calendrier.java:20)
+Method <bibliotheque.outils.Calendrier.joursDeRetard(java.time.LocalDate, java.time.LocalDate)> gets field <java.time.temporal.ChronoUnit.DAYS> in (Calendrier.java:20)

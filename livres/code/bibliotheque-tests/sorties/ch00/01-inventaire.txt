@@ -1,0 +1,3 @@
+classes principales : 16
+fichiers de test   : 25
+scripts de campagne: 29

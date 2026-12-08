@@ -1,0 +1,4 @@
+OK      FichierTest.ecrireEtRelireUnCatalogue
+OK      FichierTest.leDossierEstPropreAAChaqueTest
+
+2 tests : 2 réussis, 0 en échec, 0 ignorés

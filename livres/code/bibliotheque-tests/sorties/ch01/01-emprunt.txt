@@ -1,0 +1,8 @@
+OK      EmpruntTest.unEmpruntRenduFigeLeRetard
+OK      EmpruntTest.unEmpruntEnCoursSeJugeAujourdhui
+OK      EmpruntTest.rendreNeModifiePasLOriginal
+OK      EmpruntTest.unEmpruntSansRetourEstEnCours
+OK      EmpruntTest.lisbnEstObligatoire
+OK      EmpruntTest.uneFinAvantLeDebutEstRefusee
+
+6 tests : 6 réussis, 0 en échec, 0 ignorés

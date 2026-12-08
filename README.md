@@ -24,6 +24,7 @@ Livres PDF en français, avec TP, exercices ★, mini-projets et corrigés, auto
 | 17. Réseaux (IP, routes, DNS, HTTP, TLS, nginx, tcpdump ; deux machines Debian 12) | `livres/Reseaux.pdf` | **écrit, à valider** |
 | 18. Observabilité (Actuator, Micrometer, journaux JSON, OpenTelemetry, Jaeger, Prometheus, Grafana ; tout en Docker) | `livres/Observabilite.pdf` | **écrit, à valider** |
 | 19. Algorithmes, entretiens et agilité (structures et complexité en Java 17, opérations comptées, entretiens et Scrum/Kanban) | `livres/Algorithmes.pdf` | **écrit, à valider** |
+| 20. Tests avancés (JUnit 5, jqwik, Mockito, PIT, JaCoCo, ArchUnit, Pact ; bibliothèque Java 17) | `livres/Tests_avances.pdf` | **écrit, à valider** |
 | Hors-série. Programmer avec un assistant IA (Claude Code 2.1, Claude Sonnet, Java 17) | `livres/Programmer_avec_Claude_Code.pdf` | **écrit, à valider** |
 
 Hors série : `Java_EE_introduction_complete.pdf`, livre compagnon de l'article « A Complete Introduction to Java EE » (jessym.com).
@@ -33,7 +34,7 @@ Hors série : `Java_EE_introduction_complete.pdf`, livre compagnon de l'article 
 ```
 livres/
   build.py, book.css          markdown -> HTML -> PDF (Edge headless), charte commune
-  core-java.md, quarkus.md, uml.md, sql.md, jpa.md, conteneurs.md, git.md, faces.md, infra.md, ci.md, spring.md, messagerie.md, ia.md, merise.md, linux.md, securite.md, angular.md, reseaux.md, observabilite.md, algorithmes.md, assistant.md     sources assemblées (produites, à ne pas éditer)
+  core-java.md, quarkus.md, uml.md, sql.md, jpa.md, conteneurs.md, git.md, faces.md, infra.md, ci.md, spring.md, messagerie.md, ia.md, merise.md, linux.md, securite.md, angular.md, reseaux.md, observabilite.md, algorithmes.md, tests.md, assistant.md     sources assemblées (produites, à ne pas éditer)
   sources-<tome>/             gabarit <tome>.src.md + assemble.py (insère le code testé)
   code/
     bibliotheque/             tome 1 (Maven)
@@ -55,6 +56,7 @@ livres/
     bibliotheque-reseaux/     tome 17 : Dockerfile (Debian 12 : iproute2, dig, nc, tcpdump, nginx, dnsmasq, OpenJDK 17), deux machines serveur/client sur 172.30.0.0/24, catalogue/ (l'API du tome 14 + /entetes), outils/ (sous-réseaux, écho, résolveur, client HTTPS), chapitres/, executer.py, sorties/
     bibliotheque-observabilite/ tome 18 : l'API du tome 10 observée (Actuator, Micrometer et métriques Prometheus, journaux JSON corrélés, traces OTLP avec les spans JDBC), compose.yaml (PostgreSQL 17, collecteur OpenTelemetry, Jaeger, Prometheus, Grafana provisionné), observabilite/ (configurations), chapitres/, executer.py, sorties/
     algorithmes/              tome 19 : Java 17 pur (JUnit 5 seulement), structures et algorithmes écrits à la main (tableau dynamique, liste, pile, file circulaire, hachage, arbre, tas, quatre tris, dichotomie, récursivité, graphe BFS/DFS/tri topologique), Compteur d'opérations, chapitres/, executer.py, sorties/
+    bibliotheque-tests/       tome 20 : cœur Java pur de la bibliothèque, tests JUnit 5 (paramétrés, dynamiques, extensions), doubles Mockito, propriétés jqwik, mutation PIT, couverture JaCoCo, architecture ArchUnit, contrats Pact avec un service HTTP JDK, chapitres/, executer.py, sorties/, pacts/
     bibliotheque-conteneurs/  tome 6 : api/ (l'API du tome 2 sur Oracle, Dockerfile), compose.yaml, k8s/, chapitres/chNN/*.sh, executer.py, sorties/
     bibliotheque-claude-code/ hors-série : projet/ (le cœur de la bibliothèque, 6 tests), ressources/ (test écrit d'avance, règles d'équipe, réglages, hook, skill), chapitres/, sorties/ (sessions transcrite), executer.py, outils.sh, transcrire.py
 ```
@@ -174,6 +176,11 @@ python build.py observabilite.md Observabilite.pdf
 python sources-algorithmes/figures.py
 python sources-algorithmes/assemble.py sources-algorithmes/algorithmes.src.md algorithmes.md
 python build.py algorithmes.md Algorithmes.pdf
+
+# tome 20 : Java 17, Maven et Git Bash ; environ 5 minutes (téléchargement des dépendances la première fois)
+(cd code/bibliotheque-tests && python executer.py)
+python sources-tests/assemble.py sources-tests/tests.src.md tests.md
+python build.py tests.md Tests_avances.pdf
 
 # hors-série Claude Code : Claude Code installé et connecté (abonnement ou ANTHROPIC_API_KEY), Git Bash, Java 17 ; appels payants si API (environ 2 $) ; environ 20 minutes
 (cd code/bibliotheque-claude-code && python executer.py)
@@ -333,6 +340,16 @@ python build.py conteneurs.md Docker_et_Kubernetes.pdf
 
 **Reste à faire :** relecture et validation du tome 19.
 
+## Tome 20 : Tests avancés
+
+- Projet `livres/code/bibliotheque-tests` : le cœur Java pur de la bibliothèque (livres, membres, emprunts, retards, validation, calendrier) et un petit service HTTP sur `com.sun.net.httpserver`, sans base ni conteneur. Maven, Java 17, JUnit Jupiter 5.14.5, jqwik 1.10.2, Mockito 5.25.0, ArchUnit 1.5.1, Pact JVM 4.7.7, PIT 1.30.2, JaCoCo 0.8.16, Jackson 2.19.4.
+- Dix chapitres : pyramide et banc d'essai, cycle et assertions JUnit 5, tests paramétrés et dynamiques, extensions et fixtures, doubles et Mockito, propriétés jqwik avec shrinking, mutation PIT et couverture JaCoCo, architecture ArchUnit, contrats Pact consommateur/fournisseur, puis pilotage de la campagne.
+- 89 tests (87 réussis, 2 ignorés volontairement) ; 29 scripts de chapitre joués par `executer.py`, sorties réelles dans `sorties/` dont quatre échecs volontaires (`-erreur`) : assertions fausses, contre-exemple jqwik, 16 violations ArchUnit, champ `auteur` manquant dans le contrat Pact.
+- 54 pages ; extraits produits par `sources-tests/assemble.py` (`@@cmd`, `@@sh`, `@@out`, `@@file`, `@@frag`).
+- Points appris à l'exécution, gardés dans le livre : les moteurs jqwik et ArchUnit ignorent les filtres de tags de Surefire, d'où la sélection des classes de démonstration par `-Dtest=...` ; jqwik doit fixer sa graine et ranger sa base dans `target/` pour que le contre-exemple soit stable et effacé par `mvnw clean` ; JaCoCo exige l'interpolation tardive `@{jacoco.argLine}` dans Surefire ; le score de mutation PIT (75 % sur la suite faible) et la force des tests (100 %) ne mesurent pas la même chose ; un fournisseur Pact qui omet un champ échoue interaction par interaction.
+
+**Reste à faire :** relecture et validation du tome 20.
+
 ## Hors-série : Programmer avec un assistant IA (Claude Code)
 
 - Projet `livres/code/bibliotheque-claude-code` : le cœur de la bibliothèque en Java 17 pur (livres, adhérents, emprunts, règles de prêt, 6 tests JUnit), puis les évolutions menées avec Claude Code : prolongation, réservations, correction d'un bogue, amendes de retard.
@@ -345,7 +362,7 @@ python build.py conteneurs.md Docker_et_Kubernetes.pdf
 
 **Suite décidée (6 décembre 2026)** à partir des livres ajoutés à `Assets/` : tome 11 Messagerie et événements (Apache Kafka, écrit), tome 12 Spring AI (écrit), puis un tome Merise (écrit), un tome Linux (écrit), et un hors-série « Programmer avec un assistant IA (Claude Code) » (écrit). Le livre sur ChatGPT ne sert que de source. Le tome 15 Sécurité (Spring Security et Keycloak) est écrit ensuite. Le tome 16 (Angular et Spring Boot, d'après Duldulao) est écrit après.
 
-**Feuille de route (8 décembre 2026)** : les tomes 17 Réseaux, 18 Observabilité et 19 Algorithmes sont écrits ; les tomes 20 à 31 sont planifiés dans `CONSIGNES.md` — tests avancés (d'après *JUnit in Action*), résilience, DDD et architecture hexagonale, Spring avancé, performance JVM, conception d'API, bases avancées, cloud avec LocalStack, Kubernetes avancé, qualité et dette, Maven/Gradle avancés, puis Flutter (d'après le livre ENI).
+**Feuille de route (8 décembre 2026)** : les tomes 17 Réseaux, 18 Observabilité, 19 Algorithmes et 20 Tests avancés sont écrits ; les tomes 21 à 31 sont planifiés dans `CONSIGNES.md` — résilience, DDD et architecture hexagonale, Spring avancé, performance JVM, conception d'API, bases avancées, cloud avec LocalStack, Kubernetes avancé, qualité et dette, Maven/Gradle avancés, puis Flutter (d'après le livre ENI).
 
 **Règles retenues :**
 

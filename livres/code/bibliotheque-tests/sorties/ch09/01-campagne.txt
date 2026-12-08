@@ -1,0 +1,27 @@
+ch00 : 3 script(s)
+ch01 : 4 script(s)
+ch02 : 3 script(s)
+ch03 : 3 script(s)
+ch04 : 2 script(s)
+ch05 : 4 script(s)
+ch06 : 4 script(s)
+ch07 : 2 script(s)
+ch08 : 3 script(s)
+ch09 : 1 script(s)
+89 tests : 87 réussis, 0 en échec, 2 ignorés
+  ArchitectureTest               9
+  CalendrierParametreTest       23
+  CalendrierProprietesTest       5
+  CalendrierTest                 4
+  ConditionsTest                 3  (2 ignorés)
+  EmpruntTest                    6
+  ExtensionTest                  2
+  FichierTest                    2
+  PenalitesDoublesTest           3
+  PolitiqueProprietesTest        3
+  ServiceEmpruntMockitoTest      3
+  ServiceEmpruntTest             8
+  ServiceProprietesTest          3
+  ValidateurParametreTest        8
+  ValidateurProprietesTest       3
+  ValidateurTest                 4

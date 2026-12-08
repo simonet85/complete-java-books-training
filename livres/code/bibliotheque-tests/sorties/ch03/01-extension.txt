@@ -1,0 +1,12 @@
+OK      ExtensionTest.empruntAvecJeuDeDonnees(ServiceEmprunt)
+OK      ExtensionTest.leServiceRepondSansAttendre(ServiceEmprunt)
+
+2 tests : 2 réussis, 0 en échec, 0 ignorés
+
+Journal des extensions :
+  [journal] avant : empruntAvecJeuDeDonnees(ServiceEmprunt)
+  [journal] après : empruntAvecJeuDeDonnees(ServiceEmprunt)
+  [journal] succès : empruntAvecJeuDeDonnees(ServiceEmprunt)
+  [journal] avant : leServiceRepondSansAttendre(ServiceEmprunt)
+  [journal] après : leServiceRepondSansAttendre(ServiceEmprunt)
+  [journal] succès : leServiceRepondSansAttendre(ServiceEmprunt)

@@ -4,13 +4,13 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 
 ## Où en est la série
 
-- Tomes 0 à 19 et un hors-série « Programmer avec un assistant IA (Claude Code) » : **tous écrits**.
-- Tomes 1 à 4 validés ; tomes 0 et 5 à 19 et hors-série **écrits, à valider** (leurs PDF sont dans `livres/`).
+- Tomes 0 à 20 et un hors-série « Programmer avec un assistant IA (Claude Code) » : **tous écrits**.
+- Tomes 1 à 4 validés ; tomes 0 et 5 à 20 et hors-série **écrits, à valider** (leurs PDF sont dans `livres/`).
 - Dépôt : `https://github.com/simonet85/complete-java-books-training.git`, branche `main`.
-- Tout est poussé : 21 PDF suivis par Git (dont `Algorithmes.pdf`, `Observabilite.pdf`, `Reseaux.pdf`, `Programmer_avec_Claude_Code.pdf`, `Securite.pdf` et `Angular_et_Spring_Boot.pdf`), `README.md` et `index.html` à jour.
+- Tout est poussé : 22 PDF suivis par Git (dont `Tests_avances.pdf`, `Algorithmes.pdf`, `Observabilite.pdf`, `Reseaux.pdf`, `Programmer_avec_Claude_Code.pdf`, `Securite.pdf` et `Angular_et_Spring_Boot.pdf`), `README.md` et `index.html` à jour.
 - Les `.html` des livres ne sont pas versionnés (fichiers générés, voir `.gitignore`).
 
-**En attente :** relecture/validation des tomes 5 à 19 et du hors-série. Correction connue : tome 10, chapitre 6, l'explication de `@Bean(destroyMethod = "")` est à revoir (voir `README.md`, section tome 10).
+**En attente :** relecture/validation des tomes 5 à 20 et du hors-série. Correction connue : tome 10, chapitre 6, l'explication de `@Bean(destroyMethod = "")` est à revoir (voir `README.md`, section tome 10).
 
 ## Tome 15 écrit : Sécurité
 
@@ -56,6 +56,17 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 
 **Reste à faire :** relecture et validation du tome 19.
 
+## Tome 20 écrit : Tests avancés
+
+**Sujet :** prouver, mesurer et contractualiser le cœur Java de la bibliothèque : JUnit 5 approfondi (paramétrés, dynamiques, extensions), doubles Mockito, propriétés jqwik avec shrinking, mutation PIT et couverture JaCoCo, architecture ArchUnit, contrats Pact avec un petit service HTTP du JDK.
+
+- Projet `livres/code/bibliotheque-tests` : Java 17 / Maven, cœur Java pur et service HTTP `com.sun.net.httpserver`, sans base ni conteneur ; JUnit Jupiter 5.14.5, jqwik 1.10.2, Mockito 5.25.0, ArchUnit 1.5.1, Pact JVM 4.7.7, PIT 1.30.2, JaCoCo 0.8.16, Jackson 2.19.4.
+- 89 tests (87 réussis, 2 ignorés volontairement), 25 fichiers de test, 16 classes principales ; 29 scripts de chapitre joués par `executer.py`, sorties réelles dans `sorties/`, contrats publiés dans `pacts/` ; quatre échecs volontaires (`-erreur`) : assertions fausses, contre-exemple jqwik, 16 violations ArchUnit, champ `auteur` manquant dans le contrat Pact.
+- 54 pages ; extraits produits par `sources-tests/assemble.py` (`@@cmd`, `@@sh`, `@@out`, `@@file`, `@@frag`).
+- Points durs consignés dans `README.md` : les moteurs jqwik et ArchUnit ignorent les filtres de tags de Surefire (sélection des démonstrations par `-Dtest=...`) ; graine jqwik fixe et base rangée dans `target/` ; interpolation tardive `@{jacoco.argLine}` ; score de mutation à 75 % contre force des tests à 100 % sur la suite faible ; échec Pact interaction par interaction quand un champ manque.
+
+**Reste à faire :** relecture et validation du tome 20.
+
 ## Feuille de route des tomes 17 à 31 (décidée le 7 décembre 2026, complétée)
 
 Ordre proposé, ajustable ; un tome reste terminé (tests exécutés, texte, PDF, compte rendu) avant le suivant.
@@ -65,7 +76,7 @@ Ordre proposé, ajustable ; un tome reste terminé (tests exécutés, texte, PDF
 - **17. Réseaux informatiques** — IP, ports, DNS, TCP/UDP, HTTP/1.1 et HTTP/2, TLS et certificats, proxys, sockets Java, diagnostic (`ip`, `ss`, `dig`, `curl`, `openssl`, `tcpdump`) sur les machines Linux du tome 14 ; source Julien Launay, *Les réseaux informatiques par la pratique* (`Assets/Les_réseaux_informatiques_par_la_pratique.pdf`), citée en annexe C.
 - **18. Observabilité** — **écrit** : Actuator et Micrometer, journaux JSON, OpenTelemetry, Prometheus, Grafana, traces HTTP → JDBC sur PostgreSQL ; tout en Docker.
 - **19. Algorithmes, entretiens techniques et agilité** — **écrit** : structures et complexité en Java, opérations comptées plutôt que chronométrées, exercices type entretien, Scrum/Kanban, user stories, estimation ; format sans projet fil rouge, exercices rédigés (non exécutés, et dits comme tels).
-- **20. Tests avancés** — JUnit 5 approfondi (d'après Catalin Tudose, *JUnit in Action*, 3e édition), mutation (PIT), property-based (jqwik), ArchUnit, contrats (Pact), sur la bibliothèque.
+- **20. Tests avancés** — **écrit** : JUnit 5 approfondi (d'après Catalin Tudose, *JUnit in Action*, 3e édition), mutation (PIT), property-based (jqwik), ArchUnit, contrats (Pact), sur la bibliothèque.
 - **21. Résilience et systèmes distribués** — Resilience4j (circuit breaker, retry, bulkhead), idempotence, outbox, sagas ; prolonge Kafka (tome 11).
 
 **Architecture et performance**

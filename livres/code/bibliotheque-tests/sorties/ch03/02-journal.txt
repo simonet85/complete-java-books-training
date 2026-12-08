@@ -1,0 +1,8 @@
+OK      ExtensionTest.empruntAvecJeuDeDonnees(ServiceEmprunt)
+
+1 tests : 1 réussis, 0 en échec, 0 ignorés
+
+Journal des extensions :
+  [journal] avant : empruntAvecJeuDeDonnees(ServiceEmprunt)
+  [journal] après : empruntAvecJeuDeDonnees(ServiceEmprunt)
+  [journal] succès : empruntAvecJeuDeDonnees(ServiceEmprunt)

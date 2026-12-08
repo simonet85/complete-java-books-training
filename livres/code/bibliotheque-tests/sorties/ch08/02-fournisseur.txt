@@ -1,0 +1,7 @@
+OK      ServeurBibliothequePact.verifierLeContrat(PactVerificationContext)[1]
+OK      ServeurBibliothequePact.verifierLeContrat(PactVerificationContext)[2]
+
+2 tests : 2 réussis, 0 en échec, 0 ignorés
+
+Journal des extensions :
+  [pact] fournisseur démarré sur un port libre

@@ -1,0 +1,5 @@
+OK      ServiceEmpruntMockitoTest.deuxEmpruntsFontDeuxAppels
+OK      ServiceEmpruntMockitoTest.unCapteurRelitLArgument
+OK      ServiceEmpruntMockitoTest.leServiceAppelleLaPolitiqueAvecLeBonRetard
+
+3 tests : 3 réussis, 0 en échec, 0 ignorés

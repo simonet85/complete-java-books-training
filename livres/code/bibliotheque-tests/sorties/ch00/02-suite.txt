@@ -1,0 +1,17 @@
+89 tests : 87 réussis, 0 en échec, 2 ignorés
+  ArchitectureTest               9
+  CalendrierParametreTest       23
+  CalendrierProprietesTest       5
+  CalendrierTest                 4
+  ConditionsTest                 3  (2 ignorés)
+  EmpruntTest                    6
+  ExtensionTest                  2
+  FichierTest                    2
+  PenalitesDoublesTest           3
+  PolitiqueProprietesTest        3
+  ServiceEmpruntMockitoTest      3
+  ServiceEmpruntTest             8
+  ServiceProprietesTest          3
+  ValidateurParametreTest        8
+  ValidateurProprietesTest       3
+  ValidateurTest                 4

@@ -1,0 +1,8 @@
+OK      ClientBibliothequePact.leClientLitLeCatalogue(MockServer)
+
+1 tests : 1 réussis, 0 en échec, 0 ignorés
+Contrat bibliotheque-client -> bibliotheque-api : 2 interaction(s)
+  GET /livres/111 -> 200   [le catalogue contient Germinal]
+    une demande du livre 111
+  GET /livres/999 -> 404   [le catalogue ne contient pas l'ISBN 999]
+    une demande d'un ISBN absent

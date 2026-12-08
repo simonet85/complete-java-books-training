@@ -1,0 +1,6 @@
+OK      ValidateurTest.lesChampsObligatoiresSontSignalesEnsemble
+OK      ValidateurTest.unTitreTropLongEstRefuse
+OK      ValidateurTest.unEmailTropLongEstRefuse
+OK      ValidateurTest.unLivreValideNARienAReclamer
+
+4 tests : 4 réussis, 0 en échec, 0 ignorés
