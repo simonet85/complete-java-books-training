@@ -504,10 +504,163 @@ def figure_kanban():
     sortie("".join(s), "kanban")
 
 
+def figure_carte_structures():
+    P, W, H = "car", 760, 402
+    s = [entete(W, H, P)]
+    s.append(t(24, 34, "Quatre familles, quatre questions", 16, NAVY, "700", "start"))
+    s.append(t(24, 54, "Choisir une structure, c'est choisir l'opération que l'on veut rendre rapide.",
+               12, GRAY, anchor="start"))
+    familles = [
+        ("Linéaire", BLUE, [
+            ("Tableau", True), ("accès tab[i] : O(1)", False),
+            ("Liste", True), ("tête O(1), indice O(n)", False),
+            ("Pile", True), ("LIFO", False), ("File", True), ("FIFO", False)]),
+        ("Hachage", ORANGE, [
+            ("Table de hachage", True), ("clé → seau", False),
+            ("moyen O(1 + α)", False), ("pire O(n)", False),
+            ("redimensionner", False), ("si α > 0,75", False)]),
+        ("Arbre", GREEN, [
+            ("BST", True), ("gauche < racine < droite", False),
+            ("coût O(hauteur)", False), ("Tas", True), ("min en racine", False),
+            ("ajout, extraction", False), ("O(log n)", False)]),
+        ("Graphe", PURPLE, [
+            ("Listes d'adjacence", True), ("O(V + E) mémoire", False),
+            ("BFS : file, niveaux", False), ("DFS : pile, profondeur", False),
+            ("Kahn : tri topologique", False)]),
+    ]
+    for i, (titre, couleur, lignes) in enumerate(familles):
+        x = 24 + i * 186
+        s.append(box(x, 70, 168, 38, LIGHT, couleur, 1.6, 6))
+        s.append(t(x + 84, 94, titre, 14, couleur, "700"))
+        s.append(box(x, 116, 168, 238, WHITE, couleur, 1.4, 6))
+        for k, (texte, gras) in enumerate(lignes):
+            s.append(t(x + 84, 142 + k * 26, texte, 11.5,
+                       couleur if gras else INK, "700" if gras else "400"))
+    s.append(t(380, 382, "La famille se choisit par l'opération à rendre rapide, pas par habitude.",
+               12, GRAY))
+    sortie("".join(s), "carte-structures")
+
+
+def figure_parcours_arbre():
+    P, W, H = "par", 760, 344
+    s = [entete(W, H, P)]
+    noeuds = {4: (170, 62), 2: (92, 148), 6: (248, 148),
+              1: (52, 234), 3: (132, 234), 5: (208, 234), 7: (288, 234)}
+    for a, b in [(4, 2), (4, 6), (2, 1), (2, 3), (6, 5), (6, 7)]:
+        s.append(line(*noeuds[a], *noeuds[b], NAVY, 1.8))
+    for v, (x, y) in noeuds.items():
+        s.append(f'<circle cx="{x}" cy="{y}" r="19" fill="{LIGHT if v == 4 else WHITE}" '
+                 f'stroke="{BLUE if v == 4 else NAVY}" stroke-width="1.8"/>')
+        s.append(t(x, y + 5, str(v), 14, INK, "600", mono=True))
+    s.append(t(170, 288, "racine 4, feuilles 1, 3, 5, 7", 11.5, GRAY))
+
+    s.append(box(330, 34, 410, 262, "#fbfcfd", "#c9d1da", 1.2, 6))
+    s.append(t(348, 60, "Quatre parcours, quatre usages", 13.5, NAVY, "700", "start"))
+    parcours = [
+        ("préfixe N, G, D", "4 2 1 3 6 5 7", "copier, sérialiser", BLUE),
+        ("infixe G, N, D", "1 2 3 4 5 6 7", "trier un BST", GREEN),
+        ("postfixe G, D, N", "1 3 2 5 7 6 4", "libérer les enfants", ORANGE),
+        ("largeur (file)", "4 2 6 1 3 5 7", "explorer par niveaux", PURPLE),
+    ]
+    for k, (nom, suite, usage, couleur) in enumerate(parcours):
+        y = 92 + k * 48
+        s.append(t(348, y, nom, 12, couleur, "700", "start"))
+        s.append(t(470, y, suite, 12.5, INK, "600", "start", mono=True))
+        s.append(t(594, y, usage, 11, GRAY, anchor="start"))
+    s.append(t(348, 282, "Seul l'infixe rend les valeurs d'un BST dans l'ordre croissant.",
+               11.5, GRAY, anchor="start"))
+    sortie("".join(s), "parcours-arbre")
+
+
+def figure_graphe_representations():
+    P, W, H = "gre", 760, 410
+    s = [entete(W, H, P)]
+    s.append(t(30, 28, "Mêmes arcs, deux représentations", 15, NAVY, "700", "start"))
+
+    cases = {"catalogue": (50, 62, 100, 32), "livres": (215, 38, 86, 32),
+             "membres": (215, 94, 86, 32), "emprunts": (372, 66, 96, 32),
+             "retards": (535, 66, 94, 32)}
+    centres = {n: (x + w / 2, y + h / 2) for n, (x, y, w, h) in cases.items()}
+
+    def fleche(a, b):
+        (x1, y1), (x2, y2) = centres[a], centres[b]
+        dx, dy = x2 - x1, y2 - y1
+        norme = math.hypot(dx, dy)
+        ux, uy = dx / norme, dy / norme
+        t1 = min(cases[a][2] / 2 / abs(ux) if ux else 1e9,
+                 cases[a][3] / 2 / abs(uy) if uy else 1e9)
+        t2 = min(cases[b][2] / 2 / abs(ux) if ux else 1e9,
+                 cases[b][3] / 2 / abs(uy) if uy else 1e9)
+        return arrow(P, x1 + ux * t1, y1 + uy * t1, x2 - ux * t2, y2 - uy * t2, NAVY, 1.7)
+
+    for a, b in [("catalogue", "livres"), ("catalogue", "membres"),
+                 ("livres", "emprunts"), ("membres", "emprunts"),
+                 ("emprunts", "retards")]:
+        s.append(fleche(a, b))
+    for nom, (x, y, w, h) in cases.items():
+        s.append(box(x, y, w, h, WHITE, NAVY, 1.6, 6))
+        s.append(t(x + w / 2, y + h / 2 + 4, nom, 10.5, INK, "600"))
+    s.append(t(30, 148, "sous-graphe de la bibliothèque : 5 sommets, 5 arcs", 11.5, GRAY, anchor="start"))
+
+    s.append(box(30, 170, 330, 210, "#fbfcfd", "#c9d1da", 1.2, 6))
+    s.append(t(48, 196, "listes d'adjacence — O(V + E)", 12.5, GREEN, "700", "start"))
+    lignes = ["catalogue → livres, membres", "livres → emprunts", "membres → emprunts",
+              "emprunts → retards", "retards → ∅"]
+    for k, l in enumerate(lignes):
+        s.append(t(48, 226 + k * 25, l, 11, INK, anchor="start", mono=True))
+    s.append(t(48, 366, "5 entrées + 5 arcs : mémoire linéaire", 11, GRAY, anchor="start"))
+
+    s.append(box(400, 170, 330, 210, "#fbfcfd", "#c9d1da", 1.2, 6))
+    s.append(t(418, 196, "matrice d'adjacence — O(V²)", 12.5, RED, "700", "start"))
+    noms = ["C", "L", "M", "E", "R"]
+    x0, y0, cw, ch = 466, 218, 30, 24
+    for j, n in enumerate(noms):
+        s.append(t(x0 + j * cw + cw / 2, y0 - 6, n, 10.5, GRAY, "700"))
+    matrice = [[0, 1, 1, 0, 0], [0, 0, 0, 1, 0], [0, 0, 0, 1, 0],
+               [0, 0, 0, 0, 1], [0, 0, 0, 0, 0]]
+    for i, n in enumerate(noms):
+        y = y0 + i * ch
+        s.append(t(x0 - 10, y + 17, n, 10.5, GRAY, "700", "end"))
+        for j, v in enumerate(matrice[i]):
+            x = x0 + j * cw
+            s.append(box(x, y, cw, ch, "#fff4e5" if v else WHITE, ORANGE if v else "#c9d1da", 1.2, 0))
+            s.append(t(x + cw / 2, y + 16, str(v), 10, ORANGE if v else GRAY, "600", mono=True))
+    s.append(t(418, 366, "5 sommets : 25 cases, dont 5 à 1", 11, GRAY, anchor="start"))
+    sortie("".join(s), "graphe-representations")
+
+
+def figure_familles_algorithmes():
+    P, W, H = "fam", 760, 330
+    s = [entete(W, H, P)]
+    s.append(t(24, 30, "Reconnaître une famille avant d'écrire du code", 15, NAVY, "700", "start"))
+    familles = [
+        ("Force brute", RED, ["Essayer toutes", "les possibilités.", "Signal : petite entrée,",
+                              "énoncé « toutes ».", "Exemple : comparer", "toutes les paires."]),
+        ("Diviser pour régner", BLUE, ["Découper, résoudre,", "recombiner.", "Signal : deux moitiés",
+                                       "indépendantes.", "Exemple : fusion,", "dichotomie."]),
+        ("Glouton", GREEN, ["Choisir le meilleur", "localement, sans", "revenir en arrière.",
+                            "Signal : choix local", "prouvable.", "Exemple : Kahn."]),
+        ("Programmation dynamique", PURPLE, ["Mémoriser les", "sous-problèmes.", "Signal : mêmes",
+                                             "calculs répétés.", "Exemple : Fibonacci", "mémoïsé."]),
+    ]
+    for i, (titre, couleur, lignes) in enumerate(familles):
+        x = 20 + i * 185
+        s.append(box(x, 54, 170, 222, WHITE, couleur, 1.5, 6))
+        s.append(box(x, 54, 170, 36, LIGHT, couleur, 1.5, 6))
+        s.append(t(x + 85, 77, titre, 11.5, couleur, "700"))
+        for k, l in enumerate(lignes):
+            s.append(t(x + 85, 116 + k * 25, l, 11, INK))
+    s.append(t(380, 306, "Sous-problèmes répétés → mémoïsation ; moitiés indépendantes → division.",
+               11.5, GRAY))
+    sortie("".join(s), "familles-algorithmes")
+
+
 def main():
     for f in (figure_croissance, figure_tableau, figure_doublement, figure_liste, figure_pile,
               figure_file, figure_dichotomie, figure_fibonacci, figure_tris, figure_fusion,
-              figure_hachage, figure_arbre, figure_tas, figure_graphe, figure_methode, figure_kanban):
+              figure_hachage, figure_arbre, figure_tas, figure_graphe, figure_methode, figure_kanban,
+              figure_carte_structures, figure_parcours_arbre, figure_graphe_representations,
+              figure_familles_algorithmes):
         f()
 
 

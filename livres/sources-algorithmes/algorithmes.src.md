@@ -89,6 +89,7 @@ Objectifs du chapitre
 
 - distinguer un algorithme d'une structure de données ;
 - lire et écrire une complexité asymptotique ;
+- situer les quatre familles de structures du livre ;
 - compter des opérations plutôt que chronométrer à l'œil ;
 - installer et exécuter l'atelier du livre.
 </div>
@@ -111,7 +112,19 @@ La complexité asymptotique décrit la **croissance** du coût quand la taille d
 
 La notation O ignore les constantes et les petits termes. Elle ne dit pas qu'un algorithme O(n) est toujours plus rapide qu'un algorithme O(n²) : pour n = 5, une boucle très bien optimisée peut gagner. Elle dit ce qui se passe **quand n grandit**.
 
+**O** borne le coût par le haut, **Ω** par le bas, et **Θ** quand les deux bornes coïncident. Écrire « la dichotomie est O(log n) » est vrai mais incomplet : dans le pire cas, elle est Θ(log n). Dans ce livre, O suffit pour comparer des croissances ; Ω rappelle une limite inévitable, comme Ω(n log n) pour tout tri par comparaisons.
+
 @@fig croissance|Croissance du coût quand n grandit, en échelles logarithmiques. Les courbes suivent les formules O(1), O(log n), O(n), O(n log n) et O(n²) ; le tableau ci-dessus en donne des points.@@
+
+## Quatre familles de structures
+
+Les structures du livre se rangent en quatre familles, selon la question qu'elles traitent vite.
+
+@@fig carte-structures|Les quatre familles du livre (schéma) : linéaire, hachage, arbre, graphe. Chaque famille rend rapides des opérations différentes ; les chapitres suivants les détaillent.@@
+
+Les structures **linéaires** gardent un ordre : tableau, liste, pile, file. Le **hachage** abandonne l'ordre pour calculer directement un seau à partir d'une clé. Les **arbres** gardent une hiérarchie et donc un ordre utilisable. Les **graphes** représentent des relations entre sommets, pas une séquence.
+
+Cette carte n'est pas une liste d'implémentations : `ArrayList` et `LinkedList` sont deux réponses linéaires, `HashMap` et une table maison sont deux réponses de hachage. Elle sert à poser la bonne question avant de choisir : quelle opération doit être rapide, et quel ordre faut-il conserver ? Un catalogue consulté par ISBN, une file d'attente d'emprunts et un plan de dépendances entre modules n'appellent pas la même structure.
 
 <div class="box piege" markdown="1">
 Le chronomètre ment
@@ -165,6 +178,8 @@ Exercices
 
 - Un algorithme se juge par sa croissance, pas par un chronomètre isolé.
 - O(1) < O(log n) < O(n) < O(n log n) < O(n²) : la hiérarchie compte plus que les constantes quand n grandit.
+- O, Ω et Θ bornent le coût par le haut, par le bas ou des deux côtés.
+- Quatre familles de structures : linéaire, hachage, arbre, graphe ; chacune rend rapides des opérations différentes.
 - Compter les opérations rend les comparaisons reproductibles.
 - L'atelier est un projet Maven minimal : tests, démonstrations, sorties réelles.
 </div>
@@ -487,6 +502,12 @@ Choisir un bon pivot
 Un pivot aléatoire, ou la médiane de trois valeurs (première, milieu, dernière), rend le pire cas très improbable. Les bibliothèques Java vont plus loin : double pivot, seuils pour passer à l'insertion sur les petits tableaux, et protections contre les entrées adverses. Le tri rapide du livre est volontairement simple pour montrer le mécanisme.
 </div>
 
+<div class="box clair" markdown="1">
+Le hasard, mais reproductible
+
+Un pivot tiré au hasard retire à l'adversaire la possibilité de fabriquer une entrée toujours mauvaise. Le hasard ne supprime pas le pire cas : il le rend improbable pour une entrée fixée à l'avance. Dans un livre, une campagne doit pouvoir être rejouée : quand l'atelier a besoin d'un ordre mélangé (l'arbre du chapitre 6), il fixe une **graine**, 42. La graine ne rend pas l'algorithme déterministe pour toutes les entrées ; elle rend cette exécution-là reproductible. En production, on initialise le générateur autrement et on journalise la graine pour pouvoir rejouer un incident.
+</div>
+
 ## Les mesures
 
 La démonstration trie des tableaux aléatoires de taille 1 000, 2 000 et 4 000, puis un tableau déjà trié de taille 2 000. Elle compte les comparaisons, pas les millisecondes :
@@ -620,6 +641,12 @@ Un arbre binaire de recherche (BST) range les petites valeurs à gauche et les g
 
 Le parcours infixe (gauche, racine, droite) rend les valeurs dans l'ordre croissant. C'est la signature d'un BST correct.
 
+Un parcours est un ordre de visite, pas une propriété magique de l'arbre. Les trois parcours en profondeur diffèrent par le moment où l'on traite la racine : **préfixe** avant ses sous-arbres, **infixe** entre les deux, **postfixe** après. Le parcours en **largeur** change d'outil : il utilise une file et visite niveau par niveau.
+
+@@fig parcours-arbre|Quatre parcours du même arbre (schéma) : préfixe, infixe, postfixe et largeur. Seul l'infixe rend les valeurs d'un BST dans l'ordre croissant.@@
+
+Les usages découlent de cet ordre. Le préfixe décrit un arbre avant ses enfants : il sert à le copier ou à le sérialiser. Le postfixe traite les enfants avant le parent : il sert à libérer les nœuds ou à évaluer une expression. L'infixe donne le tri. La largeur répond à une autre question : quels nœuds sont à distance 1, puis 2, puis 3 de la racine ?
+
 @@cmd ch06/01-arbre@@
 
 Neuf valeurs donnent une hauteur de quatre. Mais mille valeurs insérées **dans l'ordre** donnent une hauteur de mille : chaque nouvelle valeur est plus grande que toutes les précédentes et descend à droite. L'arbre est une liste déguisée, et la recherche redevient O(n). Les mêmes mille valeurs mélangées donnent une hauteur de 27, proche de l'optimum logarithmique.
@@ -698,6 +725,10 @@ Un graphe est un ensemble de sommets reliés par des arcs. Une bibliothèque a s
 
 Les **listes d'adjacence** stockent pour chaque sommet la liste de ses voisins. Elles coûtent O(V + E) en mémoire, contre O(V²) pour une matrice, et conviennent aux graphes creux — le cas habituel des dépendances.
 
+Le choix de la représentation est un choix de coût, pas de goût. Une **matrice d'adjacence** range un 0 ou un 1 à la ligne du sommet de départ et à la colonne du sommet d'arrivée : tester un arc est O(1), mais la matrice occupe V² cases et parcourir les voisins d'un sommet coûte O(V), même s'il n'en a que deux. Les **listes** font l'inverse : elles occupent O(V + E), parcourent les voisins en O(degré), mais tester un arc précis demande de parcourir sa liste. Pour un graphe de dépendances, creux par nature, les listes gagnent presque toujours.
+
+@@fig graphe-representations|Mêmes arcs, deux représentations (schéma) : listes d'adjacence en O(V + E), matrice en O(V²). Le sous-graphe de la bibliothèque a 5 sommets et 5 arcs.@@
+
 ```java
 Map<String, Set<String>> adjacence = new TreeMap<>();
 adjacence.computeIfAbsent("catalogue", s -> new TreeSet<>()).add("livres");
@@ -718,6 +749,16 @@ Le parcours en largeur (BFS) part d'un sommet, visite tous ses voisins, puis les
 Le parcours en profondeur (DFS) suit un chemin jusqu'au bout avant de revenir. Il utilise une **pile** (ou la récursion). Il sert à détecter des cycles, à trier topologiquement et à explorer des composantes connexes.
 
 Le DFS itératif du livre empile les voisins en ordre inverse pour les visiter dans l'ordre alphabétique. C'est un détail d'implémentation : un DFS récursif naturel donnerait un autre ordre.
+
+| Question | BFS | DFS |
+|---|---|---|
+| Plus court chemin en nombre d'arcs | oui | non |
+| Niveaux et distance minimale | oui | non |
+| Détection de cycle, tri topologique | non | oui |
+| Structure | file | pile ou récursion |
+| Mémoire | O(largeur) | O(profondeur) |
+
+BFS répond à « à quelle distance », DFS à « que puis-je atteindre, et dans quel ordre ». Les deux coûtent O(V + E) sur une représentation par listes, mais ils n'explorent pas le graphe dans le même sens.
 
 ## Tri topologique et cycle
 
@@ -778,6 +819,16 @@ Objectifs du chapitre
 ## Ce que l'on évalue
 
 Un entretien technique ne mesure pas seulement si le code compile. On observe la capacité à clarifier un énoncé, à proposer une première solution, à en estimer le coût, à la corriger, puis à la tester. Une solution parfaite mais muette passe pour fragile ; une solution simple, expliquée et testée inspire confiance.
+
+## Reconnaître une famille
+
+Avant d'écrire une boucle, nommer la famille de la solution. Quatre familles couvrent la plupart des exercices de ce livre, et les nommer permet d'annoncer le coût avant de coder.
+
+@@fig familles-algorithmes|Quatre familles d'algorithmes (schéma) : force brute, diviser pour régner, glouton, programmation dynamique. Le signal est dans l'énoncé et dans la répétition des sous-problèmes.@@
+
+La **force brute** essaie toutes les possibilités. C'est la solution de départ de l'exercice 1 (comparer toutes les paires, O(n²)) : elle sert de référence, pas de conclusion. **Diviser pour régner** découpe le problème en sous-problèmes indépendants puis recombine : c'est la dichotomie et le tri fusion. Un **glouton** fait à chaque étape le choix qui semble le meilleur localement, sans revenir en arrière ; l'algorithme de Kahn en est un exemple, et sa validité se prouve. La **programmation dynamique** mémorise les résultats des sous-problèmes qui se répètent : c'est la mémoïsation de Fibonacci, qui fait passer de l'exponentiel au linéaire.
+
+La question utile est donc double : les sous-problèmes se répètent-ils ? Sont-ils indépendants ? Deux réponses « oui » orientent vers la division ; une répétition sans indépendance oriente vers la mémoïsation. Si aucune ne s'applique, la force brute reste un point de départ honnête, à condition d'en donner le coût.
 
 La méthode tient en six temps :
 
@@ -1286,6 +1337,19 @@ O(n + e) en temps et en espace. `null` signale un cycle. Pour l'ordre lexicograp
 
 # Aide-mémoire : complexité, collections, agilité {.annexe .b}
 
+## Choisir une structure
+
+| Besoin dominant | Structure | Pourquoi |
+|---|---|---|
+| Accéder par indice | tableau, `ArrayList` | O(1) |
+| Insérer ou supprimer en tête | liste chaînée, `ArrayDeque` | O(1) |
+| Dernier entré, premier sorti | pile | LIFO |
+| Premier arrivé, premier servi | file circulaire, `ArrayDeque` | FIFO |
+| Retrouver une clé | `HashMap`, table de hachage | O(1) moyen |
+| Parcourir dans l'ordre trié | `TreeMap`, BST équilibré | O(log n) |
+| Extraire le minimum répétitivement | tas, `PriorityQueue` | O(log n) |
+| Suivre des dépendances | graphe par listes d'adjacence | O(V + E) |
+
 ## Complexité des opérations
 
 | Structure | Accès | Recherche | Insertion | Suppression |
@@ -1336,8 +1400,9 @@ O(n + e) en temps et en espace. `null` signale un cycle. Pour l'ordre lexicograp
 
 # Sources {.annexe .c}
 
-Ce tome n'a pas d'ouvrage de référence unique dans `Assets/` : il s'appuie sur la documentation officielle de Java et sur des références classiques d'algorithmique et d'agilité. Aucun texte, exemple ni jeu de données n'a été recopié.
+Ce tome s'appuie sur un ouvrage de plan, la documentation officielle de Java et des références classiques d'algorithmique et d'agilité. Aucun texte, exemple ni jeu de données n'a été recopié ; les schémas du tome sont originaux.
 
+- **Armstrong Subero**, *Codeless Data Structures and Algorithms: Learn DSA Without Writing a Single Line of Code*, Apress, 2020 : plan et taxonomie (complexité, structures linéaires, arbres, hachage, graphes, recherche, tri, conception d'algorithmes). Les figures et les explications du tome ont été écrites pour ce livre.
 - **OpenJDK 17 — API Java** : documentation de `java.util` (Collections, `ArrayList`, `LinkedList`, `HashMap`, `TreeMap`, `PriorityQueue`, `ArrayDeque`), `java.util.Arrays` et `java.util.Comparator`. Les complexités et les contrats cités viennent de cette documentation.
 - **JUnit 5 — User Guide** : annotations, assertions et exécution des tests de l'atelier.
 - **Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein**, *Introduction to Algorithms*, 4ᵉ édition, MIT Press, 2022 : référence pour les structures, les tris et les graphes.
