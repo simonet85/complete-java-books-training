@@ -1,0 +1,29 @@
+== Support : mémoire ==
+inscription : A-001 Alice Martin (standard)
+inscription : A-002 Bob Diallo (étudiant)
+== Emprunts d'Alice ==
+ÉVÉNEMENT EmpruntOuvert 2026-12-07 — emprunt E-1 ouvert : 9782123456789 exemplaire 1 par A-001
+ÉVÉNEMENT EmpruntOuvert 2026-12-07 — emprunt E-2 ouvert : 9782987654321 exemplaire 1 par A-001
+ÉVÉNEMENT EmpruntOuvert 2026-12-07 — emprunt E-3 ouvert : 9782111122223 exemplaire 1 par A-001
+E-1 : 9782123456789 exemplaire 1 du 2026-12-07 au 2026-12-28 (en cours)
+E-2 : 9782987654321 exemplaire 1 du 2026-12-07 au 2026-12-28 (en cours)
+E-3 : 9782111122223 exemplaire 1 du 2026-12-07 au 2026-12-28 (en cours)
+refus QUOTA_ATTEINT : quota de 3 atteint pour A-001
+== Bob et l'exemplaire unique ==
+refus INDISPONIBLE : Le Petit Prince n'a plus d'exemplaire disponible
+== Retour le 2026-12-29 ==
+ÉVÉNEMENT EmpruntRendu 2026-12-29 — emprunt E-1 rendu (1 jour(s) de retard) par A-001
+E-1 : 9782123456789 exemplaire 1 du 2026-12-07 au 2026-12-28 (rendu le 2026-12-29)
+ÉVÉNEMENT EmpruntOuvert 2026-12-29 — emprunt E-4 ouvert : 9782123456789 exemplaire 1 par A-002
+E-4 : 9782123456789 exemplaire 1 du 2026-12-29 au 2027-01-19 (en cours)
+== État au 2026-12-29 ==
+en cours A-001 : E-2 9782987654321 exemplaire 1
+en cours A-001 : E-3 9782111122223 exemplaire 1
+pénalités A-001 : 1,50 €
+en cours A-002 : E-4 9782123456789 exemplaire 1
+pénalités A-002 : 0,00 €
+== Catalogue ==
+9782111122223 | Dune | 0/1 libre(s)
+9782123456789 | Le Petit Prince | 0/1 libre(s)
+9782333344445 | Le Nom de la rose | 1/1 libre(s)
+9782987654321 | Clean Code | 0/1 libre(s)

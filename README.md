@@ -26,6 +26,7 @@ Livres PDF en français, avec TP, exercices ★, mini-projets et corrigés, auto
 | 19. Algorithmes, entretiens et agilité (structures et complexité en Java 17, opérations comptées, entretiens et Scrum/Kanban) | `livres/Algorithmes.pdf` | **écrit, à valider** |
 | 20. Tests avancés (JUnit 5, jqwik, Mockito, PIT, JaCoCo, ArchUnit, Pact ; bibliothèque Java 17) | `livres/Tests_avances.pdf` | **écrit, à valider** |
 | 21. Résilience et systèmes distribués (Resilience4j, H2, Kafka 4.4 ; idempotence, outbox, sagas) | `livres/Resilience.pdf` | **écrit, à valider** |
+| 22. DDD et architecture hexagonale (value objects, agrégats, ports/adaptateurs, ArchUnit ; bibliothèque Java 17) | `livres/DDD_et_architecture_hexagonale.pdf` | **écrit, à valider** |
 | Hors-série. Programmer avec un assistant IA (Claude Code 2.1, Claude Sonnet, Java 17) | `livres/Programmer_avec_Claude_Code.pdf` | **écrit, à valider** |
 
 Hors série : `Java_EE_introduction_complete.pdf`, livre compagnon de l'article « A Complete Introduction to Java EE » (jessym.com).
@@ -59,6 +60,7 @@ livres/
     algorithmes/              tome 19 : Java 17 pur (JUnit 5 seulement), structures et algorithmes écrits à la main (tableau dynamique, liste, pile, file circulaire, hachage, arbre, tas, quatre tris, dichotomie, récursivité, graphe BFS/DFS/tri topologique), Compteur d'opérations, chapitres/, executer.py, sorties/
     bibliotheque-tests/       tome 20 : cœur Java pur de la bibliothèque, tests JUnit 5 (paramétrés, dynamiques, extensions), doubles Mockito, propriétés jqwik, mutation PIT, couverture JaCoCo, architecture ArchUnit, contrats Pact avec un service HTTP JDK, chapitres/, executer.py, sorties/, pacts/
     bibliotheque-resilience/  tome 21 : Java 17 / Maven (Resilience4j 2.3, H2, client Kafka 3.9, Jackson), stub HTTP déterministe A-001..A-006, idempotence, outbox transactionnelle, consommateur idempotent, bus Kafka KRaft, sagas et compensations, 28 tests, chapitres/, executer.py, sorties/
+    bibliotheque-ddd/         tome 22 : bibliothèque refactorisée en DDD et architecture hexagonale (domaine sans technique, value objects et agrégats, événements, ports et adaptateurs mémoire/JDBC/HTTP, composition root, ArchUnit), 34 tests, 4 schémas SVG, chapitres/, executer.py, sorties/
     bibliotheque-conteneurs/  tome 6 : api/ (l'API du tome 2 sur Oracle, Dockerfile), compose.yaml, k8s/, chapitres/chNN/*.sh, executer.py, sorties/
     bibliotheque-claude-code/ hors-série : projet/ (le cœur de la bibliothèque, 6 tests), ressources/ (test écrit d'avance, règles d'équipe, réglages, hook, skill), chapitres/, sorties/ (sessions transcrite), executer.py, outils.sh, transcrire.py
 ```
@@ -188,6 +190,12 @@ python build.py tests.md Tests_avances.pdf
 (cd code/bibliotheque-resilience && python executer.py)
 python sources-resilience/assemble.py sources-resilience/resilience.src.md resilience.md
 python build.py resilience.md Resilience.pdf
+
+# tome 22 : Java 17, Maven et Git Bash ; environ 5 minutes (téléchargement des dépendances la première fois)
+(cd code/bibliotheque-ddd && python executer.py)
+python sources-ddd/figures.py
+python sources-ddd/assemble.py sources-ddd/ddd.src.md ddd.md
+python build.py ddd.md DDD_et_architecture_hexagonale.pdf
 
 # hors-série Claude Code : Claude Code installé et connecté (abonnement ou ANTHROPIC_API_KEY), Git Bash, Java 17 ; appels payants si API (environ 2 $) ; environ 20 minutes
 (cd code/bibliotheque-claude-code && python executer.py)
@@ -368,6 +376,16 @@ python build.py conteneurs.md Docker_et_Kubernetes.pdf
 
 **Reste à faire :** relecture et validation du tome 21.
 
+## Tome 22 : DDD et architecture hexagonale
+
+- Projet `livres/code/bibliotheque-ddd` : le cœur de la bibliothèque refactorisé sans Spring. Java 17 / Maven, H2 2.3.232, Jackson 2.19.4, JUnit Jupiter 5.14.5, ArchUnit 1.5.1. Value objects (`Isbn`, `AdherentId`, `EmpruntId`, `Periode`, `Formule`), agrégats `Livre`, `Adherent`, `Emprunt`, services de domaine, événements ; ports d'entrée et de sortie ; adaptateurs mémoire, JDBC et HTTP ; `Assemblage` comme composition root. Le service anémique du tome 20 est conservé dans `avant` pour comparer.
+- Dix chapitres : atelier et symptômes du modèle anémique, langage ubiquitaire et value objects, entités et agrégats, services de domaine et événements, cas d'usage et ports, adaptateurs secondaires (mémoire, JDBC, transaction et verrou), adaptateurs primaires (CLI, HTTP), architecture vérifiée par ArchUnit, refactorisation pas à pas, puis campagne complète et bilan.
+- 34 tests, tous verts ; 26 scripts de chapitre joués par `executer.py`, sorties réelles dans `sorties/` ; la campagne en mémoire et la campagne JDBC produisent les mêmes décisions, et le serveur HTTP répond en JSON.
+- 45 pages ; extraits produits par `sources-ddd/assemble.py` (`@@cmd`, `@@sh`, `@@out`, `@@file`, `@@frag`, `@@fig`) et 4 schémas SVG produits par `sources-ddd/figures.py` (hexagone, carte des agrégats, règle de dépendance, parcours d'un emprunt).
+- Points appris à l'exécution, gardés dans le livre : ArchUnit a révélé un cycle `adaptateurs → configuration → adaptateurs` tant que `Demo` vivait dans `adaptateurs.cli` ; la correction n'a pas été d'exclure le paquet de la règle mais de déplacer `Demo` à la racine, car un composition root n'est pas un adaptateur. Le verrou `SELECT ... FOR UPDATE` et la transaction vivent dans l'adaptateur JDBC ; les événements sont publiés après le commit. Les réponses HTTP sont des records dédiés, sinon Jackson sérialise les value objects en `{"valeur": ...}`. L'adaptateur mémoire n'est pas thread-safe et le dit. La campagne force UTF-8 (`PYTHONIOENCODING`) pour que le bilan par classe ne corrompe pas les accents.
+
+**Reste à faire :** relecture et validation du tome 22.
+
 ## Hors-série : Programmer avec un assistant IA (Claude Code)
 
 - Projet `livres/code/bibliotheque-claude-code` : le cœur de la bibliothèque en Java 17 pur (livres, adhérents, emprunts, règles de prêt, 6 tests JUnit), puis les évolutions menées avec Claude Code : prolongation, réservations, correction d'un bogue, amendes de retard.
@@ -380,7 +398,7 @@ python build.py conteneurs.md Docker_et_Kubernetes.pdf
 
 **Suite décidée (6 décembre 2026)** à partir des livres ajoutés à `Assets/` : tome 11 Messagerie et événements (Apache Kafka, écrit), tome 12 Spring AI (écrit), puis un tome Merise (écrit), un tome Linux (écrit), et un hors-série « Programmer avec un assistant IA (Claude Code) » (écrit). Le livre sur ChatGPT ne sert que de source. Le tome 15 Sécurité (Spring Security et Keycloak) est écrit ensuite. Le tome 16 (Angular et Spring Boot, d'après Duldulao) est écrit après.
 
-**Feuille de route (8 décembre 2026)** : les tomes 17 Réseaux, 18 Observabilité, 19 Algorithmes, 20 Tests avancés et 21 Résilience sont écrits ; les tomes 22 à 31 sont planifiés dans `CONSIGNES.md` — DDD et architecture hexagonale, Spring avancé, performance JVM, conception d'API, bases avancées, cloud avec LocalStack, Kubernetes avancé, qualité et dette, Maven/Gradle avancés, puis Flutter (d'après le livre ENI).
+**Feuille de route (8 décembre 2026)** : les tomes 17 Réseaux, 18 Observabilité, 19 Algorithmes, 20 Tests avancés, 21 Résilience et 22 DDD et architecture hexagonale sont écrits ; les tomes 23 à 31 sont planifiés dans `CONSIGNES.md` — Spring avancé, performance JVM, conception d'API, bases avancées, cloud avec LocalStack, Kubernetes avancé, qualité et dette, Maven/Gradle avancés, puis Flutter (d'après le livre ENI).
 
 **Règles retenues :**
 

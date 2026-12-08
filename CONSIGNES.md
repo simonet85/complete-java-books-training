@@ -4,13 +4,13 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 
 ## Où en est la série
 
-- Tomes 0 à 20 et un hors-série « Programmer avec un assistant IA (Claude Code) » : **tous écrits**.
-- Tomes 1 à 4 validés ; tomes 0 et 5 à 20 et hors-série **écrits, à valider** (leurs PDF sont dans `livres/`).
+- Tomes 0 à 22 et un hors-série « Programmer avec un assistant IA (Claude Code) » : **tous écrits**.
+- Tomes 1 à 4 validés ; tomes 0 et 5 à 22 et hors-série **écrits, à valider** (leurs PDF sont dans `livres/`).
 - Dépôt : `https://github.com/simonet85/complete-java-books-training.git`, branche `main`.
-- Tout est poussé : 22 PDF suivis par Git (dont `Tests_avances.pdf`, `Algorithmes.pdf`, `Observabilite.pdf`, `Reseaux.pdf`, `Programmer_avec_Claude_Code.pdf`, `Securite.pdf` et `Angular_et_Spring_Boot.pdf`), `README.md` et `index.html` à jour.
+- Tout est poussé : 24 PDF suivis par Git (dont `Tests_avances.pdf`, `Algorithmes.pdf`, `Observabilite.pdf`, `Reseaux.pdf`, `DDD_et_architecture_hexagonale.pdf`, `Programmer_avec_Claude_Code.pdf`, `Securite.pdf` et `Angular_et_Spring_Boot.pdf`), `README.md` et `index.html` à jour.
 - Les `.html` des livres ne sont pas versionnés (fichiers générés, voir `.gitignore`).
 
-**En attente :** relecture/validation des tomes 5 à 20 et du hors-série. Correction connue : tome 10, chapitre 6, l'explication de `@Bean(destroyMethod = "")` est à revoir (voir `README.md`, section tome 10).
+**En attente :** relecture/validation des tomes 5 à 22 et du hors-série. Correction connue : tome 10, chapitre 6, l'explication de `@Bean(destroyMethod = "")` est à revoir (voir `README.md`, section tome 10). Prochain tome planifié : 23 Spring avancé.
 
 ## Tome 15 écrit : Sécurité
 
@@ -78,6 +78,17 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 
 **Reste à faire :** relecture et validation du tome 21.
 
+## Tome 22 écrit : DDD et architecture hexagonale
+
+**Sujet :** refactoriser le cœur de la bibliothèque en DDD tactique et architecture hexagonale : value objects, agrégats, services et événements de domaine, ports d'entrée et de sortie, adaptateurs mémoire/JDBC/HTTP, composition root, règles ArchUnit ; sans Spring.
+
+- Projet `livres/code/bibliotheque-ddd` : Java 17 / Maven, H2 2.3.232, Jackson 2.19.4, JUnit Jupiter 5.14.5, ArchUnit 1.5.1 ; 53 fichiers Java de production, 8 fichiers de test, 34 tests ; le service anémique du tome 20 est conservé dans `avant` pour comparer.
+- Dix chapitres ; 26 scripts joués par `executer.py`, sorties réelles dans `sorties/` ; campagne mémoire et campagne JDBC avec les mêmes décisions ; serveur HTTP JSON.
+- 45 pages ; 4 schémas SVG produits par `sources-ddd/figures.py` et extraits par `sources-ddd/assemble.py` (`@@cmd`, `@@sh`, `@@out`, `@@file`, `@@frag`, `@@fig`).
+- Points durs consignés dans `README.md` : cycle `adaptateurs → configuration → adaptateurs` révélé par ArchUnit et corrigé en déplaçant `Demo` à la racine ; verrou `SELECT ... FOR UPDATE` et transaction dans l'adaptateur JDBC ; événements publiés après le commit ; records de réponse HTTP pour éviter `{"valeur": ...}` ; adaptateur mémoire non thread-safe ; sorties de campagne forcées en UTF-8 (`PYTHONIOENCODING`).
+
+**Reste à faire :** relecture et validation du tome 22.
+
 ## Feuille de route des tomes 17 à 31 (décidée le 7 décembre 2026, complétée)
 
 Ordre proposé, ajustable ; un tome reste terminé (tests exécutés, texte, PDF, compte rendu) avant le suivant.
@@ -92,7 +103,7 @@ Ordre proposé, ajustable ; un tome reste terminé (tests exécutés, texte, PDF
 
 **Architecture et performance**
 
-- **22. DDD et architecture hexagonale** — domaine, agrégats, ports/adaptateurs ; refactoriser la bibliothèque ; lien avec Merise et UML.
+- **22. DDD et architecture hexagonale** — **écrit** : domaine, agrégats, value objects, événements, ports/adaptateurs ; refactorisation de la bibliothèque, vérifiée par ArchUnit ; lien avec Merise et UML.
 - **23. Spring avancé** — AOP, transactions et propagation, cache Redis, Spring Batch, planification.
 - **24. Performance JVM** — JMH, JFR, async-profiler, Gatling ou k6, réglage du GC ; mesures réelles.
 - **25. Conception d'API** — OpenAPI/springdoc, versioning, HATEOAS, gRPC et GraphQL ; contrats et compatibilité.

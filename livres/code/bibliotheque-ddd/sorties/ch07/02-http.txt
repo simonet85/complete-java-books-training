@@ -1,0 +1,67 @@
+== catalogue ==
+[
+  {
+    "isbn": "9782111122223",
+    "titre": "Dune",
+    "auteur": "Frank Herbert",
+    "genre": "science-fiction",
+    "exemplaires": 1,
+    "disponibles": 1
+  },
+  {
+    "isbn": "9782123456789",
+    "titre": "Le Petit Prince",
+    "auteur": "Antoine de Saint-Exupéry",
+    "genre": "jeunesse",
+    "exemplaires": 1,
+    "disponibles": 1
+  },
+  {
+    "isbn": "9782333344445",
+    "titre": "Le Nom de la rose",
+    "auteur": "Umberto Eco",
+    "genre": "roman",
+    "exemplaires": 1,
+    "disponibles": 1
+  },
+  {
+    "isbn": "9782987654321",
+    "titre": "Clean Code",
+    "auteur": "Robert C. Martin",
+    "genre": "informatique",
+    "exemplaires": 1,
+    "disponibles": 1
+  }
+]
+== inscription ==
+{
+  "id": "A-001",
+  "nom": "Alice Martin",
+  "email": "alice@exemple.fr",
+  "formule": "STANDARD",
+  "actif": true
+}
+== emprunt ==
+{
+  "id": "E-1",
+  "isbn": "9782123456789",
+  "adherent": "A-001",
+  "numeroExemplaire": 1,
+  "debut": "2026-12-07",
+  "finPrevue": "2026-12-28",
+  "retour": null
+}
+== disponibilité ==
+{
+  "isbn": "9782123456789",
+  "disponibles": 0
+}
+== second emprunt refusé ==
+{"erreur":"INDISPONIBLE","message":"Le Petit Prince n'a plus d'exemplaire disponible"}
+HTTP 409
+== pénalités au 2026-12-29 ==
+{
+  "adherent": "A-001",
+  "date": "2026-12-29",
+  "total": 0.5
+}

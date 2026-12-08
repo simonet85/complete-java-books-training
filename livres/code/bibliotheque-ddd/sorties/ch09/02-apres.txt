@@ -1,0 +1,5 @@
+Après : chaque couche a une responsabilité mesurable.
+domaine : 15 fichiers, 493 lignes
+application : 15 fichiers, 383 lignes
+adaptateurs : 16 fichiers, 853 lignes
+configuration : 2 fichiers, 184 lignes

@@ -1,0 +1,7 @@
+campagne locale : OK
+inscriptions : 1
+emprunts : 1
+refus vérifié : 1
+retours : 1
+événements publiés : 2
+pénalités : 0.00 €

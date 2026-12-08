@@ -1,0 +1,7 @@
+ISBN normalisé : 2123456789
+refus ISBN_INVALIDE : ISBN invalide (10 ou 13 chiffres attendus) : 123
+période : 2026-12-07 → 2026-12-28
+événement : emprunt E-1 ouvert : 2123456789 exemplaire 1 par A-001
+événement : emprunt E-1 rendu (1 jour(s) de retard) par A-001
+retard : 1 jour(s) ; pénalité standard : 0,50 €
+pénalité étudiante plafonnée : 5,00 €

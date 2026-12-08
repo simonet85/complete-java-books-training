@@ -1,0 +1,8 @@
+Commandes de l'atelier DDD :
+  isbn VALEUR        normalise et valide un ISBN
+  domaine            value objects, agrégat et événements, sans base
+  memoire            scénario complet avec les adaptateurs en mémoire
+  jdbc               même scénario sur une base H2 (donnees/bibliotheque)
+  etat-jdbc          contenu des tables H2 écrites par jdbc
+  http [PORT]        serveur JSON (8096 par défaut)
+  campagne           vérification courte de bout en bout

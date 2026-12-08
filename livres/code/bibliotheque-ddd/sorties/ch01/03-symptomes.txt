@@ -1,0 +1,21 @@
+Le modèle d'avant, conservé dans le paquet avant :
+  17 src/main/java/fr/exemple/bibliotheque/avant/EmpruntAnemique.java
+   5 src/main/java/fr/exemple/bibliotheque/avant/LivreAnemique.java
+   5 src/main/java/fr/exemple/bibliotheque/avant/MembreAnemique.java
+  76 src/main/java/fr/exemple/bibliotheque/avant/ServiceAnemique.java
+ 103 total
+
+Des règles dans le service, sans types dédiés :
+16:    public static final int DUREE = 21;
+17:    public static final int MAX = 3;
+33:        if (!livres.containsKey(isbn)) {
+34:            throw new IllegalArgumentException("livre inconnu");
+36:        if (!membres.containsKey(idMembre)) {
+37:            throw new IllegalArgumentException("membre inconnu");
+41:        if (actifs >= livres.get(isbn).exemplaires()) {
+42:            throw new IllegalStateException("aucun exemplaire");
+46:        if (chezMembre >= MAX) {
+47:            throw new IllegalStateException("quota atteint");
+50:                date, date.plusDays(DUREE), null);
+57:        if (emprunt == null || !emprunt.enCours()) {
+58:            throw new IllegalStateException("emprunt inconnu ou déjà rendu");

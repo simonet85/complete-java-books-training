@@ -1,0 +1,11 @@
+L'assemblage expose des ports, jamais des implémentations :
+45:    public InscrireAdherent inscrire() {
+49:    public EmprunterLivre emprunter() {
+53:    public RendreLivre rendre() {
+57:    public ConsulterEmprunts consulter() {
+61:    public DepotLivres livres() {
+65:    public DepotAdherents adherents() {
+69:    public DepotEmprunts emprunts() {
+73:    public Horloge horloge() {
+78:    public Connection connexion() {
+83:    public void close() {

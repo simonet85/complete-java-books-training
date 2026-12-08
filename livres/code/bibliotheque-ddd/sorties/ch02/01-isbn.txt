@@ -1,0 +1,6 @@
+saisie     : 2-1234-5678-9
+normalisé  : 2123456789
+longueur   : 10
+
+Une saisie invalide est refusée :
+REFUS ISBN_INVALIDE — ISBN invalide (10 ou 13 chiffres attendus) : 123

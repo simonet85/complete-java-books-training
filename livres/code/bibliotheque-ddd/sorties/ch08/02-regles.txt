@@ -1,0 +1,16 @@
+14:    @ArchTest
+15-    static final ArchRule le_domaine_ignore_la_technique =
+16-            noClasses().that().resideInAPackage("..domaine..")
+17-                    .should().dependOnClassesThat()
+20:    @ArchTest
+21-    static final ArchRule l_application_ignore_les_adaptateurs =
+22-            noClasses().that().resideInAPackage("..application..")
+23-                    .should().dependOnClassesThat()
+26:    @ArchTest
+27-    static final ArchRule les_adaptateurs_ignorent_l_assemblage =
+28-            noClasses().that().resideInAPackage("..adaptateurs..")
+29-                    .should().dependOnClassesThat().resideInAPackage("..configuration..");
+31:    @ArchTest
+32-    static final ArchRule les_paquets_ne_forment_pas_de_cycle =
+33-            slices().matching("fr.exemple.bibliotheque.(*)..").should().beFreeOfCycles();
+34-}

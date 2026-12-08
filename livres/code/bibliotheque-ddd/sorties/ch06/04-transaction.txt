@@ -1,0 +1,12 @@
+Verrou pessimiste sur la ligne du livre :
+44-    @Override
+45-    public Optional<Livre> parIsbnVerrouille(Isbn isbn) {
+46:        return lire("SELECT isbn, titre, auteur, genre, exemplaires FROM livre WHERE isbn = ? FOR UPDATE",
+47-                isbn.valeur(), true);
+48-    }
+
+Frontière transactionnelle :
+21:            connexion.setAutoCommit(false);
+24:                connexion.commit();
+27:                connexion.rollback();
+30:                connexion.setAutoCommit(auto);

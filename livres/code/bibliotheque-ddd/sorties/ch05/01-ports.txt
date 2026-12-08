@@ -1,0 +1,27 @@
+Ports d'entrée (ce que l'extérieur peut demander) :
+application/port/entree/ConsulterEmprunts.java
+application/port/entree/EmprunterLivre.java
+application/port/entree/InscrireAdherent.java
+application/port/entree/RendreLivre.java
+
+Ports de sortie (ce que l'application exige) :
+application/port/sortie/BusEvenements.java
+application/port/sortie/DepotAdherents.java
+application/port/sortie/DepotEmprunts.java
+application/port/sortie/DepotLivres.java
+application/port/sortie/GenerateurId.java
+application/port/sortie/Horloge.java
+application/port/sortie/UniteDeTravail.java
+
+Déclarations des interfaces :
+src/main/java/fr/exemple/bibliotheque/application/port/entree/ConsulterEmprunts.java:11:public interface ConsulterEmprunts {
+src/main/java/fr/exemple/bibliotheque/application/port/entree/EmprunterLivre.java:7:public interface EmprunterLivre {
+src/main/java/fr/exemple/bibliotheque/application/port/entree/InscrireAdherent.java:6:public interface InscrireAdherent {
+src/main/java/fr/exemple/bibliotheque/application/port/entree/RendreLivre.java:6:public interface RendreLivre {
+src/main/java/fr/exemple/bibliotheque/application/port/sortie/BusEvenements.java:8:public interface BusEvenements {
+src/main/java/fr/exemple/bibliotheque/application/port/sortie/DepotAdherents.java:9:public interface DepotAdherents {
+src/main/java/fr/exemple/bibliotheque/application/port/sortie/DepotEmprunts.java:11:public interface DepotEmprunts {
+src/main/java/fr/exemple/bibliotheque/application/port/sortie/DepotLivres.java:9:public interface DepotLivres {
+src/main/java/fr/exemple/bibliotheque/application/port/sortie/GenerateurId.java:6:public interface GenerateurId {
+src/main/java/fr/exemple/bibliotheque/application/port/sortie/Horloge.java:6:public interface Horloge {
+src/main/java/fr/exemple/bibliotheque/application/port/sortie/UniteDeTravail.java:6:public interface UniteDeTravail {

@@ -1,0 +1,28 @@
+Avant : des porteurs de données et un service qui sait tout.
+package fr.exemple.bibliotheque.avant;
+
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+
+public record EmpruntAnemique(Long id, String isbn, long membre, LocalDate debut,
+                              LocalDate finPrevue, LocalDate retour) {
+
+    public boolean enCours() {
+        return retour == null;
+    }
+
+    public long retard(LocalDate reference) {
+        LocalDate fin = retour == null ? reference : retour;
+        return Math.max(0, ChronoUnit.DAYS.between(finPrevue, fin));
+    }
+}
+
+Les règles vivent dans le service, avec des constantes globales :
+16:    public static final int DUREE = 21;
+17:    public static final int MAX = 3;
+19:    private final Map<String, LivreAnemique> livres = new LinkedHashMap<>();
+20:    private final Map<Long, MembreAnemique> membres = new LinkedHashMap<>();
+21:    private final Map<Long, EmpruntAnemique> emprunts = new LinkedHashMap<>();
+46:        if (chezMembre >= MAX) {
+50:                date, date.plusDays(DUREE), null);
+69:                .mapToDouble(e -> e.retard(aujourdhui) * 0.50)

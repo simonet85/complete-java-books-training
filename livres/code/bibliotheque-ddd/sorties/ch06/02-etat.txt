@@ -1,0 +1,13 @@
+== table livre ==
+9782111122223 | Dune | 1
+9782123456789 | Le Petit Prince | 1
+9782333344445 | Le Nom de la rose | 1
+9782987654321 | Clean Code | 1
+== table adherent ==
+A-001 | Alice Martin | STANDARD | TRUE
+A-002 | Bob Diallo | ETUDIANT | TRUE
+== table emprunt ==
+1 | 9782123456789 | A-001 | 1 | 2026-12-07 | 2026-12-28 | 2026-12-29
+2 | 9782987654321 | A-001 | 1 | 2026-12-07 | 2026-12-28 | null
+3 | 9782111122223 | A-001 | 1 | 2026-12-07 | 2026-12-28 | null
+4 | 9782123456789 | A-002 | 1 | 2026-12-29 | 2027-01-19 | null
