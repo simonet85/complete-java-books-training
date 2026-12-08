@@ -1,0 +1,5 @@
+== Idempotence : la clé absorbe le rejeu ==
+appel 1 cle-001 : nouveau=true emprunt=1
+appel 2 cle-001 : nouveau=false emprunt=1
+appel 3 cle-002 : nouveau=true emprunt=2
+lignes emprunt : 2

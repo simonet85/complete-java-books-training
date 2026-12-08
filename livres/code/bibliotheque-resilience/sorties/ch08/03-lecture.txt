@@ -1,0 +1,4 @@
+messages du topic emprunts, relus depuis le debut par un nouveau groupe :
+{"empruntId":1,"isbn":"978-2-1234-5678-9","adherent":"A-001"}
+{"empruntId":2,"isbn":"978-2-0000-0000-1","adherent":"A-002"}
+Processed a total of 2 messages

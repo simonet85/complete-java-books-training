@@ -1,0 +1,6 @@
+== Outbox : l'emprunt et son événement naissent ensemble ==
+emprunts créés : 1, 2
+outbox avant publication : 2
+publiés=2 restants=0
+événement 6a34c9b8-d66d-467d-8fe8-b4edf39b5887 EMPRUNT_CREE {"empruntId":1,"isbn":"978-2-1234-5678-9","adherent":"A-001"}
+événement 5a4fd554-135f-4566-bfb4-b84c82664190 EMPRUNT_CREE {"empruntId":2,"isbn":"978-2-0000-0000-1","adherent":"A-002"}

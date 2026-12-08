@@ -67,6 +67,17 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 
 **Reste à faire :** relecture et validation du tome 20.
 
+## Tome 21 écrit : Résilience et systèmes distribués
+
+**Sujet :** rendre la bibliothèque tolérante aux pannes : Resilience4j (réessai, disjoncteur, cloison, délai), idempotence par clé, outbox transactionnelle, consommateur idempotent, Kafka de bout en bout, sagas avec compensations, tests de résilience et campagne reproductible.
+
+- Projet `livres/code/bibliotheque-resilience` : Java 17 / Maven sans Spring ; Resilience4j 2.3.0 (`circuitbreaker`, `retry`, `bulkhead`, `timelimiter`), H2 2.3.232, client Kafka 3.9.1, Jackson 2.19.4, JUnit Jupiter 5.14.5 ; stub HTTP déterministe à six scénarios (A-001..A-006) ; Kafka 4.4.0 en KRaft par `compose.yaml`.
+- 28 tests, tous verts ; 14 scripts de chapitre joués par `executer.py`, sorties réelles dans `sorties/` ; la campagne inclut un vrai courtier Kafka (topic, publication, relecture par deux groupes).
+- 41 pages ; extraits produits par `sources-resilience/assemble.py` (`@@cmd`, `@@sh`, `@@out`, `@@file`, `@@frag`).
+- Points durs consignés dans `README.md` : payload d'outbox construit après l'insertion (identifiant réel) et rollback sur `RuntimeException` ; composition manuelle des politiques faute de `Decorators` dans les modules retenus ; contraintes de délais du producteur Kafka ; `MSYS_NO_PATHCONV=1` sous Git Bash ; UTF-8 forcé par `.mvn/jvm.config` ; compteur de réessais logique ; `Bilan.restants` sur toutes les lignes non publiées.
+
+**Reste à faire :** relecture et validation du tome 21.
+
 ## Feuille de route des tomes 17 à 31 (décidée le 7 décembre 2026, complétée)
 
 Ordre proposé, ajustable ; un tome reste terminé (tests exécutés, texte, PDF, compte rendu) avant le suivant.
@@ -77,7 +88,7 @@ Ordre proposé, ajustable ; un tome reste terminé (tests exécutés, texte, PDF
 - **18. Observabilité** — **écrit** : Actuator et Micrometer, journaux JSON, OpenTelemetry, Prometheus, Grafana, traces HTTP → JDBC sur PostgreSQL ; tout en Docker.
 - **19. Algorithmes, entretiens techniques et agilité** — **écrit** : structures et complexité en Java, opérations comptées plutôt que chronométrées, exercices type entretien, Scrum/Kanban, user stories, estimation ; format sans projet fil rouge, exercices rédigés (non exécutés, et dits comme tels).
 - **20. Tests avancés** — **écrit** : JUnit 5 approfondi (d'après Catalin Tudose, *JUnit in Action*, 3e édition), mutation (PIT), property-based (jqwik), ArchUnit, contrats (Pact), sur la bibliothèque.
-- **21. Résilience et systèmes distribués** — Resilience4j (circuit breaker, retry, bulkhead), idempotence, outbox, sagas ; prolonge Kafka (tome 11).
+- **21. Résilience et systèmes distribués** — **écrit** : Resilience4j (circuit breaker, retry, bulkhead, time limiter), idempotence, outbox transactionnelle, consommateur idempotent, sagas et compensations ; prolonge Kafka (tome 11).
 
 **Architecture et performance**
 

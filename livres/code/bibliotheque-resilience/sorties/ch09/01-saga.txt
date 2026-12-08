@@ -1,0 +1,18 @@
+== Saga : succès confirmé, échec compensé ==
+succès | réservation 1 : RESERVEE
+succès | adhérent A-001 : Alice Martin
+succès | emprunt 1 : ACTIF
+succès | notification A-001 : envoyée
+succès | réservation 1 : CONFIRMEE
+résultat : confirmée
+échec  | réservation 2 : RESERVEE
+échec  | adhérent A-001 : Alice Martin
+échec  | emprunt 2 : ACTIF
+échec  | échec : HTTP 503 pour A-005
+échec  | compensation emprunt 2 : ANNULE
+échec  | compensation réservation 2 : ANNULEE
+résultat : échouée
+réservation 1 : CONFIRMEE
+emprunt 1 : ACTIF
+réservation 2 : ANNULEE
+emprunt 2 : ANNULE

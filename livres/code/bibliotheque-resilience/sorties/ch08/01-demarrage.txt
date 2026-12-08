@@ -1,0 +1,7 @@
+kafka : pret sur localhost:9092
+
+creation du topic emprunts :
+Created topic emprunts.
+
+topics presents :
+emprunts

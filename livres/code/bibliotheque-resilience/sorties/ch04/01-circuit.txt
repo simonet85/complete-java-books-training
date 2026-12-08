@@ -1,0 +1,8 @@
+== Disjoncteur : après quatre échecs, on ne frappe plus ==
+appel 1 : IndisponibleException        etat=CLOSED
+appel 2 : IndisponibleException        etat=CLOSED
+appel 3 : IndisponibleException        etat=CLOSED
+appel 4 : IndisponibleException        etat=OPEN
+appel 5 : CallNotPermittedException    etat=OPEN
+appel 6 : CallNotPermittedException    etat=OPEN
+appels HTTP reçus par le stub : 12

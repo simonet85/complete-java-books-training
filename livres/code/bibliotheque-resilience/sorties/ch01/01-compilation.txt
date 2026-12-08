@@ -1,0 +1,18 @@
+compilation : OK (26 classes)
+
+Les sources de l'atelier :
+src/main/java/fr/exemple/resilience/Adherents.java
+src/main/java/fr/exemple/resilience/BaseDonnees.java
+src/main/java/fr/exemple/resilience/BusEnMemoire.java
+src/main/java/fr/exemple/resilience/BusEvenements.java
+src/main/java/fr/exemple/resilience/BusKafka.java
+src/main/java/fr/exemple/resilience/ClientAdherentsHttp.java
+src/main/java/fr/exemple/resilience/ConsommateurIdempotent.java
+src/main/java/fr/exemple/resilience/Demo.java
+src/main/java/fr/exemple/resilience/EditeurOutbox.java
+src/main/java/fr/exemple/resilience/Evenements.java
+src/main/java/fr/exemple/resilience/OrchestrateurSaga.java
+src/main/java/fr/exemple/resilience/PolitiquesResilience.java
+src/main/java/fr/exemple/resilience/ServiceAdherents.java
+src/main/java/fr/exemple/resilience/ServiceEmprunts.java
+src/main/java/fr/exemple/resilience/StubAdherents.java

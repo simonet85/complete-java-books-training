@@ -1,0 +1,3 @@
+== Réessai : deux pannes puis succès ==
+A-004 : Claire Dubois (A-004), appels HTTP=3
+A-002 : IndisponibleException, appels HTTP=3

@@ -1,0 +1,66 @@
+== Idempotence : la clé absorbe le rejeu ==
+appel 1 cle-001 : nouveau=true emprunt=1
+appel 2 cle-001 : nouveau=false emprunt=1
+appel 3 cle-002 : nouveau=true emprunt=2
+lignes emprunt : 2
+
+== Réessai : deux pannes puis succès ==
+A-004 : Claire Dubois (A-004), appels HTTP=3
+A-002 : IndisponibleException, appels HTTP=3
+
+== Disjoncteur : après quatre échecs, on ne frappe plus ==
+appel 1 : IndisponibleException        etat=CLOSED
+appel 2 : IndisponibleException        etat=CLOSED
+appel 3 : IndisponibleException        etat=CLOSED
+appel 4 : IndisponibleException        etat=OPEN
+appel 5 : CallNotPermittedException    etat=OPEN
+appel 6 : CallNotPermittedException    etat=OPEN
+appels HTTP reçus par le stub : 12
+
+== Cloison : deux appels lents, le reste est refusé tout de suite ==
+tâche : accepte
+tâche : accepte
+tâche : rejeté (cloison pleine)
+tâche : rejeté (cloison pleine)
+tâche : rejeté (cloison pleine)
+tâche : rejeté (cloison pleine)
+acceptés=2 rejetés=0
+
+== Délai : une réponse trop lente est abandonnée ==
+A-003 : TimeoutException (le serveur dort 800 ms, limite 250 ms)
+appels HTTP lancés : 1
+
+== Outbox : l'emprunt et son événement naissent ensemble ==
+emprunts créés : 1, 2
+outbox avant publication : 2
+publiés=2 restants=0
+événement 8877cfa5-5dbf-42be-b1cc-2d303bbbe240 EMPRUNT_CREE {"empruntId":1,"isbn":"978-2-1234-5678-9","adherent":"A-001"}
+événement effeb3be-b4c1-4427-a2ae-7cf68c786187 EMPRUNT_CREE {"empruntId":2,"isbn":"978-2-0000-0000-1","adherent":"A-002"}
+
+== Consommateur idempotent : le même événement deux fois, un seul traitement ==
+passage 1 : traités=2 ignorés=0
+passage 2 : traités=0 ignorés=2
+lignes consommation : 2
+
+== Saga : succès confirmé, échec compensé ==
+succès | réservation 1 : RESERVEE
+succès | adhérent A-001 : Alice Martin
+succès | emprunt 1 : ACTIF
+succès | notification A-001 : envoyée
+succès | réservation 1 : CONFIRMEE
+résultat : confirmée
+échec  | réservation 2 : RESERVEE
+échec  | adhérent A-001 : Alice Martin
+échec  | emprunt 2 : ACTIF
+échec  | échec : HTTP 503 pour A-005
+échec  | compensation emprunt 2 : ANNULE
+échec  | compensation réservation 2 : ANNULEE
+résultat : échouée
+réservation 1 : CONFIRMEE
+emprunt 1 : ACTIF
+réservation 2 : ANNULEE
+emprunt 2 : ANNULE
+
+== Campagne terminée ==
+
+fin de la campagne locale

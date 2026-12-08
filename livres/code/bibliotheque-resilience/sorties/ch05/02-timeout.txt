@@ -1,0 +1,3 @@
+== Délai : une réponse trop lente est abandonnée ==
+A-003 : TimeoutException (le serveur dort 800 ms, limite 250 ms)
+appels HTTP lancés : 1

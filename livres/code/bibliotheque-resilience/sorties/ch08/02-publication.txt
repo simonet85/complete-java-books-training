@@ -1,0 +1,5 @@
+== Kafka : publication puis deux lectures du même flux ==
+publication : publiés=2 restants=0
+groupe 1 : traités=2 ignorés=0
+groupe 2 : traités=0 ignorés=2
+lignes consommation : 2

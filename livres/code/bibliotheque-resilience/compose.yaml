@@ -1,0 +1,12 @@
+# L'atelier du tome 21 : un courtier Kafka local, en mode KRaft (sans ZooKeeper).
+# « docker compose up -d » puis attendre le healthcheck ; « docker compose down -v » repart de zéro.
+services:
+  kafka:
+    image: apache/kafka:4.4.0
+    ports:
+      - "9092:9092"                    # l'image annonce localhost:9092 : même port des deux côtés
+    healthcheck:
+      test: ["CMD", "/opt/kafka/bin/kafka-broker-api-versions.sh", "--bootstrap-server", "localhost:9092"]
+      interval: 5s
+      timeout: 10s
+      retries: 30

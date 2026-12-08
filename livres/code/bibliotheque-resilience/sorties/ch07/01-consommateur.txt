@@ -1,0 +1,4 @@
+== Consommateur idempotent : le même événement deux fois, un seul traitement ==
+passage 1 : traités=2 ignorés=0
+passage 2 : traités=0 ignorés=2
+lignes consommation : 2

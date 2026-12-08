@@ -1,0 +1,8 @@
+== Cloison : deux appels lents, le reste est refusé tout de suite ==
+tâche : accepte
+tâche : accepte
+tâche : rejeté (cloison pleine)
+tâche : rejeté (cloison pleine)
+tâche : rejeté (cloison pleine)
+tâche : rejeté (cloison pleine)
+acceptés=2 rejetés=0
