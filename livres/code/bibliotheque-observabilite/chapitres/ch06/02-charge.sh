@@ -14,7 +14,7 @@ for n in 1 2; do
 done
 curl -s -w "\nlivre d'atelier 3 : HTTP %{http_code}\n" -X POST localhost:8085/emprunts \
     -H "Content-Type: application/json" -d '{"isbn":"9780000000003","idMembre":2}' | tail -1
-sleep 15   # @cache
+sleep 25   # @cache
 curl -sG localhost:9090/api/v1/query --data-urlencode \
     'query=histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{uri="/emprunts"}[1m])))' \
     | python -c '

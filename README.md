@@ -32,7 +32,7 @@ Hors série : `Java_EE_introduction_complete.pdf`, livre compagnon de l'article 
 ```
 livres/
   build.py, book.css          markdown -> HTML -> PDF (Edge headless), charte commune
-  core-java.md, quarkus.md, uml.md, sql.md, jpa.md, conteneurs.md, git.md, faces.md, infra.md, ci.md, spring.md, messagerie.md, ia.md, merise.md, linux.md, securite.md, angular.md, assistant.md     sources assemblées (produites, à ne pas éditer)
+  core-java.md, quarkus.md, uml.md, sql.md, jpa.md, conteneurs.md, git.md, faces.md, infra.md, ci.md, spring.md, messagerie.md, ia.md, merise.md, linux.md, securite.md, angular.md, reseaux.md, observabilite.md, assistant.md     sources assemblées (produites, à ne pas éditer)
   sources-<tome>/             gabarit <tome>.src.md + assemble.py (insère le code testé)
   code/
     bibliotheque/             tome 1 (Maven)
@@ -307,6 +307,15 @@ python build.py conteneurs.md Docker_et_Kubernetes.pdf
 
 **Reste à faire :** relecture et validation du tome 17.
 
+## Tome 18 : Observabilité
+
+- Projet `livres/code/bibliotheque-observabilite` : l'API de la bibliothèque (Spring Boot 4.2, Java 17) et PostgreSQL 17 dans Docker Compose, avec Actuator, Micrometer et un histogramme HTTP, des journaux JSON qui portent `traceId` et `spanId`, et des traces OpenTelemetry (spans HTTP et JDBC) exportées vers Jaeger via le collecteur OTLP. Prometheus collecte toutes les 5 s ; Grafana, provisionné, affiche le tableau de bord « Bibliothèque — l'essentiel ».
+- Six tests JUnit, sans Docker ; la campagne `executer.py` démarre les six services, joue les trente-deux scripts (`chapitres/chNN/*.sh`) et écrit chaque sortie dans `sorties/` : journaux corrélés, traces à deux puis sept spans, observation métier en erreur, deux cibles Prometheus `up`, règles d'alerte qui passent de `pending` à `firing` puis reviennent `inactive`, et le diagnostic d'incident de bout en bout (détection, localisation, retour au calme).
+- 43 pages, sorties réelles ; les extraits du texte sont produits par `assemble.py` (`@@cmd`, `@@out`, `@@frag`).
+- Points appris à l'exécution, gardés dans le livre : en Spring Boot 4.2, `management.otlp.tracing.endpoint` a été remplacé par `management.opentelemetry.tracing.export.otlp.endpoint` et l'ancien nom est **ignoré sans message** (les spans existent, le `traceId` est dans les journaux, mais rien n'arrive à Jaeger) ; `scrape_timeout` doit rester inférieur ou égal à `scrape_interval`, sinon Prometheus refuse sa configuration et s'arrête ; l'`evaluation_interval` par défaut d'une minute ne laisse pas le temps de voir une alerte dans un atelier de 25 s (réglé à 5 s) ; un JSON accentué passé en ligne à curl sous Git Bash part en Windows-1252 et rend un 400 (membre créé en ASCII dans l'atelier) ; `spring.jpa.hibernate.ddl-auto=create-drop` recharge `data.sql` à chaque redémarrage, donc les emprunts de l'incident disparaissent au retour ; l'extrait des buckets ne garde que les lignes `GET /livres` dont le compte cumulé change ; une recherche Grafana sur « bibliotheque » ne trouve pas le titre accentué « Bibliothèque », d'où la requête sur « essentiel ».
+
+**Reste à faire :** relecture et validation du tome 18.
+
 ## Hors-série : Programmer avec un assistant IA (Claude Code)
 
 - Projet `livres/code/bibliotheque-claude-code` : le cœur de la bibliothèque en Java 17 pur (livres, adhérents, emprunts, règles de prêt, 6 tests JUnit), puis les évolutions menées avec Claude Code : prolongation, réservations, correction d'un bogue, amendes de retard.
@@ -319,7 +328,7 @@ python build.py conteneurs.md Docker_et_Kubernetes.pdf
 
 **Suite décidée (6 décembre 2026)** à partir des livres ajoutés à `Assets/` : tome 11 Messagerie et événements (Apache Kafka, écrit), tome 12 Spring AI (écrit), puis un tome Merise (écrit), un tome Linux (écrit), et un hors-série « Programmer avec un assistant IA (Claude Code) » (écrit). Le livre sur ChatGPT ne sert que de source. Le tome 15 Sécurité (Spring Security et Keycloak) est écrit ensuite. Le tome 16 (Angular et Spring Boot, d'après Duldulao) est écrit après.
 
-**Feuille de route (7 décembre 2026)** : le tome 17 Réseaux est écrit (d'après Launay) ; les tomes 18 à 31 sont planifiés dans `CONSIGNES.md` — observabilité, algorithmes/entretiens/agilité, tests avancés (d'après *JUnit in Action*), résilience, DDD et architecture hexagonale, Spring avancé, performance JVM, conception d'API, bases avancées, cloud avec LocalStack, Kubernetes avancé, qualité et dette, Maven/Gradle avancés, puis Flutter (d'après le livre ENI).
+**Feuille de route (7 décembre 2026)** : les tomes 17 Réseaux et 18 Observabilité sont écrits ; les tomes 19 à 31 sont planifiés dans `CONSIGNES.md` — algorithmes/entretiens/agilité, tests avancés (d'après *JUnit in Action*), résilience, DDD et architecture hexagonale, Spring avancé, performance JVM, conception d'API, bases avancées, cloud avec LocalStack, Kubernetes avancé, qualité et dette, Maven/Gradle avancés, puis Flutter (d'après le livre ENI).
 
 **Règles retenues :**
 

@@ -1,0 +1,61 @@
+{
+    "availableTags": [
+        {
+            "tag": "exception",
+            "values": [
+                "none"
+            ]
+        },
+        {
+            "tag": "method",
+            "values": [
+                "GET"
+            ]
+        },
+        {
+            "tag": "error",
+            "values": [
+                "none"
+            ]
+        },
+        {
+            "tag": "uri",
+            "values": [
+                "/livres",
+                "/actuator/health",
+                "/actuator",
+                "/actuator/health/**",
+                "/actuator/metrics",
+                "/actuator/prometheus"
+            ]
+        },
+        {
+            "tag": "outcome",
+            "values": [
+                "SUCCESS"
+            ]
+        },
+        {
+            "tag": "status",
+            "values": [
+                "200"
+            ]
+        }
+    ],
+    "baseUnit": "seconds",
+    "measurements": [
+        {
+            "statistic": "COUNT",
+            "value": 9.0
+        },
+        {
+            "statistic": "TOTAL_TIME",
+            "value": 0.578853416
+        },
+        {
+            "statistic": "MAX",
+            "value": 0.300864924
+        }
+    ],
+    "name": "http.server.requests"
+}

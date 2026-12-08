@@ -1,0 +1,4 @@
+bibliotheque http://app:8080/actuator/prometheus -> up
+prometheus http://localhost:9090/metrics -> up
+Checking /etc/prometheus/alertes.yml
+  SUCCESS: 2 rules found

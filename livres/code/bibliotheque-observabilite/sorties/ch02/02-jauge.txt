@@ -1,0 +1,10 @@
+bibliotheque_livres 5.0
+{
+  "isbn" : "9782070410000",
+  "titre" : "Le Mythe de Sisyphe",
+  "auteur" : "Albert Camus",
+  "genre" : "essai",
+  "annee" : 1942
+}
+HTTP 201
+bibliotheque_livres 6.0

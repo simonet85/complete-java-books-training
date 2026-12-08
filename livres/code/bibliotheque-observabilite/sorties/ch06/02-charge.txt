@@ -1,0 +1,11 @@
+livre 1 : HTTP 201
+livre 2 : HTTP 201
+livre 3 : HTTP 201
+livre 4 : HTTP 201
+membre : HTTP 201
+Notre-Dame : HTTP 201
+livre d'atelier 1 : HTTP 201
+livre d'atelier 2 : HTTP 201
+livre d'atelier 3 : HTTP 201
+p95 des emprunts : 1.3958643708999998 s
+EmpruntsLents -> firing

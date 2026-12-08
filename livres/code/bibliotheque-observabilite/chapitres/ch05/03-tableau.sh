@@ -1,4 +1,4 @@
-curl -s "localhost:3001/api/search?query=bibliotheque" | json
+curl -s "localhost:3001/api/search?query=essentiel" | json
 curl -s localhost:3001/api/dashboards/uid/bibliotheque | python -c '
 import sys, json
 tableau = json.load(sys.stdin)["dashboard"]

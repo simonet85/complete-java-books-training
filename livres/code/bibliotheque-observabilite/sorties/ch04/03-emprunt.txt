@@ -1,0 +1,18 @@
+{
+  "id" : 4,
+  "isbn" : "9782253009689",
+  "titre" : "Notre-Dame de Paris",
+  "idMembre" : 1,
+  "debut" : "2026-12-08",
+  "finPrevue" : "2026-12-29",
+  "retour" : null
+}
+HTTP 201
+trace 22222222222222222222222222222222 : 7 spans
+  http post /emprunts                         33.9 ms
+  query                                        2.0 ms
+  query                                        1.5 ms
+  bibliotheque.emprunt                        20.2 ms
+  query                                        1.7 ms
+  query                                        1.2 ms
+  query                                        1.6 ms

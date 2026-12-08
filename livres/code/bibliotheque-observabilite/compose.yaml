@@ -29,7 +29,7 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/bibliotheque
       SPRING_DATASOURCE_USERNAME: bibliotheque
       SPRING_DATASOURCE_PASSWORD: bibliotheque
-      MANAGEMENT_OTLP_TRACING_ENDPOINT: http://otel-collector:4318/v1/traces
+      MANAGEMENT_OPENTELEMETRY_TRACING_EXPORT_OTLP_ENDPOINT: http://otel-collector:4318/v1/traces
       BIBLIOTHEQUE_DELAI_EMPRUNT_MS: ${BIBLIOTHEQUE_DELAI_EMPRUNT_MS:-0}
       JAVA_TOOL_OPTIONS: -Xmx256m        # un atelier n'a pas besoin de plus, et le poste respire
     depends_on:

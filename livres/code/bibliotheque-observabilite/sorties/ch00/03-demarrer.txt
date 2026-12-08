@@ -1,0 +1,81 @@
+ Image biblio-observabilite:1.0 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 661B 0.1s done
+#1 DONE 0.1s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 279B 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/eclipse-temurin:17-jre
+#3 DONE 3.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 91B done
+#5 DONE 0.0s
+
+#6 [1/3] FROM docker.io/library/eclipse-temurin:17-jre@sha256:d5ba8a33c5ed157816c148ec3010926438430d197cd435324c9ef17fd86df75f
+#6 resolve docker.io/library/eclipse-temurin:17-jre@sha256:d5ba8a33c5ed157816c148ec3010926438430d197cd435324c9ef17fd86df75f 0.1s done
+#6 DONE 0.1s
+
+#7 [2/3] WORKDIR /app
+#7 CACHED
+
+#8 [3/3] COPY target/bibliotheque-observabilite-1.0.jar app.jar
+#8 CACHED
+
+#9 exporting to image
+#9 exporting layers done
+#9 exporting manifest sha256:5bc95c8bda3f7065748dd41a1070ca2ba05bd556eba48d0e197009746fe16136 done
+#9 exporting config sha256:63b9b1290336a46f771317fc024cf4bf29dd29ba79f2e6c77a3b6b06c375f68f done
+#9 exporting attestation manifest sha256:c6cbcdb65ee687b92c89a9da4b26b59fe3acac0c6c5363871c1534ea0e77262d 0.1s done
+#9 exporting manifest list sha256:ac55814134da3fe422276edb76b4891a07f2c2c4345fff1a88560a108c452604
+#9 exporting manifest list sha256:ac55814134da3fe422276edb76b4891a07f2c2c4345fff1a88560a108c452604 0.0s done
+#9 naming to docker.io/library/biblio-observabilite:1.0 done
+#9 unpacking to docker.io/library/biblio-observabilite:1.0 0.0s done
+#9 DONE 0.3s
+
+#10 resolving provenance for metadata file
+#10 DONE 0.0s
+ Image biblio-observabilite:1.0 Built 
+ Network biblio-observabilite_default Creating 
+ Network biblio-observabilite_default Creating 
+ Network biblio-observabilite_default Created 
+ Network biblio-observabilite_default Created 
+ Container biblio-observabilite-jaeger-1 Creating 
+ Container biblio-observabilite-otel-collector-1 Creating 
+ Container biblio-observabilite-prometheus-1 Creating 
+ Container biblio-observabilite-postgres-1 Creating 
+ Container biblio-observabilite-otel-collector-1 Created 
+ Container biblio-observabilite-jaeger-1 Created 
+ Container biblio-observabilite-prometheus-1 Created 
+ Container biblio-observabilite-grafana-1 Creating 
+ Container biblio-observabilite-postgres-1 Created 
+ Container biblio-observabilite-app-1 Creating 
+ Container biblio-observabilite-grafana-1 Created 
+ Container biblio-observabilite-app-1 Created 
+ Container biblio-observabilite-jaeger-1 Starting 
+ Container biblio-observabilite-prometheus-1 Starting 
+ Container biblio-observabilite-postgres-1 Starting 
+ Container biblio-observabilite-otel-collector-1 Starting 
+ Container biblio-observabilite-jaeger-1 Started 
+ Container biblio-observabilite-prometheus-1 Started 
+ Container biblio-observabilite-grafana-1 Starting 
+ Container biblio-observabilite-postgres-1 Started 
+ Container biblio-observabilite-otel-collector-1 Started 
+ Container biblio-observabilite-postgres-1 Waiting 
+ Container biblio-observabilite-grafana-1 Started 
+ Container biblio-observabilite-postgres-1 Healthy 
+ Container biblio-observabilite-app-1 Starting 
+ Container biblio-observabilite-app-1 Started 
+SERVICE          STATUS
+app              Up 12 seconds
+grafana          Up 16 seconds
+jaeger           Up 17 seconds
+otel-collector   Up 16 seconds
+postgres         Up 16 seconds (healthy)
+prometheus       Up 17 seconds

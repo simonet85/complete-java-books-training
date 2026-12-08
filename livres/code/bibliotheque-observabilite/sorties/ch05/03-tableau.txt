@@ -1,0 +1,27 @@
+[
+    {
+        "id": 2,
+        "uid": "bibliotheque",
+        "title": "Biblioth\u00e8que \u2014 l'essentiel",
+        "uri": "db/bibliotheque-e28094-l-essentiel",
+        "url": "/d/bibliotheque/bibliotheque-e28094-l-essentiel",
+        "slug": "",
+        "type": "dash-db",
+        "tags": [
+            "atelier",
+            "bibliotheque"
+        ],
+        "isStarred": false,
+        "folderId": 1,
+        "folderUid": "bg6n7aszabqbka",
+        "folderTitle": "Biblioth\u00e8que",
+        "folderUrl": "/dashboards/f/bg6n7aszabqbka/Biblioth\u00e8que",
+        "sortMeta": 0,
+        "isDeleted": false
+    }
+]
+Bibliothèque — l'essentiel : 4 panneaux
+  - Requêtes HTTP par seconde
+  - Latence p95 (secondes)
+  - Emprunts par résultat (par seconde)
+  - Livres au catalogue

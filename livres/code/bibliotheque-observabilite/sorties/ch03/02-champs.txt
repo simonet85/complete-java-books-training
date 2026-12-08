@@ -1,0 +1,4 @@
+2026-12-08T09:58:47.596 INFO | Starting BibliothequeObservabiliteApplication v1.0 using Java 17.0.21.1 with PID 1 (/app/app.jar started by root in /app) | traceId -
+2026-12-08T09:58:47.613 INFO | No active profile set, falling back to 1 default profile: "default" | traceId -
+2026-12-08T09:58:55.051 INFO | Started BibliothequeObservabiliteApplication in 8.372 seconds (process running for 9.161) | traceId -
+2026-12-08T09:59:01.266 INFO | emprunt accepté : 9782070360024 par le membre n° 1 | traceId 57f43546fbe0244a0f6ab7826f2a69b0

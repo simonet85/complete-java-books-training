@@ -1,0 +1,18 @@
+{
+  "id" : 2,
+  "isbn" : "9782070360024",
+  "titre" : "L'Étranger",
+  "idMembre" : 1,
+  "debut" : "2026-12-08",
+  "finPrevue" : "2026-12-29",
+  "retour" : null
+}
+HTTP 201
+{
+  "detail" : "L'Étranger est déjà emprunté",
+  "status" : 409,
+  "title" : "Conflict"
+}
+HTTP 409
+bibliotheque_emprunts_total{resultat="accepte"} 1.0
+bibliotheque_emprunts_total{resultat="refuse"} 1.0

@@ -186,7 +186,7 @@ En clair
 
 @@cmd ch01/01-sante@@
 
-Le premier appel donne la vue complète : la base (`db`), l'espace disque (`diskSpace`), le ping interne, et les deux **sondes** de disponibilité. Les deux suivants sont les sondes seules, celles qu'un orchestrateur (Kubernetes, un load balancer) interroge : **liveness** répond « le processus est vivant », **readiness** répond « il peut recevoir du trafic ». La différence compte : une API vivante mais pas prête (base injoignable) ne doit pas être tuée, seulement retirée du trafic.
+Le premier appel donne la vue complète : la base (`db`), l'espace disque (`diskSpace`), le ping interne, les chaînes SSL, et les deux **sondes** de disponibilité. Les deux suivants sont les sondes seules, celles qu'un orchestrateur (Kubernetes, un load balancer) interroge : **liveness** répond « le processus est vivant », **readiness** répond « il peut recevoir du trafic ». La différence compte : une API vivante mais pas prête (base injoignable) ne doit pas être tuée, seulement retirée du trafic.
 
 <div class="box piege" markdown="1">
 « UP » ne dit pas que tout va bien
@@ -290,7 +290,7 @@ Une moyenne cache les extrêmes. Prometheus attend des **classes** (buckets) pou
 
 @@cmd ch02/04-buckets@@
 
-Chaque ligne `_bucket` compte les requêtes plus rapides que la borne `le`. Les centiles (p95, p99) se calculent à partir de ces compteurs, pas à partir des durées individuelles.
+Chaque ligne `_bucket` compte les requêtes plus rapides que la borne `le`. Seules les bornes où le compte change sont montrées : le cumul augmente à chaque classe franchie, et la dernière ligne vaut le nombre total. Les centiles (p95, p99) se calculent à partir de ces compteurs, pas à partir des durées individuelles.
 
 <div class="box piege" markdown="1">
 L'étiquette qui tue
@@ -428,8 +428,10 @@ Le collecteur reçoit en OTLP/HTTP sur 4318 et exporte en OTLP/gRPC vers Jaeger.
 
 ```
 management.tracing.sampling.probability=1.0
-management.otlp.tracing.endpoint=http://otel-collector:4318/v1/traces
+management.opentelemetry.tracing.export.otlp.endpoint=http://otel-collector:4318/v1/traces
 ```
+
+En Spring Boot 4, ces propriétés ont changé de nom : `management.opentelemetry.tracing.export.otlp.endpoint` remplace l'ancien `management.otlp.tracing.endpoint`, qui n'est plus lu. Et il n'est plus lu **sans message** : les spans sont bien créés (les journaux portent leur `traceId`), mais aucun n'arrive à Jaeger. Si l'interface reste vide alors que tout démarre, c'est le premier nom à vérifier.
 
 Un échantillonnage à 1.0 signifie « toutes les traces » : acceptable dans un atelier, à réduire en production.
 
@@ -449,7 +451,7 @@ On force l'identifiant de trace avec `traceparent`, puis on interroge Jaeger par
 
 @@cmd ch04/02-trace-lecture@@
 
-La trace contient le span du serveur HTTP et les spans des requêtes JDBC : la lecture d'un livre par son ISBN traverse bien la couche web, la couche JPA et la couche JDBC jusqu'à PostgreSQL. Les durées sont en microsecondes, converties ici en millisecondes ; le span le plus long n'est pas forcément celui qu'on croit.
+La trace contient le span du serveur HTTP et le span de la requête JDBC : la lecture d'un livre par son ISBN traverse bien la couche web, la couche JPA et la couche JDBC jusqu'à PostgreSQL. Les durées sont en microsecondes, converties ici en millisecondes ; le span le plus long n'est pas forcément celui qu'on croit.
 
 ## L'observation métier dans la trace
 
@@ -519,7 +521,7 @@ Les règles, dans `alertes.yml` :
 
 @@file yaml observabilite/prometheus/alertes.yml@@
 
-`EmpruntsRefuses` surveille le **taux** de refus ; `EmpruntsLents` surveille le **p95** des requêtes `/emprunts`. Deux symptômes différents, deux requêtes différentes.
+`EmpruntsRefuses` surveille le **taux** de refus ; `EmpruntsLents` surveille le **p95** des requêtes `/emprunts`. Deux symptômes différents, deux requêtes différentes. Le bloc `global` de `prometheus.yml` règle aussi l'`evaluation_interval` à cinq secondes : sans lui, Prometheus évaluerait les règles une fois par minute (le défaut), et une démonstration de trente secondes ne verrait jamais d'alerte passer en `firing`.
 
 ## Écrire du PromQL
 
@@ -533,7 +535,7 @@ Grafana est fourni avec sa source de données et son tableau de bord, par **prov
 
 @@cmd ch05/03-tableau@@
 
-Quatre panneaux : les requêtes par URI, la latence p95, les emprunts par résultat, et le nombre de livres. L'interface est sur `http://localhost:3001/d/bibliotheque` (accès anonyme en lecture seule) ; c'est elle qu'on ouvre pour *regarder*, mais tout ce qu'elle montre est vérifiable par l'API, comme ci-dessus.
+Quatre panneaux : les requêtes HTTP par seconde, la latence p95, les emprunts par résultat, et le nombre de livres. L'interface est sur `http://localhost:3001/d/bibliotheque` (accès anonyme en lecture seule) ; c'est elle qu'on ouvre pour *regarder*, mais tout ce qu'elle montre est vérifiable par l'API, comme ci-dessus.
 
 ## Déclencher une alerte
 
@@ -591,7 +593,7 @@ On recrée le conteneur de l'API avec un délai de 800 ms. La variable est pass�
 
 @@cmd ch06/01-incident@@
 
-Un seul emprunt prend déjà huit dixièmes de seconde : la lenteur est là, mesurable au client. En production, on ne redémarre pas pour cela ; ici, c'est la manière la plus honnête de fabriquer un incident reproductible.
+Un seul emprunt prend déjà plus d'une seconde : la lenteur est là, mesurable au client. En production, on ne redémarre pas pour cela ; ici, c'est la manière la plus honnête de fabriquer un incident reproductible.
 
 ## Détecter
 
@@ -599,7 +601,7 @@ On charge un peu, pour que le centile ait des données :
 
 @@cmd ch06/02-charge@@
 
-Le p95 des `/emprunts` est monté près de 0,8 s, et l'alerte `EmpruntsLents` est passée en `firing`. Noter que les emprunts sont acceptés (201) : un incident de **performance**, pas de disponibilité. Les métriques le disent, mais pas où ni pourquoi.
+Le p95 des `/emprunts` est monté au-dessus de la seconde, et l'alerte `EmpruntsLents` est passée en `firing`. Noter que les emprunts sont acceptés (201) : un incident de **performance**, pas de disponibilité. Les métriques le disent, mais pas où ni pourquoi.
 
 ## Localiser
 
@@ -613,7 +615,7 @@ Le journal de l'emprunt accepté (chapitre 3) porte le même `traceId` et le mes
 
 @@cmd ch06/04-retour@@
 
-Le temps total est revenu à quelques millisecondes, et les deux alertes sont `inactive` après la fenêtre d'une minute. La boucle est fermée : métrique, trace, journal, configuration, correction, vérification.
+Le temps total est revenu à quelques dizaines de millisecondes, et les deux alertes sont `inactive` après la fenêtre d'une minute. La boucle est fermée : métrique, trace, journal, configuration, correction, vérification.
 
 <div class="box piege" markdown="1">
 Le délai artificiel n'est pas l'incident réel

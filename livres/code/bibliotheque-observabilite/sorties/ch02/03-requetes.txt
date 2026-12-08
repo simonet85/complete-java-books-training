@@ -1,0 +1,70 @@
+HTTP 404
+{
+    "availableTags": [
+        {
+            "tag": "exception",
+            "values": [
+                "none"
+            ]
+        },
+        {
+            "tag": "method",
+            "values": [
+                "POST",
+                "GET"
+            ]
+        },
+        {
+            "tag": "error",
+            "values": [
+                "none"
+            ]
+        },
+        {
+            "tag": "uri",
+            "values": [
+                "/actuator/metrics/{requiredMetricName}",
+                "/livres/{isbn}",
+                "/actuator",
+                "/livres",
+                "/actuator/health",
+                "/emprunts",
+                "/actuator/health/**",
+                "/actuator/metrics",
+                "/actuator/prometheus"
+            ]
+        },
+        {
+            "tag": "outcome",
+            "values": [
+                "CLIENT_ERROR",
+                "SUCCESS"
+            ]
+        },
+        {
+            "tag": "status",
+            "values": [
+                "404",
+                "200",
+                "201",
+                "409"
+            ]
+        }
+    ],
+    "baseUnit": "seconds",
+    "measurements": [
+        {
+            "statistic": "COUNT",
+            "value": 22.0
+        },
+        {
+            "statistic": "TOTAL_TIME",
+            "value": 1.2304606219999998
+        },
+        {
+            "statistic": "MAX",
+            "value": 0.300864924
+        }
+    ],
+    "name": "http.server.requests"
+}

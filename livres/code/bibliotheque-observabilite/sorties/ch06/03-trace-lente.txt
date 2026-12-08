@@ -1,0 +1,8 @@
+HTTP 201
+  bibliotheque.emprunt                       825.5 ms
+  query                                        1.3 ms
+  query                                        1.2 ms
+  http post /emprunts                        841.1 ms
+  query                                        2.0 ms
+  query                                        1.5 ms
+  query                                        2.8 ms

@@ -1,0 +1,4 @@
+HTTP 200
+trace 11111111111111111111111111111111 : 2 spans
+  http get /livres/{isbn}                      9.8 ms
+  query                                        1.4 ms

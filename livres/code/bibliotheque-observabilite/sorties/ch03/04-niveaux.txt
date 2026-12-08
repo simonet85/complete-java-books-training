@@ -1,0 +1,7 @@
+HTTP 204
+{
+    "configuredLevel": "DEBUG",
+    "effectiveLevel": "DEBUG"
+}
+{"@timestamp":"2026-12-08T09:59:08.201630042Z","@version":"1","message":"select l1_0.id,l1_0.annee,l1_0.auteur,l1_0.genre,l1_0.isbn,l1_0.titre from livre l1_0 order by l1_0.titre","logger_name":"org.hibernate.SQL","thread_name":"http-nio-8080-exec-2","level":"DEBUG","level_value":10000,"traceId":"804292a3c803725f4aa27910a7e3b8eb","spanId":"05876d6264f59cb8","application":"bibliotheque-observabilite"}
+HTTP 204

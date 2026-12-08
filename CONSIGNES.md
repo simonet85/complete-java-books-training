@@ -4,14 +4,13 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 
 ## Où en est la série
 
-- Tomes 0 à 16 et un hors-série « Programmer avec un assistant IA (Claude Code) » : **tous écrits**.
-- Tome 18 (Observabilité) : **en cours** ; atelier, code et texte poussés (commit `3dcbad2`), sorties et PDF restant à produire (voir « Tome 18 en cours » plus bas).
-- Tomes 1 à 4 validés ; tomes 0 et 5 à 16 et hors-série **écrits, à valider** (leurs PDF sont dans `livres/`).
+- Tomes 0 à 18 et un hors-série « Programmer avec un assistant IA (Claude Code) » : **tous écrits**.
+- Tomes 1 à 4 validés ; tomes 0 et 5 à 18 et hors-série **écrits, à valider** (leurs PDF sont dans `livres/`).
 - Dépôt : `https://github.com/simonet85/complete-java-books-training.git`, branche `main`.
-- Tout est poussé : 18 PDF suivis par Git (dont `Programmer_avec_Claude_Code.pdf`, `Securite.pdf` et `Angular_et_Spring_Boot.pdf`), `README.md` et `index.html` à jour.
+- Tout est poussé : 20 PDF suivis par Git (dont `Observabilite.pdf`, `Reseaux.pdf`, `Programmer_avec_Claude_Code.pdf`, `Securite.pdf` et `Angular_et_Spring_Boot.pdf`), `README.md` et `index.html` à jour.
 - Les `.html` des livres ne sont pas versionnés (fichiers générés, voir `.gitignore`).
 
-**En attente :** relecture/validation des tomes 5 à 16 et du hors-série. Correction connue : tome 10, chapitre 6, l'explication de `@Bean(destroyMethod = "")` est à revoir (voir `README.md`, section tome 10).
+**En attente :** relecture/validation des tomes 5 à 18 et du hors-série. Correction connue : tome 10, chapitre 6, l'explication de `@Bean(destroyMethod = "")` est à revoir (voir `README.md`, section tome 10).
 
 ## Tome 15 écrit : Sécurité
 
@@ -35,21 +34,16 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 
 **Reste à faire :** relecture et validation du tome 16.
 
-## Tome 18 en cours : Observabilité
+## Tome 18 écrit : Observabilité
 
 **Sujet :** l'API du tome 10 observée (Actuator, métriques Micrometer/Prometheus, journaux JSON corrélés, traces OpenTelemetry vers Jaeger, Grafana provisionné), tout dans Docker Compose.
 
-**Fait et poussé (commit `3dcbad2`) :** l'atelier a été ramené d'Oracle 21c à **PostgreSQL 17** (le propos est la trace JDBC, pas le moteur ; six services tiennent alors sur un poste modeste) ; dépendance `spring-boot-starter-opentelemetry` (Boot 4 a éclaté l'auto-configuration en modules ; sans elle, traces et `traceId` MDC restaient muets) ; câblage JDBC à la main (`ObservabiliteJdbcConfiguration`, le starter `datasource-micrometer` vise Boot 3) ; histogrammes HTTP activés (`management.metrics.distribution.percentiles-histogram.http.server.requests`), export OTLP des métriques coupé ; scripts corrigés (`-o /dev/null` rend 23 sous `MSYS_NO_PATHCONV`, `| head` coupe le tube et pollue les métriques d'un `IOException`, `PYTHONUTF8=1` pour les accents) ; texte source et `README.md` ajustés.
+- Projet `livres/code/bibliotheque-observabilite` : Spring Boot 4.2 / Java 17 et PostgreSQL 17 (port 15432) ; six services (application, base, collecteur OpenTelemetry, Jaeger, Prometheus, Grafana). Journalisation JSON (Logstash encoder) avec `traceId`/`spanId`, spans HTTP et JDBC exportés en OTLP HTTP vers le collecteur, puis Jaeger ; histogramme HTTP pour les centiles, deux règles d'alerte (`EmpruntsRefuses`, `EmpruntsLents`), tableau de bord provisionné.
+- 6 tests JUnit sans Docker ; 32 scripts de chapitre joués par `executer.py`, sorties réelles : traces à deux puis sept spans, observation métier `bibliotheque.emprunt` en erreur, cibles Prometheus `up`, alertes `firing` puis `inactive`, incident détecté, localisé et résolu.
+- 43 pages ; extraits produits par `assemble.py`.
+- Points durs consignés dans `README.md` : en Boot 4.2, `management.opentelemetry.tracing.export.otlp.endpoint` remplace `management.otlp.tracing.endpoint`, ignoré **sans message** ; `scrape_timeout` supérieur à `scrape_interval` fait refuser la configuration par Prometheus ; `evaluation_interval` à 1 min cache les alertes d'un atelier de 25 s (réglé à 5 s) ; JSON accentué passé en ligne à curl sous Git Bash (Windows-1252) rend un 400 ; `create-drop` recharge `data.sql` à chaque redémarrage ; extrait de buckets limité à `GET /livres` et aux comptes qui changent ; recherche Grafana sans accent (« essentiel »).
 
-**Reste à faire, dans l'ordre :**
-
-1. **Réparer le disque Docker.** Le dossier de données a été déplacé sur `D:\DockerData` (jonction `%LOCALAPPDATA%\Docker\wsl`) et Defender le scanne en temps réel : 3,4 Mo/s sur un SSD à 339 Mo/s, démarrage de l'application en 15 min au lieu d'une. Deux voies : commande **administrateur** `Add-MpPreference -ExclusionPath 'D:\DockerData'` (fenêtre UAC), ou retour des données à l'emplacement par défaut sur `C:` (les images inutilisées ont été élaguées pour faire tenir ~10 Go dans les 24 Go libres ; `docker desktop stop`, supprimer la jonction, `robocopy /E /MOVE` vers `%LOCALAPPDATA%\Docker\wsl`).
-2. **Relancer la campagne complète** `(cd livres/code/bibliotheque-observabilite && python executer.py)` et vérifier chaque `sorties/` : Jaeger doit montrer les spans HTTP + JDBC et les journaux porter `traceId`/`spanId` (non vérifié avec le nouveau starter) ; ch02/04 (buckets), ch03/03 (corrélation) et les états d'alerte ch05/ch06 sont les points sensibles. `attendre_app` (600 s) suffit si le disque est réparé, à rallonger sinon.
-3. **Assembler et produire le PDF** : `python sources-observabilite/assemble.py sources-observabilite/observabilite.src.md observabilite.md` puis `python build.py observabilite.md Observabilite.pdf` ; viser 40 à 60 pages, corriger le texte si une sortie réelle diffère.
-4. **README et sommaire** : section « Tome 18 : Observabilité » (projet, 6 tests, pages, points appris à l'exécution, « Reste à faire : relecture et validation »), ligne de feuille de route, carte `index.html` après le tome 17 avec le nombre de pages.
-5. Commit final (sorties + `observabilite.md` + PDF + README/index) et `git push origin main`, puis compte rendu **vérifié / non vérifié**.
-
-**État des `sorties/` :** partielles et invalidées (passes interrompues : ch00 et ch01 correctes sous PostgreSQL, ch02 s'arrête aux buckets, ch03 à la corrélation) ; elles ne sont pas commitées et seront toutes régénérées par la campagne.
+**Reste à faire :** relecture et validation du tome 18.
 
 ## Feuille de route des tomes 17 à 31 (décidée le 7 décembre 2026, complétée)
 
@@ -58,7 +52,7 @@ Ordre proposé, ajustable ; un tome reste terminé (tests exécutés, texte, PDF
 **Fondations et consolidation**
 
 - **17. Réseaux informatiques** — IP, ports, DNS, TCP/UDP, HTTP/1.1 et HTTP/2, TLS et certificats, proxys, sockets Java, diagnostic (`ip`, `ss`, `dig`, `curl`, `openssl`, `tcpdump`) sur les machines Linux du tome 14 ; source Julien Launay, *Les réseaux informatiques par la pratique* (`Assets/Les_réseaux_informatiques_par_la_pratique.pdf`), citée en annexe C.
-- **18. Observabilité** — Actuator et Micrometer, journaux JSON, OpenTelemetry, Prometheus, Grafana, traces Angular → API → Oracle ; tout en Docker.
+- **18. Observabilité** — **écrit** : Actuator et Micrometer, journaux JSON, OpenTelemetry, Prometheus, Grafana, traces HTTP → JDBC sur PostgreSQL ; tout en Docker.
 - **19. Algorithmes, entretiens techniques et agilité** — structures et complexité en Java, exercices type entretien, Scrum/Kanban, user stories, estimation ; format sans projet fil rouge, exercices rédigés (non exécutés, et dits comme tels).
 - **20. Tests avancés** — JUnit 5 approfondi (d'après Catalin Tudose, *JUnit in Action*, 3e édition), mutation (PIT), property-based (jqwik), ArchUnit, contrats (Pact), sur la bibliothèque.
 - **21. Résilience et systèmes distribués** — Resilience4j (circuit breaker, retry, bulkhead), idempotence, outbox, sagas ; prolonge Kafka (tome 11).

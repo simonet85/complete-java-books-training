@@ -1,0 +1,9 @@
+ Container biblio-observabilite-otel-collector-1 Running 
+ Container biblio-observabilite-postgres-1 Running 
+ Container biblio-observabilite-app-1 Recreate 
+ Container biblio-observabilite-app-1 Recreated 
+ Container biblio-observabilite-postgres-1 Waiting 
+ Container biblio-observabilite-postgres-1 Healthy 
+ Container biblio-observabilite-app-1 Starting 
+ Container biblio-observabilite-app-1 Started 
+temps total : 1.337820 s

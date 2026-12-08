@@ -1,0 +1,12 @@
+{
+    "@timestamp": "2026-12-08T09:59:01.266135949Z",
+    "@version": "1",
+    "message": "emprunt accept\u00e9 : 9782070360024 par le membre n\u00b0 1",
+    "logger_name": "fr.exemple.bibliotheque.emprunt.ServiceEmprunt",
+    "thread_name": "http-nio-8080-exec-7",
+    "level": "INFO",
+    "level_value": 20000,
+    "traceId": "57f43546fbe0244a0f6ab7826f2a69b0",
+    "spanId": "8104caaef4191375",
+    "application": "bibliotheque-observabilite"
+}

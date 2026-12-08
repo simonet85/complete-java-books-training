@@ -1,0 +1,3 @@
+http_server_requests_seconds_bucket{error="none",exception="none",method="POST",outcome="CLIENT_ERROR",status="409",uri="/emprunts",le="0.001"} 0
+http_server_requests_seconds_bucket{error="none",exception="none",method="POST",outcome="CLIENT_ERROR",status="409",uri="/emprunts",le="0.001048576"} 0
+http_server_requests_seconds_bucket{error="none",exception="none",method="POST",outcome="CLIENT_ERROR",status="409",uri="/emprunts",le="0.001398101"} 0

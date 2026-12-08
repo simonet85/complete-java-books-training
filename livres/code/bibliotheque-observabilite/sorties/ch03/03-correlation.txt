@@ -1,0 +1,11 @@
+{
+  "id" : 3,
+  "isbn" : "9782070408504",
+  "titre" : "Candide",
+  "idMembre" : 2,
+  "debut" : "2026-12-08",
+  "finPrevue" : "2026-12-29",
+  "retour" : null
+}
+HTTP 201
+{"@timestamp":"2026-12-08T09:59:05.674622482Z","@version":"1","message":"emprunt accepté : 9782070408504 par le membre n° 2","logger_name":"fr.exemple.bibliotheque.emprunt.ServiceEmprunt","thread_name":"http-nio-8080-exec-5","level":"INFO","level_value":20000,"traceId":"4bf92f3577b34da6a3ce929d0e0e4736","spanId":"4f95f01a5a7c2fe6","application":"bibliotheque-observabilite"}

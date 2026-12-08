@@ -1,0 +1,40 @@
+{
+    "_links": {
+        "self": {
+            "href": "http://localhost:8085/actuator",
+            "templated": false
+        },
+        "info": {
+            "href": "http://localhost:8085/actuator/info",
+            "templated": false
+        },
+        "loggers": {
+            "href": "http://localhost:8085/actuator/loggers",
+            "templated": false
+        },
+        "loggers-name": {
+            "href": "http://localhost:8085/actuator/loggers/{name}",
+            "templated": true
+        },
+        "prometheus": {
+            "href": "http://localhost:8085/actuator/prometheus",
+            "templated": false
+        },
+        "health": {
+            "href": "http://localhost:8085/actuator/health",
+            "templated": false
+        },
+        "health-path": {
+            "href": "http://localhost:8085/actuator/health/{*path}",
+            "templated": true
+        },
+        "metrics": {
+            "href": "http://localhost:8085/actuator/metrics",
+            "templated": false
+        },
+        "metrics-requiredMetricName": {
+            "href": "http://localhost:8085/actuator/metrics/{requiredMetricName}",
+            "templated": true
+        }
+    }
+}

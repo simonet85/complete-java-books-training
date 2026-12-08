@@ -1,0 +1,12 @@
+SERVICE          STATUS
+jaeger           Up 31 seconds
+otel-collector   Up 29 seconds
+{
+    "data": [
+        "bibliotheque-observabilite"
+    ],
+    "total": 1,
+    "limit": 0,
+    "offset": 0,
+    "errors": null
+}

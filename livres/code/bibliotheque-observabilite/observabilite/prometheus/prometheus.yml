@@ -1,5 +1,6 @@
 global:
   scrape_interval: 5s        # assez court pour un atelier, trop court pour la production
+  evaluation_interval: 5s    # les règles sont évaluées au même rythme que la collecte
 
 rule_files:
   - /etc/prometheus/alertes.yml
@@ -7,7 +8,6 @@ rule_files:
 scrape_configs:
   - job_name: bibliotheque
     metrics_path: /actuator/prometheus
-    scrape_timeout: 20s       # l'exposition est lente sur un poste modeste ; 10 s coupent parfois la collecte
     static_configs:
       - targets: ["app:8080"]
   - job_name: prometheus
