@@ -171,6 +171,7 @@ python build.py observabilite.md Observabilite.pdf
 
 # tome 19 : Java 17 et Maven, Git Bash ; aucune bibliothèque externe à l'exécution ; environ 5 minutes
 (cd code/algorithmes && python executer.py)
+python sources-algorithmes/figures.py
 python sources-algorithmes/assemble.py sources-algorithmes/algorithmes.src.md algorithmes.md
 python build.py algorithmes.md Algorithmes.pdf
 
@@ -327,7 +328,7 @@ python build.py conteneurs.md Docker_et_Kubernetes.pdf
 
 - Projet `livres/code/algorithmes` : Java 17 pur, aucune dépendance à l'exécution (JUnit 5 pour les tests seulement). Structures écrites à la main : tableau dynamique (doublement), liste chaînée, pile, file circulaire, table de hachage à chaînage séparé, arbre binaire de recherche, tas binaire (min), quatre tris (insertion, sélection, fusion, rapide), recherches linéaire et dichotomique, récursivité et mémoïsation, graphe par listes d'adjacence (BFS, DFS, tri topologique de Kahn, détection de cycle).
 - Mesure par **comptage d'opérations** (`Compteur` : comparaisons, affectations, appels), pas au chronomètre : les sorties sont reproductibles. 25 tests JUnit ; 14 scripts de chapitre joués par `executer.py`, sorties réelles dans `sorties/`.
-- 48 pages ; extraits produits par `assemble.py` (`@@cmd`, `@@file`, `@@frag`). Format sans fil rouge : les exercices d'entretien (chapitre 8) et d'agilité (chapitre 9) sont rédigés et corrigés par raisonnement, **non exécutés** ; le livre le dit au chapitre 8 et en annexe A.
+- 54 pages ; extraits produits par `assemble.py` (`@@cmd`, `@@file`, `@@frag`) et 16 schémas et graphiques SVG produits par `figures.py` (`@@fig`) : courbes de croissance, structures (tableau, liste, pile, file, hachage, arbre, tas, graphe), comparaisons mesurées par l'atelier, méthode d'entretien, Kanban. Les graphiques de mesures sont lus dans `sorties/`, les schémas non mesurés sont dits schématiques dans leur légende. Format sans fil rouge : les exercices d'entretien (chapitre 8) et d'agilité (chapitre 9) sont rédigés et corrigés par raisonnement, **non exécutés** ; le livre le dit au chapitre 8 et en annexe A.
 - Points appris à l'exécution, gardés dans le livre : à n=2000, la fusion fait 19 377 comparaisons contre 996 913 pour l'insertion, et le tri rapide à pivot dernier élément tombe à 1 999 000 sur un tableau déjà trié ; 100 clés dans 16 seaux traversent 306 maillons (α = 6,25) et la plus longue chaîne fait 10 ; un arbre binaire de recherche construit sur 1 000 valeurs triées atteint la hauteur 1 000, contre 27 avec la graine 42 ; la dichotomie coûte 20 comparaisons sur un million de valeurs (et autant pour une valeur absente) ; Fibonacci naïf appelle 242 785 fois pour n=25, la version mémoïsée 49 fois ; le tri topologique rend un ordre valide ou signale le cycle quand on ajoute `amendes -> livres`.
 
 **Reste à faire :** relecture et validation du tome 19.

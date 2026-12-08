@@ -8,7 +8,9 @@ Usage (depuis livres/) : python sources-algorithmes/assemble.py sources-algorith
 @@file LANG chemin@@              un fichier entier de code/algorithmes
 @@frag LANG chemin|DEBUT|FIN@@    de la 1re ligne contenant DEBUT à celle contenant FIN (exclue) ;
                                   FIN=EOF -> fin du fichier ; « \\n » = ligne suivante
+@@fig nom|Légende@@               la figure sources-algorithmes/figures/nom.svg, avec sa légende
 
+Les figures sont produites par figures.py (lancer avant d'assembler).
 Les sorties viennent de code/algorithmes/sorties, écrites par executer.py :
 lancer executer.py avant d'assembler. Les lignes « # @cache » des scripts ne sont pas imprimées.
 """
@@ -19,6 +21,7 @@ import textwrap
 
 ICI = pathlib.Path(__file__).resolve().parent
 PROJET = ICI.parent / "code" / "algorithmes"
+FIGURES = ICI / "figures"
 
 
 def lire(p):
@@ -72,12 +75,20 @@ def fragment(m):
     return f"```{lang}\n" + textwrap.dedent("\n".join(bloc)) + "\n```"
 
 
+def figure(m):
+    nom, legende = m.group(1).split("|", 1)
+    svg = (FIGURES / f"{nom}.svg").read_text(encoding="utf-8").strip()
+    svg = re.sub(r"^<\?xml[^>]*\?>\s*", "", svg)
+    return f'<figure class="schema">{svg}<figcaption>{legende}</figcaption></figure>'
+
+
 src = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
 src = re.sub(r"@@cmd (.+?)@@", lambda m: bloc_sh(m.group(1)) + "\n\n" + bloc_out(m.group(1)), src)
 src = re.sub(r"@@sh (.+?)@@", lambda m: bloc_sh(m.group(1)), src)
 src = re.sub(r"@@out (.+?)@@", lambda m: bloc_out(m.group(1)), src)
 src = re.sub(r"@@file (\w+) (.+?)@@", fichier, src)
 src = re.sub(r"@@frag (\w+) (.+?)@@", fragment, src)
-assert not re.search(r"@@(?:cmd|sh|out|file|frag) ", src), "marqueur non remplacé"
+src = re.sub(r"@@fig (.+?)@@", figure, src)
+assert not re.search(r"@@(?:cmd|sh|out|file|frag|fig) ", src), "marqueur non remplacé"
 pathlib.Path(sys.argv[2]).write_text(src, encoding="utf-8")
 print("assemblé :", sys.argv[2])

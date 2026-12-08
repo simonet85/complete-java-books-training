@@ -51,7 +51,7 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 
 - Projet `livres/code/algorithmes` : Java 17 pur, aucune dépendance à l'exécution (JUnit 5 pour les tests) ; tableau dynamique, liste chaînée, pile, file circulaire, table de hachage à chaînage séparé, arbre binaire de recherche, tas binaire, quatre tris, recherches linéaire et dichotomique, récursivité et mémoïsation, graphe par listes d'adjacence (BFS, DFS, tri topologique de Kahn, cycle).
 - Mesure par `Compteur` (comparaisons, affectations, appels), pas au chronomètre : sorties reproductibles. 25 tests JUnit ; 14 scripts de chapitre joués par `executer.py`, sorties réelles dans `sorties/`.
-- 48 pages ; extraits produits par `sources-algorithmes/assemble.py` (`@@cmd`, `@@file`, `@@frag`).
+- 54 pages ; extraits produits par `sources-algorithmes/assemble.py` (`@@cmd`, `@@file`, `@@frag`) et 16 schémas et graphiques SVG produits par `sources-algorithmes/figures.py` (`@@fig`) ; lancer `figures.py` avant d'assembler.
 - Points durs consignés dans `README.md` : le tri rapide à pivot dernier élément atteint 1 999 000 comparaisons sur un tableau déjà trié ; l'arbre binaire de recherche construit sur 1 000 valeurs triées atteint la hauteur 1 000 (contre 27 avec la graine 42) ; 100 clés dans 16 seaux traversent 306 maillons (α = 6,25) ; Fibonacci naïf (242 785 appels) contre mémoïsé (49 appels) pour n=25 ; la dichotomie coûte 20 comparaisons sur un million de valeurs.
 
 **Reste à faire :** relecture et validation du tome 19.
@@ -96,7 +96,7 @@ Le cloud AWS réel n'est pas retenu : LocalStack permet de l'enseigner sans comp
 - **Un tome à la fois**, avec un compte rendu **« vérifié / non vérifié »**, puis validation avant le suivant.
 - **Tout résultat imprimé est une sortie réelle** : les tests et les commandes ont été exécutés, `sorties/` les contient. On ne recopie jamais un résultat à la main.
 - Exemples toujours sur le **fil rouge « bibliothèque »** ; **Java 17** ; texte en **français**.
-- Texte : marqueurs remplacés par `sources-<tome>/assemble.py` ; préférer `@@frag` à `@@file` ; environ 5 pages par chapitre, 40 à 60 pages au total.
+- Texte : marqueurs remplacés par `sources-<tome>/assemble.py` ; préférer `@@frag` à `@@file` ; schémas SVG générés par `figures.py` et insérés par `@@fig` (voir le tome 19) ; environ 5 pages par chapitre, 40 à 60 pages au total.
 - Les ouvrages de `Assets/` servent de plan et de référence : **ne jamais recopier** textes, exemples ni jeux de données ; les citer en annexe C.
 - **Aucun secret** dans le dépôt (clé d'API, mot de passe, état Terraform) ; les ignorer (`.gitignore`).
 - Commit : `Tome N <sujet> : <ce qui a été exécuté>, texte et PDF ; README et sommaire`, puis `git push origin main`.

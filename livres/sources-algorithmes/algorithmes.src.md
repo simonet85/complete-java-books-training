@@ -111,6 +111,8 @@ La complexité asymptotique décrit la **croissance** du coût quand la taille d
 
 La notation O ignore les constantes et les petits termes. Elle ne dit pas qu'un algorithme O(n) est toujours plus rapide qu'un algorithme O(n²) : pour n = 5, une boucle très bien optimisée peut gagner. Elle dit ce qui se passe **quand n grandit**.
 
+@@fig croissance|Croissance du coût quand n grandit, en échelles logarithmiques. Les courbes suivent les formules O(1), O(log n), O(n), O(n log n) et O(n²) ; le tableau ci-dessus en donne des points.@@
+
 <div class="box piege" markdown="1">
 Le chronomètre ment
 
@@ -184,6 +186,8 @@ Un tableau Java occupe un bloc contigu de mémoire. Si la première case commenc
 
 Le prix de cette contiguïté est le déplacement. Insérer au milieu oblige à décaler toutes les cases suivantes ; supprimer aussi. Sur un tableau de n cases, ces opérations sont O(n). Un tableau de taille fixe ne peut pas grandir ; il faut en allouer un plus grand et recopier.
 
+@@fig tableau-contigu|Un tableau occupe des cases contiguës : accéder à tab[i] calcule l'adresse A + 4i, sans parcourir les cases précédentes.@@
+
 ## Un tableau qui grandit
 
 `TableauDynamique` ajoute une couche simple au tableau : une taille logique, une capacité physique, et un doublement quand la place manque.
@@ -200,6 +204,8 @@ La démonstration montre la croissance et les déplacements :
 
 Cinq ajouts tiennent dans la capacité initiale de huit. Les cinq suivants provoquent un doublement à seize. Après une suppression, la taille logique passe à neuf mais la capacité reste seize : le tableau ne rétrécit pas, car réduire à chaque suppression ferait osciller les allocations.
 
+@@fig tableau-doublement|Le doublement de capacité : recopier les éléments puis ajouter. Dans l'atelier, la capacité passe de 8 à 16 au dixième ajout.@@
+
 <div class="box clair" markdown="1">
 Le coût amorti du doublement
 
@@ -209,6 +215,8 @@ Ajouter n éléments à un tableau qui double coûte n affectations pour les él
 ## La liste chaînée : des maillons reliés
 
 Une liste simplement chaînée ne stocke pas les éléments côte à côte. Chaque maillon contient une valeur et une référence vers le suivant. Insérer en tête consiste à créer un maillon qui pointe vers l'ancienne tête : O(1), sans déplacer les autres éléments.
+
+@@fig liste-chainee|Une liste simplement chaînée : chaque maillon porte une valeur et la référence du suivant ; l'insertion en tête ne déplace aucun autre maillon.@@
 
 @@frag java src/main/java/fr/exemple/algorithmes/ListeChainee.java|public void ajouterEnTete|public T obtenir@@
 
@@ -277,6 +285,8 @@ Objectifs du chapitre
 
 Une pile (LIFO, last in first out) ajoute et retire toujours au même endroit : le sommet. Empiler et dépiler sont O(1). C'est la structure de l'historique d'un navigateur, de l'annulation d'une action, de l'évaluation d'expressions et de l'appel de fonctions.
 
+@@fig pile|Pile LIFO : tout se passe au sommet, empiler et dépiler coûtent O(1) ; le fond ne bouge pas.@@
+
 @@frag java src/main/java/fr/exemple/algorithmes/PileTableau.java|public void empiler|public boolean estVide@@
 
 La vérification de parenthèses est l'exemple canonique : on empile chaque ouvrante, on dépile à chaque fermante, et on vérifie que la pile est vide à la fin.
@@ -304,6 +314,8 @@ La démonstration enfile quatre personnes, en sert deux, puis en ajoute deux aut
 @@cmd ch02/02-file@@
 
 La capacité reste quatre : après deux retraits, deux places sont libres, et les deux ajouts les occupent. C'est tout l'intérêt du circulaire : aucune recopie tant que la file n'est pas pleine.
+
+@@fig file-circulaire|File circulaire après deux retraits et deux ajouts : début = 2, fin = 0 ; les cases libérées à l'avant sont réutilisées sans recopie.@@
 
 <div class="box piege" markdown="1">
 La file qui se décale
@@ -365,6 +377,8 @@ La définition naïve de Fibonacci est récursive : `fib(n) = fib(n-1) + fib(n-2
 
 Le résultat est le même, mais le coût ne l'est pas : `242 785` appels pour la version naïve contre `49` pour la version mémoïsée. La mémoïsation stocke chaque résultat dans un tableau et le réutilise ; chaque `fib(i)` n'est calculé qu'une fois, ce qui donne O(n) en temps et O(n) en espace. Une version itérative à deux variables ferait O(n) en temps et O(1) en espace.
 
+@@fig fibonacci-appels|Appels récursifs pour Fibonacci(25), sortie réelle : 242 785 pour la version naïve, 49 pour la version mémoïsée, soit 4 955 fois moins.@@
+
 <div class="box piege" markdown="1">
 Récursif ne veut pas dire élégant
 
@@ -374,6 +388,8 @@ Une récursion sans cas de base, ou dont le cas récursif ne réduit pas le prob
 ## Recherche dichotomique
 
 Dans un tableau **trié**, on compare la cible au milieu. Si elle est plus petite, on cherche à gauche ; si elle est plus grande, à droite. Chaque comparaison élimine la moitié des candidats, donc le nombre de comparaisons est O(log n).
+
+@@fig dichotomie|Recherche dichotomique de 14 dans 16 cases : chaque comparaison élimine la moitié des candidats ; quatre comparaisons suffisent.@@
 
 @@file java src/main/java/fr/exemple/algorithmes/Recherche.java@@
 
@@ -455,6 +471,8 @@ Le tri par sélection cherche le minimum de la partie non triée et l'échange a
 
 Le tri fusion coupe le tableau en deux, trie chaque moitié, puis fusionne les deux moitiés triées. La fusion de deux tableaux triés est linéaire ; la division est logarithmique, d'où O(n log n). Il est stable mais demande O(n) d'espace auxiliaire.
 
+@@fig fusion|Tri fusion : diviser jusqu'aux cases isolées, puis remonter en fusionnant deux suites déjà triées.@@
+
 @@frag java src/main/java/fr/exemple/algorithmes/Tris.java|public static void fusion|public static void rapide@@
 
 ## Rapide : le pivot qui partage
@@ -476,6 +494,8 @@ La démonstration trie des tableaux aléatoires de taille 1 000, 2 000 et 4 000,
 @@cmd ch04/01-tris@@
 
 Quand n double, insertion et sélection quadruplent presque leurs comparaisons : ce sont des tris quadratiques. Fusion et rapide augmentent un peu plus que du double : ce sont des tris en n log n. Sur le tableau déjà trié, l'insertion est imbattable (une comparaison par élément), la sélection ne profite de rien, la fusion reste régulière, et le rapide s'effondre à deux millions de comparaisons : son pire cas.
+
+@@fig tris-comparaisons|Comparaisons mesurées par l'atelier : en haut, tableaux aléatoires (échelle logarithmique) ; en bas, tableau déjà trié de 2 000 éléments.@@
 
 <div class="box piege" markdown="1">
 Le comparateur incohérent
@@ -527,6 +547,8 @@ Objectifs du chapitre
 Une table de hachage transforme une clé en un indice de tableau. La fonction de hachage calcule un nombre, puis un modulo le ramène dans les bornes du tableau. Ranger `L-42` dans le seau 10 évite de parcourir les cent autres clés : on va directement au bon endroit.
 
 Deux clés différentes peuvent tomber dans le même seau : c'est une **collision**. Le chaînage séparé stocke alors une petite liste dans chaque seau. Chercher une clé, c'est calculer son indice puis parcourir la chaîne de ce seau.
+
+@@fig hachage|Chaînage séparé sur huit seaux (schéma) : chercher L-31 parcourt sa chaîne. L'atelier mesure 16 seaux, 306 maillons traversés et une chaîne de 10.@@
 
 @@frag java src/main/java/fr/exemple/algorithmes/TableHachage.java|public void put|public V obtenir@@
 
@@ -602,6 +624,8 @@ Le parcours infixe (gauche, racine, droite) rend les valeurs dans l'ordre croiss
 
 Neuf valeurs donnent une hauteur de quatre. Mais mille valeurs insérées **dans l'ordre** donnent une hauteur de mille : chaque nouvelle valeur est plus grande que toutes les précédentes et descend à droite. L'arbre est une liste déguisée, et la recherche redevient O(n). Les mêmes mille valeurs mélangées donnent une hauteur de 27, proche de l'optimum logarithmique.
 
+@@fig arbre-degenere|Deux arbres binaires de recherche avec les mêmes valeurs : l'insertion ordonnée dégénère en liste, l'insertion mélangée garde une hauteur logarithmique.@@
+
 <div class="box clair" markdown="1">
 Arbre équilibré
 
@@ -621,6 +645,8 @@ Après l'ajout, on **remonte** la nouvelle valeur tant qu'elle est plus petite q
 @@cmd ch06/02-tas@@
 
 Le sommet reste le minimum après chaque ajout ; les extractions rendent les valeurs dans l'ordre croissant. Un tas n'est pas trié pour autant : seul le sommet est garanti.
+
+@@fig tas-tableau|Un tas minimal et son tableau : les enfants de l'indice i sont en 2i + 1 et 2i + 2, et le minimum est en racine.@@
 
 <div class="box piege" markdown="1">
 Un `PriorityQueue` n'est pas trié
@@ -678,6 +704,8 @@ adjacence.computeIfAbsent("catalogue", s -> new TreeSet<>()).add("livres");
 ```
 
 Le `TreeMap` et le `TreeSet` rendent l'ordre des voisins déterministe : deux exécutions du livre donnent les mêmes parcours. Un `HashMap`/`HashSet` serait correct, mais l'ordre d'affichage varierait.
+
+@@fig graphe-bibliotheque|Le graphe des modules : BFS parcourt par niveaux, DFS descend, et l'ordre topologique respecte les dépendances. L'arc rouge, ajouté ensuite, crée un cycle.@@
 
 ## BFS : explorer par niveaux
 
@@ -759,6 +787,8 @@ La méthode tient en six temps :
 4. **Améliorer** : identifier le goulot (recherche répétée, tri, parcours) et choisir une structure.
 5. **Coder** : noms clairs, invariants commentés seulement si nécessaires, pas de micro-optimisation prématurée.
 6. **Tester** : cas vide, un élément, doublons, absence de solution.
+
+@@fig methode-entretien|La méthode d'entretien en six temps : clarifier avant de coder, tester avant de conclure.@@
 
 | Motif | Structure ou technique | Exemples |
 |---|---|---|
@@ -910,6 +940,8 @@ Kanban part du travail existant et l'améliore par petites touches. On visualise
 | En cours | 3 | un développeur ne prend pas une nouvelle carte si la colonne est pleine |
 | En revue | 2 | revue demandée, tests verts |
 | Terminé | — | Definition of Done respectée |
+
+@@fig kanban|Un tableau Kanban : visualiser les étapes, limiter le travail en cours et mesurer le temps de traversée.@@
 
 La limite de WIP n'est pas une bureaucratie : elle révèle les goulets. Si la revue est pleine, inutile de démarrer une nouvelle carte ; il faut aider à vider la revue. Le débit (throughput) et le temps de traversée (cycle time) disent la vérité mieux qu'un tableau de tâches à 100 % occupées.
 
