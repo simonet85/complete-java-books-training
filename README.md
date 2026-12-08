@@ -22,6 +22,7 @@ Livres PDF en français, avec TP, exercices ★, mini-projets et corrigés, auto
 | 15. Sécurité (Spring Boot 4.2, Spring Security 7, Keycloak 26.4) | `livres/Securite.pdf` | **écrit, à valider** |
 | 16. Angular et Spring Boot (Angular 22, TypeScript 6, Spring Boot 4.2, Keycloak 26.4) | `livres/Angular_et_Spring_Boot.pdf` | **écrit, à valider** |
 | 17. Réseaux (IP, routes, DNS, HTTP, TLS, nginx, tcpdump ; deux machines Debian 12) | `livres/Reseaux.pdf` | **écrit, à valider** |
+| 18. Observabilité (Actuator, Micrometer, journaux JSON, OpenTelemetry, Jaeger, Prometheus, Grafana ; tout en Docker) | `livres/Observabilite.pdf` | **écrit, à valider** |
 | Hors-série. Programmer avec un assistant IA (Claude Code 2.1, Claude Sonnet, Java 17) | `livres/Programmer_avec_Claude_Code.pdf` | **écrit, à valider** |
 
 Hors série : `Java_EE_introduction_complete.pdf`, livre compagnon de l'article « A Complete Introduction to Java EE » (jessym.com).
@@ -51,6 +52,7 @@ livres/
     bibliotheque-securite/    tome 15 : l'API du tome 10 protégée (Keycloak 26 dans compose.yaml, resource server JWT, rôles et appartenance, 25 tests dont un test Keycloak par Testcontainers), chapitres/, executer.py, sorties/
     bibliotheque-angular/     tome 16 : l'interface Angular 22 (web/, json-server pour la partie 1) et l'API Spring Boot 4.2 qui la sert (api/, Keycloak 26 et Oracle 21c XE dans api/compose.yaml), chapitres/, executer.py, captures.py (Playwright), lancer.py, sorties/
     bibliotheque-reseaux/     tome 17 : Dockerfile (Debian 12 : iproute2, dig, nc, tcpdump, nginx, dnsmasq, OpenJDK 17), deux machines serveur/client sur 172.30.0.0/24, catalogue/ (l'API du tome 14 + /entetes), outils/ (sous-réseaux, écho, résolveur, client HTTPS), chapitres/, executer.py, sorties/
+    bibliotheque-observabilite/ tome 18 : l'API du tome 10 observée (Actuator, Micrometer et métriques Prometheus, journaux JSON corrélés, traces OTLP avec les spans JDBC), compose.yaml (Oracle 21c XE, collecteur OpenTelemetry, Jaeger, Prometheus, Grafana provisionné), observabilite/ (configurations), chapitres/, executer.py, sorties/
     bibliotheque-conteneurs/  tome 6 : api/ (l'API du tome 2 sur Oracle, Dockerfile), compose.yaml, k8s/, chapitres/chNN/*.sh, executer.py, sorties/
     bibliotheque-claude-code/ hors-série : projet/ (le cœur de la bibliothèque, 6 tests), ressources/ (test écrit d'avance, règles d'équipe, réglages, hook, skill), chapitres/, sorties/ (sessions transcrite), executer.py, outils.sh, transcrire.py
 ```

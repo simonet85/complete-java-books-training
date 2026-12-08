@@ -1,0 +1,19 @@
+# Le collecteur reçoit les traces en OTLP (HTTP) et les remet à Jaeger (OTLP gRPC).
+# C'est le point où l'on brancherait demain un second exportateur, sans toucher à l'application.
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+
+exporters:
+  otlp/jaeger:
+    endpoint: jaeger:4317
+    tls:
+      insecure: true
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      exporters: [otlp/jaeger]

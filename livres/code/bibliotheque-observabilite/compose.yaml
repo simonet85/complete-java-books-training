@@ -1,0 +1,75 @@
+# L'atelier du tome 18 : l'API, sa base, et la chaîne d'observation complète.
+# Tout tourne dans Docker ; seul le navigateur reste sur le poste.
+name: biblio-observabilite
+
+services:
+  oracle:
+    image: gvenzl/oracle-xe:21-slim-faststart
+    environment:
+      ORACLE_PASSWORD: bibliotheque
+      APP_USER: bibliotheque
+      APP_USER_PASSWORD: bibliotheque
+    ports:
+      - "1524:1521"                      # 1522, 1523 sont pris par les tomes précédents
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 60
+
+  app:
+    build: .
+    image: biblio-observabilite:1.0
+    ports:
+      - "8085:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:oracle:thin:@oracle:1521/XEPDB1
+      SPRING_DATASOURCE_USERNAME: bibliotheque
+      SPRING_DATASOURCE_PASSWORD: bibliotheque
+      MANAGEMENT_OTLP_TRACING_ENDPOINT: http://otel-collector:4318/v1/traces
+      BIBLIOTHEQUE_DELAI_EMPRUNT_MS: ${BIBLIOTHEQUE_DELAI_EMPRUNT_MS:-0}
+      JAVA_TOOL_OPTIONS: -Xmx256m        # un atelier n'a pas besoin de plus, et le poste respire
+    depends_on:
+      oracle:
+        condition: service_healthy
+      otel-collector:
+        condition: service_started
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.111.0
+    volumes:
+      - ./observabilite/otel/collector.yml:/etc/otelcol-contrib/config.yaml:ro
+    ports:
+      - "4318:4318"                      # OTLP HTTP, pour envoyer des traces depuis le poste
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.62.0
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+    ports:
+      - "16686:16686"                    # l'interface de recherche des traces
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --web.enable-lifecycle
+    volumes:
+      - ./observabilite/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./observabilite/prometheus/alertes.yml:/etc/prometheus/alertes.yml:ro
+    ports:
+      - "9090:9090"
+
+  grafana:
+    image: grafana/grafana:11.2.2
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"         # lecture seule, sans compte : un atelier
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_USERS_DEFAULT_THEME: light
+    volumes:
+      - ./observabilite/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./observabilite/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "3001:3000"
+    depends_on:
+      - prometheus

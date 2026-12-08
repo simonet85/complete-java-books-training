@@ -1,0 +1,6 @@
+oracle
+otel-collector
+app
+prometheus
+grafana
+jaeger

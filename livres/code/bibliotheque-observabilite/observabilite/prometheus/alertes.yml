@@ -1,0 +1,19 @@
+groups:
+  - name: bibliotheque
+    rules:
+      - alert: EmpruntsRefuses
+        expr: sum(rate(bibliotheque_emprunts_total{resultat="refuse"}[1m])) > 0.05
+        for: 10s
+        labels:
+          severite: attention
+        annotations:
+          resume: "plus de 3 emprunts refusés par minute"
+      - alert: EmpruntsLents
+        expr: >-
+          histogram_quantile(0.95,
+            sum by (le) (rate(http_server_requests_seconds_bucket{uri="/emprunts"}[1m]))) > 0.5
+        for: 10s
+        labels:
+          severite: attention
+        annotations:
+          resume: "95 % des emprunts dépassent 500 ms"
