@@ -255,20 +255,30 @@ def figure_dichotomie():
     sortie("".join(s), "dichotomie")
 
 
+def lire_appels():
+    texte = (SORTIES / "ch03" / "01-recursion.txt").read_text(encoding="utf-8")
+    naif = re.search(r"Fibonacci\(25\) naïf\s*:.*appels=(\d+)", texte)
+    memo = re.search(r"Fibonacci\(25\) mémoïsé\s*:.*appels=(\d+)", texte)
+    assert naif and memo, texte
+    return int(naif.group(1)), int(memo.group(1))
+
+
 def figure_fibonacci():
     P, W, H = "fib", 760, 250
     s = [entete(W, H, P)]
     x0, maxw = 180, 480
+    appels_naif, appels_memo = lire_appels()
+    rapport = round(appels_naif / appels_memo)
 
     def largeur(v):
         return math.log10(v) / 6 * maxw
 
-    s.append(t(x0 + maxw, 36, "×4 955 d'appels", 14, RED, "700", "end"))
+    s.append(t(x0 + maxw, 36, f"×{rapport:,}".replace(",", " ") + " d'appels", 14, RED, "700", "end"))
     for e, lab in enumerate(["1", "10", "100", "1k", "10k", "100k", "1M"]):
         x = x0 + e / 6 * maxw
         s.append(line(x, 54, x, 190, "#e3e8ee", 1))
         s.append(t(x, 208, lab, 12, GRAY))
-    for nom, v, color, y in [("naïf", 242785, RED, 66), ("mémoïsé", 49, GREEN, 126)]:
+    for nom, v, color, y in [("naïf", appels_naif, RED, 66), ("mémoïsé", appels_memo, GREEN, 126)]:
         w = largeur(v)
         s.append(t(x0 - 12, y + 25, nom, 13.5, color, "600", "end"))
         s.append(box(x0, y, w, 34, "#f7f9fb", color, 1.8, 3))
