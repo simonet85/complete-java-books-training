@@ -1,0 +1,1 @@
+-rw-r--r-- 1 DELL 197121 30K Dec  8 12:22 target/algorithmes-1.0.jar

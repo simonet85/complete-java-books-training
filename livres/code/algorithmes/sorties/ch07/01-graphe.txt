@@ -1,0 +1,5 @@
+sommets=6 arcs=7
+BFS depuis catalogue : [catalogue, livres, membres, emprunts, amendes, retards]
+DFS depuis catalogue : [catalogue, livres, emprunts, amendes, retards, membres]
+ordre topologique    : [catalogue, livres, membres, emprunts, retards, amendes]
+après amendes -> livres : cycle détecté, aucun ordre

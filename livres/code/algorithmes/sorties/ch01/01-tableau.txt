@@ -1,0 +1,9 @@
+capacité initiale : 8
+après 5 ajouts   : [romans, essais, poésie, jeunesse, bd]  taille=5 capacité=8
+après 10 ajouts  : taille=10 capacité=16
+obtenir(2)       : poésie
+après modifier(0): [romans policiers, essais, poésie, jeunesse, bd, rayon 6, rayon 7, rayon 8, rayon 9, rayon 10]
+supprimer(1)     : essais
+contient(poésie) : true
+contient(essais) : false
+état final       : [romans policiers, poésie, jeunesse, bd, rayon 6, rayon 7, rayon 8, rayon 9, rayon 10]  taille=9

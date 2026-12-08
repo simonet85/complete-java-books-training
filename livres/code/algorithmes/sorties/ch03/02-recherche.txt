@@ -1,0 +1,4 @@
+recherche de 999999 dans 1000000 valeurs
+linéaire   : indice=999999 comparaisons=1000000
+dichotomie : indice=999999 comparaisons=20
+valeur absente : indice=-1 comparaisons=20

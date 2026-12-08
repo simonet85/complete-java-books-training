@@ -1,0 +1,6 @@
+liste            : [Notre-Dame de Paris, Les Misérables, Germinal, Voyage au bout de la nuit]  taille=4
+obtenir(2)       : Germinal
+contient(Germinal): true
+supprimerEnTete  : Notre-Dame de Paris
+liste            : [Les Misérables, Germinal, Voyage au bout de la nuit]  taille=3
+accès au milieu  : parcours depuis la tête, pas d'indice direct

@@ -1,0 +1,8 @@
+comparaisons sur des tableaux aléatoires (graine 42)
+    n | insertion | sélection |    fusion |   rapide
+ 1000 |    253081 |    499500 |      8682 |    10860
+ 2000 |    996913 |   1999000 |     19377 |    23514
+ 4000 |   3971946 |   7998000 |     42754 |    52341
+tableau déjà trié, n=2000
+insertion=1999 sélection=1999000 fusion=11088 rapide=1999000
+le tri rapide choisit le dernier élément comme pivot : un tableau trié le met dans son pire cas

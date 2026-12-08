@@ -1,0 +1,4 @@
+factorielle(10)          : 3628800
+Fibonacci(25) naïf       : 75025 appels=242785
+Fibonacci(25) mémoïsé    : 75025 appels=49
+puissance(2, 30)         : 1073741824

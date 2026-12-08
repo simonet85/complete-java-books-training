@@ -1,0 +1,7 @@
+capacité initiale : 4
+tête              : Nadia
+défiler           : Nadia
+défiler           : Ibrahim
+tête              : Léa
+taille            : 4 capacité=4
+ordre de service  : Léa Marc Sofia Paul

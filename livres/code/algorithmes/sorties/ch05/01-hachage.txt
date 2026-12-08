@@ -1,0 +1,4 @@
+100 clés, 16 seaux : taille=100 collisions=306 plus longue chaîne=10
+L-42 -> 42
+L-100 -> null
+genres : roman=3 essai=2 poésie=1 bd=1

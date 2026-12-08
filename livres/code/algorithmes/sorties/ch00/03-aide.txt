@@ -1,0 +1,12 @@
+Démonstrations du tome 19
+  tableau    tableau redimensionnable
+  liste      liste simplement chaînée
+  pile       pile et parenthèses
+  file       file circulaire
+  hachage    table de hachage et collisions
+  arbre      arbre binaire de recherche
+  tas        tas binaire minimal
+  graphe     BFS, DFS, tri topologique
+  tris       insertion, fusion, rapide
+  recherche  recherche linéaire et dichotomique
+  recursion  factorielle et Fibonacci

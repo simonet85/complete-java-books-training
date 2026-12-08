@@ -1,0 +1,7 @@
+ajouter(7) -> sommet=7
+ajouter(3) -> sommet=3
+ajouter(9) -> sommet=3
+ajouter(1) -> sommet=1
+ajouter(5) -> sommet=1
+ajouter(2) -> sommet=1
+extractions       : 1 2 3 5 7 9

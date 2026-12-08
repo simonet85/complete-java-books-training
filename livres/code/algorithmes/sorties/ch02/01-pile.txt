@@ -1,0 +1,8 @@
+sommet           : formulaire d'emprunt
+dépiler          : formulaire d'emprunt
+sommet           : fiche du livre
+taille           : 2
+((a+b)*c) -> équilibré
+)(a -> déséquilibré
+[a+(b)] -> équilibré
+((a) -> déséquilibré

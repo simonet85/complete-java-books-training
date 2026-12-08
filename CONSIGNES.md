@@ -4,13 +4,13 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 
 ## Où en est la série
 
-- Tomes 0 à 18 et un hors-série « Programmer avec un assistant IA (Claude Code) » : **tous écrits**.
-- Tomes 1 à 4 validés ; tomes 0 et 5 à 18 et hors-série **écrits, à valider** (leurs PDF sont dans `livres/`).
+- Tomes 0 à 19 et un hors-série « Programmer avec un assistant IA (Claude Code) » : **tous écrits**.
+- Tomes 1 à 4 validés ; tomes 0 et 5 à 19 et hors-série **écrits, à valider** (leurs PDF sont dans `livres/`).
 - Dépôt : `https://github.com/simonet85/complete-java-books-training.git`, branche `main`.
-- Tout est poussé : 20 PDF suivis par Git (dont `Observabilite.pdf`, `Reseaux.pdf`, `Programmer_avec_Claude_Code.pdf`, `Securite.pdf` et `Angular_et_Spring_Boot.pdf`), `README.md` et `index.html` à jour.
+- Tout est poussé : 21 PDF suivis par Git (dont `Algorithmes.pdf`, `Observabilite.pdf`, `Reseaux.pdf`, `Programmer_avec_Claude_Code.pdf`, `Securite.pdf` et `Angular_et_Spring_Boot.pdf`), `README.md` et `index.html` à jour.
 - Les `.html` des livres ne sont pas versionnés (fichiers générés, voir `.gitignore`).
 
-**En attente :** relecture/validation des tomes 5 à 18 et du hors-série. Correction connue : tome 10, chapitre 6, l'explication de `@Bean(destroyMethod = "")` est à revoir (voir `README.md`, section tome 10).
+**En attente :** relecture/validation des tomes 5 à 19 et du hors-série. Correction connue : tome 10, chapitre 6, l'explication de `@Bean(destroyMethod = "")` est à revoir (voir `README.md`, section tome 10).
 
 ## Tome 15 écrit : Sécurité
 
@@ -45,6 +45,17 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 
 **Reste à faire :** relecture et validation du tome 18.
 
+## Tome 19 écrit : Algorithmes, entretiens et agilité
+
+**Sujet :** structures de données et complexité en Java 17, mesure par comptage d'opérations, huit exercices type entretien, puis Scrum/Kanban, user stories et estimation. Format sans fil rouge ; les exercices d'entretien et d'agilité sont rédigés et corrigés par raisonnement, **non exécutés** (dit au chapitre 8 et en annexe A).
+
+- Projet `livres/code/algorithmes` : Java 17 pur, aucune dépendance à l'exécution (JUnit 5 pour les tests) ; tableau dynamique, liste chaînée, pile, file circulaire, table de hachage à chaînage séparé, arbre binaire de recherche, tas binaire, quatre tris, recherches linéaire et dichotomique, récursivité et mémoïsation, graphe par listes d'adjacence (BFS, DFS, tri topologique de Kahn, cycle).
+- Mesure par `Compteur` (comparaisons, affectations, appels), pas au chronomètre : sorties reproductibles. 25 tests JUnit ; 14 scripts de chapitre joués par `executer.py`, sorties réelles dans `sorties/`.
+- 48 pages ; extraits produits par `sources-algorithmes/assemble.py` (`@@cmd`, `@@file`, `@@frag`).
+- Points durs consignés dans `README.md` : le tri rapide à pivot dernier élément atteint 1 999 000 comparaisons sur un tableau déjà trié ; l'arbre binaire de recherche construit sur 1 000 valeurs triées atteint la hauteur 1 000 (contre 27 avec la graine 42) ; 100 clés dans 16 seaux traversent 306 maillons (α = 6,25) ; Fibonacci naïf (242 785 appels) contre mémoïsé (49 appels) pour n=25 ; la dichotomie coûte 20 comparaisons sur un million de valeurs.
+
+**Reste à faire :** relecture et validation du tome 19.
+
 ## Feuille de route des tomes 17 à 31 (décidée le 7 décembre 2026, complétée)
 
 Ordre proposé, ajustable ; un tome reste terminé (tests exécutés, texte, PDF, compte rendu) avant le suivant.
@@ -53,7 +64,7 @@ Ordre proposé, ajustable ; un tome reste terminé (tests exécutés, texte, PDF
 
 - **17. Réseaux informatiques** — IP, ports, DNS, TCP/UDP, HTTP/1.1 et HTTP/2, TLS et certificats, proxys, sockets Java, diagnostic (`ip`, `ss`, `dig`, `curl`, `openssl`, `tcpdump`) sur les machines Linux du tome 14 ; source Julien Launay, *Les réseaux informatiques par la pratique* (`Assets/Les_réseaux_informatiques_par_la_pratique.pdf`), citée en annexe C.
 - **18. Observabilité** — **écrit** : Actuator et Micrometer, journaux JSON, OpenTelemetry, Prometheus, Grafana, traces HTTP → JDBC sur PostgreSQL ; tout en Docker.
-- **19. Algorithmes, entretiens techniques et agilité** — structures et complexité en Java, exercices type entretien, Scrum/Kanban, user stories, estimation ; format sans projet fil rouge, exercices rédigés (non exécutés, et dits comme tels).
+- **19. Algorithmes, entretiens techniques et agilité** — **écrit** : structures et complexité en Java, opérations comptées plutôt que chronométrées, exercices type entretien, Scrum/Kanban, user stories, estimation ; format sans projet fil rouge, exercices rédigés (non exécutés, et dits comme tels).
 - **20. Tests avancés** — JUnit 5 approfondi (d'après Catalin Tudose, *JUnit in Action*, 3e édition), mutation (PIT), property-based (jqwik), ArchUnit, contrats (Pact), sur la bibliothèque.
 - **21. Résilience et systèmes distribués** — Resilience4j (circuit breaker, retry, bulkhead), idempotence, outbox, sagas ; prolonge Kafka (tome 11).
 
