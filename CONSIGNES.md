@@ -5,6 +5,7 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 ## Où en est la série
 
 - Tomes 0 à 16 et un hors-série « Programmer avec un assistant IA (Claude Code) » : **tous écrits**.
+- Tome 18 (Observabilité) : **en cours** ; atelier, code et texte poussés (commit `3dcbad2`), sorties et PDF restant à produire (voir « Tome 18 en cours » plus bas).
 - Tomes 1 à 4 validés ; tomes 0 et 5 à 16 et hors-série **écrits, à valider** (leurs PDF sont dans `livres/`).
 - Dépôt : `https://github.com/simonet85/complete-java-books-training.git`, branche `main`.
 - Tout est poussé : 18 PDF suivis par Git (dont `Programmer_avec_Claude_Code.pdf`, `Securite.pdf` et `Angular_et_Spring_Boot.pdf`), `README.md` et `index.html` à jour.
@@ -33,6 +34,22 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 - Points durs consignés dans `README.md` : serveurs détachés et journaux fichiers (`LOGGING_FILE_NAME` car Spring Boot 4 forke un JVM), arrêt par PID (`@argfile` de `spring-boot:run`), Keycloak non démarré par l'aide Compose si le projet tourne déjà, jar avec URL d'Oracle en environnement, code de sortie de `Get-NetTCPConnection`, captures qui démarrent `ng serve`, chemins absolus filtrés dans les sorties de `ng build` et de Vitest.
 
 **Reste à faire :** relecture et validation du tome 16.
+
+## Tome 18 en cours : Observabilité
+
+**Sujet :** l'API du tome 10 observée (Actuator, métriques Micrometer/Prometheus, journaux JSON corrélés, traces OpenTelemetry vers Jaeger, Grafana provisionné), tout dans Docker Compose.
+
+**Fait et poussé (commit `3dcbad2`) :** l'atelier a été ramené d'Oracle 21c à **PostgreSQL 17** (le propos est la trace JDBC, pas le moteur ; six services tiennent alors sur un poste modeste) ; dépendance `spring-boot-starter-opentelemetry` (Boot 4 a éclaté l'auto-configuration en modules ; sans elle, traces et `traceId` MDC restaient muets) ; câblage JDBC à la main (`ObservabiliteJdbcConfiguration`, le starter `datasource-micrometer` vise Boot 3) ; histogrammes HTTP activés (`management.metrics.distribution.percentiles-histogram.http.server.requests`), export OTLP des métriques coupé ; scripts corrigés (`-o /dev/null` rend 23 sous `MSYS_NO_PATHCONV`, `| head` coupe le tube et pollue les métriques d'un `IOException`, `PYTHONUTF8=1` pour les accents) ; texte source et `README.md` ajustés.
+
+**Reste à faire, dans l'ordre :**
+
+1. **Réparer le disque Docker.** Le dossier de données a été déplacé sur `D:\DockerData` (jonction `%LOCALAPPDATA%\Docker\wsl`) et Defender le scanne en temps réel : 3,4 Mo/s sur un SSD à 339 Mo/s, démarrage de l'application en 15 min au lieu d'une. Deux voies : commande **administrateur** `Add-MpPreference -ExclusionPath 'D:\DockerData'` (fenêtre UAC), ou retour des données à l'emplacement par défaut sur `C:` (les images inutilisées ont été élaguées pour faire tenir ~10 Go dans les 24 Go libres ; `docker desktop stop`, supprimer la jonction, `robocopy /E /MOVE` vers `%LOCALAPPDATA%\Docker\wsl`).
+2. **Relancer la campagne complète** `(cd livres/code/bibliotheque-observabilite && python executer.py)` et vérifier chaque `sorties/` : Jaeger doit montrer les spans HTTP + JDBC et les journaux porter `traceId`/`spanId` (non vérifié avec le nouveau starter) ; ch02/04 (buckets), ch03/03 (corrélation) et les états d'alerte ch05/ch06 sont les points sensibles. `attendre_app` (600 s) suffit si le disque est réparé, à rallonger sinon.
+3. **Assembler et produire le PDF** : `python sources-observabilite/assemble.py sources-observabilite/observabilite.src.md observabilite.md` puis `python build.py observabilite.md Observabilite.pdf` ; viser 40 à 60 pages, corriger le texte si une sortie réelle diffère.
+4. **README et sommaire** : section « Tome 18 : Observabilité » (projet, 6 tests, pages, points appris à l'exécution, « Reste à faire : relecture et validation »), ligne de feuille de route, carte `index.html` après le tome 17 avec le nombre de pages.
+5. Commit final (sorties + `observabilite.md` + PDF + README/index) et `git push origin main`, puis compte rendu **vérifié / non vérifié**.
+
+**État des `sorties/` :** partielles et invalidées (passes interrompues : ch00 et ch01 correctes sous PostgreSQL, ch02 s'arrête aux buckets, ch03 à la corrélation) ; elles ne sont pas commitées et seront toutes régénérées par la campagne.
 
 ## Feuille de route des tomes 17 à 31 (décidée le 7 décembre 2026, complétée)
 
