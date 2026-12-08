@@ -52,7 +52,7 @@ livres/
     bibliotheque-securite/    tome 15 : l'API du tome 10 protégée (Keycloak 26 dans compose.yaml, resource server JWT, rôles et appartenance, 25 tests dont un test Keycloak par Testcontainers), chapitres/, executer.py, sorties/
     bibliotheque-angular/     tome 16 : l'interface Angular 22 (web/, json-server pour la partie 1) et l'API Spring Boot 4.2 qui la sert (api/, Keycloak 26 et Oracle 21c XE dans api/compose.yaml), chapitres/, executer.py, captures.py (Playwright), lancer.py, sorties/
     bibliotheque-reseaux/     tome 17 : Dockerfile (Debian 12 : iproute2, dig, nc, tcpdump, nginx, dnsmasq, OpenJDK 17), deux machines serveur/client sur 172.30.0.0/24, catalogue/ (l'API du tome 14 + /entetes), outils/ (sous-réseaux, écho, résolveur, client HTTPS), chapitres/, executer.py, sorties/
-    bibliotheque-observabilite/ tome 18 : l'API du tome 10 observée (Actuator, Micrometer et métriques Prometheus, journaux JSON corrélés, traces OTLP avec les spans JDBC), compose.yaml (Oracle 21c XE, collecteur OpenTelemetry, Jaeger, Prometheus, Grafana provisionné), observabilite/ (configurations), chapitres/, executer.py, sorties/
+    bibliotheque-observabilite/ tome 18 : l'API du tome 10 observée (Actuator, Micrometer et métriques Prometheus, journaux JSON corrélés, traces OTLP avec les spans JDBC), compose.yaml (PostgreSQL 17, collecteur OpenTelemetry, Jaeger, Prometheus, Grafana provisionné), observabilite/ (configurations), chapitres/, executer.py, sorties/
     bibliotheque-conteneurs/  tome 6 : api/ (l'API du tome 2 sur Oracle, Dockerfile), compose.yaml, k8s/, chapitres/chNN/*.sh, executer.py, sorties/
     bibliotheque-claude-code/ hors-série : projet/ (le cœur de la bibliothèque, 6 tests), ressources/ (test écrit d'avance, règles d'équipe, réglages, hook, skill), chapitres/, sorties/ (sessions transcrite), executer.py, outils.sh, transcrire.py
 ```
@@ -161,6 +161,11 @@ python build.py angular.md Angular_et_Spring_Boot.pdf
 (cd code/bibliotheque-reseaux && python executer.py)
 python sources-reseaux/assemble.py sources-reseaux/reseaux.src.md reseaux.md
 python build.py reseaux.md Reseaux.pdf
+
+# tome 18 : Docker Desktop et Java 17 ; environ 10 minutes (PostgreSQL, collecteur OpenTelemetry, Jaeger, Prometheus, Grafana)
+(cd code/bibliotheque-observabilite && python executer.py)
+python sources-observabilite/assemble.py sources-observabilite/observabilite.src.md observabilite.md
+python build.py observabilite.md Observabilite.pdf
 
 # hors-série Claude Code : Claude Code installé et connecté (abonnement ou ANTHROPIC_API_KEY), Git Bash, Java 17 ; appels payants si API (environ 2 $) ; environ 20 minutes
 (cd code/bibliotheque-claude-code && python executer.py)

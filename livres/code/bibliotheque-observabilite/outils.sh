@@ -1,10 +1,11 @@
 # Les raccourcis du livre (chargés avant chaque script).
 export MSYS_NO_PATHCONV=1      # Git Bash ne doit pas réécrire les chemins des conteneurs
 export NO_COLOR=1
+export PYTHONUTF8=1            # les sorties JSON sont en UTF-8 ; Python doit les lire ainsi
 
 # attendre_app : attend que l'API (port 8085) réponde « UP » sur sa sonde de santé
 attendre_app() {
-    for _ in $(seq 1 120); do
+    for _ in $(seq 1 300); do
         curl -sf localhost:8085/actuator/health > /dev/null && return 0
         sleep 2
     done

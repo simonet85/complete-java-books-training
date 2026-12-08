@@ -1,7 +1,7 @@
 TRACE=33333333333333333333333333333333
-curl -s -o /dev/null -X POST localhost:8085/emprunts -H "Content-Type: application/json" \
+curl -s -X POST localhost:8085/emprunts -H "Content-Type: application/json" \
     -H "traceparent: 00-$TRACE-3333333333333333-01" \
-    -d '{"isbn":"0000000000000","idMembre":1}' -w "HTTP %{http_code}\n"
+    -d '{"isbn":"0000000000000","idMembre":1}' -w "\nHTTP %{http_code}\n" | tail -1
 sleep 8   # @cache
 curl -s "localhost:16686/api/traces/$TRACE" | python -c '
 import sys, json

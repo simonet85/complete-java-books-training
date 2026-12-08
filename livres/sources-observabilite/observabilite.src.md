@@ -13,7 +13,7 @@ td code { overflow-wrap: anywhere; }
   <div class="t">Observabilité<br>voir, comprendre, diagnostiquer</div>
   <div class="s">Actuator, métriques Micrometer, journaux JSON,<br>traces OpenTelemetry, Prometheus, Grafana, Jaeger</div>
   <div class="rule"></div>
-  <div class="m">Java 17 · Spring Boot 4.2 · Oracle 21c · OpenTelemetry · tout en Docker<br>Projet fil rouge : la bibliothèque qui explique ce qu'elle fait</div>
+  <div class="m">Java 17 · Spring Boot 4.2 · PostgreSQL 17 · OpenTelemetry · tout en Docker<br>Projet fil rouge : la bibliothèque qui explique ce qu'elle fait</div>
 </section>
 
 <section class="front" style="page-break-before: always" markdown="1">
@@ -22,14 +22,14 @@ td code { overflow-wrap: anywhere; }
 
 Ce livre est le dix-huitième de la série. L'API de la bibliothèque existe depuis le tome *Spring Boot*, elle tourne sur un serveur Linux (tome *Linux*), dans des conteneurs, et elle parle à travers un réseau (tome *Réseaux*). Mais une application qui fonctionne ne dit pas pourquoi elle fonctionne — ni pourquoi, un mardi matin, elle répond en deux secondes au lieu de vingt millisecondes. Ce tome installe la réponse : l'**observabilité**, c'est-à-dire les métriques, les journaux et les traces qui permettent de comprendre une application en marche, sans la modifier à chaque question.
 
-Le fil rouge ne change pas : le catalogue et les emprunts de la bibliothèque. Le code métier est celui du tome *Spring Boot* ; on y ajoute Actuator, Micrometer, des journaux JSON et OpenTelemetry, puis une chaîne complète dans Docker Compose : Oracle, Prometheus, Grafana, un collecteur OpenTelemetry et Jaeger.
+Le fil rouge ne change pas : le catalogue et les emprunts de la bibliothèque. Le code métier est celui du tome *Spring Boot* ; on y ajoute Actuator, Micrometer, des journaux JSON et OpenTelemetry, puis une chaîne complète dans Docker Compose : PostgreSQL, Prometheus, Grafana, un collecteur OpenTelemetry et Jaeger.
 
 Chaque chapitre suit le plan de la série : **Objectifs**, **En clair**, explications, **Piège**, **TP guidé**, **Exercices** (de ★ à ★★★), **Mini-projet**, **À retenir**. Les corrigés sont en **annexe A**, un aide-mémoire en **annexe B**, les sources en **annexe C**.
 
 <div class="box piege" markdown="1">
 Six conteneurs, et des sorties réelles
 
-L'atelier démarre six services : l'API, Oracle, Prometheus, Grafana, le collecteur OpenTelemetry et Jaeger. Le premier lancement télécharge plusieurs centaines de mégaoctets d'images et laisse Oracle s'initialiser une à deux minutes ; les suivants sont plus courts. Toutes les commandes du livre ont été exécutées, et chaque bloc **Résultat** est leur sortie réelle. Les identifiants de traces, les durées et les adresses de ports éphémères seront différents chez vous.
+L'atelier démarre six services : l'API, PostgreSQL, Prometheus, Grafana, le collecteur OpenTelemetry et Jaeger. Le premier lancement télécharge plusieurs centaines de mégaoctets d'images ; PostgreSQL, lui, ouvre sa base en quelques secondes. Toutes les commandes du livre ont été exécutées, et chaque bloc **Résultat** est leur sortie réelle. Les identifiants de traces, les durées et les adresses de ports éphémères seront différents chez vous.
 </div>
 
 <div class="box clair" markdown="1">
@@ -47,7 +47,7 @@ Docker Desktop, Git Bash, Java 17 et une connexion Internet (les images et les d
 <p><span class="n">2</span>Micrometer : des métriques qui racontent la bibliothèque</p>
 <p><span class="n">3</span>Journaux JSON : une ligne, des champs</p>
 <p class="tp-part">Traces et tableaux de bord</p>
-<p><span class="n">4</span>OpenTelemetry : de l'appel à Oracle</p>
+<p><span class="n">4</span>OpenTelemetry : de l'appel à PostgreSQL</p>
 <p><span class="n">5</span>Prometheus et Grafana : mesurer, alerter, regarder</p>
 <p><span class="n">6</span>Projet de synthèse : l'incident de lenteur</p>
 <p class="tp-part">Annexes</p>
@@ -71,7 +71,7 @@ L'API est celle du tome *Spring Boot*, réduite à l'essentiel du métier : des 
 | `observabilite/otel` | le collecteur OpenTelemetry |
 | `chapitres/`, `sorties/` | les commandes de chaque chapitre, et leurs résultats |
 
-L'API garde son port d'atelier : 8085 sur le poste (8080 dans le conteneur). Oracle écoute sur 1524, Prometheus sur 9090, Grafana sur 3001, Jaeger sur 16686.
+L'API garde son port d'atelier : 8085 sur le poste (8080 dans le conteneur). PostgreSQL écoute sur 15432, Prometheus sur 9090, Grafana sur 3001, Jaeger sur 16686.
 
 </section>
 
@@ -94,7 +94,7 @@ Une application **observable** répond à trois familles de questions. Les **mé
 
 ## Pourquoi trois piliers et pas un
 
-Une courbe de latence qui monte ne dit pas si Oracle est lent, si une requête est mal indexée ou si le réseau sature. Un journal d'erreur ne dit pas si l'erreur est rare ou générale. Une trace détaillée ne se conserve pas des mois. C'est l'assemblage qui rend l'application compréhensible : on surveille par les métriques, on enquête par les traces, on confirme par les journaux.
+Une courbe de latence qui monte ne dit pas si la base est lente, si une requête est mal indexée ou si le réseau sature. Un journal d'erreur ne dit pas si l'erreur est rare ou générale. Une trace détaillée ne se conserve pas des mois. C'est l'assemblage qui rend l'application compréhensible : on surveille par les métriques, on enquête par les traces, on confirme par les journaux.
 
 Le cours suit presque toujours ce chemin : une **alerte** se déclenche sur une métrique, on ouvre la **trace** d'une requête lente, puis on lit la **ligne de journal** qui porte le même identifiant de trace. Le chapitre 6 fait exactement cela, sur un incident fabriqué exprès.
 
@@ -106,7 +106,9 @@ Le fichier `compose.yaml` décrit l'API, sa base et les services d'observation. 
 - **Prometheus** vient chercher les métriques toutes les cinq secondes, les stocke et évalue les règles d'alerte ;
 - **Grafana** lit Prometheus et dessine les tableaux de bord ;
 - le **collecteur OpenTelemetry** reçoit les traces et les remet à **Jaeger**, qui les stocke et les affiche ;
-- **Oracle** garde les livres, les membres et les emprunts.
+- **PostgreSQL** garde les livres, les membres et les emprunts.
+
+Pourquoi PostgreSQL et non Oracle ? Parce que le propos du tome est le trafic SQL vu par le collecteur, pas le moteur. PostgreSQL n'a besoin que d'une centaine de mégaoctets, là où Oracle 21c XE en demande plus de deux mille, et il ouvre en quelques secondes : la pile entière tient sur un poste modeste. Le code métier, le pilote JDBC et les spans sont les mêmes ; sur un serveur plus large, Oracle prendrait sa place sans qu'une ligne du livre change.
 
 Les services de l'atelier :
 
@@ -124,13 +126,13 @@ On construit donc d'abord avec Maven, puis Docker n'a plus qu'à copier le fichi
 
 @@cmd ch00/02-construire@@
 
-Le jar « exécutable » contient l'application, ses dépendances et un petit serveur Tomcat : `java -jar` suffit à démarrer l'API. Il pèse une soixantaine de mégaoctets, dont l'essentiel est Spring, Hibernate et le pilote Oracle.
+Le jar « exécutable » contient l'application, ses dépendances et un petit serveur Tomcat : `java -jar` suffit à démarrer l'API. Il pèse une soixantaine de mégaoctets, dont l'essentiel est Spring, Hibernate et le pilote PostgreSQL.
 
 ## Démarrer et vérifier
 
 @@cmd ch00/03-demarrer@@
 
-La première fois, Docker construit l'image de l'API et télécharge Prometheus, Grafana, Jaeger et le collecteur. Oracle, lui, initialise sa base : la santé de l'API n'est déclarée « UP » qu'une fois la connexion JDBC établie. Le script d'atelier attend cette sonde avant de rendre la main.
+La première fois, Docker construit l'image de l'API et télécharge Prometheus, Grafana, Jaeger et le collecteur. PostgreSQL, lui, crée sa base et charge les données de démonstration : la santé de l'API n'est déclarée « UP » qu'une fois la connexion JDBC établie. Le script d'atelier attend cette sonde avant de rendre la main.
 
 Un premier appel montre que l'API répond, et qu'elle répond à peu près comme dans le tome *Spring Boot* :
 
@@ -141,7 +143,7 @@ Le JSON est indenté (`spring.jackson.serialization.indent-output=true`) et les 
 <div class="box piege" markdown="1">
 Le port 8085, et l'ordre de démarrage
 
-8080 et 8081 sont souvent occupés par d'autres tomes ; l'API écoute donc sur **8085**. Oracle 21c met une à deux minutes à accepter des connexions au premier démarrage ; si l'API redémarre en boucle, c'est presque toujours qu'elle a tenté de se connecter trop tôt. `docker compose logs app` le dit (`ORA-12514`, `Connection refused`).
+8080 et 8081 sont souvent occupés par d'autres tomes ; l'API écoute donc sur **8085**. PostgreSQL accepte des connexions en quelques secondes ; si l'API redémarre en boucle, c'est presque toujours qu'elle a tenté de se connecter trop tôt, ou que le mot de passe ne correspond pas. `docker compose logs app` le dit (`Connection refused`, `password authentication failed`).
 </div>
 
 ## Exercices
@@ -284,7 +286,7 @@ Chaque combinaison d'étiquettes est une série séparée. Après un `GET /livre
 
 ## Un histogramme, pour les centiles
 
-Une moyenne cache les extrêmes. Prometheus attend des **classes** (buckets) pour calculer des centiles :
+Une moyenne cache les extrêmes. Prometheus attend des **classes** (buckets) pour calculer des centiles. Spring Boot mesure les durées, mais n'expose pas ces classes par défaut : on les demande dans `application.properties` (`management.metrics.distribution.percentiles-histogram.http.server.requests=true`).
 
 @@cmd ch02/04-buckets@@
 
@@ -399,7 +401,7 @@ Pas de mot de passe, pas de jeton, pas de numéro de carte, pas de données pers
 - Les niveaux se changent **à chaud** par Actuator, et se protègent en production.
 - Un journal ne contient ni secret ni donnée personnelle inutile.
 
-# OpenTelemetry : de l'appel à Oracle {.chap4}
+# OpenTelemetry : de l'appel à PostgreSQL {.chap4}
 
 <div class="box objectifs" markdown="1">
 Objectifs du chapitre
@@ -431,6 +433,10 @@ management.otlp.tracing.endpoint=http://otel-collector:4318/v1/traces
 
 Un échantillonnage à 1.0 signifie « toutes les traces » : acceptable dans un atelier, à réduire en production.
 
+Les requêtes SQL, elles, viennent d'un **proxy** posé devant la source de données. Le collecteur `datasource-micrometer` écoute ce proxy et alimente le registre d'observations ; chaque requête devient un span enfant de la requête HTTP. Le starter Spring Boot du collecteur vise Boot 3 et référence une classe d'Actuator que Boot 4 a déplacée : l'application refuse de démarrer (`NoClassDefFoundError`). Plutôt que d'attendre une version compatible, on branche le cœur du collecteur à la main — et on voit au passage le mécanisme :
+
+@@file java src/main/java/fr/exemple/bibliotheque/commun/ObservabiliteJdbcConfiguration.java@@
+
 ## Les services vus par Jaeger
 
 @@cmd ch04/01-jaeger@@
@@ -443,7 +449,7 @@ On force l'identifiant de trace avec `traceparent`, puis on interroge Jaeger par
 
 @@cmd ch04/02-trace-lecture@@
 
-La trace contient le span du serveur HTTP et les spans des requêtes JDBC : la lecture d'un livre par son ISBN traverse bien la couche web, la couche JPA et Oracle. Les durées sont en microsecondes, converties ici en millisecondes ; le span le plus long n'est pas forcément celui qu'on croit.
+La trace contient le span du serveur HTTP et les spans des requêtes JDBC : la lecture d'un livre par son ISBN traverse bien la couche web, la couche JPA et la couche JDBC jusqu'à PostgreSQL. Les durées sont en microsecondes, converties ici en millisecondes ; le span le plus long n'est pas forcément celui qu'on croit.
 
 ## L'observation métier dans la trace
 
@@ -599,7 +605,7 @@ Le p95 des `/emprunts` est monté près de 0,8 s, et l'alerte `EmpruntsLents` es
 
 @@cmd ch06/03-trace-lente@@
 
-La trace montre la même durée dans le span du serveur et dans l'observation métier ; les spans JDBC, eux, restent rapides. La lenteur est donc **dans notre code**, entre la vérification et l'enregistrement — pas dans Oracle, pas dans le réseau. Une trace bien instrumentée répond à la question « où » avant toute lecture de code.
+La trace montre la même durée dans le span du serveur et dans l'observation métier ; les spans JDBC, eux, restent rapides. La lenteur est donc **dans notre code**, entre la vérification et l'enregistrement — pas dans la base, pas dans le réseau. Une trace bien instrumentée répond à la question « où » avant toute lecture de code.
 
 ## Expliquer et revenir
 

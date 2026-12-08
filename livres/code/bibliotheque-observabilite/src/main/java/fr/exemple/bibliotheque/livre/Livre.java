@@ -11,7 +11,7 @@ import jakarta.persistence.Id;
 public class Livre {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)    // colonne identité d'Oracle : 1, 2, 3...
+    @GeneratedValue(strategy = GenerationType.IDENTITY)    // colonne identité de la base : 1, 2, 3...
     private Long id;
 
     @Column(unique = true, nullable = false, length = 13)

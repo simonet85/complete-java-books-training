@@ -7,6 +7,7 @@ rule_files:
 scrape_configs:
   - job_name: bibliotheque
     metrics_path: /actuator/prometheus
+    scrape_timeout: 20s       # l'exposition est lente sur un poste modeste ; 10 s coupent parfois la collecte
     static_configs:
       - targets: ["app:8080"]
   - job_name: prometheus

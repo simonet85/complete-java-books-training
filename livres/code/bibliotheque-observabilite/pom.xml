@@ -39,19 +39,15 @@
 			<groupId>io.micrometer</groupId>
 			<artifactId>micrometer-registry-prometheus</artifactId>
 		</dependency>
-		<!-- les traces : le pont OpenTelemetry et l'export OTLP vers le collecteur -->
+		<!-- les traces : pont Micrometer/OpenTelemetry, export OTLP et l'auto-configuration Boot -->
 		<dependency>
-			<groupId>io.micrometer</groupId>
-			<artifactId>micrometer-tracing-bridge-otel</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>io.opentelemetry</groupId>
-			<artifactId>opentelemetry-exporter-otlp</artifactId>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-opentelemetry</artifactId>
 		</dependency>
 		<!-- les requêtes JDBC deviennent des spans : la trace descend jusqu'à Oracle -->
 		<dependency>
 			<groupId>net.ttddyy.observation</groupId>
-			<artifactId>datasource-micrometer-spring-boot</artifactId>
+			<artifactId>datasource-micrometer</artifactId>
 			<version>1.1.0</version>
 		</dependency>
 		<!-- les journaux en JSON -->
@@ -61,8 +57,8 @@
 			<version>${logstash-encoder.version}</version>
 		</dependency>
 		<dependency>
-			<groupId>com.oracle.database.jdbc</groupId>
-			<artifactId>ojdbc17</artifactId>
+			<groupId>org.postgresql</groupId>
+			<artifactId>postgresql</artifactId>
 			<scope>runtime</scope>
 		</dependency>
 		<dependency>

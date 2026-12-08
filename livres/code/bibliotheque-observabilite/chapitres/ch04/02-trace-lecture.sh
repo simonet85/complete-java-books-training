@@ -1,6 +1,6 @@
 TRACE=11111111111111111111111111111111
 curl -s localhost:8085/livres/9782070360024 \
-    -H "traceparent: 00-$TRACE-1111111111111111-01" -o /dev/null -w "HTTP %{http_code}\n"
+    -H "traceparent: 00-$TRACE-1111111111111111-01" -w "\nHTTP %{http_code}\n" | tail -1
 sleep 8   # @cache
 curl -s "localhost:16686/api/traces/$TRACE" | python -c '
 import sys, json

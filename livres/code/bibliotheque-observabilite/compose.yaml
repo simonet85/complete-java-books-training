@@ -3,19 +3,22 @@
 name: biblio-observabilite
 
 services:
-  oracle:
-    image: gvenzl/oracle-xe:21-slim-faststart
+  # PostgreSQL plutôt qu'Oracle : le propos du tome est le trafic SQL vu par le
+  # collecteur, pas le moteur ; PostgreSQL ouvre en quelques secondes et tient
+  # dans une centaine de mégaoctets, là où Oracle en demande plus de deux mille.
+  postgres:
+    image: postgres:17-alpine
     environment:
-      ORACLE_PASSWORD: bibliotheque
-      APP_USER: bibliotheque
-      APP_USER_PASSWORD: bibliotheque
+      POSTGRES_DB: bibliotheque
+      POSTGRES_USER: bibliotheque
+      POSTGRES_PASSWORD: bibliotheque
     ports:
-      - "1524:1521"                      # 1522, 1523 sont pris par les tomes précédents
+      - "15432:5432"                     # 5432 reste libre pour le poste
     healthcheck:
-      test: ["CMD", "healthcheck.sh"]
-      interval: 10s
-      timeout: 5s
-      retries: 60
+      test: ["CMD-SHELL", "pg_isready -U bibliotheque -d bibliotheque"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
 
   app:
     build: .
@@ -23,14 +26,14 @@ services:
     ports:
       - "8085:8080"
     environment:
-      SPRING_DATASOURCE_URL: jdbc:oracle:thin:@oracle:1521/XEPDB1
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/bibliotheque
       SPRING_DATASOURCE_USERNAME: bibliotheque
       SPRING_DATASOURCE_PASSWORD: bibliotheque
       MANAGEMENT_OTLP_TRACING_ENDPOINT: http://otel-collector:4318/v1/traces
       BIBLIOTHEQUE_DELAI_EMPRUNT_MS: ${BIBLIOTHEQUE_DELAI_EMPRUNT_MS:-0}
       JAVA_TOOL_OPTIONS: -Xmx256m        # un atelier n'a pas besoin de plus, et le poste respire
     depends_on:
-      oracle:
+      postgres:
         condition: service_healthy
       otel-collector:
         condition: service_started
