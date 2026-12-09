@@ -1,0 +1,24 @@
+== Un livre, trois vues
+cle      : livres/9780000000042.json
+etag     : "f286d02dc83154f958733b2cb743fc5b"
+version  : AaJbBtikH26YHYpuzj8VRCUhqeG.CdfQ
+metadata : genre=fantasy, annee=2018, source=bibliotheque
+type     : application/json
+contenu  : {
+  "isbn" : "9780000000042",
+  "titre" : "La mer au bout de la nuit",
+  "auteur" : "Adrien Malet",
+  "genre" : "Fantasy",
+  "annee" : 2018
+}
+liste    : livres/9780000000001.json (117 o)
+liste    : livres/9780000000002.json (109 o)
+liste    : livres/9780000000003.json (112 o)
+== La meme fiche dans DynamoDB
+{
+  "isbn" : "9780000000042",
+  "titre" : "La mer au bout de la nuit",
+  "auteur" : "Adrien Malet",
+  "genre" : "Fantasy",
+  "annee" : 2018
+}

@@ -1,0 +1,42 @@
+== Brancher S3 sur la file des retours
+depots/  -> depots-file
+retours/ -> emprunts-file
+== La configuration du bucket
+{
+  "QueueConfigurations": [
+    {
+      "Id": "7508b51d",
+      "QueueArn": "arn:aws:sqs:eu-west-3:000000000000:depots-file",
+      "Events": [
+        "s3:ObjectCreated:*"
+      ],
+      "Filter": {
+        "Key": {
+          "FilterRules": [
+            {
+              "Name": "Prefix",
+              "Value": "depots/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "Id": "eee724a7",
+      "QueueArn": "arn:aws:sqs:eu-west-3:000000000000:emprunts-file",
+      "Events": [
+        "s3:ObjectCreated:*"
+      ],
+      "Filter": {
+        "Key": {
+          "FilterRules": [
+            {
+              "Name": "Prefix",
+              "Value": "retours/"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

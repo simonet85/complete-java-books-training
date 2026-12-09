@@ -1,0 +1,7 @@
+== Une transaction qui echoue
+transaction annulee ; A present=false, B present=false
+== Le TTL de la table des emprunts
+{
+  "TimeToLiveStatus": "ENABLED",
+  "AttributeName": "expireLe"
+}

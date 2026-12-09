@@ -1,0 +1,10 @@
+== Deployer le jar de la fonction
+fonction bibliotheque-retours : Active, java17, 1024 Mo, 24827320 octets
+== La fonction vue par l'API
+{
+  "Etat": "Active",
+  "Runtime": "java17",
+  "Memoire": 1024,
+  "Delai": 60,
+  "Taille": 24827320
+}

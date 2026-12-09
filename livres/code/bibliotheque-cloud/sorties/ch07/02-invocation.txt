@@ -1,0 +1,9 @@
+== Une invocation directe
+invocation succes (HTTP 200) : "{\"traites\":1,\"dejaTraites\":0}"
+emprunt : {traiteLe=2026-12-09T13:39:22.299610181Z, adherent=A-901, retourLe=2026-12-09T10:00:00Z, traitements=1, expireLe=1796896800, isbn=9780000000042, empruntId=E-800, statut=RETOURNE}
+== Les journaux de la fonction
+journal : START RequestId: 5f235f5c-b363-4010-9cbb-7ac358e3dc62 Version: $LATEST
+journal : traite E-800 (isbn 9780000000042)
+journal : fin : {"traites":1,"dejaTraites":0}
+journal : END RequestId: 5f235f5c-b363-4010-9cbb-7ac358e3dc62
+journal : REPORT RequestId: 5f235f5c-b363-4010-9cbb-7ac358e3dc62	Duration: 760.13 ms	Billed Duration: 761 ms	Memory Size: 1024 MB	Max Memory Used: 1024 MB

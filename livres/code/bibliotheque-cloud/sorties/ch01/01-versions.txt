@@ -1,0 +1,19 @@
+== Le banc LocalStack
+s3=available sqs=available dynamodb=available lambda=available iam=available sts=available logs=available
+localstack Up 22 seconds (healthy)
+== L'identite et le compte
+{
+    "UserId": "AKIAIOSFODNN7EXAMPLE",
+    "Account": "000000000000",
+    "Arn": "arn:aws:iam::000000000000:root"
+}
+== Les services vus par le client
+endpoint : http://127.0.0.1:4566
+region   : eu-west-3
+compte   : 000000000000
+identite : arn:aws:iam::000000000000:root
+bucket(s): []
+table(s) : []
+file(s)  : 0
+lambda(s): []
+role(s)  : []

@@ -1,0 +1,20 @@
+== L'index par annee
+annee 2018 : 1 livre(s) via par_annee
+  Fantasy  9780000000042  La mer au bout de la nuit
+== L'index decrit par l'API
+[
+  {
+    "Nom": "par_annee",
+    "Cles": [
+      {
+        "AttributeName": "annee",
+        "KeyType": "HASH"
+      },
+      {
+        "AttributeName": "isbn",
+        "KeyType": "RANGE"
+      }
+    ],
+    "Projetes": "ALL"
+  }
+]

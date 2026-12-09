@@ -1,0 +1,7 @@
+== La politique de lettre morte
+{
+  "Attributes": {
+    "RedrivePolicy": "{\"deadLetterTargetArn\":\"arn:aws:sqs:eu-west-3:000000000000:emprunts-dlq\",\"maxReceiveCount\":\"2\"}",
+    "VisibilityTimeout": "30"
+  }
+}

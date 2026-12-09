@@ -4,13 +4,13 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 
 ## Où en est la série
 
-- Tomes 0 à 26 et un hors-série « Programmer avec un assistant IA (Claude Code) » : **tous écrits**.
-- Tomes 1 à 4 validés ; tomes 0 et 5 à 26 et hors-série **écrits, à valider** (leurs PDF sont dans `livres/`).
+- Tomes 0 à 27 et un hors-série « Programmer avec un assistant IA (Claude Code) » : **tous écrits**.
+- Tomes 1 à 4 validés ; tomes 0 et 5 à 27 et hors-série **écrits, à valider** (leurs PDF sont dans `livres/`).
 - Dépôt : `https://github.com/simonet85/complete-java-books-training.git`, branche `main`.
-- Tout est poussé : 28 PDF suivis par Git (dont `Tests_avances.pdf`, `Algorithmes.pdf`, `Observabilite.pdf`, `Reseaux.pdf`, `DDD_et_architecture_hexagonale.pdf`, `Spring_avance.pdf`, `Performance_JVM.pdf`, `Conception_API.pdf`, `Bases_de_donnees_avancees.pdf`, `Programmer_avec_Claude_Code.pdf`, `Securite.pdf` et `Angular_et_Spring_Boot.pdf`), `README.md` et `index.html` à jour.
+- Tout est poussé : 29 PDF suivis par Git (dont `Tests_avances.pdf`, `Algorithmes.pdf`, `Observabilite.pdf`, `Reseaux.pdf`, `DDD_et_architecture_hexagonale.pdf`, `Spring_avance.pdf`, `Performance_JVM.pdf`, `Conception_API.pdf`, `Bases_de_donnees_avancees.pdf`, `Cloud_avec_LocalStack.pdf`, `Programmer_avec_Claude_Code.pdf`, `Securite.pdf` et `Angular_et_Spring_Boot.pdf`), `README.md` et `index.html` à jour.
 - Les `.html` des livres ne sont pas versionnés (fichiers générés, voir `.gitignore`).
 
-**En attente :** relecture/validation des tomes 5 à 26 et du hors-série. Correction connue : tome 10, chapitre 6, l'explication de `@Bean(destroyMethod = "")` est à revoir (voir `README.md`, section tome 10). Prochain tome planifié : 27 Cloud avec LocalStack.
+**En attente :** relecture/validation des tomes 5 à 27 et du hors-série. Correction connue : tome 10, chapitre 6, l'explication de `@Bean(destroyMethod = "")` est à revoir (voir `README.md`, section tome 10). Prochain tome planifié : 28 Kubernetes avancé.
 
 ## Tome 15 écrit : Sécurité
 
@@ -136,6 +136,18 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 
 **Reste à faire :** relecture et validation du tome 26.
 
+## Tome 27 écrit : Cloud avec LocalStack
+
+**Sujet :** utiliser les services cloud AWS sans compte ni facture : S3 versionné et URL présignées, SQS standard, FIFO et lettre morte, DynamoDB avec clé composite, index, verrou optimiste et transactions, Lambda java17 déclenchée par une file, IAM, puis une chaîne S3 → SQS → Lambda → DynamoDB idempotente et une porte de vérification.
+
+- Projet `livres/code/bibliotheque-cloud` : Java 17, Maven, AWS SDK for Java v2 (BOM 2.25.60), LocalStack 4.9.2 en Docker Compose (S3, SQS, DynamoDB, Lambda, IAM, STS, CloudWatch Logs) ; endpoint `http://127.0.0.1:4566`, région `eu-west-3`, compte `000000000000`, identifiants `test`/`test` ; 15 tests.
+- Dix chapitres ; 29 scripts joués par `executer.py`, 29 sorties réelles dans `sorties/` ; la campagne descend le volume LocalStack, remonte le banc, attend les sept services, construit le jar, exécute les scripts dans l'ordre, puis arrête les conteneurs.
+- Résultats réels : 5 versions du livre 42 ; URL présignée à 60 s répond 200, à 5 s répond 200 puis 403 après expiration ; 60 livres, 5 Fantasy, l'index 2018 ramène 1 fiche ; doublon refusé et ménage ; rejeu de version refusé ; transaction annulée sans écriture partielle ; visibilité SQS `1 · 0 · 1` ; lettre morte après deux échecs et rejeu manuel ; Lambda Active `java17` 1024 Mo avec déclencheur SQS batch 1 ; rôle et utilisateur IAM sans action `*` ; chaîne E-900 `RETOURNE`, `traitements=1`, rejeu journalisé « deja traite E-900 » ; porte finale 6/6.
+- 59 pages ; 7 schémas SVG produits par `sources-cloud/figures.py` et extraits par `sources-cloud/assemble.py` (`@@cmd`, `@@sh`, `@@out`, `@@file`, `@@frag`, `@@fig`) ; toutes les sorties affichées proviennent de `sorties/`.
+- Points durs consignés : sans `S3_SKIP_SIGNATURE_VALIDATION: "0"`, LocalStack accepte les URL présignées expirées ou falsifiées (HTTP 200) ; `aws` doit être appelé dans le conteneur (`awslocal`) ; le zip Lambda place le jar sous `lib/` ; l'image Lambda doit joindre l'hôte par `host.docker.internal` ; LocalStack Community ne fait pas respecter IAM (la structure des politiques est vérifiée, pas l'effet) ; un `TestEvent` S3 reste visible dans la file `depots-file` et le livre l'explique ; `cmd /c mvn` sous Git Bash.
+
+**Reste à faire :** relecture et validation du tome 27.
+
 ## Feuille de route des tomes 17 à 31 (décidée le 7 décembre 2026, complétée)
 
 Ordre proposé, ajustable ; un tome reste terminé (tests exécutés, texte, PDF, compte rendu) avant le suivant.
@@ -158,7 +170,7 @@ Ordre proposé, ajustable ; un tome reste terminé (tests exécutés, texte, PDF
 **Données, cloud et delivery**
 
 - **26. Bases avancées** — **écrit** : plans d'exécution et index, statistiques et coûts, pagination, partitionnement Oracle, cache Redis, recherche Elasticsearch, cohérence des copies.
-- **27. Cloud avec LocalStack** — S3, SQS, Lambda, DynamoDB et IAM simulés ; aucun compte AWS.
+- **27. Cloud avec LocalStack** — **écrit** : S3 versionné et URL présignées, SQS standard/FIFO et lettre morte, DynamoDB clé composite/index/verrou/transactions, Lambda java17 déclenchée par SQS, IAM, chaîne S3 → SQS → Lambda → DynamoDB idempotente ; aucun compte AWS.
 - **28. Kubernetes avancé** — Helm, RBAC, ingress, autoscaling, sondes, jobs ; prolonge le tome 6.
 - **29. Qualité et dette technique** — SonarQube, SpotBugs, Checkstyle, refactoring guidé et revue.
 - **30. Maven et Gradle avancés** — multi-modules, BOM, profils, publication.

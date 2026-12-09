@@ -1,0 +1,10 @@
+== Verrou optimiste
+version 1 : accepte (version 2) ; rejeu : refuse (version devenue obsolete)
+== La fiche apres la mise a jour
+{
+  "isbn" : "9780000000042",
+  "titre" : "La mer au bout de la nuit (relu)",
+  "auteur" : "Adrien Malet",
+  "genre" : "Fantasy",
+  "annee" : 2018
+}

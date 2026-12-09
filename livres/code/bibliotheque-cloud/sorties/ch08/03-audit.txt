@@ -1,0 +1,9 @@
+== La matrice des droits
+utilisateurs : [ci-publication]
+roles        : [bibliotheque-lambda]
+cles CI      : [LKIAQAAAAAAAKNLED53T]
+role Lambda        : s3:GetObject(retours/*), dynamodb:UpdateItem/GetItem(emprunts), logs
+utilisateur CI     : s3:PutObject(exports/*), Deny s3:DeleteObject(*)
+aucun des deux     : Action "*" ni Resource "*"
+
+essai reel   : put autorise ; delete accepte (LocalStack ne fait pas respecter IAM)

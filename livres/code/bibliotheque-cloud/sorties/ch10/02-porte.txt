@@ -1,0 +1,8 @@
+== La porte de sortie
+1. objet S3         ok     livres/9780000000042.json « La mer au bout de la nuit (edition 3) »
+2. table            ok     60 livres, Fantasy/9780000000042 lisible
+3. files            ok     maxReceiveCount=2, file=0, dlq=0
+4. lambda           ok     Active, journal traite E-900 present
+5. iam              ok     role lecture+update, utilisateur sans suppression
+6. chaine           ok     E-900 RETOURNE, traitements=1, rejeu ignore
+porte : 6/6

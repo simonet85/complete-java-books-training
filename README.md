@@ -31,6 +31,7 @@ Livres PDF en français, avec TP, exercices ★, mini-projets et corrigés, auto
 | 24. Performance JVM (JMH, JFR, async-profiler, Gatling, collecteurs GC, budget de performance ; Java 17) | `livres/Performance_JVM.pdf` | **écrit, à valider** |
 | 25. Conception d'API (OpenAPI, HATEOAS, versioning, GraphQL, gRPC, compatibilité ; Spring Boot 4.2) | `livres/Conception_API.pdf` | **écrit, à valider** |
 | 26. Bases de données avancées (plans, index, statistiques, partitionnement Oracle, cache Redis, recherche Elasticsearch ; PostgreSQL 17) | `livres/Bases_de_donnees_avancees.pdf` | **écrit, à valider** |
+| 27. Cloud avec LocalStack (S3, SQS, Lambda, DynamoDB et IAM simulés ; aucun compte AWS) | `livres/Cloud_avec_LocalStack.pdf` | **écrit, à valider** |
 | Hors-série. Programmer avec un assistant IA (Claude Code 2.1, Claude Sonnet, Java 17) | `livres/Programmer_avec_Claude_Code.pdf` | **écrit, à valider** |
 
 Hors série : `Java_EE_introduction_complete.pdf`, livre compagnon de l'article « A Complete Introduction to Java EE » (jessym.com).
@@ -69,6 +70,7 @@ livres/
     bibliotheque-performance/ tome 24 : catalogue déterministe de 20 000 livres et serveur HTTP JDK, benchmarks JMH, enregistrements JFR, profils async-profiler, simulation Gatling, comparaison de quatre collecteurs GC, budget de performance ; 7 tests, 8 schémas SVG, 17 scripts, chapitres/, outils/, executer.py, sorties/
     bibliotheque-api/         tome 25 : le catalogue exposé en REST v1/v2 (HATEOAS), en version négociée par en-tête et type de média, en GraphQL et en gRPC ; specs OpenAPI versionnées, openapi-diff et porte de contrat, 30 tests, 7 schémas SVG, 26 scripts, chapitres/, outils/, contrats/, executer.py, sorties/
     bibliotheque-bases/       tome 26 : PostgreSQL 17 (source de vérité, 200 000 livres), Oracle XE 21c (48 000 emprunts partitionnés), Redis 7 (cache, hash, zset, set) et Elasticsearch 8.17 (mapping français, recherche, agrégations) ; 16 tests, 7 schémas SVG, 29 scripts, chapitres/, outils/, executer.py, sorties/, compose.yaml
+    bibliotheque-cloud/       tome 27 : LocalStack 4.9.2 (S3 versionné et URL présignées, SQS standard/FIFO et lettre morte, DynamoDB clé composite/index/verrou optimiste/transactions, Lambda java17 déclenchée par SQS, IAM) ; 15 tests, 7 schémas SVG, 29 scripts, chapitres/, outils/, executer.py, sorties/, compose.yaml
     bibliotheque-conteneurs/  tome 6 : api/ (l'API du tome 2 sur Oracle, Dockerfile), compose.yaml, k8s/, chapitres/chNN/*.sh, executer.py, sorties/
     bibliotheque-claude-code/ hors-série : projet/ (le cœur de la bibliothèque, 6 tests), ressources/ (test écrit d'avance, règles d'équipe, réglages, hook, skill), chapitres/, sorties/ (sessions transcrite), executer.py, outils.sh, transcrire.py
 ```
@@ -228,6 +230,12 @@ python build.py api.md Conception_API.pdf
 python sources-bases/figures.py
 python sources-bases/assemble.py sources-bases/bases.src.md bases.md
 python build.py bases.md Bases_de_donnees_avancees.pdf
+
+# tome 27 : Java 17, Maven, Python 3, Git Bash et Docker Desktop ; image LocalStack 4.9.2 (environ 4 Go de mémoire) et dépôt Maven des SDK AWS ; environ 6 minutes
+(cd code/bibliotheque-cloud && python executer.py)
+python sources-cloud/figures.py
+python sources-cloud/assemble.py sources-cloud/cloud.src.md cloud.md
+python build.py cloud.md Cloud_avec_LocalStack.pdf
 
 # hors-série Claude Code : Claude Code installé et connecté (abonnement ou ANTHROPIC_API_KEY), Git Bash, Java 17 ; appels payants si API (environ 2 $) ; environ 20 minutes
 (cd code/bibliotheque-claude-code && python executer.py)
@@ -430,7 +438,7 @@ python build.py conteneurs.md Docker_et_Kubernetes.pdf
 
 **Suite décidée (6 décembre 2026)** à partir des livres ajoutés à `Assets/` : tome 11 Messagerie et événements (Apache Kafka, écrit), tome 12 Spring AI (écrit), puis un tome Merise (écrit), un tome Linux (écrit), et un hors-série « Programmer avec un assistant IA (Claude Code) » (écrit). Le livre sur ChatGPT ne sert que de source. Le tome 15 Sécurité (Spring Security et Keycloak) est écrit ensuite. Le tome 16 (Angular et Spring Boot, d'après Duldulao) est écrit après.
 
-**Feuille de route (9 décembre 2026)** : les tomes 17 Réseaux, 18 Observabilité, 19 Algorithmes, 20 Tests avancés, 21 Résilience, 22 DDD et architecture hexagonale, 23 Spring avancé, 24 Performance JVM, 25 Conception d'API et 26 Bases de données avancées sont écrits ; les tomes 27 à 31 sont planifiés dans `CONSIGNES.md` — cloud avec LocalStack, Kubernetes avancé, qualité et dette, Maven/Gradle avancés, puis Flutter (d'après le livre ENI).
+**Feuille de route (9 décembre 2026)** : les tomes 17 Réseaux, 18 Observabilité, 19 Algorithmes, 20 Tests avancés, 21 Résilience, 22 DDD et architecture hexagonale, 23 Spring avancé, 24 Performance JVM, 25 Conception d'API, 26 Bases de données avancées et 27 Cloud avec LocalStack sont écrits ; les tomes 28 à 31 sont planifiés dans `CONSIGNES.md` — Kubernetes avancé, qualité et dette, Maven/Gradle avancés, puis Flutter (d'après le livre ENI).
 
 **Règles retenues :**
 

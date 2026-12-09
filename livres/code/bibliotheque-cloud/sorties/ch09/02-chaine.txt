@@ -1,0 +1,7 @@
+== Un retour depose dans S3
+depot    : retours/E-900.json
+emprunt  : E-900 EN_COURS
+== Attendre le traitement
+emprunt : {adherent=A-900, empruntId=E-900, expireLe=1796896800, isbn=9780000000042, retourLe=2026-12-09T10:00:00Z, statut=RETOURNE, traiteLe=2026-12-09T13:39:34.418264371Z, traitements=1}
+== Les journaux de la fonction
+journal : traite E-900 (isbn 9780000000042)

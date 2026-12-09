@@ -1,0 +1,2 @@
+== La fenetre de visibilite
+envoi 642224fc-001a-48ff-bc7a-f537991f644a ; 1re lecture 1 ; 2e lecture immediate 0 ; apres 2,5 s 1

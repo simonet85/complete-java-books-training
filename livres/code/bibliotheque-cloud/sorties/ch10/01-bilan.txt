@@ -1,0 +1,9 @@
+== Le bilan des ressources
+s3       : 60 livres, 1 retours, 0 exports
+dynamo   : 60 livres, 2 emprunts
+file     : emprunts-file : visibles=0, en vol=0, differees=0
+file     : emprunts-dlq : visibles=0, en vol=0, differees=0
+file     : depots-file : visibles=1, en vol=0, differees=0
+file     : pannes-file : visibles=0, en vol=0, differees=0
+file     : pannes-dlq : visibles=0, en vol=0, differees=0
+lambda   : bibliotheque-retours : Active, code 24827320 octets, 1 declencheur(s) SQS

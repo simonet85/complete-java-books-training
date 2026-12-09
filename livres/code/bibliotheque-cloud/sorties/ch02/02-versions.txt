@@ -1,0 +1,35 @@
+== Trois editions du meme livre
+versions : 5
+  AaJbBtinTBAQFpz6e4DY0VGNoG55MckF  2026-12-09T13:38:33Z  courante
+  AaJbBtim2teYMp9L5u9B_ArKbYFXbQ9Q  2026-12-09T13:38:33Z  ancienne
+  AaJbBtilf9a6pA0QJromVikUwoEch8FZ  2026-12-09T13:38:32Z  ancienne
+  AaJbBtikH26YHYpuzj8VRCUhqeG.CdfQ  2026-12-09T13:38:28Z  ancienne
+  AaJbBtiRrH7WxAQ41T52_AQF9pWmOFS9  2026-12-09T13:38:25Z  ancienne
+== L'historique vu par l'API
+[
+  {
+    "Version": "AaJbBtinTBAQFpz6e4DY0VGNoG55MckF",
+    "Derniere": "2026-12-09T13:38:33.000Z",
+    "Courante": true
+  },
+  {
+    "Version": "AaJbBtim2teYMp9L5u9B_ArKbYFXbQ9Q",
+    "Derniere": "2026-12-09T13:38:33.000Z",
+    "Courante": false
+  },
+  {
+    "Version": "AaJbBtilf9a6pA0QJromVikUwoEch8FZ",
+    "Derniere": "2026-12-09T13:38:32.000Z",
+    "Courante": false
+  },
+  {
+    "Version": "AaJbBtikH26YHYpuzj8VRCUhqeG.CdfQ",
+    "Derniere": "2026-12-09T13:38:28.000Z",
+    "Courante": false
+  },
+  {
+    "Version": "AaJbBtiRrH7WxAQ41T52_AQF9pWmOFS9",
+    "Derniere": "2026-12-09T13:38:25.000Z",
+    "Courante": false
+  }
+]

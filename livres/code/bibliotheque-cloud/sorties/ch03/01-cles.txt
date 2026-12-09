@@ -1,0 +1,42 @@
+== La cle composite
+{
+  "isbn" : "9780000000042",
+  "titre" : "La mer au bout de la nuit",
+  "auteur" : "Adrien Malet",
+  "genre" : "Fantasy",
+  "annee" : 2018
+}
+== Cinq Fantasy
+Fantasy : 5 livre(s) lus
+  9780000000004  1978  Les heures claires (4)
+  9780000000010  2020  Le dernier lecteur (10)
+  9780000000016  1987  Le jardin des nombres (16)
+  9780000000022  1954  Le silence des quais (22)
+  9780000000028  1996  La patience des cartes (28)
+== Le schema de la table
+{
+  "Cles": [
+    {
+      "AttributeName": "genre",
+      "KeyType": "HASH"
+    },
+    {
+      "AttributeName": "isbn",
+      "KeyType": "RANGE"
+    }
+  ],
+  "Attributs": [
+    {
+      "AttributeName": "genre",
+      "AttributeType": "S"
+    },
+    {
+      "AttributeName": "isbn",
+      "AttributeType": "S"
+    },
+    {
+      "AttributeName": "annee",
+      "AttributeType": "N"
+    }
+  ]
+}

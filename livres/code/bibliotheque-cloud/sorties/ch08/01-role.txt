@@ -1,0 +1,28 @@
+== Le role de la fonction
+role     : arn:aws:iam::000000000000:role/bibliotheque-lambda
+confiance: {
+  "Version" : "2012-10-17",
+  "Statement" : [ {
+    "Effect" : "Allow",
+    "Principal" : {
+      "Service" : "lambda.amazonaws.com"
+    },
+    "Action" : "sts:AssumeRole"
+  } ]
+}
+politique: {
+  "Version" : "2012-10-17",
+  "Statement" : [ {
+    "Effect" : "Allow",
+    "Action" : [ "logs:CreateLogStream", "logs:PutLogEvents" ],
+    "Resource" : "arn:aws:logs:eu-west-3:000000000000:log-group:/aws/lambda/bibliotheque-retours:*"
+  }, {
+    "Effect" : "Allow",
+    "Action" : [ "dynamodb:UpdateItem", "dynamodb:GetItem" ],
+    "Resource" : "arn:aws:dynamodb:eu-west-3:000000000000:table/bibliotheque_emprunts"
+  }, {
+    "Effect" : "Allow",
+    "Action" : "s3:GetObject",
+    "Resource" : "arn:aws:s3:::bibliotheque-cloud/retours/*"
+  } ]
+}

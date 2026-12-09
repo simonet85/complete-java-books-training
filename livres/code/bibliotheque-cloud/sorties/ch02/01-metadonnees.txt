@@ -1,0 +1,38 @@
+== Les metadonnees d'un objet
+{
+  "AcceptRanges": "bytes",
+  "LastModified": "Wed, 09 Dec 2026 13:38:28 GMT",
+  "ContentLength": 115,
+  "ETag": "\"f286d02dc83154f958733b2cb743fc5b\"",
+  "VersionId": "AaJbBtikH26YHYpuzj8VRCUhqeG.CdfQ",
+  "ContentType": "application/json",
+  "ServerSideEncryption": "AES256",
+  "Metadata": {
+    "annee": "2018",
+    "genre": "fantasy",
+    "source": "bibliotheque"
+  }
+}
+== Les cinq premiers objets
+[
+  {
+    "Cle": "livres/9780000000001.json",
+    "Taille": 117
+  },
+  {
+    "Cle": "livres/9780000000002.json",
+    "Taille": 109
+  },
+  {
+    "Cle": "livres/9780000000003.json",
+    "Taille": 112
+  },
+  {
+    "Cle": "livres/9780000000004.json",
+    "Taille": 110
+  },
+  {
+    "Cle": "livres/9780000000005.json",
+    "Taille": 120
+  }
+]

@@ -1,0 +1,7 @@
+== Un message dans la file
+message  : 72e77e3a-a4d3-4d3d-8224-a69247d99462
+demonstration-file : visibles=1, en vol=0, differees=0
+== Une lecture, puis suppression
+recus    : 1
+  72e77e3a-a4d3-4d3d-8224-a69247d99462  retour E-100 pour le livre 9780000000042
+demonstration-file : visibles=0, en vol=0, differees=0

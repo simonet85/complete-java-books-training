@@ -1,0 +1,4 @@
+== Rejouer la lettre morte
+1 message(s) rejoues, 1 consomme(s)
+pannes-file : visibles=0, en vol=0, differees=0
+pannes-dlq : visibles=0, en vol=0, differees=0

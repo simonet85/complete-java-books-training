@@ -1,0 +1,10 @@
+== Brancher la file sur la fonction
+declencheur : emprunts-file -> bibliotheque-retours
+== La source d'evenements
+[
+  {
+    "Etat": "Enabled",
+    "File": "arn:aws:sqs:eu-west-3:000000000000:emprunts-file",
+    "Taille": 1
+  }
+]

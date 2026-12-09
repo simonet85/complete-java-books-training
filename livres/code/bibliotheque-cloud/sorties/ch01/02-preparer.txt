@@ -1,0 +1,29 @@
+== Le banc complet
+bucket    : bibliotheque-cloud (versionne)
+objets    : 60 livres
+table     : bibliotheque_livres (60 livres)
+table     : bibliotheque_emprunts (TTL active)
+files     : emprunts-file, emprunts-dlq, demonstration-file, retours.fifo, pannes-file, pannes-dlq, depots-file
+role      : arn:aws:iam::000000000000:role/bibliotheque-lambda
+== Le bucket versionne
+{
+  "Status": "Enabled"
+}
+== La table et son index
+{
+  "Statut": "ACTIVE",
+  "Facturation": "PAY_PER_REQUEST",
+  "Cles": [
+    {
+      "AttributeName": "genre",
+      "KeyType": "HASH"
+    },
+    {
+      "AttributeName": "isbn",
+      "KeyType": "RANGE"
+    }
+  ],
+  "Index": [
+    "par_annee"
+  ]
+}

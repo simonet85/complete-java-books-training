@@ -1,0 +1,24 @@
+== Le chargement en lot
+s3       : 60 livres, 0 retours, 0 exports
+dynamo   : 60 livres, 0 emprunts
+file     : emprunts-file : visibles=0, en vol=0, differees=0
+file     : emprunts-dlq : visibles=0, en vol=0, differees=0
+file     : depots-file : visibles=0, en vol=0, differees=0
+file     : pannes-file : visibles=0, en vol=0, differees=0
+file     : pannes-dlq : visibles=0, en vol=0, differees=0
+lambda   : absente
+== Deux fiches au hasard
+{
+  "isbn" : "9780000000003",
+  "titre" : "Cartographie du vent (3)",
+  "auteur" : "Camille Roy",
+  "genre" : "Poesie",
+  "annee" : 1971
+}
+{
+  "isbn" : "9780000000006",
+  "titre" : "Le jardin des nombres (6)",
+  "auteur" : "Fatou Diallo",
+  "genre" : "Histoire",
+  "annee" : 1992
+}

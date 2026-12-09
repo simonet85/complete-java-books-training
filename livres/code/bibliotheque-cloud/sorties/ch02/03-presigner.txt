@@ -1,0 +1,10 @@
+== Deux URL signees
+URL 60 s : http://127.0.0.1:4566/bibliotheque-cloud/livres/9780000000042.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20261209T133834Z&X-Amz-SignedHeaders=host&X-Amz-Credential=test%2F20261209%2Feu-west-3%2Fs3%2Faws4_request&X-Amz-Expires=60&X-Amz-Signature=f87bdc502294cd62517ad1609b0cf8b8442c0b5a83293c79e2b79845336c608e
+URL 5 s  : http://127.0.0.1:4566/bibliotheque-cloud/livres/9780000000042.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20261209T133834Z&X-Amz-SignedHeaders=host&X-Amz-Credential=test%2F20261209%2Feu-west-3%2Fs3%2Faws4_request&X-Amz-Expires=5&X-Amz-Signature=77111d359e707ee40b1bcd2005194d8d7590a3a77ebf19b8ac87e5caf5c79e03
+== La longue URL, tout de suite
+HTTP 200, 127 octets
+9780000000042 La mer au bout de la nuit (edition 3)
+== La courte URL, tout de suite
+HTTP 200
+== La meme URL, apres sept secondes
+HTTP 403

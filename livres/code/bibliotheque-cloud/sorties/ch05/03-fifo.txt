@@ -1,0 +1,2 @@
+== Deux fois le meme identifiant
+envoi 1 63197688-adf8-4eac-a8df-26fc94f9bd06 ; envoi 2 63197688-adf8-4eac-a8df-26fc94f9bd06 ; messages recus 1

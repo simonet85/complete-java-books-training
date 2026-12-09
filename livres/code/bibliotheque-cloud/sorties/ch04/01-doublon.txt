@@ -1,0 +1,6 @@
+== Ecrire sans ecraser
+premier : ecrit
+second  : refuse : Le doublon
+menage  : fiche de test supprimee
+== Le compteur de la table
+60 livres, 0 emprunts
