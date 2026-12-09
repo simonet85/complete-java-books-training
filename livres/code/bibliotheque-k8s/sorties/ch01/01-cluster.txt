@@ -1,0 +1,26 @@
+== Les clusters kind connus
+No kind clusters found.
+== Creation du cluster biblio
+No kind clusters found.
+ ✓ Waiting ≤ 3m0s for control-plane = Ready ⏳
+ • Ready after 13s 💚
+Set kubectl context to "kind-biblio"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-biblio
+
+Thanks for using kind! 😊
+== Le contexte courant
+kind-biblio
+== Le plan de controle
+Kubernetes control plane is running at https://127.0.0.1:60108
+CoreDNS is running at https://127.0.0.1:60108/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
+
+To further debug and diagnose cluster problems, use 'kubectl cluster-info dump'.
+== Le noeud
+NAME                   STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                             CONTAINER-RUNTIME
+biblio-control-plane   Ready    control-plane   24s   v1.37.0   172.30.0.2    <none>        Debian GNU/Linux 13 (trixie)   6.6.87.2-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+== Les versions
+Client Version: v1.36.1
+Kustomize Version: v5.8.1
+Server Version: v1.37.0

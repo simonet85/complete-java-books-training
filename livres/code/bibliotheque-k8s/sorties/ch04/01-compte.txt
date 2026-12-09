@@ -1,0 +1,39 @@
+== Le compte de service
+NAME           AGE
+bibliotheque   4s
+default        5s
+== Le Role et son RoleBinding
+NAME                                                  CREATED AT
+role.rbac.authorization.k8s.io/bibliotheque-lecteur   2026-12-09T14:55:17Z
+
+NAME                                                         ROLE                        AGE
+rolebinding.rbac.authorization.k8s.io/bibliotheque-lecteur   Role/bibliotheque-lecteur   5s
+== Ce que le compte peut faire
+Resources                                       Non-Resource URLs                      Resource Names   Verbs
+selfsubjectreviews.authentication.k8s.io        []                                     []               [create]
+selfsubjectaccessreviews.authorization.k8s.io   []                                     []               [create]
+selfsubjectrulesreviews.authorization.k8s.io    []                                     []               [create]
+pods/log                                        []                                     []               [get list watch]
+pods                                            []                                     []               [get list watch]
+clustertrustbundles.certificates.k8s.io         []                                     []               [get list watch]
+configmaps                                      []                                     []               [get list]
+                                                [/.well-known/openid-configuration/]   []               [get]
+                                                [/.well-known/openid-configuration]    []               [get]
+                                                [/api/*]                               []               [get]
+                                                [/api]                                 []               [get]
+                                                [/apis/*]                              []               [get]
+                                                [/apis]                                []               [get]
+                                                [/healthz]                             []               [get]
+                                                [/healthz]                             []               [get]
+                                                [/livez]                               []               [get]
+                                                [/livez]                               []               [get]
+                                                [/openapi/*]                           []               [get]
+                                                [/openapi]                             []               [get]
+                                                [/openid/v1/jwks/]                     []               [get]
+                                                [/openid/v1/jwks]                      []               [get]
+                                                [/readyz]                              []               [get]
+                                                [/readyz]                              []               [get]
+                                                [/version/]                            []               [get]
+                                                [/version/]                            []               [get]
+                                                [/version]                             []               [get]
+                                                [/version]                             []               [get]

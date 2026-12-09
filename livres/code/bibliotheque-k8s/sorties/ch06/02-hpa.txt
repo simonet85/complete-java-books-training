@@ -1,0 +1,19 @@
+== Activer l'autoscaling dans le chart
+== Le premier etat, sans mesure
+NAME           REFERENCE                 TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+bibliotheque   Deployment/bibliotheque   cpu: <unknown>/60%   1         4         1          0s
+== Attendre une mesure de metrics-server
+NAME           REFERENCE                 TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+bibliotheque   Deployment/bibliotheque   cpu: 3%/60%   1         4         1          33s
+Metrics:                                               ( current / target )
+  resource cpu on pods  (as a percentage of request):  3% (3m) / 60%
+Min replicas:                                          1
+Max replicas:                                          4
+Deployment pods:                                       1 current / 1 desired
+Conditions:
+  Type            Status  Reason              Message
+  ----            ------  ------              -------
+  AbleToScale     True    ReadyForNewScale    recommended size matches current size
+  ScalingActive   True    ValidMetricFound    the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  False   DesiredWithinRange  the desired count is within the acceptable range
+Events:

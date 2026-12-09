@@ -1,0 +1,15 @@
+== Trois repliques, un PDB et une nouvelle version
+deployment "bibliotheque" successfully rolled out
+NAME                            READY   STATUS    RESTARTS   AGE   IP            NODE                   NOMINATED NODE   READINESS GATES
+bibliotheque-65f8b6fcbb-984f6   1/1     Running   0          14s   10.244.0.79   biblio-control-plane   <none>           <none>
+bibliotheque-65f8b6fcbb-b6wnr   1/1     Running   0          8s    10.244.0.81   biblio-control-plane   <none>           <none>
+bibliotheque-65f8b6fcbb-mtsht   1/1     Running   0          11s   10.244.0.80   biblio-control-plane   <none>           <none>
+== Le PDB protege au moins une replique
+NAME           MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+bibliotheque   1               N/A               2                     14s
+== Les requetes voient la nouvelle version
+{"version":"1.1","pod":"bibliotheque-65f8b6fcbb-b6wnr","adresse":"10.244.0.81","depuis":"2026-12-09T15:15:19.111789893Z"}
+{"version":"1.1","pod":"bibliotheque-65f8b6fcbb-mtsht","adresse":"10.244.0.80","depuis":"2026-12-09T15:15:19.325386748Z"}
+{"version":"1.1","pod":"bibliotheque-65f8b6fcbb-984f6","adresse":"10.244.0.79","depuis":"2026-12-09T15:15:19.517653811Z"}
+{"version":"1.1","pod":"bibliotheque-65f8b6fcbb-b6wnr","adresse":"10.244.0.81","depuis":"2026-12-09T15:15:19.720600358Z"}
+{"version":"1.1","pod":"bibliotheque-65f8b6fcbb-b6wnr","adresse":"10.244.0.81","depuis":"2026-12-09T15:15:19.932096076Z"}

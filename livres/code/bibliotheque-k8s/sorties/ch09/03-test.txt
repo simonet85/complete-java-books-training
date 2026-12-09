@@ -1,0 +1,19 @@
+== Le test du chart, apres le deploiement
+NAME: bibliotheque
+LAST DEPLOYED: Wed Dec  9 15:16:25 2026
+NAMESPACE: biblio
+STATUS: deployed
+REVISION: 3
+DESCRIPTION: Upgrade complete
+TEST SUITE:     bibliotheque-test-connexion
+Last Started:   Wed Dec  9 15:16:33 2026
+Last Completed: Wed Dec  9 15:16:35 2026
+Phase:          Succeeded
+
+POD LOGS: bibliotheque-test-connexion (curl)
+[{"isbn":"9780000000042","titre":"La mer au bout de la nuit","auteur":"Awa Diallo","annee":2018},{"isbn":"9780000000003","titre":"Les saisons du baobab","auteur":"Koffi Mensah","annee":2021},{"isbn":"9780000000006","titre":"Une histoire de lignes","auteur":"Claire Roux","annee":2019},{"isbn":"9780000000010","titre":"Le silence des machines","auteur":"Linus Kamara","annee":2023},{"isbn":"9780000000017","titre":"Carnets de la bibliothèque","auteur":"Nadia Belkacem","annee":2016}]
+== Le Pod de test reste consultable dans le namespace
+NAME                           READY   STATUS      RESTARTS   AGE
+bibliotheque-d6d986df7-l22h4   1/1     Running     0          11s
+bibliotheque-test-connexion    0/1     Completed   0          3s
+client                         1/1     Running     0          22s

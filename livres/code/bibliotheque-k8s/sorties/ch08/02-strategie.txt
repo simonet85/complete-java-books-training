@@ -1,0 +1,31 @@
+== La strategie de mise a jour
+  strategy:
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        checksum/config: 04f932080325410002dc1594880ab64112dc9366f25ea115b38207c0765766e2
+== Les ReplicaSets gardes pour l'historique
+NAME                      DESIRED   CURRENT   READY   AGE
+bibliotheque-65f8b6fcbb   3         3         3       16s
+bibliotheque-cc8d4f9c6    0         0         0       20s
+== L'historique des rollouts
+deployment.apps/bibliotheque 
+REVISION  CHANGE-CAUSE
+1         <none>
+2         <none>
+
+== Le budget de perturbation
+Name:           bibliotheque
+Namespace:      biblio
+Min available:  1
+Selector:       app.kubernetes.io/instance=bibliotheque,app.kubernetes.io/name=bibliotheque
+Status:
+    Allowed disruptions:  2
+    Current:              3
+    Desired:              1
+    Total:                3
+Events:                   <none>

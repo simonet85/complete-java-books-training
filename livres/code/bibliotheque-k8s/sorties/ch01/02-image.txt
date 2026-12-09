@@ -1,0 +1,15 @@
+== Compiler et tester le service
+-rw-r--r-- 1 DELL 197121 13K Dec  9 14:24 target/bibliotheque-k8s-1.0.0.jar
+== Construire l'image
+#9 exporting manifest sha256:ee0f374336f015c68ac52c9f4ce426daec911840d7be943fae7f051deda87835 done
+#9 exporting config sha256:e154ec02641687f8db1a9253d3233d0f1fc82c8e61272b76f3d7ae8c1a13e084 done
+#9 exporting attestation manifest sha256:adfaa92f46e0cf47c96bb9c6db4e9124ac1f79674ffb2b042b78583ae73d70ea 0.0s done
+#9 exporting manifest list sha256:36d4ba97f3b37dd6f8193e64bee4a143bbd80675ee6858840b0cc4d9686fc054
+#9 exporting manifest list sha256:36d4ba97f3b37dd6f8193e64bee4a143bbd80675ee6858840b0cc4d9686fc054 0.0s done
+#9 naming to docker.io/library/bibliotheque-k8s:1.0 done
+#9 unpacking to docker.io/library/bibliotheque-k8s:1.0 0.0s done
+#9 DONE 0.1s
+== Charger l'image dans le noeud kind
+Image: "bibliotheque-k8s:1.0" with ID "sha256:36d4ba97f3b37dd6f8193e64bee4a143bbd80675ee6858840b0cc4d9686fc054" not yet present on node "biblio-control-plane", loading...
+== L'image vue par containerd
+docker.io/library/bibliotheque-k8s              1.0                  e154ec0264168       110MB

@@ -1,0 +1,5 @@
+lister les pods          : yes
+lire les journaux        : yes
+supprimer un pod         : no
+lister les secrets       : no
+creer un deployment      : no

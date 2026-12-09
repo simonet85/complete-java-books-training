@@ -1,0 +1,67 @@
+== L'arborescence du chart
+helm/bibliotheque/Chart.yaml
+helm/bibliotheque/templates/NOTES.txt
+helm/bibliotheque/templates/_helpers.tpl
+helm/bibliotheque/templates/configmap.yaml
+helm/bibliotheque/templates/cronjob.yaml
+helm/bibliotheque/templates/deployment.yaml
+helm/bibliotheque/templates/hpa.yaml
+helm/bibliotheque/templates/ingress.yaml
+helm/bibliotheque/templates/job.yaml
+helm/bibliotheque/templates/pdb.yaml
+helm/bibliotheque/templates/role.yaml
+helm/bibliotheque/templates/secret.yaml
+helm/bibliotheque/templates/service.yaml
+helm/bibliotheque/templates/serviceaccount.yaml
+helm/bibliotheque/values.yaml
+== Verifier le chart
+==> Linting helm/bibliotheque
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+== Les objets que le chart produirait
+kind: ConfigMap
+kind: Deployment
+kind: Pod
+kind: Role
+kind: RoleBinding
+kind: Secret
+kind: Service
+kind: ServiceAccount
+== Les valeurs par defaut (extrait)
+replicaCount: 1
+
+image:
+  repository: bibliotheque-k8s
+  tag: "1.0"
+  pullPolicy: IfNotPresent
+
+config:
+  version: "1.0"
+  message: "catalogue de la bibliotheque"
+
+secret:
+  jeton: "jeton-atelier"
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+ingress:
+  enabled: false
+  className: nginx
+  host: bibliotheque.test
+  path: /
+  pathType: Prefix
+  tls:
+    enabled: false
+    secretName: bibliotheque-tls
+
+strategy:
+  maxSurge: 1
+  maxUnavailable: 0
+
+resources:
+  requests:
+    cpu: 100m

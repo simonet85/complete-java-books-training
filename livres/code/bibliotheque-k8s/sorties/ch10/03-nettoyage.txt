@@ -1,0 +1,12 @@
+== Supprimer la release
+release "bibliotheque" uninstalled
+== Supprimer le namespace et tout ce qu'il contient
+namespace "biblio" deleted
+== Il ne reste plus de namespace biblio
+NAME                 STATUS   AGE
+default              Active   24m
+ingress-nginx        Active   17m
+kube-node-lease      Active   24m
+kube-public          Active   24m
+kube-system          Active   24m
+local-path-storage   Active   24m

@@ -1,0 +1,11 @@
+== Activer le Job d'export dans le chart
+== Le Job
+NAME                  STATUS    COMPLETIONS   DURATION   AGE
+bibliotheque-export   Running   0/1           0s         0s
+== Attendre la fin
+job.batch/bibliotheque-export condition met
+NAME                  STATUS     COMPLETIONS   DURATION   AGE
+bibliotheque-export   Complete   1/1           3s         3s
+== Le journal du Pod
+exporte 5 livres vers /export/catalogue.json
+instant 2026-12-09T15:13:58.161099921Z

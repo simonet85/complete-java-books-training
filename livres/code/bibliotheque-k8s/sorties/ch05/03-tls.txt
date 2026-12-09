@@ -1,0 +1,11 @@
+== Fabriquer un certificat d'atelier
+subject=CN=bibliotheque.test
+X509v3 Subject Alternative Name: 
+    DNS:bibliotheque.test
+== Poser le Secret TLS
+secret/bibliotheque-tls created
+== Activer TLS dans le chart
+NAME           CLASS   HOSTS               ADDRESS   PORTS     AGE
+bibliotheque   nginx   bibliotheque.test             80, 443   4s
+== Une requete HTTPS avec le nom du certificat
+{"version":"1.0","pod":"bibliotheque-cc8d4f9c6-stb5t","adresse":"10.244.0.21","depuis":"2026-12-09T15:00:19.631460297Z"}

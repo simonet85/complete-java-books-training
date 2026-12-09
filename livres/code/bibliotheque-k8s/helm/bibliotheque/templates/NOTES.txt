@@ -1,0 +1,10 @@
+Le service {{ include "bibliotheque.nom" . }} est installé dans le namespace {{ .Release.Namespace }}.
+
+Pour l'atteindre depuis le poste :
+
+  kubectl port-forward -n {{ .Release.Namespace }} service/{{ include "bibliotheque.nom" . }} 8080:{{ .Values.service.port }}
+
+Puis :
+
+  curl http://127.0.0.1:8080/version
+  curl http://127.0.0.1:8080/livres

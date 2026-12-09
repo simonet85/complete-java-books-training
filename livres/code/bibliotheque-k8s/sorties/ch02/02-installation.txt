@@ -1,0 +1,42 @@
+== Creer le namespace
+namespace/biblio created
+== Installer
+NAME: bibliotheque
+LAST DEPLOYED: Wed Dec  9 14:50:13 2026
+NAMESPACE: biblio
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+NOTES:
+Le service bibliotheque est installé dans le namespace biblio.
+
+Pour l'atteindre depuis le poste :
+
+  kubectl port-forward -n biblio service/bibliotheque 8080:80
+
+Puis :
+
+  curl http://127.0.0.1:8080/version
+  curl http://127.0.0.1:8080/livres
+== Etat de la release
+NAME: bibliotheque
+LAST DEPLOYED: Wed Dec  9 14:50:13 2026
+NAMESPACE: biblio
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+RESOURCES:
+==> v1/ConfigMap
+== Les objets rendus
+kind: ConfigMap
+kind: Deployment
+kind: Role
+kind: RoleBinding
+kind: Secret
+kind: Service
+kind: ServiceAccount
+== Les pods
+NAME                           READY   STATUS    RESTARTS   AGE   IP           NODE                   NOMINATED NODE   READINESS GATES
+bibliotheque-cc8d4f9c6-v9g2l   1/1     Running   0          3s    10.244.0.7   biblio-control-plane   <none>           <none>
+== Le service
+{"version":"1.0","pod":"bibliotheque-cc8d4f9c6-v9g2l","adresse":"10.244.0.7","depuis":"2026-12-09T14:50:17.766635742Z"}

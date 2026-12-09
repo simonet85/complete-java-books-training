@@ -1,0 +1,11 @@
+== Avant la panne
+{"etat":"ok","sonde":"readiness","pod":"bibliotheque-cc8d4f9c6-nhm8k"}
+== Declencher une panne de preparation
+{"etat":"bascule","mode":"panne","pod":"bibliotheque-cc8d4f9c6-nhm8k"}
+== L'EndpointSlice marque le Pod non pret
+10.244.0.14 ready=false
+HTTP 000
+command terminated with exit code 7
+== Retour a la normale, par l'adresse du Pod
+{"etat":"ok","message":"service de nouveau pret"}
+10.244.0.14 ready=true

@@ -1,0 +1,38 @@
+== Le namespace
+namespace/biblio created
+== Installer le chart
+NAME: bibliotheque
+LAST DEPLOYED: Wed Dec  9 14:49:15 2026
+NAMESPACE: biblio
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+NOTES:
+Le service bibliotheque est installé dans le namespace biblio.
+
+Pour l'atteindre depuis le poste :
+
+  kubectl port-forward -n biblio service/bibliotheque 8080:80
+
+Puis :
+
+  curl http://127.0.0.1:8080/version
+  curl http://127.0.0.1:8080/livres
+== Les objets de la release
+NAME                               READY   STATUS    RESTARTS   AGE
+pod/bibliotheque-cc8d4f9c6-gbftg   1/1     Running   0          3s
+
+NAME                   TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+service/bibliotheque   ClusterIP   10.96.207.184   <none>        80/TCP    4s
+
+NAME                           READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/bibliotheque   1/1     1            1           4s
+
+NAME                                     DESIRED   CURRENT   READY   AGE
+replicaset.apps/bibliotheque-cc8d4f9c6   1         1         1       4s
+== La release Helm
+NAME        	NAMESPACE	REVISION	UPDATED                              	STATUS  	CHART             	APP VERSION
+bibliotheque	biblio   	1       	2026-12-09 14:49:15.4444967 +0000 UTC	deployed	bibliotheque-0.1.0	1.0        
+== Le service repond dans le cluster
+{"version":"1.0","pod":"bibliotheque-cc8d4f9c6-gbftg","adresse":"10.244.0.5","depuis":"2026-12-09T14:49:31.827023690Z"}
+[{"isbn":"9780000000042","titre":"La mer au bout de la nuit","auteur":"Awa Diallo","annee":2018},{"isbn":"9780000000003","titre":"Les saisons du baobab","auteur":"Koffi Mensah","annee":2021},{"isbn":"9780000000006","titre":"Une histoire de lignes","auteur":"Claire Roux","annee":2019},{"isbn":"9780000000010","titre":"Le silence des machines","auteur":"Linus Kamara","annee":2023},{"isbn":"9780000000017","titre":"Carnets de la bibliothèque","auteur":"Nadia Belkacem","annee":2016}]

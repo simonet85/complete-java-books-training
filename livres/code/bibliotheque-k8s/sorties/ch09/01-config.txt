@@ -1,0 +1,27 @@
+== Changer la version dans la ConfigMap
+apiVersion: v1
+data:
+  BIBLIOTHEQUE_VERSION: "2.0"
+  MESSAGE: catalogue de la bibliotheque, edition 2
+kind: ConfigMap
+metadata:
+  annotations:
+    meta.helm.sh/release-name: bibliotheque
+    meta.helm.sh/release-namespace: biblio
+  creationTimestamp: "2026-12-09T15:16:11Z"
+  labels:
+    app.kubernetes.io/instance: bibliotheque
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: bibliotheque
+    app.kubernetes.io/version: "1.0"
+    helm.sh/chart: bibliotheque-0.1.0
+  name: bibliotheque-config
+  namespace: biblio
+  resourceVersion: "6585"
+  uid: ec90af3f-609a-4ccb-b4cf-169d5a52513a
+== Les pods ont suivi le changement
+NAME                            READY   STATUS    RESTARTS   AGE
+bibliotheque-6bd459d9c8-wxr47   1/1     Running   0          8s
+{"version":"2.0","pod":"bibliotheque-6bd459d9c8-wxr47","adresse":"10.244.0.85","depuis":"2026-12-09T15:16:24.199636799Z"}
+== L'annotation qui a declenche le rollout
+{"checksum/config":"578b104d3e2da301e9ee254d5fad009d6b2ff388bf56f3a108e65e3ecf128e05","checksum/secret":"3f4e1323258c25be75c83e293811d64ffb103c1f56e4f48c80f075764f907dfb"}

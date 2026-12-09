@@ -1,0 +1,30 @@
+== Activer l'Ingress dans le chart
+== L'objet Ingress
+NAME           CLASS   HOSTS               ADDRESS   PORTS   AGE
+bibliotheque   nginx   bibliotheque.test             80      0s
+Name:             bibliotheque
+Labels:           app.kubernetes.io/instance=bibliotheque
+                  app.kubernetes.io/managed-by=Helm
+                  app.kubernetes.io/name=bibliotheque
+                  app.kubernetes.io/version=1.0
+                  helm.sh/chart=bibliotheque-0.1.0
+Namespace:        biblio
+Address:          
+Ingress Class:    nginx
+Default backend:  <default>
+Rules:
+  Host               Path  Backends
+  ----               ----  --------
+  bibliotheque.test  
+                     /   bibliotheque:80 (10.244.0.21:8080)
+Annotations:         meta.helm.sh/release-name: bibliotheque
+                     meta.helm.sh/release-namespace: biblio
+                     nginx.ingress.kubernetes.io/ssl-redirect: false
+Events:
+  Type    Reason  Age   From                      Message
+  ----    ------  ----  ----                      -------
+  Normal  Sync    0s    nginx-ingress-controller  Scheduled for sync
+== La requete avec le bon Host
+[{"isbn":"9780000000042","titre":"La mer au bout de la nuit","auteur":"Awa Diallo","annee":2018},{"isbn":"9780000000003","titre":"Les saisons du baobab","auteur":"Koffi Mensah","annee":2021},{"isbn":"9780000000006","titre":"Une histoire de lignes","auteur":"Claire Roux","annee":2019},{"isbn":"9780000000010","titre":"Le silence des machines","auteur":"Linus Kamara","annee":2023},{"isbn":"9780000000017","titre":"Carnets de la bibliothèque","auteur":"Nadia Belkacem","annee":2016}]
+== Sans le Host, le controleur ne sait pas ou aller
+HTTP 404

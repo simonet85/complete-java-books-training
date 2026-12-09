@@ -1,0 +1,12 @@
+== Un Job qui echoue volontairement
+job.batch/echec created
+job.batch/echec condition met
+== Le Job et ses deux tentatives
+NAME              STATUS   COMPLETIONS   DURATION   AGE
+job.batch/echec   Failed   0/1           13s        13s
+
+NAME              READY   STATUS   RESTARTS   AGE
+pod/echec-c9twd   0/1     Error    0          3s
+pod/echec-pfk9w   0/1     Error    0          13s
+== Le journal de la derniere tentative
+export impossible : la source est indisponible

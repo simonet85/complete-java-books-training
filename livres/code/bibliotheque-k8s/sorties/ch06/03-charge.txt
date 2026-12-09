@@ -1,0 +1,20 @@
+== Avant la charge
+NAME           REFERENCE                 TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+bibliotheque   Deployment/bibliotheque   cpu: 3%/60%   1         4         1          33s
+== Lancer six boucles de calcul dans un Pod
+pod/charge created
+== Attendre que l'HPA reagisse
+NAME           REFERENCE                 TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+bibliotheque   Deployment/bibliotheque   cpu: 491%/60%   1         4         4          76s
+NAME                           CPU(cores)   MEMORY(bytes)   
+bibliotheque-cc8d4f9c6-cwbw2   339m         26Mi            
+bibliotheque-cc8d4f9c6-kgp46   491m         31Mi            
+bibliotheque-cc8d4f9c6-v4462   349m         26Mi            
+bibliotheque-cc8d4f9c6-z8szt   361m         26Mi            
+NAME                           READY   STATUS    RESTARTS   AGE
+bibliotheque-cc8d4f9c6-cwbw2   1/1     Running   0          16s
+bibliotheque-cc8d4f9c6-kgp46   1/1     Running   0          94s
+bibliotheque-cc8d4f9c6-v4462   1/1     Running   0          16s
+bibliotheque-cc8d4f9c6-z8szt   1/1     Running   0          16s
+== Arreter la charge
+pod "charge" deleted from biblio namespace

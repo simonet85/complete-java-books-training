@@ -4,13 +4,13 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 
 ## Où en est la série
 
-- Tomes 0 à 27 et un hors-série « Programmer avec un assistant IA (Claude Code) » : **tous écrits**.
-- Tomes 1 à 4 validés ; tomes 0 et 5 à 27 et hors-série **écrits, à valider** (leurs PDF sont dans `livres/`).
+- Tomes 0 à 28 et un hors-série « Programmer avec un assistant IA (Claude Code) » : **tous écrits**.
+- Tomes 1 à 4 validés ; tomes 0 et 5 à 28 et hors-série **écrits, à valider** (leurs PDF sont dans `livres/`).
 - Dépôt : `https://github.com/simonet85/complete-java-books-training.git`, branche `main`.
-- Tout est poussé : 29 PDF suivis par Git (dont `Tests_avances.pdf`, `Algorithmes.pdf`, `Observabilite.pdf`, `Reseaux.pdf`, `DDD_et_architecture_hexagonale.pdf`, `Spring_avance.pdf`, `Performance_JVM.pdf`, `Conception_API.pdf`, `Bases_de_donnees_avancees.pdf`, `Cloud_avec_LocalStack.pdf`, `Programmer_avec_Claude_Code.pdf`, `Securite.pdf` et `Angular_et_Spring_Boot.pdf`), `README.md` et `index.html` à jour.
+- Tout est poussé : 30 PDF suivis par Git (dont `Tests_avances.pdf`, `Algorithmes.pdf`, `Observabilite.pdf`, `Reseaux.pdf`, `DDD_et_architecture_hexagonale.pdf`, `Spring_avance.pdf`, `Performance_JVM.pdf`, `Conception_API.pdf`, `Bases_de_donnees_avancees.pdf`, `Cloud_avec_LocalStack.pdf`, `Kubernetes_avance.pdf`, `Programmer_avec_Claude_Code.pdf`, `Securite.pdf` et `Angular_et_Spring_Boot.pdf`), `README.md` et `index.html` à jour.
 - Les `.html` des livres ne sont pas versionnés (fichiers générés, voir `.gitignore`).
 
-**En attente :** relecture/validation des tomes 5 à 27 et du hors-série. Correction connue : tome 10, chapitre 6, l'explication de `@Bean(destroyMethod = "")` est à revoir (voir `README.md`, section tome 10). Prochain tome planifié : 28 Kubernetes avancé.
+**En attente :** relecture/validation des tomes 5 à 28 et du hors-série. Correction connue : tome 10, chapitre 6, l'explication de `@Bean(destroyMethod = "")` est à revoir (voir `README.md`, section tome 10). Prochain tome planifié : 29 Qualité et dette technique.
 
 ## Tome 15 écrit : Sécurité
 
@@ -148,6 +148,18 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 
 **Reste à faire :** relecture et validation du tome 27.
 
+## Tome 28 écrit : Kubernetes avancé
+
+**Sujet :** empaqueter la bibliothèque dans un chart Helm et l'exploiter sur un cluster kind : sondes et ressources, RBAC au moindre privilège, Ingress et TLS, HPA avec metrics-server, Jobs et CronJobs, rolling update et PDB, ConfigMap et Secret avec checksums, test Helm, puis une pile complète et une porte de vérification.
+
+- Projet `livres/code/bibliotheque-k8s` : Java 17, Maven, service HTTP du JDK (aucun framework, aucune base), kind 0.33.0 (Kubernetes 1.37.0), kubectl 1.36.1, Helm 4.3.3, ingress-nginx et metrics-server installés par Helm ; 11 tests.
+- Dix chapitres ; 30 scripts joués par `executer.py`, 30 sorties réelles dans `sorties/` ; la campagne recrée le cluster, construit l'image, la charge dans kind, exécute les scripts dans l'ordre, puis laisse le cluster en place pour les reprises.
+- Résultats réels : readiness retirée de l'EndpointSlice (`ready=false`) puis rendue ; redémarrage de liveness avec code 143 (SIGTERM) ; RBAC `yes/yes/no` et deux refus `403` ; Ingress `200` avec le Host et `404` sans ; certificat d'atelier et HTTPS ; HPA passé de 1 à 4 réplicas avec une mesure à 491 % de la requête pour une cible de 60 % ; Job d'export réussi, Job d'échec après deux tentatives, CronJob suspendu déclenché à la main ; rolling update de 3 Pods, PDB `ALLOWED DISRUPTIONS 2`, rollback Helm vers la version 1.0 ; ConfigMap 2.0 et jeton `jeton-2` après rollouts par checksum ; `helm test` réussi ; porte finale 6/6 ; nettoyage du namespace.
+- 69 pages ; 9 schémas SVG produits par `sources-k8s/figures.py` et extraits par `sources-k8s/assemble.py` (`@@cmd`, `@@sh`, `@@out`, `@@file`, `@@frag`, `@@fig`) ; toutes les sorties affichées proviennent de `sorties/`.
+- Points durs consignés : `MSYS_NO_PATHCONV=1` casse le classpath de Maven (classworlds) ; une readiness en échec ferme le Service alors que le processus vit encore ; `kubectl auth can-i` sort en code 1 sur « no » et interrompt `set -e` ; les Pods de test et de Job ne doivent pas porter les labels du Deployment, sinon le HPA signale `missing request for cpu` ; Helm et le HPA se disputent `spec.replicas` (reprise avec `--force-conflicts`) ; `.dockerignore` ne doit pas exclure `target/` ; le contrôleur Ingress met quelques secondes à charger une règle (premier `404` trompeur) ; OpenSSL natif n'écrit pas dans `/tmp` quand la conversion MSYS est désactivée ; une virgule dans `--set` doit être échappée ; un Pod en cours d'arrêt répond encore avec l'ancienne version ; `kubectl logs job/...` choisit la première tentative, pas la dernière.
+
+**Reste à faire :** relecture et validation du tome 28.
+
 ## Feuille de route des tomes 17 à 31 (décidée le 7 décembre 2026, complétée)
 
 Ordre proposé, ajustable ; un tome reste terminé (tests exécutés, texte, PDF, compte rendu) avant le suivant.
@@ -171,7 +183,7 @@ Ordre proposé, ajustable ; un tome reste terminé (tests exécutés, texte, PDF
 
 - **26. Bases avancées** — **écrit** : plans d'exécution et index, statistiques et coûts, pagination, partitionnement Oracle, cache Redis, recherche Elasticsearch, cohérence des copies.
 - **27. Cloud avec LocalStack** — **écrit** : S3 versionné et URL présignées, SQS standard/FIFO et lettre morte, DynamoDB clé composite/index/verrou/transactions, Lambda java17 déclenchée par SQS, IAM, chaîne S3 → SQS → Lambda → DynamoDB idempotente ; aucun compte AWS.
-- **28. Kubernetes avancé** — Helm, RBAC, ingress, autoscaling, sondes, jobs ; prolonge le tome 6.
+- **28. Kubernetes avancé** — **écrit** : Helm, RBAC, ingress, autoscaling, sondes, jobs ; prolonge le tome 6.
 - **29. Qualité et dette technique** — SonarQube, SpotBugs, Checkstyle, refactoring guidé et revue.
 - **30. Maven et Gradle avancés** — multi-modules, BOM, profils, publication.
 

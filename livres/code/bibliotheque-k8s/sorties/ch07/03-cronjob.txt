@@ -1,0 +1,11 @@
+== Activer le CronJob, en pause
+NAME                       SCHEDULE      TIMEZONE   SUSPEND   ACTIVE   LAST SCHEDULE   AGE
+bibliotheque-export-cron   */5 * * * *   <none>     True      0        <none>          0s
+== Le declencher a la main
+job.batch/export-manuel created
+job.batch/export-manuel condition met
+exporte 5 livres vers /export/catalogue.json
+instant 2026-12-09T15:14:16.747847432Z
+NAME            STATUS     COMPLETIONS   DURATION   AGE
+echec           Failed     0/1           18s        18s
+export-manuel   Complete   1/1           3s         4s

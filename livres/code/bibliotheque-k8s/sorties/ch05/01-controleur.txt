@@ -1,0 +1,21 @@
+== Ajouter le depot du controleur
+"ingress-nginx" already exists with the same configuration, skipping
+Hang tight while we grab the latest from your chart repositories...
+...Successfully got an update from the "metrics-server" chart repository
+...Successfully got an update from the "ingress-nginx" chart repository
+Update Complete. ⎈Happy Helming!⎈
+== Installer ingress-nginx
+  kind: Secret
+  metadata:
+    name: example-tls
+    namespace: foo
+  data:
+    tls.crt: <base64 encoded cert>
+    tls.key: <base64 encoded key>
+  type: kubernetes.io/tls
+== Le controleur
+NAME                                           READY   STATUS    RESTARTS   AGE
+pod/ingress-nginx-controller-66f85b674-6gb5q   1/1     Running   0          4m2s
+
+NAME                               TYPE       CLUSTER-IP      EXTERNAL-IP   PORT(S)                      AGE
+service/ingress-nginx-controller   NodePort   10.96.218.234   <none>        80:31317/TCP,443:30828/TCP   4m2s

@@ -1,0 +1,21 @@
+== Les ressources demandees et les limites
+    Limits:
+      cpu:     500m
+      memory:  192Mi
+    Requests:
+      cpu:      100m
+      memory:   96Mi
+    Liveness:   http-get http://:http/sante delay=0s timeout=1s period=5s #success=1 #failure=3
+    Readiness:  http-get http://:http/pret delay=0s timeout=1s period=3s #success=1 #failure=2
+    Startup:    http-get http://:http/sante delay=0s timeout=1s period=2s #success=1 #failure=30
+    Environment Variables from:
+      bibliotheque-config  ConfigMap  Optional: false
+== Casser aussi la sonde de vivacite
+{"etat":"bascule","mode":"panne-totale","pod":"bibliotheque-cc8d4f9c6-nhm8k"}
+== Le kubelet a redemarre le conteneur
+NAME                           READY   STATUS    RESTARTS     AGE
+bibliotheque-cc8d4f9c6-nhm8k   1/1     Running   1 (8s ago)   46s
+    Last State:     Terminated
+      Reason:       Error
+      Exit Code:    143
+    Restart Count:  1

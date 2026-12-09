@@ -1,0 +1,41 @@
+== La release
+NAME        	NAMESPACE	REVISION	UPDATED                              	STATUS  	CHART             	APP VERSION
+bibliotheque	biblio   	1       	2026-12-09 15:12:00.3920464 +0000 UTC	deployed	bibliotheque-0.1.0	1.0        
+REVISION	UPDATED                 	STATUS  	CHART             	APP VERSION	DESCRIPTION     
+1       	Wed Dec  9 15:12:00 2026	deployed	bibliotheque-0.1.0	1.0        	Install complete
+== Les objets de la pile
+NAME                               READY   STATUS      RESTARTS   AGE
+pod/bibliotheque-cc8d4f9c6-7sdbk   1/1     Running     0          38s
+pod/bibliotheque-cc8d4f9c6-ktcvv   1/1     Running     0          38s
+pod/bibliotheque-export-zwkbh      0/1     Completed   0          38s
+pod/bibliotheque-test-connexion    0/1     Completed   0          3s
+pod/client                         1/1     Running     0          35s
+
+NAME                   TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+service/bibliotheque   ClusterIP   10.96.198.246   <none>        80/TCP    38s
+
+NAME                           READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/bibliotheque   2/2     2            2           38s
+
+NAME                                     DESIRED   CURRENT   READY   AGE
+replicaset.apps/bibliotheque-cc8d4f9c6   2         2         2       38s
+
+NAME                                               REFERENCE                 TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/bibliotheque   Deployment/bibliotheque   cpu: 5%/60%   2         4         2          38s
+
+NAME                            STATUS     COMPLETIONS   DURATION   AGE
+job.batch/bibliotheque-export   Complete   1/1           3s         38s
+== Les objets avances
+NAME                                     CLASS   HOSTS               ADDRESS         PORTS   AGE
+ingress.networking.k8s.io/bibliotheque   nginx   bibliotheque.test   10.96.218.234   80      38s
+
+NAME                                               REFERENCE                 TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/bibliotheque   Deployment/bibliotheque   cpu: 5%/60%   2         4         2          38s
+
+NAME                                      MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+poddisruptionbudget.policy/bibliotheque   1               N/A               1                     38s
+
+NAME                            STATUS     COMPLETIONS   DURATION   AGE
+job.batch/bibliotheque-export   Complete   1/1           3s         38s
+== Ce que voit l'utilisateur
+{"version":"1.0","pod":"bibliotheque-cc8d4f9c6-7sdbk","adresse":"10.244.0.64","depuis":"2026-12-09T15:12:38.511097003Z"}

@@ -1,0 +1,8 @@
+== Une action autorisee : lister les pods
+NAME                           READY   STATUS    RESTARTS   AGE
+bibliotheque-cc8d4f9c6-dj5v2   1/1     Running   0          6s
+client                         1/1     Running   0          2s
+== Une action refusee : lire les secrets
+Error from server (Forbidden): secrets is forbidden: User "system:serviceaccount:biblio:bibliotheque" cannot list resource "secrets" in API group "" in the namespace "biblio"
+== Une action refusee : supprimer un pod
+Error from server (Forbidden): pods "bibliotheque-cc8d4f9c6-dj5v2" is forbidden: User "system:serviceaccount:biblio:bibliotheque" cannot delete resource "pods" in API group "" in the namespace "biblio"

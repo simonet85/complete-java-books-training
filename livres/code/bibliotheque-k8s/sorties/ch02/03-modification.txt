@@ -1,0 +1,35 @@
+== Passer a deux repliques
+Release "bibliotheque" has been upgraded. Happy Helming!
+NAME: bibliotheque
+LAST DEPLOYED: Wed Dec  9 14:50:18 2026
+NAMESPACE: biblio
+STATUS: deployed
+REVISION: 2
+DESCRIPTION: Upgrade complete
+NOTES:
+Le service bibliotheque est installé dans le namespace biblio.
+
+Pour l'atteindre depuis le poste :
+
+  kubectl port-forward -n biblio service/bibliotheque 8080:80
+
+Puis :
+
+  curl http://127.0.0.1:8080/version
+  curl http://127.0.0.1:8080/livres
+NAME                           READY   STATUS    RESTARTS   AGE
+bibliotheque-cc8d4f9c6-n68lm   1/1     Running   0          4s
+bibliotheque-cc8d4f9c6-v9g2l   1/1     Running   0          9s
+== L'historique
+REVISION	UPDATED                 	STATUS    	CHART             	APP VERSION	DESCRIPTION     
+1       	Wed Dec  9 14:50:13 2026	superseded	bibliotheque-0.1.0	1.0        	Install complete
+2       	Wed Dec  9 14:50:18 2026	deployed  	bibliotheque-0.1.0	1.0        	Upgrade complete
+== Revenir a la revision 1
+Rollback was a success! Happy Helming!
+REVISION	UPDATED                 	STATUS    	CHART             	APP VERSION	DESCRIPTION     
+1       	Wed Dec  9 14:50:13 2026	superseded	bibliotheque-0.1.0	1.0        	Install complete
+2       	Wed Dec  9 14:50:18 2026	superseded	bibliotheque-0.1.0	1.0        	Upgrade complete
+3       	Wed Dec  9 14:50:22 2026	deployed  	bibliotheque-0.1.0	1.0        	Rollback to 1   
+NAME                           READY   STATUS        RESTARTS   AGE
+bibliotheque-cc8d4f9c6-n68lm   1/1     Terminating   0          5s
+bibliotheque-cc8d4f9c6-v9g2l   1/1     Running       0          10s
