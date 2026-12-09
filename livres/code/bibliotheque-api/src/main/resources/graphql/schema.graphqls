@@ -1,0 +1,33 @@
+type Query {
+  livres(recherche: String, genre: String, page: Int = 0, taille: Int = 10): PageLivres!
+  livre(isbn: ID!): Livre
+}
+
+type Mutation {
+  ajouterLivre(input: LivreInput!): Livre!
+}
+
+type PageLivres {
+  contenu: [Livre!]!
+  page: Int!
+  taille: Int!
+  total: Int!
+  pages: Int!
+}
+
+type Livre {
+  isbn: ID!
+  titre: String!
+  auteur: String!
+  annee: Int!
+  genre: String!
+  disponible: Boolean!
+}
+
+input LivreInput {
+  isbn: ID!
+  titre: String!
+  auteur: String!
+  annee: Int!
+  genre: String!
+}

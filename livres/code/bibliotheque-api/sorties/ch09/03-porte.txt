@@ -1,0 +1,6 @@
+OK  contrat v1 inchangé
+OK  contrat v2 documente genre et disponibilité
+OK  évolution compatible acceptée  (API changes are backward compatible)
+OK  tests de contrat verts  (3 tests, 0 échec(s))
+OK  rupture détectée  (API changes broke backward compatibility)
+5/5 vérifications passent

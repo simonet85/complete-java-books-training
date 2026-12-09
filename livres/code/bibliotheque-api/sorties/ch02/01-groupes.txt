@@ -1,0 +1,30 @@
+groupe v1
+titre     : API de la bibliothèque
+version   : 2.0.0
+openapi   : 3.1.0
+serveur   : /
+chemins   : 2
+  GET    /api/v1/livres                   Lister les livres
+  POST   /api/v1/livres                   Ajouter un livre
+  GET    /api/v1/livres/{isbn}            Lire un livre par ISBN
+schémas   : LivreV1, NouveauLivre, ProblemDetail
+
+groupe v2
+titre     : API de la bibliothèque
+version   : 2.0.0
+openapi   : 3.1.0
+serveur   : /
+chemins   : 2
+  GET    /api/v2/livres                   Lister les livres avec liens
+  GET    /api/v2/livres/{isbn}            Lire un livre avec ses liens
+schémas   : EntityModelLivreV2, Link, Links, PageMetadata, PagedModelEntityModelLivreV2
+
+groupe negocie
+titre     : API de la bibliothèque
+version   : 2.0.0
+openapi   : 3.1.0
+serveur   : /
+chemins   : 1
+  GET    /api/livres                      Lister les livres, version négociée
+schémas   : 
+

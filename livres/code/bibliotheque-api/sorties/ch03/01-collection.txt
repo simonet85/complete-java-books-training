@@ -1,0 +1,4 @@
+_links    : self -> /api/v2/livres?page=1&taille=2, first -> /api/v2/livres?page=0&taille=2, last -> /api/v2/livres?page=29&taille=2, prev -> /api/v2/livres?page=0&taille=2, next -> /api/v2/livres?page=2&taille=2
+_embedded : livres
+élément   : 978-2-0000-0003-7 — liens self
+page      : 1 / 29, 60 éléments

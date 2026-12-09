@@ -1,0 +1,4 @@
+catalogue : 60 livres, 30 pages de 2
+premier    : 978-2-0000-0001-3 Les Jardins de l'aube
+liens      : first, last, next, self
+v1         : Les Jardins de l'aube — Alice Moreau (2001)

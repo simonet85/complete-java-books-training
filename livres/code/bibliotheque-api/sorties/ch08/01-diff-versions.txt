@@ -1,0 +1,11 @@
+état v1 -> v2
+incompatible
+
+  --                              What's New                              --
+  - GET    /api/v2/livres
+  - GET    /api/v2/livres/{isbn}
+  --                            What's Deleted                            --
+  - GET    /api/v1/livres
+  - POST   /api/v1/livres
+  - GET    /api/v1/livres/{isbn}
+                   API changes broke backward compatibility                 

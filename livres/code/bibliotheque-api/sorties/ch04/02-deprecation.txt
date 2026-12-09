@@ -1,0 +1,11 @@
+version 1 (défaut)
+  HTTP/1.1 200 
+  X-API-Version: 1
+  Deprecation: true
+  Sunset: Wed, 31 Dec 2027 23:59:59 GMT
+  Link: </api/v2/livres>; rel="successor-version"
+  Content-Type: application/json
+version 2 (en-tête)
+  HTTP/1.1 200 
+  X-API-Version: 2
+  Content-Type: application/json

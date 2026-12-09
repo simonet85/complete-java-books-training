@@ -1,0 +1,279 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "API de la bibliothèque",
+    "description": "Trois façons d'exposer le même catalogue : URI versionnée, en-tête, type de média. Les chemins /api/v1 et /api/v2 sont figés ; /api/livres négocie sa version.",
+    "contact": {
+      "name": "Atelier bibliothèque",
+      "url": "https://bibliotheque.exemple"
+    },
+    "license": {
+      "name": "Usage pédagogique"
+    },
+    "version": "2.0.0"
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Livres v1",
+      "description": "Version 1 de l'API, figée"
+    }
+  ],
+  "paths": {
+    "/api/v1/livres": {
+      "get": {
+        "tags": [
+          "Livres v1"
+        ],
+        "summary": "Lister les livres",
+        "description": "Liste filtrée, sans métadonnées de pagination.",
+        "operationId": "lister",
+        "parameters": [
+          {
+            "name": "recherche",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "genre",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Numéro de page, à partir de 0",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "taille",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 10,
+              "maximum": 50,
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LivreV1"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Livres v1"
+        ],
+        "summary": "Ajouter un livre",
+        "description": "Crée un livre. La réponse porte l'en-tête Location.",
+        "operationId": "ajouter",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NouveauLivre"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Livre créé",
+            "headers": {
+              "Location": {
+                "description": "URI du livre créé",
+                "style": "simple"
+              }
+            },
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/LivreV1"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Corps invalide",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/LivreV1"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "ISBN déjà présent",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/LivreV1"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/livres/{isbn}": {
+      "get": {
+        "tags": [
+          "Livres v1"
+        ],
+        "summary": "Lire un livre par ISBN",
+        "operationId": "lire",
+        "parameters": [
+          {
+            "name": "isbn",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Le livre",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/LivreV1"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "ISBN inconnu",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "NouveauLivre": {
+        "type": "object",
+        "properties": {
+          "isbn": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "978-2-\\d{4}-\\d{4}-\\d"
+          },
+          "titre": {
+            "type": "string",
+            "minLength": 1
+          },
+          "auteur": {
+            "type": "string",
+            "minLength": 1
+          },
+          "annee": {
+            "type": "integer",
+            "format": "int32",
+            "maximum": 2100,
+            "minimum": 1900
+          },
+          "genre": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "auteur",
+          "genre",
+          "isbn",
+          "titre"
+        ]
+      },
+      "LivreV1": {
+        "type": "object",
+        "description": "Représentation d'un livre en version 1",
+        "properties": {
+          "isbn": {
+            "type": "string",
+            "example": "978-2-0000-0001-1"
+          },
+          "titre": {
+            "type": "string"
+          },
+          "auteur": {
+            "type": "string"
+          },
+          "annee": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ProblemDetail": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "format": "uri"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string",
+            "format": "uri"
+          },
+          "properties": {
+            "type": "object",
+            "additionalProperties": {}
+          }
+        }
+      }
+    }
+  }
+}

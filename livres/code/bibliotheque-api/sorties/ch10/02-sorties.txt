@@ -1,0 +1,27 @@
+sorties/ch01/01-versions.txt   4 lignes
+sorties/ch01/02-tests.txt      8 lignes
+sorties/ch01/03-etat.txt       4 lignes
+sorties/ch02/01-groupes.txt   30 lignes
+sorties/ch02/02-operation.txt   8 lignes
+sorties/ch02/03-swagger.txt    3 lignes
+sorties/ch03/01-collection.txt   4 lignes
+sorties/ch03/02-suivre.txt     9 lignes
+sorties/ch04/01-trois-voies.txt   8 lignes
+sorties/ch04/02-deprecation.txt  11 lignes
+sorties/ch05/01-problemes.txt   8 lignes
+sorties/ch05/02-validation.txt   8 lignes
+sorties/ch06/01-requete.txt    5 lignes
+sorties/ch06/02-mutation.txt   2 lignes
+sorties/ch06/03-erreur.txt     4 lignes
+sorties/ch06/04-introspection.txt   2 lignes
+sorties/ch07/01-client.txt    11 lignes
+sorties/ch07/02-contrat.txt   12 lignes
+sorties/ch08/01-diff-versions.txt  11 lignes
+sorties/ch08/02-evolution.txt  30 lignes
+sorties/ch08/03-cassure.txt   24 lignes
+sorties/ch09/01-tests-contrat.txt   3 lignes
+sorties/ch09/02-derive.txt     2 lignes
+sorties/ch09/03-porte.txt      6 lignes
+sorties/ch10/01-bilan.txt      4 lignes
+sorties/ch10/02-sorties.txt   25 lignes
+total : 26 sorties

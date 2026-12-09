@@ -1,0 +1,9 @@
+page  0 sur 14 : Les Jardins de l'aube (978-2-0000-0001-3)
+  self : /api/v2/livres?page=0&taille=4
+  next : /api/v2/livres?page=1&taille=4
+page  1 sur 14 : Les Jardins de l'aube (978-2-0000-0005-1)
+  self : /api/v2/livres?page=1&taille=4
+  next : /api/v2/livres?page=2&taille=4
+page  2 sur 14 : Le Dernier Bibliothécaire (978-2-0000-0009-9)
+  self : /api/v2/livres?page=2&taille=4
+  next : /api/v2/livres?page=3&taille=4

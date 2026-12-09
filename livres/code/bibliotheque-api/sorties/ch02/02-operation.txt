@@ -1,0 +1,8 @@
+opération : lister
+résumé    : Lister les livres
+tags      : Livres v1
+  recherche  query  string requis=False
+  genre      query  string requis=False
+  page       query  integer requis=False
+  taille     query  integer requis=False
+  200 */* -> array

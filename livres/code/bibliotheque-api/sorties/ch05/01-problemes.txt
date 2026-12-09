@@ -1,0 +1,8 @@
+GET ISBN inconnu             404  livre-introuvable    Livre introuvable
+                             Aucun livre pour l'ISBN inconnu
+POST corps invalide          400  corps-invalide       Corps invalide, 4 erreur(s) de champ
+                             Le corps de la requête ne respecte pas le contrat.
+POST ISBN déjà présent       409  livre-deja-present   Livre déjà présent
+                             Un livre porte déjà l'ISBN 978-2-9999-0100-1
+POST text/plain              415  ?                    Unsupported Media Type
+                             Content-Type 'text/plain;charset=UTF-8' is not supported.

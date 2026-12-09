@@ -1,0 +1,5 @@
+titre       : Les Jardins de l'aube
+auteur      : Alice Moreau
+annee       : 2001
+genre       : roman
+disponible  : True

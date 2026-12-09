@@ -1,0 +1,12 @@
+message FicheLivre
+message DemandeLivre
+message DemandeListe
+message ReponseListe
+message DemandeSuivi
+service LivreService
+  rpc Lire(DemandeLivre) returns (FicheLivre);
+  rpc Lister(DemandeListe) returns (ReponseListe);
+  rpc SuivreNouveautes(DemandeSuivi) returns (stream FicheLivre);
+
+messages générés : 5
+classes Java     : 12

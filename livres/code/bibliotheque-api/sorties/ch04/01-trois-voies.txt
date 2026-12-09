@@ -1,0 +1,8 @@
+URI v1     200  application/json                               X-API-Version=None Deprecation=-
+           champs : annee, auteur, isbn, titre
+URI v2     200  application/hal+json                           X-API-Version=None Deprecation=-
+           champs : annee, auteur, disponible, genre, isbn, titre
+en-tête 2  200  application/json                               X-API-Version=2 Deprecation=-
+           champs : annee, auteur, disponible, genre, isbn, titre
+Accept v2  200  application/vnd.bibliotheque.v2+json           X-API-Version=2 Deprecation=-
+           champs : annee, auteur, disponible, genre, isbn, titre

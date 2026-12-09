@@ -1,0 +1,4 @@
+message     : Aucun livre pour l'ISBN inconnu
+code        : LIVRE_INTROUVABLE
+classification : NOT_FOUND
+data.livre  : null

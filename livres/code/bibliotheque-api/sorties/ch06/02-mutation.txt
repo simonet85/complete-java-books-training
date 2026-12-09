@@ -1,0 +1,2 @@
+ajouté      : GraphQL en pratique (978-2-9999-0200-8, informatique)
+relu        : GraphQL en pratique — Test (2026)

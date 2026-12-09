@@ -1,0 +1,8 @@
+  Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.103 s -- in fr.exemple.bibliotheque.api.catalogue.CatalogueTest
+  Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.462 s -- in fr.exemple.bibliotheque.api.graphql.LivreGraphqlTest
+  Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.362 s -- in fr.exemple.bibliotheque.api.grpc.LivreGrpcServiceTest
+  Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.524 s -- in fr.exemple.bibliotheque.api.rest.ContratOpenApiTest
+  Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.335 s -- in fr.exemple.bibliotheque.api.rest.LivreApiV1Test
+  Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.642 s -- in fr.exemple.bibliotheque.api.rest.LivreApiV2Test
+  Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.048 s -- in fr.exemple.bibliotheque.api.rest.VersionNegotiationTest
+total : 30 tests, 0 échec(s), 0 erreur(s), 0 ignoré(s)

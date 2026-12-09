@@ -4,13 +4,13 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 
 ## Où en est la série
 
-- Tomes 0 à 24 et un hors-série « Programmer avec un assistant IA (Claude Code) » : **tous écrits**.
-- Tomes 1 à 4 validés ; tomes 0 et 5 à 24 et hors-série **écrits, à valider** (leurs PDF sont dans `livres/`).
+- Tomes 0 à 25 et un hors-série « Programmer avec un assistant IA (Claude Code) » : **tous écrits**.
+- Tomes 1 à 4 validés ; tomes 0 et 5 à 25 et hors-série **écrits, à valider** (leurs PDF sont dans `livres/`).
 - Dépôt : `https://github.com/simonet85/complete-java-books-training.git`, branche `main`.
-- Tout est poussé : 26 PDF suivis par Git (dont `Tests_avances.pdf`, `Algorithmes.pdf`, `Observabilite.pdf`, `Reseaux.pdf`, `DDD_et_architecture_hexagonale.pdf`, `Spring_avance.pdf`, `Performance_JVM.pdf`, `Programmer_avec_Claude_Code.pdf`, `Securite.pdf` et `Angular_et_Spring_Boot.pdf`), `README.md` et `index.html` à jour.
+- Tout est poussé : 27 PDF suivis par Git (dont `Tests_avances.pdf`, `Algorithmes.pdf`, `Observabilite.pdf`, `Reseaux.pdf`, `DDD_et_architecture_hexagonale.pdf`, `Spring_avance.pdf`, `Performance_JVM.pdf`, `Conception_API.pdf`, `Programmer_avec_Claude_Code.pdf`, `Securite.pdf` et `Angular_et_Spring_Boot.pdf`), `README.md` et `index.html` à jour.
 - Les `.html` des livres ne sont pas versionnés (fichiers générés, voir `.gitignore`).
 
-**En attente :** relecture/validation des tomes 5 à 24 et du hors-série. Correction connue : tome 10, chapitre 6, l'explication de `@Bean(destroyMethod = "")` est à revoir (voir `README.md`, section tome 10). Prochain tome planifié : 25 Conception d'API.
+**En attente :** relecture/validation des tomes 5 à 25 et du hors-série. Correction connue : tome 10, chapitre 6, l'explication de `@Bean(destroyMethod = "")` est à revoir (voir `README.md`, section tome 10). Prochain tome planifié : 26 Bases de données avancées.
 
 ## Tome 15 écrit : Sécurité
 
@@ -112,6 +112,18 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 
 **Reste à faire :** relecture et validation du tome 24.
 
+## Tome 25 écrit : Conception d'API
+
+**Sujet :** exposer le même catalogue de quatre façons, puis prouver que les contrats ne cassent pas : OpenAPI et springdoc, HATEOAS, versionnement par URI/en-tête/type de média, erreurs RFC 9457, GraphQL, gRPC, comparaison de spécifications et porte de contrat.
+
+- Projet `livres/code/bibliotheque-api` : Java 17, Spring Boot 4.2, springdoc-openapi 3.2.1, Spring GraphQL 2.1, gRPC 1.72 / protobuf 3.25, openapi-diff 2.1.7 ; catalogue en mémoire de 60 livres ; 14 classes de production, 7 de test, 30 tests ; HTTP sur 8092, gRPC sur 9092.
+- Dix chapitres ; 26 scripts joués par `executer.py`, 26 sorties réelles dans `sorties/` (le dernier script en compte 25 avant de s'écrire lui-même) ; la campagne nettoie `sorties/`, télécharge openapi-diff si besoin, construit le jar, démarre le serveur, exécute les scripts et l'arrête dans un `finally`.
+- Résultats réels : 3 groupes OpenAPI (v1, v2, négocié), collection HAL `_embedded.livres` avec 30 pages de 2, trois voies de versionnement comparées, en-têtes `Deprecation`/`Sunset`/`Link`, 3 erreurs RFC 9457 et un 415 produit par Spring, requête et mutation GraphQL, `BadFaithIntrospection` sur la requête naïve, appels gRPC unaire et flux serveur, v1→v2 `incompatible`, évolution `compatible`, rupture avec code 1, porte à 5/5.
+- 48 pages ; 7 schémas SVG produits par `sources-api/figures.py` et extraits par `sources-api/assemble.py` (`@@cmd`, `@@sh`, `@@out`, `@@file`, `@@frag`, `@@fig`).
+- Points durs consignés dans `README.md` : `mvn` n'est pas exécutable directement par `subprocess` sous Windows (passer par `cmd /c` ou Git Bash) ; le `bash` trouvé par défaut est le relais WSL, il faut le Git Bash complet ; sans `LANG=C.UTF-8`, un `echo` accentué écrit en cp1252 ; Spring GraphQL refuse une introspection qui demande `fields` deux fois (`BadFaithIntrospection`) ; `openapi-diff --state` ne renvoie pas de code d'échec, il faut `--fail-on-incompatible` ; l'outil ne signale pas la suppression d'une propriété de schéma ; `@Order(HIGHEST_PRECEDENCE)` est nécessaire pour que l'avis Problem Details passe avant celui de Boot ; les liens HATEOAS doivent être relatifs ; un test qui ajoute un livre exige `@DirtiesContext`.
+
+**Reste à faire :** relecture et validation du tome 25.
+
 ## Feuille de route des tomes 17 à 31 (décidée le 7 décembre 2026, complétée)
 
 Ordre proposé, ajustable ; un tome reste terminé (tests exécutés, texte, PDF, compte rendu) avant le suivant.
@@ -129,7 +141,7 @@ Ordre proposé, ajustable ; un tome reste terminé (tests exécutés, texte, PDF
 - **22. DDD et architecture hexagonale** — **écrit** : domaine, agrégats, value objects, événements, ports/adaptateurs ; refactorisation de la bibliothèque, vérifiée par ArchUnit ; lien avec Merise et UML.
 - **23. Spring avancé** — **écrit** : AOP et proxys, transactions et propagation, cache Redis, invalidation après commit, planification et verrou distribué, Spring Batch idempotent, Actuator.
 - **24. Performance JVM** — **écrit** : JMH, JFR, async-profiler, Gatling, comparaison de collecteurs GC et budget de performance ; mesures réelles.
-- **25. Conception d'API** — OpenAPI/springdoc, versioning, HATEOAS, gRPC et GraphQL ; contrats et compatibilité.
+- **25. Conception d'API** — **écrit** : OpenAPI/springdoc, versioning, HATEOAS, gRPC et GraphQL ; contrats et compatibilité.
 
 **Données, cloud et delivery**
 

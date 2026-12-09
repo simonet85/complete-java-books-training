@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package bibliotheque.v1;
+
+option java_package = "fr.exemple.bibliotheque.api.grpc.proto";
+option java_multiple_files = true;
+option java_outer_classname = "LivreProto";
+
+message FicheLivre {
+  string isbn = 1;
+  string titre = 2;
+  string auteur = 3;
+  int32 annee = 4;
+  string genre = 5;
+  bool disponible = 6;
+}
+
+message DemandeLivre {
+  string isbn = 1;
+}
+
+message DemandeListe {
+  string recherche = 1;
+  int32 taille = 2;
+}
+
+message ReponseListe {
+  repeated FicheLivre livres = 1;
+  int32 total = 2;
+}
+
+message DemandeSuivi {
+  string genre = 1;
+  int32 limite = 2;
+}
+
+service LivreService {
+  rpc Lire(DemandeLivre) returns (FicheLivre);
+  rpc Lister(DemandeListe) returns (ReponseListe);
+  rpc SuivreNouveautes(DemandeSuivi) returns (stream FicheLivre);
+}

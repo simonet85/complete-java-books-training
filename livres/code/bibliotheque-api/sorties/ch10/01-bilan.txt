@@ -1,0 +1,4 @@
+catalogue : 62 livres
+tests     : 30 exécutés, 0 échec(s)
+contrats  : v1 et v2 versionnés, porte de contrat au chapitre 9
+sorties   : 25 fichiers avant ce bilan

@@ -1,0 +1,8 @@
+page négative        400  parametre-invalide Paramètre invalide
+                     Un ou plusieurs paramètres sortent de leur domaine.
+                       lister.page : doit être supérieur ou égal à 0
+taille hors borne    400  parametre-invalide Paramètre invalide
+                     Un ou plusieurs paramètres sortent de leur domaine.
+                       lister.taille : doit être inférieur ou égal à 50
+page non numérique   400  parametre-invalide Paramètre invalide
+                     La valeur « abc » n'est pas valide pour page.
