@@ -1,0 +1,6 @@
+{
+  "mode" : "nouvelle",
+  "type" : "DEMO_REQUIRES_NEW",
+  "lignesConservees" : 1,
+  "message" : "ROLLBACK_VOLONTAIRE : La transaction appelante est annulée, la ligne indépendante reste"
+}

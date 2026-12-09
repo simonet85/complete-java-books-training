@@ -1,0 +1,7 @@
+{
+  "externe" : "externe",
+  "interne" : "interne",
+  "autoInvocation" : "interne",
+  "externesComptes" : 1,
+  "internesComptes" : 1
+}

@@ -1,0 +1,17 @@
+{
+  "premier" : {
+    "isbn" : "9782221256107",
+    "titre" : "Dune",
+    "auteur" : "Frank Herbert",
+    "exemplaires" : 2,
+    "disponibles" : 2
+  },
+  "second" : {
+    "isbn" : "9782221256107",
+    "titre" : "Dune",
+    "auteur" : "Frank Herbert",
+    "exemplaires" : 2,
+    "disponibles" : 2
+  },
+  "lecturesBase" : 1
+}

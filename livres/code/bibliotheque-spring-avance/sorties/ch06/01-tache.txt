@@ -1,0 +1,3 @@
+retards = 2
+refus = 0
+tâche exécutée = True

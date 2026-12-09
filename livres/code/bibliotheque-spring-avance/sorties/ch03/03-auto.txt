@@ -1,0 +1,6 @@
+{
+  "mode" : "auto",
+  "type" : "DEMO_AUTO_INVOCATION",
+  "lignesConservees" : 0,
+  "message" : "ROLLBACK_VOLONTAIRE : L'appel interne contourne le proxy : la propagation n'est pas appliquée"
+}

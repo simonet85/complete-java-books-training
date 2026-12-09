@@ -1,0 +1,2 @@
+java version "17.0.12" 2024-07-16 LTS
+Apache Maven 3.10.2 (61b8bc355f4c4325463c22aa9afe4e7811a290f8)

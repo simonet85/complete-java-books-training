@@ -1,0 +1,6 @@
+{
+  "livres" : 4,
+  "empruntsEnCours" : 2,
+  "amendes" : 2,
+  "lignesAudit" : 3
+}

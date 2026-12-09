@@ -1,0 +1,8 @@
+{
+  "isbn" : "9782221256107",
+  "emprunt" : 10,
+  "lecturesApresDeuxLectures" : 1,
+  "lecturesApresEmprunt" : 2,
+  "enCacheApresRetour" : false,
+  "lecturesApresRetour" : 3
+}

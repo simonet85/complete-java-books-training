@@ -1,0 +1,5 @@
+{
+  "premierAcquis" : true,
+  "secondAcquis" : false,
+  "libere" : true
+}

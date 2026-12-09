@@ -1,0 +1,9 @@
+{
+  "job" : "amendesJob",
+  "reference" : "2026-12-20",
+  "statut" : "COMPLETED",
+  "sortie" : "COMPLETED",
+  "lus" : 2,
+  "ecrits" : 2,
+  "totalAmendes" : 2
+}

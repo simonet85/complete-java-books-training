@@ -1,0 +1,25 @@
+[ {
+  "isbn" : "9780132350884",
+  "titre" : "Clean Code",
+  "auteur" : "Robert C. Martin",
+  "exemplaires" : 1,
+  "disponibles" : 0
+}, {
+  "isbn" : "9782070612758",
+  "titre" : "Le Petit Prince",
+  "auteur" : "Antoine de Saint-Exupéry",
+  "exemplaires" : 2,
+  "disponibles" : 1
+}, {
+  "isbn" : "9782221256107",
+  "titre" : "Dune",
+  "auteur" : "Frank Herbert",
+  "exemplaires" : 2,
+  "disponibles" : 2
+}, {
+  "isbn" : "9782253039397",
+  "titre" : "Le Nom de la rose",
+  "auteur" : "Umberto Eco",
+  "exemplaires" : 1,
+  "disponibles" : 1
+} ]

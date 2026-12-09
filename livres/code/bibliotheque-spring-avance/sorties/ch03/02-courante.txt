@@ -1,0 +1,6 @@
+{
+  "mode" : "courante",
+  "type" : "DEMO_REQUIRED",
+  "lignesConservees" : 0,
+  "message" : "ROLLBACK_VOLONTAIRE : La transaction appelante est annulée, la ligne disparaît avec elle"
+}

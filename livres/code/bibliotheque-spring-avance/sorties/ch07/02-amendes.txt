@@ -1,0 +1,17 @@
+[ {
+  "empruntId" : 1,
+  "isbn" : "9782070612758",
+  "membreId" : "A-001",
+  "joursRetard" : 28,
+  "montant" : 14.00,
+  "creeLe" : "2026-12-20T00:00:00",
+  "id" : 1
+}, {
+  "empruntId" : 2,
+  "isbn" : "9780132350884",
+  "membreId" : "A-002",
+  "joursRetard" : 9,
+  "montant" : 4.50,
+  "creeLe" : "2026-12-20T00:00:00",
+  "id" : 2
+} ]

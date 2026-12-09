@@ -4,13 +4,13 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 
 ## Où en est la série
 
-- Tomes 0 à 22 et un hors-série « Programmer avec un assistant IA (Claude Code) » : **tous écrits**.
-- Tomes 1 à 4 validés ; tomes 0 et 5 à 22 et hors-série **écrits, à valider** (leurs PDF sont dans `livres/`).
+- Tomes 0 à 23 et un hors-série « Programmer avec un assistant IA (Claude Code) » : **tous écrits**.
+- Tomes 1 à 4 validés ; tomes 0 et 5 à 23 et hors-série **écrits, à valider** (leurs PDF sont dans `livres/`).
 - Dépôt : `https://github.com/simonet85/complete-java-books-training.git`, branche `main`.
-- Tout est poussé : 24 PDF suivis par Git (dont `Tests_avances.pdf`, `Algorithmes.pdf`, `Observabilite.pdf`, `Reseaux.pdf`, `DDD_et_architecture_hexagonale.pdf`, `Programmer_avec_Claude_Code.pdf`, `Securite.pdf` et `Angular_et_Spring_Boot.pdf`), `README.md` et `index.html` à jour.
+- Tout est poussé : 25 PDF suivis par Git (dont `Tests_avances.pdf`, `Algorithmes.pdf`, `Observabilite.pdf`, `Reseaux.pdf`, `DDD_et_architecture_hexagonale.pdf`, `Spring_avance.pdf`, `Programmer_avec_Claude_Code.pdf`, `Securite.pdf` et `Angular_et_Spring_Boot.pdf`), `README.md` et `index.html` à jour.
 - Les `.html` des livres ne sont pas versionnés (fichiers générés, voir `.gitignore`).
 
-**En attente :** relecture/validation des tomes 5 à 22 et du hors-série. Correction connue : tome 10, chapitre 6, l'explication de `@Bean(destroyMethod = "")` est à revoir (voir `README.md`, section tome 10). Prochain tome planifié : 23 Spring avancé.
+**En attente :** relecture/validation des tomes 5 à 23 et du hors-série. Correction connue : tome 10, chapitre 6, l'explication de `@Bean(destroyMethod = "")` est à revoir (voir `README.md`, section tome 10). Prochain tome planifié : 24 Performance JVM.
 
 ## Tome 15 écrit : Sécurité
 
@@ -89,6 +89,17 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 
 **Reste à faire :** relecture et validation du tome 22.
 
+## Tome 23 écrit : Spring avancé
+
+**Sujet :** instrumenter la bibliothèque Spring Boot sans réécrire le métier : AOP et proxys, transactions et propagation, cache Redis et invalidation après commit, planification et verrou distribué, Spring Batch idempotent, Actuator.
+
+- Projet `livres/code/bibliotheque-spring-avance` : Spring Boot 4.2 / Java 17, Spring Batch 6.1, H2 2.5, Redis 7.0.0 par `compose.yaml` (port 6380, base logique 1), JUnit 5, Testcontainers 2.0.5 ; 41 fichiers Java de production, 7 de test, 19 tests ; horloge fixe au 20 décembre 2026.
+- Dix chapitres ; 23 scripts joués par `executer.py`, 23 sorties réelles dans `sorties/` (le dernier script en compte 22 avant de s'écrire lui-même) ; la campagne repart d'une base et d'un Redis vides, puis vérifie deux lectures pour une lecture base, l'invalidation après commit, l'unique propriétaire du verrou et deux exécutions Batch (2 puis 0 écritures).
+- 57 pages ; 7 schémas SVG produits par `sources-spring-avance/figures.py` et extraits par `sources-spring-avance/assemble.py` (`@@cmd`, `@@sh`, `@@out`, `@@file`, `@@frag`, `@@fig`).
+- Points durs consignés dans `README.md` : `ResourcelessJobRepository` par défaut en Boot 4 (historique Batch vide sans `spring-boot-batch-jdbc`), `run.id` nécessaire pour relancer un job, file d'attente Lettuce qui rend les assertions de cache non déterministes sans attente, auto-invocation qui contourne proxy/aspect/transaction/cache, `AFTER_COMMIT` pour ne pas évincer sur rollback, verrou Redis libéré par comparaison de jeton en Lua, `shutdown` Actuator ouvert pour l'atelier seulement, avertissement CDS masqué par `-Xshare:off`.
+
+**Reste à faire :** relecture et validation du tome 23.
+
 ## Feuille de route des tomes 17 à 31 (décidée le 7 décembre 2026, complétée)
 
 Ordre proposé, ajustable ; un tome reste terminé (tests exécutés, texte, PDF, compte rendu) avant le suivant.
@@ -104,13 +115,13 @@ Ordre proposé, ajustable ; un tome reste terminé (tests exécutés, texte, PDF
 **Architecture et performance**
 
 - **22. DDD et architecture hexagonale** — **écrit** : domaine, agrégats, value objects, événements, ports/adaptateurs ; refactorisation de la bibliothèque, vérifiée par ArchUnit ; lien avec Merise et UML.
-- **23. Spring avancé** — AOP, transactions et propagation, cache Redis, Spring Batch, planification.
+- **23. Spring avancé** — **écrit** : AOP et proxys, transactions et propagation, cache Redis, invalidation après commit, planification et verrou distribué, Spring Batch idempotent, Actuator.
 - **24. Performance JVM** — JMH, JFR, async-profiler, Gatling ou k6, réglage du GC ; mesures réelles.
 - **25. Conception d'API** — OpenAPI/springdoc, versioning, HATEOAS, gRPC et GraphQL ; contrats et compatibilité.
 
 **Données, cloud et delivery**
 
-- **26. Bases avancées** — plans d'exécution et index, partitionnement Oracle, Redis, MongoDB ou Elasticsearch.
+- **26. Bases avancées** — plans d'exécution et index, partitionnement Oracle, Redis, Elasticsearch.
 - **27. Cloud avec LocalStack** — S3, SQS, Lambda, DynamoDB et IAM simulés ; aucun compte AWS.
 - **28. Kubernetes avancé** — Helm, RBAC, ingress, autoscaling, sondes, jobs ; prolonge le tome 6.
 - **29. Qualité et dette technique** — SonarQube, SpotBugs, Checkstyle, refactoring guidé et revue.
