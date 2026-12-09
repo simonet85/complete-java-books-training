@@ -1,0 +1,9 @@
+{"livres":20000,"clesIndex":20000,"constructionMs":281}
+{"statut":"UP"}
+Mode          Requêtes     OK   KO   Moyenne     p95     p99     Max
+----------------------------------------------------------------------
+lent               400    400    0      17 ms    25 ms    49 ms    73 ms
+indexé             400    400    0       3 ms     5 ms     6 ms     7 ms
+
+Gain sur la moyenne : 5.7 fois
+Gain sur le p95    : 5.0 fois

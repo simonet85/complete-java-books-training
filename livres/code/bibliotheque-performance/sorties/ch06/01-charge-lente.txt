@@ -1,0 +1,1 @@
+mode=lent requetes=400 ok=400 ko=0 moyenne_ms=17 p95_ms=25 p99_ms=49 max_ms=73

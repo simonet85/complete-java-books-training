@@ -1,0 +1,13 @@
+Budget de performance
+------------------------------------------------------------------
+[OK] ISBN indexé au moins 50 fois plus rapide     16359 fois
+[OK] titre indexé au moins 50 fois plus rapide    509 fois
+[OK] StringBuilder au moins 20 fois plus rapide   22 fois
+[OK] charge indexée sans échec                    400 OK
+[OK] moyenne indexée sous 60 % de la lente        18 %
+[KO] p95 indexé sous 1 ms                         5 ms
+[OK] pause G1 sous 50 ms                          1.4 ms
+[OK] suite de tests verte                         7 tests, 0 échec(s)
+
+7/8 lignes respectées
+code de sortie=1

@@ -1,0 +1,12 @@
+collecteur=demo blocs=4000 octets_alloues=1048576000 somme=512 duree_ms=109
+--- premières pauses ---
+[0.066s][info][gc] GC(0) Pause Young (Normal) (G1 Evacuation Pause) 22M->0M(128M) 1.100ms
+[0.071s][info][gc] GC(1) Pause Young (Normal) (G1 Evacuation Pause) 38M->0M(128M) 0.781ms
+[0.081s][info][gc] GC(2) Pause Young (Normal) (G1 Evacuation Pause) 75M->0M(128M) 0.860ms
+[0.085s][info][gc] GC(3) Pause Young (Normal) (G1 Evacuation Pause) 75M->0M(128M) 0.664ms
+[0.091s][info][gc] GC(4) Pause Young (Normal) (G1 Evacuation Pause) 75M->0M(128M) 0.983ms
+[0.097s][info][gc] GC(5) Pause Young (Normal) (G1 Evacuation Pause) 75M->0M(128M) 0.745ms
+--- dernières pauses ---
+[0.158s][info][gc] GC(16) Pause Young (Normal) (G1 Evacuation Pause) 76M->0M(128M) 0.248ms
+[0.164s][info][gc] GC(17) Pause Young (Normal) (G1 Evacuation Pause) 76M->0M(128M) 0.463ms
+[0.170s][info][gc] GC(18) Pause Young (Normal) (G1 Evacuation Pause) 76M->0M(128M) 0.443ms

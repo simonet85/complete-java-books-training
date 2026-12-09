@@ -1,0 +1,16 @@
+Mesure                                      Score     Erreur  Unité
+----------------------------------------------------------------------------
+Chaînes, StringBuilder                    504 825     82 276  ops/s
+Chaînes, opérateur +                       22 699      1 466  ops/s
+Somme, Long[]                               4.658     0.6015  us/op
+Somme, long[]                               2.778     0.4700  us/op
+ISBN absent, indexé                        0.0021     0.0006  us/op
+ISBN absent, linéaire                     120.272      6.919  us/op
+ISBN, table indexée                        0.0075     0.0026  us/op
+ISBN, parcours linéaire                   122.310     13.711  us/op
+Titre, arbre indexé                        17.081      3.650  us/op
+Titre, parcours linéaire                    8 692    851.310  us/op
+
+Gain ISBN : 16 359 fois moins de temps par opération
+Gain titre : 509 fois moins de temps par opération
+Chaînes : 22 fois plus d'opérations par seconde avec StringBuilder

@@ -4,13 +4,13 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 
 ## Où en est la série
 
-- Tomes 0 à 23 et un hors-série « Programmer avec un assistant IA (Claude Code) » : **tous écrits**.
-- Tomes 1 à 4 validés ; tomes 0 et 5 à 23 et hors-série **écrits, à valider** (leurs PDF sont dans `livres/`).
+- Tomes 0 à 24 et un hors-série « Programmer avec un assistant IA (Claude Code) » : **tous écrits**.
+- Tomes 1 à 4 validés ; tomes 0 et 5 à 24 et hors-série **écrits, à valider** (leurs PDF sont dans `livres/`).
 - Dépôt : `https://github.com/simonet85/complete-java-books-training.git`, branche `main`.
-- Tout est poussé : 25 PDF suivis par Git (dont `Tests_avances.pdf`, `Algorithmes.pdf`, `Observabilite.pdf`, `Reseaux.pdf`, `DDD_et_architecture_hexagonale.pdf`, `Spring_avance.pdf`, `Programmer_avec_Claude_Code.pdf`, `Securite.pdf` et `Angular_et_Spring_Boot.pdf`), `README.md` et `index.html` à jour.
+- Tout est poussé : 26 PDF suivis par Git (dont `Tests_avances.pdf`, `Algorithmes.pdf`, `Observabilite.pdf`, `Reseaux.pdf`, `DDD_et_architecture_hexagonale.pdf`, `Spring_avance.pdf`, `Performance_JVM.pdf`, `Programmer_avec_Claude_Code.pdf`, `Securite.pdf` et `Angular_et_Spring_Boot.pdf`), `README.md` et `index.html` à jour.
 - Les `.html` des livres ne sont pas versionnés (fichiers générés, voir `.gitignore`).
 
-**En attente :** relecture/validation des tomes 5 à 23 et du hors-série. Correction connue : tome 10, chapitre 6, l'explication de `@Bean(destroyMethod = "")` est à revoir (voir `README.md`, section tome 10). Prochain tome planifié : 24 Performance JVM.
+**En attente :** relecture/validation des tomes 5 à 24 et du hors-série. Correction connue : tome 10, chapitre 6, l'explication de `@Bean(destroyMethod = "")` est à revoir (voir `README.md`, section tome 10). Prochain tome planifié : 25 Conception d'API.
 
 ## Tome 15 écrit : Sécurité
 
@@ -100,6 +100,18 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 
 **Reste à faire :** relecture et validation du tome 23.
 
+## Tome 24 écrit : Performance JVM
+
+**Sujet :** mesurer la bibliothèque avant de l'optimiser, puis verrouiller les gains : JMH, allocation et GC, JFR, async-profiler, Gatling, index de recherche et budget de performance.
+
+- Projet `livres/code/bibliotheque-performance` : Java 17, JMH 1.37, JUnit 5, Gatling 3.13.5, serveur HTTP du JDK sur 127.0.0.1:8098 ; catalogue déterministe de 20 000 livres ; 10 classes de production, 3 de test, 7 tests ; Docker Desktop seulement pour async-profiler (`eclipse-temurin:17-jdk`).
+- Dix chapitres ; 17 scripts joués par `executer.py`, 17 sorties réelles dans `sorties/` (le dernier script en compte 16 avant de s'écrire lui-même) ; la campagne nettoie `sorties/` et les mesures précédentes, prépare async-profiler, construit `target/benchmarks.jar`, démarre le serveur, exécute les chapitres et l'arrête dans un `finally`.
+- Mesures réelles : JMH ISBN 122,310 µs → 0,0075 µs (16 359×), titre 8 692 µs → 17,081 µs (509×), StringBuilder 22 699 → 504 825 ops/s (22×) ; allocation de titre 19 888 389 → 32 560 octets/op (611×) ; JFR 97 échantillons CPU dont 99 % dans `ChargeCpu.calcul`, allocations 1 012,9 Mio dont 98,2 % de `byte[]` ; async-profiler 904 échantillons CPU (`libmSin` 50,4 %, `calcul` 30,0 %, `libmCos` 18,5 %) et 856 allocations `byte[]` ; Gatling 400 requêtes, moyenne 17 → 3 ms, p95 25 → 5 ms, p99 49 → 6 ms ; GC : Serial 0,59 s et 24,5 ms cumulés, Parallel 0,65 s, G1 0,67 s, G1 20 ms 0,68 s ; budget 8/8, puis 7/8 avec code de sortie 1 quand `--p95-max 1` force l'échec.
+- 54 pages ; 8 schémas SVG produits par `sources-performance/figures.py` et extraits par `sources-performance/assemble.py` ; sorties, durée et défauts de reproductibilité (échantillons, centiles, PIDs JFR) sont dits dans le texte.
+- Points durs consignés dans `README.md` : `mvn` n'est pas exécutable directement par `subprocess` sous Windows (passer par Git Bash) ; `MSYS_NO_PATHCONV=1` doit être limité aux commandes Docker, sous peine de casser `MAVEN_HOME` ; `target/profils` doit exister avant async-profiler ; JMH doit consommer ses résultats ; JFR s'arrête à la frame Java, async-profiler descend dans les fonctions natives ; un p95 Gatling ne se déduit pas d'une moyenne ; un objectif `MaxGCPauseMillis` n'est pas une garantie ; le comptage des sorties s'exclut lui-même.
+
+**Reste à faire :** relecture et validation du tome 24.
+
 ## Feuille de route des tomes 17 à 31 (décidée le 7 décembre 2026, complétée)
 
 Ordre proposé, ajustable ; un tome reste terminé (tests exécutés, texte, PDF, compte rendu) avant le suivant.
@@ -116,7 +128,7 @@ Ordre proposé, ajustable ; un tome reste terminé (tests exécutés, texte, PDF
 
 - **22. DDD et architecture hexagonale** — **écrit** : domaine, agrégats, value objects, événements, ports/adaptateurs ; refactorisation de la bibliothèque, vérifiée par ArchUnit ; lien avec Merise et UML.
 - **23. Spring avancé** — **écrit** : AOP et proxys, transactions et propagation, cache Redis, invalidation après commit, planification et verrou distribué, Spring Batch idempotent, Actuator.
-- **24. Performance JVM** — JMH, JFR, async-profiler, Gatling ou k6, réglage du GC ; mesures réelles.
+- **24. Performance JVM** — **écrit** : JMH, JFR, async-profiler, Gatling, comparaison de collecteurs GC et budget de performance ; mesures réelles.
 - **25. Conception d'API** — OpenAPI/springdoc, versioning, HATEOAS, gRPC et GraphQL ; contrats et compatibilité.
 
 **Données, cloud et delivery**

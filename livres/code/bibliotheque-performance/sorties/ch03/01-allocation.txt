@@ -1,0 +1,6 @@
+Recherche de titre                Octets/op   Débit alloué
+------------------------------------------------------------
+titreIndexe                        32 560 B     1 502.0 Mo/s
+titreLineaire                  19 888 389 B     1 588.8 Mo/s
+
+Rapport d'allocation : 611 fois moins

@@ -1,0 +1,9 @@
+Échantillons CPU : 97
+  1. fr.exemple.bibliotheque.charge.ChargeCpu.calcul              96   99.0 %
+  2. fr.exemple.bibliotheque.charge.ChargeCpu.main                 1    1.0 %
+
+Allocations échantillonnées : 120 événements, 1012.9 Mio
+  classe [B                                              994.8 Mio  98.2 %
+  classe [Ljava/util/concurrent/ConcurrentHashMap$Node;     18.2 Mio   1.8 %
+  site   fr.exemple.bibliotheque.charge.ChargeMemoire.main  119 échantillons
+  site   java.util.concurrent.ConcurrentHashMap.initTable    1 échantillons

@@ -1,0 +1,5 @@
+java version "17.0.12" 2024-07-16 LTS
+Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)
+Docker version 29.8.2, build 7fc2dff
+Python 3.12.10
+1.0

@@ -1,0 +1,8 @@
+Collecteur            Durée moy.   Pauses  Cumul pause  Pause max.  Débit alloc.
+----------------------------------------------------------------------------------
+Serial                    0.59 s    237.0       24.5 ms      1.06 ms      14.33 Go/s
+Parallel                  0.65 s    195.0       26.9 ms      0.95 ms      13.00 Go/s
+G1                        0.67 s    142.0       49.4 ms      1.41 ms      12.49 Go/s
+G1 (objectif 20 ms)       0.68 s    144.0       49.3 ms      1.07 ms      12.41 Go/s
+
+Moyenne de 3 passes, tas fixe 128 Mio, 32000 blocs de 256 Kio par passe.

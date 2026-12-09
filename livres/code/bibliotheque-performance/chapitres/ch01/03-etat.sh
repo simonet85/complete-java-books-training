@@ -1,0 +1,2 @@
+api /stats
+api /sante

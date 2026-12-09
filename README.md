@@ -28,6 +28,7 @@ Livres PDF en français, avec TP, exercices ★, mini-projets et corrigés, auto
 | 21. Résilience et systèmes distribués (Resilience4j, H2, Kafka 4.4 ; idempotence, outbox, sagas) | `livres/Resilience.pdf` | **écrit, à valider** |
 | 22. DDD et architecture hexagonale (value objects, agrégats, ports/adaptateurs, ArchUnit ; bibliothèque Java 17) | `livres/DDD_et_architecture_hexagonale.pdf` | **écrit, à valider** |
 | 23. Spring avancé (AOP, transactions, cache Redis, planification, Spring Batch, Actuator ; Spring Boot 4.2) | `livres/Spring_avance.pdf` | **écrit, à valider** |
+| 24. Performance JVM (JMH, JFR, async-profiler, Gatling, collecteurs GC, budget de performance ; Java 17) | `livres/Performance_JVM.pdf` | **écrit, à valider** |
 | Hors-série. Programmer avec un assistant IA (Claude Code 2.1, Claude Sonnet, Java 17) | `livres/Programmer_avec_Claude_Code.pdf` | **écrit, à valider** |
 
 Hors série : `Java_EE_introduction_complete.pdf`, livre compagnon de l'article « A Complete Introduction to Java EE » (jessym.com).
@@ -63,6 +64,7 @@ livres/
     bibliotheque-resilience/  tome 21 : Java 17 / Maven (Resilience4j 2.3, H2, client Kafka 3.9, Jackson), stub HTTP déterministe A-001..A-006, idempotence, outbox transactionnelle, consommateur idempotent, bus Kafka KRaft, sagas et compensations, 28 tests, chapitres/, executer.py, sorties/
     bibliotheque-ddd/         tome 22 : bibliothèque refactorisée en DDD et architecture hexagonale (domaine sans technique, value objects et agrégats, événements, ports et adaptateurs mémoire/JDBC/HTTP, composition root, ArchUnit), 34 tests, 4 schémas SVG, chapitres/, executer.py, sorties/
     bibliotheque-spring-avance/ tome 23 : l'API Spring Boot 4.2 instrumentée (AOP et proxys, propagation transactionnelle, cache Redis, invalidation après commit, planification et verrou distribué, Spring Batch idempotent, Actuator), 19 tests, 7 schémas SVG, chapitres/, executer.py, sorties/, compose.yaml (Redis 7)
+    bibliotheque-performance/ tome 24 : catalogue déterministe de 20 000 livres et serveur HTTP JDK, benchmarks JMH, enregistrements JFR, profils async-profiler, simulation Gatling, comparaison de quatre collecteurs GC, budget de performance ; 7 tests, 8 schémas SVG, 17 scripts, chapitres/, outils/, executer.py, sorties/
     bibliotheque-conteneurs/  tome 6 : api/ (l'API du tome 2 sur Oracle, Dockerfile), compose.yaml, k8s/, chapitres/chNN/*.sh, executer.py, sorties/
     bibliotheque-claude-code/ hors-série : projet/ (le cœur de la bibliothèque, 6 tests), ressources/ (test écrit d'avance, règles d'équipe, réglages, hook, skill), chapitres/, sorties/ (sessions transcrite), executer.py, outils.sh, transcrire.py
 ```
@@ -204,6 +206,12 @@ python build.py ddd.md DDD_et_architecture_hexagonale.pdf
 python sources-spring-avance/figures.py
 python sources-spring-avance/assemble.py sources-spring-avance/spring-avance.src.md spring-avance.md
 python build.py spring-avance.md Spring_avance.pdf
+
+# tome 24 : Java 17, Maven, Docker Desktop, Python 3 et Git Bash ; environ 4 minutes
+(cd code/bibliotheque-performance && python executer.py)
+python sources-performance/figures.py
+python sources-performance/assemble.py sources-performance/performance.src.md performance.md
+python build.py performance.md Performance_JVM.pdf
 
 # hors-série Claude Code : Claude Code installé et connecté (abonnement ou ANTHROPIC_API_KEY), Git Bash, Java 17 ; appels payants si API (environ 2 $) ; environ 20 minutes
 (cd code/bibliotheque-claude-code && python executer.py)
@@ -406,7 +414,7 @@ python build.py conteneurs.md Docker_et_Kubernetes.pdf
 
 **Suite décidée (6 décembre 2026)** à partir des livres ajoutés à `Assets/` : tome 11 Messagerie et événements (Apache Kafka, écrit), tome 12 Spring AI (écrit), puis un tome Merise (écrit), un tome Linux (écrit), et un hors-série « Programmer avec un assistant IA (Claude Code) » (écrit). Le livre sur ChatGPT ne sert que de source. Le tome 15 Sécurité (Spring Security et Keycloak) est écrit ensuite. Le tome 16 (Angular et Spring Boot, d'après Duldulao) est écrit après.
 
-**Feuille de route (8 décembre 2026)** : les tomes 17 Réseaux, 18 Observabilité, 19 Algorithmes, 20 Tests avancés, 21 Résilience et 22 DDD et architecture hexagonale sont écrits ; le tome 23 Spring avancé est écrit et les tomes 24 à 31 sont planifiés dans `CONSIGNES.md` — performance JVM, conception d'API, bases avancées, cloud avec LocalStack, Kubernetes avancé, qualité et dette, Maven/Gradle avancés, puis Flutter (d'après le livre ENI).
+**Feuille de route (8 décembre 2026)** : les tomes 17 Réseaux, 18 Observabilité, 19 Algorithmes, 20 Tests avancés, 21 Résilience et 22 DDD et architecture hexagonale sont écrits ; les tomes 23 Spring avancé et 24 Performance JVM sont écrits et les tomes 25 à 31 sont planifiés dans `CONSIGNES.md` — conception d'API, bases avancées, cloud avec LocalStack, Kubernetes avancé, qualité et dette, Maven/Gradle avancés, puis Flutter (d'après le livre ENI).
 
 **Règles retenues :**
 

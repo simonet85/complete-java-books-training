@@ -1,0 +1,20 @@
+[0.567s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.567s][info][jfr,startup] 
+[0.567s][info][jfr,startup] Use jcmd 17140 JFR.dump name=1 to copy recording data to file.
+calculs=120000000 somme_arrondie=137659633,088 duree_ms=4061
+[0.578s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.578s][info][jfr,startup] 
+[0.578s][info][jfr,startup] Use jcmd 47296 JFR.dump name=1 to copy recording data to file.
+collecteur=G1 blocs=4000 octets_alloues=1048576000 somme=512 duree_ms=200
+--- CPU ---
+ jdk.ExecutionSample                             97           873
+ jdk.ObjectAllocationSample                       1            14
+ jdk.ThreadPark                                   0             0
+ jdk.JavaMonitorEnter                             0             0
+ jdk.GarbageCollection                            0             0
+--- allocations ---
+ jdk.ObjectAllocationSample                     120          1622
+ jdk.GarbageCollection                            4            72
+ jdk.ExecutionSample                              1             9
+ jdk.ThreadPark                                   0             0
+ jdk.JavaMonitorEnter                             0             0

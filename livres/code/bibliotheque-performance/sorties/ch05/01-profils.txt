@@ -1,0 +1,10 @@
+Profil CPU (itimer, 1 ms) : 904 échantillons, 22 piles distinctes
+  1. libmSin                                                           456   50.4 %
+  2. fr/exemple/bibliotheque/charge/ChargeCpu.calcul                   271   30.0 %
+  3. libmCos                                                           167   18.5 %
+  4. /usr/lib/x86_64-linux-gnu/libc.so.6                                 3    0.3 %
+  5. PhaseCFG::adjust_register_pressure                                  1    0.1 %
+  6. ImageLocation::set_data                                             1    0.1 %
+
+Profil allocations (intervalle 1 Mio) : 856 échantillons, 1 piles distinctes
+  1. byte[]                                                            856  100.0 %
