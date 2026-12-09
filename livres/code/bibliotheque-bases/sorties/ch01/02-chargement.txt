@@ -1,0 +1,23 @@
+== Chargement de PostgreSQL : 200000 livres
+postgres : 200000 livres charges
+== Chargement d'Oracle : 48000 emprunts
+oracle   : 48000 emprunts charges
+== Indexation Elasticsearch
+elastic  : 200000 documents indexes
+== Verification des quatre moteurs
+ livres 
+--------
+ 200000
+(1 row)
+
+ table |  index  | total 
+-------+---------+-------
+ 43 MB | 6184 kB | 49 MB
+(1 row)
+
+redis cles : 0
+elastic documents : 200000
+
+  EMPRUNTS
+----------
+     48000

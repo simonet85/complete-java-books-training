@@ -1,0 +1,8 @@
+psql_q -c "DROP INDEX IF EXISTS idx_livres_titre_trgm;"
+psql_q -c "EXPLAIN (ANALYZE, BUFFERS) SELECT isbn, titre FROM livres WHERE titre ILIKE '%bout de la nuit%';"
+psql_q -c "CREATE EXTENSION IF NOT EXISTS pg_trgm;"
+psql_q -c "CREATE INDEX idx_livres_titre_trgm ON livres USING gin (titre gin_trgm_ops);"
+psql_q -c "ANALYZE livres;"
+psql_q -c "EXPLAIN (ANALYZE, BUFFERS) SELECT isbn, titre FROM livres WHERE titre ILIKE '%bout de la nuit%';"
+psql_q -c "CREATE INDEX idx_livres_titre_min ON livres (lower(titre));"
+psql_q -c "EXPLAIN (ANALYZE, BUFFERS) SELECT count(*) FROM livres WHERE lower(titre) = 'la mer au bout de la nuit';"

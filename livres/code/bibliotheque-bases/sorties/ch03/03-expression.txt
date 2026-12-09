@@ -1,0 +1,49 @@
+NOTICE:  index "idx_livres_titre_trgm" does not exist, skipping
+                                                     QUERY PLAN                                                      
+---------------------------------------------------------------------------------------------------------------------
+ Gather  (cost=1000.00..7491.27 rows=16 width=36) (actual time=0.723..33.656 rows=1 loops=1)
+   Workers Planned: 2
+   Workers Launched: 2
+   Buffers: shared hit=5448
+   ->  Parallel Seq Scan on livres  (cost=0.00..6489.67 rows=7 width=36) (actual time=17.642..27.779 rows=0 loops=3)
+         Filter: (titre ~~* '%bout de la nuit%'::text)
+         Rows Removed by Filter: 66666
+         Buffers: shared hit=5448
+ Planning:
+   Buffers: shared hit=112 read=4
+ Planning Time: 1.040 ms
+ Execution Time: 33.718 ms
+(12 rows)
+
+                                                           QUERY PLAN                                                            
+---------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on livres  (cost=338.01..399.61 rows=16 width=35) (actual time=1.291..1.293 rows=1 loops=1)
+   Recheck Cond: (titre ~~* '%bout de la nuit%'::text)
+   Heap Blocks: exact=1
+   Buffers: shared hit=35
+   ->  Bitmap Index Scan on idx_livres_titre_trgm  (cost=0.00..338.01 rows=16 width=0) (actual time=1.271..1.272 rows=1 loops=1)
+         Index Cond: (titre ~~* '%bout de la nuit%'::text)
+         Buffers: shared hit=34
+ Planning:
+   Buffers: shared hit=145
+ Planning Time: 1.907 ms
+ Execution Time: 1.626 ms
+(11 rows)
+
+                                                              QUERY PLAN                                                               
+---------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=2566.87..2566.88 rows=1 width=8) (actual time=0.030..0.031 rows=1 loops=1)
+   Buffers: shared hit=1 read=3
+   ->  Bitmap Heap Scan on livres  (cost=12.17..2564.37 rows=1000 width=0) (actual time=0.028..0.028 rows=1 loops=1)
+         Recheck Cond: (lower(titre) = 'la mer au bout de la nuit'::text)
+         Heap Blocks: exact=1
+         Buffers: shared hit=1 read=3
+         ->  Bitmap Index Scan on idx_livres_titre_min  (cost=0.00..11.92 rows=1000 width=0) (actual time=0.023..0.023 rows=1 loops=1)
+               Index Cond: (lower(titre) = 'la mer au bout de la nuit'::text)
+               Buffers: shared read=3
+ Planning:
+   Buffers: shared hit=158 read=1
+ Planning Time: 0.834 ms
+ Execution Time: 0.075 ms
+(13 rows)
+

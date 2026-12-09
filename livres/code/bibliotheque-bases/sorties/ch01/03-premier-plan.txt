@@ -1,0 +1,29 @@
+                                                      QUERY PLAN                                                      
+----------------------------------------------------------------------------------------------------------------------
+ Index Scan using livres_pkey on livres  (cost=0.42..8.44 rows=1 width=183) (actual time=0.018..0.018 rows=1 loops=1)
+   Index Cond: ((isbn)::text = '9780000000042'::text)
+   Buffers: shared hit=4
+ Planning:
+   Buffers: shared hit=118
+ Planning Time: 0.618 ms
+ Execution Time: 0.045 ms
+(7 rows)
+
+                                                              QUERY PLAN                                                               
+---------------------------------------------------------------------------------------------------------------------------------------
+ Finalize Aggregate  (cost=7489.88..7489.89 rows=1 width=8) (actual time=29.526..33.319 rows=1 loops=1)
+   Buffers: shared hit=5448
+   ->  Gather  (cost=7489.67..7489.88 rows=2 width=8) (actual time=29.160..33.303 rows=3 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=5448
+         ->  Partial Aggregate  (cost=6489.67..6489.68 rows=1 width=8) (actual time=23.097..23.099 rows=1 loops=3)
+               Buffers: shared hit=5448
+               ->  Parallel Seq Scan on livres  (cost=0.00..6281.33 rows=83333 width=0) (actual time=0.014..19.069 rows=66667 loops=3)
+                     Buffers: shared hit=5448
+ Planning:
+   Buffers: shared hit=61
+ Planning Time: 0.594 ms
+ Execution Time: 33.531 ms
+(14 rows)
+

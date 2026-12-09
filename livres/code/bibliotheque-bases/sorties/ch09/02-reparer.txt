@@ -1,0 +1,15 @@
+== La correction passe par l'application
+postgres : 1 ligne mise a jour
+cache    : fiche 9780000000042 invalidee
+elastic  : document 9780000000042 reindexe
+== La fiche relue : la base, puis le cache
+source   : base
+duree    : 43069 us
+ttl      : 300 s
+json     : {"isbn":"9780000000042","titre":"La mer au bout de la nuit, edition corrigee","auteur":"Adrien Malet","genre":"Fantasy","annee":2018,"disponible":true,"resume":"Auteur : Adrien Malet. Genre : Fantasy. Publication : 2018. Des poemes brefs, presque des instantanes.","emprunts":344,"creeLe":"2026-01-01T00:00:42"}
+source   : cache
+duree    : 6816 us
+ttl      : 298 s
+json     : {"isbn":"9780000000042","titre":"La mer au bout de la nuit, edition corrigee","auteur":"Adrien Malet","genre":"Fantasy","annee":2018,"disponible":true,"resume":"Auteur : Adrien Malet. Genre : Fantasy. Publication : 2018. Des poemes brefs, presque des instantanes.","emprunts":344,"creeLe":"2026-01-01T00:00:42"}
+== L'index retrouve la correction
+{"took":5,"timed_out":false,"_shards":{"total":1,"successful":1,"skipped":0,"failed":0},"hits":{"total":{"value":1,"relation":"eq"},"max_score":32.686356,"hits":[{"_index":"livres","_id":"9780000000042","_score":32.686356,"_source":{"isbn":"9780000000042","titre":"La mer au bout de la nuit, edition corrigee","auteur":"Adrien Malet","genre":"Fantasy","annee":2018},"highlight":{"titre":["La mer au bout de la nuit, <em>edition</em> <em>corrigee</em>"]}}]}}

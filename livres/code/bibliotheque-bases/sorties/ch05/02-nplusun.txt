@@ -1,0 +1,3 @@
+tour 1 : 100 requetes 99,8 ms | 1 requete 5,7 ms
+tour 2 : 100 requetes 82,6 ms | 1 requete 2,4 ms
+tour 3 : 100 requetes 92,0 ms | 1 requete 2,0 ms

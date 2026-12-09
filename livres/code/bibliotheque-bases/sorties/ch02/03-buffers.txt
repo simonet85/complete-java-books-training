@@ -1,0 +1,35 @@
+                                                        QUERY PLAN                                                        
+--------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on livres  (cost=4.86..216.08 rows=57 width=183) (actual time=0.011..0.011 rows=1 loops=1)
+   Recheck Cond: (titre = 'La mer au bout de la nuit'::text)
+   Heap Blocks: exact=1
+   Buffers: shared hit=4
+   ->  Bitmap Index Scan on idx_livres_titre  (cost=0.00..4.85 rows=57 width=0) (actual time=0.005..0.005 rows=1 loops=1)
+         Index Cond: (titre = 'La mer au bout de la nuit'::text)
+         Buffers: shared hit=3
+ Planning:
+   Buffers: shared hit=131
+ Planning Time: 0.544 ms
+ Execution Time: 0.063 ms
+(11 rows)
+
+                                                        QUERY PLAN                                                        
+--------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on livres  (cost=4.86..216.08 rows=57 width=183) (actual time=0.013..0.014 rows=1 loops=1)
+   Recheck Cond: (titre = 'La mer au bout de la nuit'::text)
+   Heap Blocks: exact=1
+   Buffers: shared hit=4
+   ->  Bitmap Index Scan on idx_livres_titre  (cost=0.00..4.85 rows=57 width=0) (actual time=0.006..0.007 rows=1 loops=1)
+         Index Cond: (titre = 'La mer au bout de la nuit'::text)
+         Buffers: shared hit=3
+ Planning:
+   Buffers: shared hit=131
+ Planning Time: 0.681 ms
+ Execution Time: 0.082 ms
+(11 rows)
+
+ relname | seq_scan | idx_scan | heap_blks_read | heap_blks_hit 
+---------+----------+----------+----------------+---------------
+ livres  |       15 |      108 |           6545 |         53839
+(1 row)
+

@@ -1,0 +1,15 @@
+elasticsearch Up 29 seconds (healthy)
+oracle Up 28 seconds (healthy)
+postgres Up 29 seconds (healthy)
+redis Up 29 seconds (healthy)
+ server_version 
+----------------
+ 17.12
+(1 row)
+
+redis_version:7.0.0
+elasticsearch 8.17.0 - You Know, for Search
+
+BANNER
+--------------------------------------------------------------------------------
+Oracle Database 21c Express Edition Release 21.0.0.0.0 - Production

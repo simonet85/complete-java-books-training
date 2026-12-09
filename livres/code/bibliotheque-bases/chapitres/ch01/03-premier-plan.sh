@@ -1,0 +1,2 @@
+psql_q -c "EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM livres WHERE isbn = '9780000000042';"
+psql_q -c "EXPLAIN (ANALYZE, BUFFERS) SELECT count(*) FROM livres;"

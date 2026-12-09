@@ -1,0 +1,37 @@
+                                                                                    QUERY PLAN                                                                                    
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=4649.35..4649.37 rows=8 width=16) (actual time=26.283..29.585 rows=8 loops=1)
+   Sort Key: (count(*)) DESC
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=8 read=176
+   ->  Finalize GroupAggregate  (cost=1000.43..4649.23 rows=8 width=16) (actual time=26.247..29.552 rows=8 loops=1)
+         Group Key: genre
+         Buffers: shared hit=5 read=176
+         ->  Gather Merge  (cost=1000.43..4649.11 rows=8 width=16) (actual time=26.058..29.534 rows=9 loops=1)
+               Workers Planned: 1
+               Workers Launched: 1
+               Buffers: shared hit=5 read=176
+               ->  Partial GroupAggregate  (cost=0.42..3648.20 rows=8 width=16) (actual time=2.905..11.201 rows=4 loops=2)
+                     Group Key: genre
+                     Buffers: shared hit=5 read=176
+                     ->  Parallel Index Only Scan using idx_livres_genre_annee on livres  (cost=0.42..3059.89 rows=117647 width=8) (actual time=0.045..5.402 rows=100000 loops=2)
+                           Heap Fetches: 0
+                           Buffers: shared hit=5 read=176
+ Planning:
+   Buffers: shared hit=207
+ Planning Time: 1.472 ms
+ Execution Time: 29.759 ms
+(21 rows)
+
+      genre      | livres | annee_moyenne | emprunts_moyens 
+-----------------+--------+---------------+-----------------
+ Jeunesse        |  25192 |          1988 |           250.0
+ Roman           |  25173 |          1988 |           249.4
+ Essai           |  25166 |          1988 |           249.4
+ Histoire        |  25141 |          1988 |           248.2
+ Poesie          |  25100 |          1988 |           249.5
+ Fantasy         |  24753 |          1988 |           249.1
+ Policier        |  24740 |          1988 |           250.7
+ Science-fiction |  24735 |          1988 |           247.8
+(8 rows)
+

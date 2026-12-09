@@ -1,0 +1,7 @@
+1. comptes          ok     postgres=200000 elastic=200000
+2. cle primaire     ok     le plan de la cle primaire passe par livres_pkey
+3. index composite  ok     le plan genre + annee passe par idx_livres_genre_annee
+4. cache            ok     premiere lecture en base, seconde dans le cache
+5. partitions       ok     une annee ne lit que la partition 3 (Pstart=Pstop=3)
+6. recherche        ok     « bout de la nuit » ramene 1 document, 9780000000042
+porte : 6/6

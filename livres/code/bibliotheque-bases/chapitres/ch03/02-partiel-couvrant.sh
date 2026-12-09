@@ -1,0 +1,6 @@
+psql_q -c "DROP INDEX IF EXISTS idx_livres_dispo_couvrant; CREATE INDEX idx_livres_dispo ON livres (genre, annee) WHERE disponible;"
+psql_q -c "EXPLAIN (ANALYZE, BUFFERS) SELECT isbn, titre FROM livres WHERE disponible AND genre = 'Roman' ORDER BY annee DESC LIMIT 20;"
+psql_q -c "DROP INDEX idx_livres_dispo;"
+psql_q -c "CREATE INDEX idx_livres_dispo_couvrant ON livres (genre, annee) INCLUDE (isbn, titre) WHERE disponible;"
+psql_q -c "VACUUM (ANALYZE) livres;"
+psql_q -c "EXPLAIN (ANALYZE, BUFFERS) SELECT isbn, titre FROM livres WHERE disponible AND genre = 'Roman' ORDER BY annee DESC LIMIT 20;"

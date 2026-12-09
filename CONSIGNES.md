@@ -4,13 +4,13 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 
 ## Où en est la série
 
-- Tomes 0 à 25 et un hors-série « Programmer avec un assistant IA (Claude Code) » : **tous écrits**.
-- Tomes 1 à 4 validés ; tomes 0 et 5 à 25 et hors-série **écrits, à valider** (leurs PDF sont dans `livres/`).
+- Tomes 0 à 26 et un hors-série « Programmer avec un assistant IA (Claude Code) » : **tous écrits**.
+- Tomes 1 à 4 validés ; tomes 0 et 5 à 26 et hors-série **écrits, à valider** (leurs PDF sont dans `livres/`).
 - Dépôt : `https://github.com/simonet85/complete-java-books-training.git`, branche `main`.
-- Tout est poussé : 27 PDF suivis par Git (dont `Tests_avances.pdf`, `Algorithmes.pdf`, `Observabilite.pdf`, `Reseaux.pdf`, `DDD_et_architecture_hexagonale.pdf`, `Spring_avance.pdf`, `Performance_JVM.pdf`, `Conception_API.pdf`, `Programmer_avec_Claude_Code.pdf`, `Securite.pdf` et `Angular_et_Spring_Boot.pdf`), `README.md` et `index.html` à jour.
+- Tout est poussé : 28 PDF suivis par Git (dont `Tests_avances.pdf`, `Algorithmes.pdf`, `Observabilite.pdf`, `Reseaux.pdf`, `DDD_et_architecture_hexagonale.pdf`, `Spring_avance.pdf`, `Performance_JVM.pdf`, `Conception_API.pdf`, `Bases_de_donnees_avancees.pdf`, `Programmer_avec_Claude_Code.pdf`, `Securite.pdf` et `Angular_et_Spring_Boot.pdf`), `README.md` et `index.html` à jour.
 - Les `.html` des livres ne sont pas versionnés (fichiers générés, voir `.gitignore`).
 
-**En attente :** relecture/validation des tomes 5 à 25 et du hors-série. Correction connue : tome 10, chapitre 6, l'explication de `@Bean(destroyMethod = "")` est à revoir (voir `README.md`, section tome 10). Prochain tome planifié : 26 Bases de données avancées.
+**En attente :** relecture/validation des tomes 5 à 26 et du hors-série. Correction connue : tome 10, chapitre 6, l'explication de `@Bean(destroyMethod = "")` est à revoir (voir `README.md`, section tome 10). Prochain tome planifié : 27 Cloud avec LocalStack.
 
 ## Tome 15 écrit : Sécurité
 
@@ -124,6 +124,18 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 
 **Reste à faire :** relecture et validation du tome 25.
 
+## Tome 26 écrit : Bases de données avancées
+
+**Sujet :** comprendre ce que les moteurs font vraiment quand le catalogue grossit : plans d'exécution et index PostgreSQL, statistiques et coûts, pagination stable, partitionnement Oracle, cache Redis, recherche Elasticsearch, cohérence des copies et porte de vérification.
+
+- Projet `livres/code/bibliotheque-bases` : Java 17, Maven, Lettuce 7.8, Jackson 2.19 ; PostgreSQL 17, Oracle XE 21c, Redis 7.0 et Elasticsearch 8.17 en Docker Compose ; 13 classes de production, 4 de test, 16 tests ; ports 17432, 1523, 16381 et 17200.
+- Dix chapitres ; 29 scripts joués par `executer.py`, 29 sorties réelles dans `sorties/` ; la campagne descend les volumes, remonte les quatre moteurs, construit le jar, charge 200 000 livres dans PostgreSQL et Elasticsearch et 48 000 emprunts dans Oracle, exécute les scripts dans l'ordre, puis arrête les conteneurs.
+- Résultats réels : un Seq Scan examine 200 000 lignes, un Index Scan en lit 20 ; `OFFSET 180000` lit 889 pages contre 4 en keyset ; le N+1 prend 83–100 ms contre 1,3–13,7 ms en une requête ; Oracle répond `PARTITION RANGE SINGLE` avec `Pstart=Pstop=3` ; le cache Redis touche 4 fois et manque 2 fois ; Elasticsearch ramène 666 documents pour « mer nuit » et un seul, l'ISBN 42, pour « bout de la nuit » ; la porte finale passe 6/6.
+- 56 pages ; 7 schémas SVG produits par `sources-bases/figures.py` et extraits par `sources-bases/assemble.py` (`@@cmd`, `@@sh`, `@@out`, `@@file`, `@@frag`, `@@fig`) ; toutes les sorties affichées proviennent de `sorties/`.
+- Points durs consignés dans `README.md` : `pg_stat_user_tables` ne porte pas les compteurs de blocs, il faut joindre `pg_statio_user_tables` ; les tableaux `anyarray` de `pg_stats` se lisent après cast explicite ; `SPLIT PARTITION` échoue en ORA-14020 sans attribut physique et l'archive par `EXCHANGE PARTITION` exige une DDL identique, identité comprise (ORA-14097) ; `TTL` compte comme un hit Redis ; sans `track_total_hits`, Elasticsearch plafonne le total à 10 000 ; un `OFFSET` profond ne se répare pas avec un index, il faut un curseur.
+
+**Reste à faire :** relecture et validation du tome 26.
+
 ## Feuille de route des tomes 17 à 31 (décidée le 7 décembre 2026, complétée)
 
 Ordre proposé, ajustable ; un tome reste terminé (tests exécutés, texte, PDF, compte rendu) avant le suivant.
@@ -145,7 +157,7 @@ Ordre proposé, ajustable ; un tome reste terminé (tests exécutés, texte, PDF
 
 **Données, cloud et delivery**
 
-- **26. Bases avancées** — plans d'exécution et index, partitionnement Oracle, Redis, Elasticsearch.
+- **26. Bases avancées** — **écrit** : plans d'exécution et index, statistiques et coûts, pagination, partitionnement Oracle, cache Redis, recherche Elasticsearch, cohérence des copies.
 - **27. Cloud avec LocalStack** — S3, SQS, Lambda, DynamoDB et IAM simulés ; aucun compte AWS.
 - **28. Kubernetes avancé** — Helm, RBAC, ingress, autoscaling, sondes, jobs ; prolonge le tome 6.
 - **29. Qualité et dette technique** — SonarQube, SpotBugs, Checkstyle, refactoring guidé et revue.

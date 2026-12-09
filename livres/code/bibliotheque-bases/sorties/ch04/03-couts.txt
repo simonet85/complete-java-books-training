@@ -1,0 +1,22 @@
+                         QUERY PLAN                          
+-------------------------------------------------------------
+ Seq Scan on livres  (cost=0.00..8448.00 rows=8033 width=35)
+   Filter: ((annee >= 2000) AND (annee <= 2002))
+(2 rows)
+
+                                        QUERY PLAN                                         
+-------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on livres  (cost=2201.53..6982.42 rows=8033 width=35)
+   Recheck Cond: ((annee >= 2000) AND (annee <= 2002))
+   ->  Bitmap Index Scan on idx_livres_genre_annee  (cost=0.00..2199.52 rows=8033 width=0)
+         Index Cond: ((annee >= 2000) AND (annee <= 2002))
+(4 rows)
+
+                                        QUERY PLAN                                         
+-------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on livres  (cost=2726.43..8562.96 rows=8033 width=35)
+   Recheck Cond: ((annee >= 2000) AND (annee <= 2002))
+   ->  Bitmap Index Scan on idx_livres_genre_annee  (cost=0.00..2724.42 rows=8033 width=0)
+         Index Cond: ((annee >= 2000) AND (annee <= 2002))
+(4 rows)
+

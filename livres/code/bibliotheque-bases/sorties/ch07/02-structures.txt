@@ -1,0 +1,22 @@
+== Alimenter un hash, un zset et un set
+hash     : livre:9780000000042 -> La mer au bout de la nuit (2018)
+zset     : nouveautes -> 9780000000042=2018
+set      : genres -> [Fantasy]
+hash     : livre:9780000000100 -> Le livre de la mer (1971)
+zset     : nouveautes -> 9780000000042=2018, 9780000000100=1971
+set      : genres -> [Fantasy, Poesie]
+== Le hash du livre
+titre
+La mer au bout de la nuit
+auteur
+Adrien Malet
+annee
+2018
+== Les nouveautes (zset, score = annee)
+9780000000042
+2018
+9780000000100
+1971
+== Les genres vus (set)
+Poesie
+Fantasy

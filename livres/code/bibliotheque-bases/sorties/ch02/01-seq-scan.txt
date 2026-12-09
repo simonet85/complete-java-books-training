@@ -1,0 +1,16 @@
+                                                     QUERY PLAN                                                      
+---------------------------------------------------------------------------------------------------------------------
+ Gather  (cost=1000.00..7495.37 rows=57 width=183) (actual time=0.396..15.664 rows=1 loops=1)
+   Workers Planned: 2
+   Workers Launched: 2
+   Buffers: shared hit=5448
+   ->  Parallel Seq Scan on livres  (cost=0.00..6489.67 rows=24 width=183) (actual time=3.511..7.455 rows=0 loops=3)
+         Filter: (titre = 'La mer au bout de la nuit'::text)
+         Rows Removed by Filter: 66666
+         Buffers: shared hit=5448
+ Planning:
+   Buffers: shared hit=114
+ Planning Time: 0.822 ms
+ Execution Time: 15.748 ms
+(12 rows)
+

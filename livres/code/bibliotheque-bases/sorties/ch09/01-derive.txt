@@ -1,0 +1,14 @@
+OK
+== La fiche en cache
+source   : base
+duree    : 48548 us
+ttl      : 300 s
+json     : {"isbn":"9780000000042","titre":"La mer au bout de la nuit","auteur":"Adrien Malet","genre":"Fantasy","annee":2018,"disponible":true,"resume":"Auteur : Adrien Malet. Genre : Fantasy. Publication : 2018. Des poemes brefs, presque des instantanes.","emprunts":344,"creeLe":"2026-01-01T00:00:42"}
+== Mise a jour faite hors de l'application
+== La fiche relue : le cache ignore la correction
+source   : cache
+duree    : 6182 us
+ttl      : 297 s
+json     : {"isbn":"9780000000042","titre":"La mer au bout de la nuit","auteur":"Adrien Malet","genre":"Fantasy","annee":2018,"disponible":true,"resume":"Auteur : Adrien Malet. Genre : Fantasy. Publication : 2018. Des poemes brefs, presque des instantanes.","emprunts":344,"creeLe":"2026-01-01T00:00:42"}
+== L'index ne connait pas la correction
+{"took":4,"timed_out":false,"_shards":{"total":1,"successful":1,"skipped":0,"failed":0},"hits":{"total":{"value":0,"relation":"eq"},"max_score":null,"hits":[]}}

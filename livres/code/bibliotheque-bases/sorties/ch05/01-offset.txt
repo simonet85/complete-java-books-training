@@ -1,0 +1,27 @@
+                                                                    QUERY PLAN                                                                    
+--------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=6356.39..6357.09 rows=20 width=22) (actual time=28.503..28.508 rows=20 loops=1)
+   Buffers: shared hit=1 read=889
+   ->  Index Only Scan using idx_livres_cree on livres  (cost=0.42..7062.61 rows=200000 width=22) (actual time=0.045..21.890 rows=180020 loops=1)
+         Heap Fetches: 0
+         Buffers: shared hit=1 read=889
+ Planning:
+   Buffers: shared hit=186 read=1
+ Planning Time: 1.168 ms
+ Execution Time: 28.547 ms
+(9 rows)
+
+                                                                QUERY PLAN                                                                 
+-------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.42..1.24 rows=20 width=22) (actual time=0.047..0.050 rows=20 loops=1)
+   Buffers: shared hit=3 read=1
+   ->  Index Only Scan using idx_livres_cree on livres  (cost=0.42..796.65 rows=19331 width=22) (actual time=0.046..0.048 rows=20 loops=1)
+         Index Cond: (ROW(cree_le, isbn) > ROW('2026-01-03 02:00:00'::timestamp without time zone, '9780000180000'::text))
+         Heap Fetches: 0
+         Buffers: shared hit=3 read=1
+ Planning:
+   Buffers: shared hit=188
+ Planning Time: 1.470 ms
+ Execution Time: 0.137 ms
+(10 rows)
+

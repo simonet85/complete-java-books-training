@@ -1,0 +1,45 @@
+== Le mapping declare a l'indexation
+{
+  "livres": {
+    "mappings": {
+      "properties": {
+        "annee": {
+          "type": "integer"
+        },
+        "auteur": {
+          "type": "keyword"
+        },
+        "creeLe": {
+          "type": "date"
+        },
+        "disponible": {
+          "type": "boolean"
+        },
+        "emprunts": {
+          "type": "integer"
+        },
+        "genre": {
+          "type": "keyword"
+        },
+        "isbn": {
+          "type": "keyword"
+        },
+        "resume": {
+          "type": "text",
+          "analyzer": "francais"
+        },
+        "titre": {
+          "type": "text",
+          "fields": {
+            "keyword": {
+              "type": "keyword"
+            }
+          },
+          "analyzer": "francais"
+        }
+      }
+    }
+  }
+}
+== L'analyseur francais en action
+{"tokens":[{"token":"bibliothequ","start_offset":4,"end_offset":17,"type":"<ALPHANUM>","position":1},{"token":"francais","start_offset":18,"end_offset":28,"type":"<ALPHANUM>","position":2},{"token":"proposent","start_offset":29,"end_offset":38,"type":"<ALPHANUM>","position":3},{"token":"cheval","start_offset":43,"end_offset":50,"type":"<ALPHANUM>","position":5}]}

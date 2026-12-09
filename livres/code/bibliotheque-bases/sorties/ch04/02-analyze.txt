@@ -1,0 +1,28 @@
+NOTICE:  table "livres_essai" does not exist, skipping
+                                                              QUERY PLAN                                                               
+---------------------------------------------------------------------------------------------------------------------------------------
+ Finalize Aggregate  (cost=7563.25..7563.26 rows=1 width=8) (actual time=11.343..13.936 rows=1 loops=1)
+   ->  Gather  (cost=7563.04..7563.25 rows=2 width=8) (actual time=11.291..13.904 rows=3 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         ->  Partial Aggregate  (cost=6563.04..6563.05 rows=1 width=8) (actual time=7.285..7.286 rows=1 loops=3)
+               ->  Parallel Seq Scan on livres_essai  (cost=0.00..6560.30 rows=1094 width=0) (actual time=7.281..7.282 rows=0 loops=3)
+                     Filter: (annee = 1950)
+                     Rows Removed by Filter: 66667
+ Planning Time: 0.377 ms
+ Execution Time: 14.065 ms
+(10 rows)
+
+                                                          QUERY PLAN                                                          
+------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=7547.77..7547.78 rows=1 width=8) (actual time=9.257..12.403 rows=1 loops=1)
+   ->  Gather  (cost=1000.00..7547.77 rows=1 width=0) (actual time=9.253..12.397 rows=0 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         ->  Parallel Seq Scan on livres_essai  (cost=0.00..6547.67 rows=1 width=0) (actual time=5.504..5.505 rows=0 loops=3)
+               Filter: (annee = 1950)
+               Rows Removed by Filter: 66667
+ Planning Time: 0.371 ms
+ Execution Time: 12.461 ms
+(9 rows)
+

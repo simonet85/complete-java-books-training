@@ -1,0 +1,52 @@
+NOTICE:  index "idx_livres_genre_annee" does not exist, skipping
+NOTICE:  index "idx_livres_annee_genre" does not exist, skipping
+                                                              QUERY PLAN                                                              
+--------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=7764.97..7767.30 rows=20 width=40) (actual time=11.867..16.101 rows=20 loops=1)
+   Buffers: shared hit=5560
+   ->  Gather Merge  (cost=7764.97..10178.97 rows=20690 width=40) (actual time=11.864..16.095 rows=20 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=5560
+         ->  Sort  (cost=6764.94..6790.81 rows=10345 width=40) (actual time=8.506..8.509 rows=20 loops=3)
+               Sort Key: annee DESC
+               Sort Method: top-N heapsort  Memory: 27kB
+               Buffers: shared hit=5560
+               Worker 0:  Sort Method: top-N heapsort  Memory: 27kB
+               Worker 1:  Sort Method: top-N heapsort  Memory: 27kB
+               ->  Parallel Seq Scan on livres  (cost=0.00..6489.67 rows=10345 width=40) (actual time=0.013..7.192 rows=8247 loops=3)
+                     Filter: (genre = 'Policier'::text)
+                     Rows Removed by Filter: 58420
+                     Buffers: shared hit=5448
+ Planning:
+   Buffers: shared hit=94
+ Planning Time: 0.423 ms
+ Execution Time: 16.166 ms
+(20 rows)
+
+                                                                       QUERY PLAN                                                                       
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.42..20.01 rows=20 width=40) (actual time=0.033..0.085 rows=20 loops=1)
+   Buffers: shared hit=20 read=3
+   ->  Index Scan Backward using idx_livres_annee_genre on livres  (cost=0.42..24267.53 rows=24780 width=40) (actual time=0.032..0.084 rows=20 loops=1)
+         Index Cond: (genre = 'Policier'::text)
+         Buffers: shared hit=20 read=3
+ Planning:
+   Buffers: shared hit=114 read=1
+ Planning Time: 0.564 ms
+ Execution Time: 0.118 ms
+(9 rows)
+
+                                                                       QUERY PLAN                                                                       
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.42..18.40 rows=20 width=40) (actual time=0.069..0.157 rows=20 loops=1)
+   Buffers: shared hit=20 read=3
+   ->  Index Scan Backward using idx_livres_genre_annee on livres  (cost=0.42..22157.23 rows=24647 width=40) (actual time=0.067..0.154 rows=20 loops=1)
+         Index Cond: (genre = 'Policier'::text)
+         Buffers: shared hit=20 read=3
+ Planning:
+   Buffers: shared hit=117 read=1
+ Planning Time: 0.994 ms
+ Execution Time: 0.216 ms
+(9 rows)
+
