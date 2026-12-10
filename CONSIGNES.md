@@ -10,7 +10,17 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 - Tout est poussé : 34 PDF suivis par Git (dont `Tests_avances.pdf`, `Algorithmes.pdf`, `Observabilite.pdf`, `Reseaux.pdf`, `DDD_et_architecture_hexagonale.pdf`, `Spring_avance.pdf`, `Performance_JVM.pdf`, `Conception_API.pdf`, `Bases_de_donnees_avancees.pdf`, `Cloud_avec_LocalStack.pdf`, `Kubernetes_avance.pdf`, `Qualite_et_dette_technique.pdf`, `Maven_et_Gradle_avances.pdf`, `Flutter_et_Dart.pdf`, `Design_Patterns_en_Java.pdf`, `Programmer_avec_Claude_Code.pdf`, `Securite.pdf` et `Angular_et_Spring_Boot.pdf`), `README.md` et `index.html` à jour.
 - Les `.html` des livres ne sont pas versionnés (fichiers générés, voir `.gitignore`).
 
-**En attente :** relecture/validation des tomes 5 à 31 et du hors-série. Correction connue : tome 10, chapitre 6, l'explication de `@Bean(destroyMethod = "")` est à revoir (voir `README.md`, section tome 10). Aucun tome suivant n'est planifié à ce jour.
+**En attente :** relecture/validation des tomes 5 à 32 et du hors-série. Correction connue : tome 10, chapitre 6, l'explication de `@Bean(destroyMethod = "")` est à revoir (voir `README.md`, section tome 10). Une suite est proposée (voir « Suite proposée après le tome 32 ») ; rien n'est lancé.
+
+**Défauts relevés le 10 décembre 2026 (non corrigés) :**
+
+- Tome 23 : les chapitres 5 à 10 de `sources-spring-avance/spring-avance.src.md` n'ont pas la classe `{.chap}` ; dans `Spring_avance.pdf`, ils n'ont pas d'étiquette « Chapitre N ».
+- Tome 30 : `livres/build.md` (source assemblée) est absent et non suivi par Git, alors que le gabarit et le PDF existent.
+- Tomes 16 et 20 : les annexes n'ont pas la classe `{.annexe}` (pas d'étiquette « Annexe » au-dessus du titre).
+- `README.md` : pas de section « Tome N » pour les tomes 1 à 5 et 23 à 28 ; commandes « Reconstruire » absentes pour les tomes 1, 2, 30 et 31 ; la liste des sources assemblées (section « Organisation ») s'arrête vers le tome 20. `CONSIGNES.md` n'a pas de section « Tome 17 écrit ».
+- `développeur-Java-back-end.md` est périmé : il parle de 14 tomes, et ses cinq « manques » sont couverts depuis (tomes 15, 16, 18, 19, 27).
+
+**Corrigés non exécutés :** beaucoup de corrigés sont marqués « non exécuté », surtout aux tomes 11 (21 mentions), 12 (20), 10 (19), 14 (15) et au hors-série Claude Code (14), puis aux tomes 7, 8, 13, 15, 0, 9, 6 et 5. Le lecteur les exécute à la main et soumet, pour chacun, la commande et sa sortie ; la sortie réelle remplace alors la mention « non exécuté » dans le gabarit, puis le livre est réassemblé.
 
 ## Tome 15 écrit : Sécurité
 
@@ -209,6 +219,60 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 - Points durs consignés : `Emprunt.resume()` affichait `EtatEnCours@...` au lieu du nom ; `RappelRetard` lisait `LocalDate.now()` et a reçu la date en paramètre ; le service legacy stocke des lignes brutes pour que l'adaptateur ignore une ligne corrompue ; une annulation restaure l'objet mais pas les messages déjà envoyés.
 
 **Reste à faire :** relecture et validation du tome 32.
+
+## Suite proposée après le tome 32 (10 décembre 2026, à arbitrer)
+
+Établie par recherche dans les 33 sources assemblées (`livres/*.md`), dans le code (`livres/code/**/*.java`) et dans le PDF du hors-série Java EE ; les nombres entre parenthèses sont des occurrences. Rien n'est lancé tant que le lecteur n'a pas choisi explicitement.
+
+### Trous d'apprentissage vérifiés
+
+- **Concurrence** : enseignée seulement au tome 1 ; des pools de threads servent d'outil dans le code des tomes 20, 21, 22, 24 et 28 sans être enseignés ; `CompletableFuture` (2, tome 11) ; les threads virtuels sont présentés au tome 1 mais absents de tout fichier Java.
+- **Microservices** : rien sur Spring Cloud, passerelle, configuration centralisée, découverte de services. Des échanges entre services existent (tome 21 en HTTP avec Resilience4j, tome 25 en gRPC, tome 11 par Kafka), mais aucun appel synchrone d'un service Spring à un autre avec `RestClient` ou OpenFeign, ni propagation du jeton JWT (0).
+- **Migrations de schéma** : Flyway/Liquibase jamais utilisés (seulement cités au tome 2) ; les tomes génèrent le schéma (`create-drop`, `drop-and-create`) ou lancent des scripts SQL à la main (tomes 4 et 13).
+- **Outillage de sécurité** : le tome 15 a un chapitre OWASP (Top 10, injection, configuration, en-têtes) ; manquent ZAP, dependency-check, SBOM, Trivy (0).
+- **Jakarta EE sur serveur d'applications** : Jakarta REST et CDI (tome 2) et Jakarta Faces (tome 7) sont enseignés ; le hors-série Java EE (23 pages : WildFly, `.war`/`.ear`, JAX-RS, CDI, JPA, transactions gérées par le conteneur) suit le plan d'un article, **sans projet dans `livres/code` ni sorties réelles** ; Servlet et EJB ne sont pratiqués nulle part.
+- **Fonctionnalités applicatives** : pas d'envoi réel de mail (seulement évoqué aux tomes 21 et 32), pas d'upload de fichier, pas d'internationalisation, pas de WebSocket/SSE (0) ; un seul export (Job JSON du tome 28).
+- **Réactif côté serveur** (WebFlux, Reactor, Mutiny) : 0 ; RxJS seulement côté Angular.
+- **Java au-delà du 17** : nouveautés de Java 21 présentées au tome 1 (22), jamais exécutées ; modules `module-info` (0) ; génériques bornés `? extends` / `? super` (2).
+- **Livraison** : pas de GitHub Actions (0), alors que le dépôt est sur GitHub ; pas de canary ni blue-green (0), le tome 28 s'arrête au rolling update.
+- **Architecture et alternatives** : CQRS, event sourcing, Spring Modulith, RabbitMQ, MongoDB, React (0).
+- **Débogage avancé** : le tome 0 (chapitre 6) enseigne point d'arrêt et pas à pas ; manquent le débogage à distance d'une JVM ou d'un conteneur et la lecture méthodique d'une pile d'appels.
+- **Carrière** : aucune préparation aux certifications (1Z0-829, Spring Professional, Terraform Associate, CKAD). 18 tomes finissent par un projet de synthèse et plusieurs s'enchaînent (tomes 16 et 31 sur l'API des tomes 10 et 15), mais aucun dépôt final n'assemble front, API, sécurité, observabilité, CI et Kubernetes.
+
+### Nouveaux tomes proposés (ordre recommandé)
+
+1. **Tome 33. Java concurrent** : partir d'un service d'emprunts séquentiel qui perd des mises à jour et attend inutilement ; threads et pools, verrous/atomiques/immuabilité, collections concurrentes, `CompletableFuture`, Fork/Join et flux parallèles ; tests déterministes (barrières et compteurs plutôt que chronomètres), diagnostic (thread dump, JFR), arrêt propre. Java 17 ; threads virtuels en perspective, sauf dérogation pour un JDK 21/25.
+2. **Tome 34. Microservices** : la bibliothèque découpée en services ; passerelle, configuration centralisée, appels synchrones (`RestClient` ou OpenFeign) avec propagation du JWT, résilience entre services ; Flyway si les tomes 5 et 10 ne l'ont pas reçu entre-temps.
+3. **Tome 35. Outillage de sécurité** : prolonge le chapitre OWASP du tome 15 ; ZAP sur l'API, vulnérabilités des dépendances, SBOM, scan d'image, secrets.
+4. **Hors-série Java EE mis au niveau** : projet `livres/code/bibliotheque-javaee` exécuté sur WildFly (Servlet, Jakarta REST, CDI, JPA, transactions gérées par le conteneur, déploiement `.war`), sorties réelles.
+5. **Projet final** : un dépôt unique qui assemble front, API, sécurité, observabilité, CI et Kubernetes ; README de portfolio et préparation aux entretiens et aux certifications.
+
+### Compléments proposés dans les tomes existants
+
+Chaque complément suit la méthode : code, tests exécutés, sorties réelles, réassemblage, nouveau PDF ; le tome repasse « à valider ».
+
+| Priorité | Tome | À ajouter |
+|---|---|---|
+| essentiel | 1 Core Java | `enum` (0 dans le tome), `StringBuilder` et chaînes (0), fichiers avec `Files` (2), lecture d'une pile d'appels |
+| essentiel | 10 Spring Boot | Flyway (0), springdoc/OpenAPI (0, n'arrive qu'au tome 25), `Pageable` (2), appel d'une API externe avec `RestClient` (0) |
+| essentiel | 5 JPA | migrations Flyway ou Liquibase (0), cache de second niveau (0) |
+| essentiel | 2 Quarkus | REST Client (0), OpenAPI et Swagger UI (0), Flyway réellement utilisé |
+| essentiel | 15 Sécurité | CORS (0 dans le tome), hachage des mots de passe avec BCrypt (0 dans la série), limitation de débit (1) |
+| important | 6 Docker | build multi-étapes (0), scan d'image Trivy (0) |
+| important | 9 CI | GitHub Actions (0), contrôle de qualité dans le pipeline (0) |
+| important | 0 Git | `cherry-pick` (0), `bisect` (0), `stash` (1) |
+| important | 20 Tests | Testcontainers (0 dans le tome), WireMock (0) |
+| important | 4 SQL | `MERGE` (0) |
+| important | 11 Kafka | schéma des messages et son évolution (Avro, Schema Registry : 1) |
+| important | 24 Performance | thread dump, heap dump, diagnostic d'un `OutOfMemoryError` (`jstack` : 0) |
+| utile | 14 Linux | pare-feu `ufw`/`nftables` (0), `logrotate` (0) |
+| utile | 28 Kubernetes | canary (0), Kustomize (1) |
+| utile | 7 PrimeFaces | `p:fileUpload` (0) |
+| utile | 12 Spring AI | MCP (0) |
+
+Commencer par les tomes 1, 10 et 5 : `enum`, pile d'appels et Flyway sont attendus d'un junior dès le premier entretien.
+
+**Décision :** attendre l'accord du lecteur sur l'ordre (nouveaux tomes, compléments, ou corrections des défauts relevés) avant d'écrire quoi que ce soit.
 
 ## Feuille de route des tomes 17 à 32 (décidée le 7 décembre 2026, complétée)
 
