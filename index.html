@@ -113,6 +113,45 @@
   .badge.ok { color: var(--ok); }
   .badge.attente { color: var(--attente); }
 
+  /* La carte du parcours : couloirs, flèches de prérequis, nœuds cliquables */
+  .carte-parcours { margin: 18px 0 8px; }
+  .carte-parcours .defile { overflow-x: auto; border: 1px solid var(--bord); border-radius: 8px; }
+  .carte-parcours svg { display: block; width: 100%; min-width: 720px; height: auto; }
+  .couloir { fill: var(--carte); }
+  .couloir-nom { fill: var(--doux); font: 700 12px "Segoe UI", Calibri, Arial, sans-serif; dominant-baseline: central; }
+  .lien { fill: none; stroke: var(--doux); stroke-opacity: .45; stroke-width: 1.5; }
+  .lien.tronc { stroke: var(--orange); stroke-opacity: 1; stroke-width: 3; }
+  .noeud circle { fill: var(--bleu); transition: fill .15s; }
+  .noeud.valide circle { fill: var(--ok); }
+  .noeud.tronc circle { stroke: var(--orange); stroke-width: 3; }
+  .noeud text { fill: var(--fond); font: 700 13px "Segoe UI", Calibri, Arial, sans-serif; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+  .noeud:hover circle, .noeud:focus circle { fill: var(--orange); }
+  .legende { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; font-size: 14px; color: var(--doux); }
+  .pastille { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 50%; vertical-align: -1px; background: var(--bleu); }
+  .pastille.valide { background: var(--ok); }
+  .pastille.tronc { background: transparent; border: 3px solid var(--orange); }
+  .etape-titre { margin: 28px 0 8px; font-size: 19px; color: var(--bleu); }
+  .doux { color: var(--doux); }
+  .tronc-commun { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
+  .tronc-commun a, .filiere li a {
+    display: inline-block; padding: 3px 10px; border: 1px solid var(--bord); border-radius: 999px;
+    background: var(--carte); text-decoration: none; font-size: 15px; white-space: nowrap;
+  }
+  .tronc-commun a { border-color: var(--orange); }
+  .tronc-commun b, .filiere b { color: var(--orange); margin-right: 2px; }
+  .fleche { color: var(--orange); font-weight: 700; }
+  .filieres { display: grid; gap: 14px; grid-template-columns: repeat(2, 1fr); }
+  .filiere li > span { display: block; margin: 2px 0 0 6px; font-size: 13px; }
+  .seul-mobile { display: none; }
+  .filiere { padding: 14px 16px; background: var(--carte); border: 1px solid var(--bord); border-top: 4px solid var(--bleu); border-radius: 8px; }
+  .filiere h3 { margin: 0 0 2px; font-size: 18px; color: var(--bleu); }
+  .filiere p { margin: 0 0 10px; font-size: 15px; color: var(--doux); }
+  .filiere ol { list-style: none; margin: 0; padding: 0; counter-reset: f; }
+  .filiere li { margin: 6px 0; font-size: 14px; color: var(--doux); }
+  .filiere li a { background: var(--fond); }
+  .etape { scroll-margin-top: 16px; }
+  .etape:target .carte { border-color: var(--orange); box-shadow: 0 0 0 2px var(--orange); }
+
   .conseils { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
   .conseils div {
     padding: 14px 16px;
@@ -131,6 +170,8 @@
     .etape { grid-template-columns: 40px 1fr; gap: 12px; }
     .numero { width: 40px; height: 40px; font-size: 18px; }
     .etape:not(:last-child)::before { left: 19px; top: 40px; }
+    .filieres { grid-template-columns: 1fr; }
+    .seul-mobile { display: inline; }
   }
 </style>
 </head>
@@ -139,14 +180,170 @@
 
   <p class="surtitre">Série Java pour débutants · sommaire d'apprentissage</p>
   <h1>Apprendre Java, de la première classe à Kubernetes</h1>
-  <p class="chapeau">Plus de trente livres, un seul projet : <strong>la bibliothèque</strong>. Chaque tome reprend
-    l'application là où le précédent l'a laissée. Commencez par le tome 0 et suivez les numéros :
-    chacun suppose ce que les précédents ont appris.</p>
+  <p class="chapeau">Plus de trente livres, un seul projet : <strong>la bibliothèque</strong>. Chaque tome fait évoluer
+    la même application. Commencez par le tronc commun, puis suivez la filière de votre futur métier.</p>
 
   <h2>Le parcours</h2>
+  <p>Les tomes ne se lisent pas tous dans l'ordre des numéros : ils forment une carte. Une flèche va d'un tome
+    vers un tome qui le suppose ; cliquez un numéro pour aller à sa fiche.</p>
+  <figure class="carte-parcours">
+    <div class="defile">
+      <svg viewBox="0 0 880 520" role="img" aria-labelledby="carte-titre carte-desc">
+      <title id="carte-titre">Carte du parcours : les 33 tomes et leurs prérequis</title>
+      <desc id="carte-desc">Six couloirs : socle, données, API, interfaces, livrer et exploiter, qualité et architecture. Chaque flèche va d'un tome vers un tome qui le suppose ; le tronc commun 0, 1, 2, 3, 4, 5 puis 10 est tracé en orange.</desc>
+      <rect class="couloir" x="0" y="8" width="880" height="84" rx="6"/>
+      <text class="couloir-nom" x="14" y="50">Socle</text>
+      <text class="couloir-nom" x="14" y="134">Données</text>
+      <rect class="couloir" x="0" y="176" width="880" height="84" rx="6"/>
+      <text class="couloir-nom" x="14" y="218">API</text>
+      <text class="couloir-nom" x="14" y="302">Interfaces</text>
+      <rect class="couloir" x="0" y="344" width="880" height="84" rx="6"/>
+      <text class="couloir-nom" x="14" y="378">Livrer et</text>
+      <text class="couloir-nom" x="14" y="394">exploiter</text>
+      <text class="couloir-nom" x="14" y="462">Qualité et</text>
+      <text class="couloir-nom" x="14" y="478">architecture</text>
+      <path class="lien" d="M480 134 C502 134 502 386 524 386"/>
+      <path class="lien" d="M554 115 C576 115 576 302 598 302"/>
+      <path class="lien" d="M554 386 C576 386 576 367 598 367"/>
+      <path class="lien" d="M554 386 C576 386 576 405 598 405"/>
+      <path class="lien" d="M480 134 C502 134 502 153 524 153"/>
+      <path class="lien" d="M628 218 C650 218 650 237 672 237"/>
+      <path class="lien" d="M628 218 C687 218 687 237 746 237"/>
+      <path class="lien" d="M628 218 C650 218 650 199 672 199"/>
+      <path class="lien" d="M702 199 C724 199 724 302 746 302"/>
+      <path class="lien" d="M628 218 C687 218 687 367 746 367"/>
+      <path class="lien" d="M184 405 C465 405 465 367 746 367"/>
+      <path class="lien" d="M258 50 C280 50 280 50 302 50"/>
+      <path class="lien" d="M258 50 C280 50 280 470 302 470"/>
+      <path class="lien" d="M702 237 C724 237 724 470 746 470"/>
+      <path class="lien" d="M332 470 C354 470 354 489 376 489"/>
+      <path class="lien" d="M628 218 C687 218 687 199 746 199"/>
+      <path class="lien" d="M332 470 C391 470 391 470 450 470"/>
+      <path class="lien" d="M628 218 C724 218 724 218 820 218"/>
+      <path class="lien" d="M628 218 C650 218 650 134 672 134"/>
+      <path class="lien" d="M628 218 C687 218 687 405 746 405"/>
+      <path class="lien" d="M554 386 C613 386 613 367 672 367"/>
+      <path class="lien" d="M628 405 C650 405 650 470 672 470"/>
+      <path class="lien" d="M628 405 C650 405 650 405 672 405"/>
+      <path class="lien" d="M776 302 C798 302 798 302 820 302"/>
+      <path class="lien" d="M332 470 C354 470 354 451 376 451"/>
+      <path class="lien tronc" d="M184 50 C206 50 206 50 228 50"/>
+      <path class="lien tronc" d="M258 50 C280 50 280 218 302 218"/>
+      <path class="lien tronc" d="M332 218 C354 218 354 134 376 134"/>
+      <path class="lien tronc" d="M406 134 C428 134 428 134 450 134"/>
+      <path class="lien tronc" d="M480 134 C502 134 502 115 524 115"/>
+      <path class="lien tronc" d="M554 115 C576 115 576 218 598 218"/>
+      <a class="noeud tronc" href="#tome-0"><title>Tome 0 · Git et IntelliJ IDEA</title><circle cx="169" cy="50" r="15"/><text x="169" y="50">0</text></a>
+      <a class="noeud valide tronc" href="#tome-1"><title>Tome 1 · Core Java</title><circle cx="243" cy="50" r="15"/><text x="243" y="50">1</text></a>
+      <a class="noeud valide tronc" href="#tome-2"><title>Tome 2 · Apprendre Quarkus</title><circle cx="317" cy="218" r="15"/><text x="317" y="218">2</text></a>
+      <a class="noeud valide tronc" href="#tome-3"><title>Tome 3 · UML et modélisation</title><circle cx="391" cy="134" r="15"/><text x="391" y="134">3</text></a>
+      <a class="noeud valide tronc" href="#tome-4"><title>Tome 4 · SQL et Oracle</title><circle cx="465" cy="134" r="15"/><text x="465" y="134">4</text></a>
+      <a class="noeud tronc" href="#tome-5"><title>Tome 5 · JPA approfondi</title><circle cx="539" cy="115" r="15"/><text x="539" y="115">5</text></a>
+      <a class="noeud" href="#tome-6"><title>Tome 6 · Docker et Kubernetes</title><circle cx="539" cy="386" r="15"/><text x="539" y="386">6</text></a>
+      <a class="noeud" href="#tome-7"><title>Tome 7 · Interfaces web avec PrimeFaces</title><circle cx="613" cy="302" r="15"/><text x="613" y="302">7</text></a>
+      <a class="noeud" href="#tome-8"><title>Tome 8 · Terraform et Ansible</title><circle cx="613" cy="367" r="15"/><text x="613" y="367">8</text></a>
+      <a class="noeud" href="#tome-9"><title>Tome 9 · Intégration et livraison continues</title><circle cx="613" cy="405" r="15"/><text x="613" y="405">9</text></a>
+      <a class="noeud tronc" href="#tome-10"><title>Tome 10 · Spring Boot</title><circle cx="613" cy="218" r="15"/><text x="613" y="218">10</text></a>
+      <a class="noeud" href="#tome-11"><title>Tome 11 · Messagerie et événements</title><circle cx="687" cy="237" r="15"/><text x="687" y="237">11</text></a>
+      <a class="noeud" href="#tome-12"><title>Tome 12 · Spring AI</title><circle cx="761" cy="237" r="15"/><text x="761" y="237">12</text></a>
+      <a class="noeud" href="#tome-13"><title>Tome 13 · Merise</title><circle cx="539" cy="153" r="15"/><text x="539" y="153">13</text></a>
+      <a class="noeud" href="#tome-14"><title>Tome 14 · Linux</title><circle cx="169" cy="367" r="15"/><text x="169" y="367">14</text></a>
+      <a class="noeud" href="#tome-15"><title>Tome 15 · Sécurité</title><circle cx="687" cy="199" r="15"/><text x="687" y="199">15</text></a>
+      <a class="noeud" href="#tome-16"><title>Tome 16 · Angular et Spring Boot</title><circle cx="761" cy="302" r="15"/><text x="761" y="302">16</text></a>
+      <a class="noeud" href="#tome-17"><title>Tome 17 · Réseaux</title><circle cx="169" cy="405" r="15"/><text x="169" y="405">17</text></a>
+      <a class="noeud" href="#tome-18"><title>Tome 18 · Observabilité</title><circle cx="761" cy="367" r="15"/><text x="761" y="367">18</text></a>
+      <a class="noeud" href="#tome-19"><title>Tome 19 · Algorithmes, entretiens et agilité</title><circle cx="317" cy="50" r="15"/><text x="317" y="50">19</text></a>
+      <a class="noeud" href="#tome-20"><title>Tome 20 · Tests avancés</title><circle cx="317" cy="470" r="15"/><text x="317" y="470">20</text></a>
+      <a class="noeud" href="#tome-21"><title>Tome 21 · Résilience et systèmes distribués</title><circle cx="761" cy="470" r="15"/><text x="761" y="470">21</text></a>
+      <a class="noeud" href="#tome-22"><title>Tome 22 · DDD et architecture hexagonale</title><circle cx="391" cy="489" r="15"/><text x="391" y="489">22</text></a>
+      <a class="noeud" href="#tome-23"><title>Tome 23 · Spring avancé</title><circle cx="761" cy="199" r="15"/><text x="761" y="199">23</text></a>
+      <a class="noeud" href="#tome-24"><title>Tome 24 · Performance JVM</title><circle cx="465" cy="470" r="15"/><text x="465" y="470">24</text></a>
+      <a class="noeud" href="#tome-25"><title>Tome 25 · Conception d'API</title><circle cx="835" cy="218" r="15"/><text x="835" y="218">25</text></a>
+      <a class="noeud" href="#tome-26"><title>Tome 26 · Bases de données avancées</title><circle cx="687" cy="134" r="15"/><text x="687" y="134">26</text></a>
+      <a class="noeud" href="#tome-27"><title>Tome 27 · Cloud avec LocalStack</title><circle cx="761" cy="405" r="15"/><text x="761" y="405">27</text></a>
+      <a class="noeud" href="#tome-28"><title>Tome 28 · Kubernetes avancé</title><circle cx="687" cy="367" r="15"/><text x="687" y="367">28</text></a>
+      <a class="noeud" href="#tome-29"><title>Tome 29 · Qualité et dette technique</title><circle cx="687" cy="470" r="15"/><text x="687" y="470">29</text></a>
+      <a class="noeud" href="#tome-30"><title>Tome 30 · Maven et Gradle avancés</title><circle cx="687" cy="405" r="15"/><text x="687" y="405">30</text></a>
+      <a class="noeud" href="#tome-31"><title>Tome 31 · Flutter et Dart</title><circle cx="835" cy="302" r="15"/><text x="835" y="302">31</text></a>
+      <a class="noeud" href="#tome-32"><title>Tome 32 · Design Patterns en Java</title><circle cx="391" cy="451" r="15"/><text x="391" y="451">32</text></a>
+      </svg>
+    </div>
+    <figcaption class="legende">
+      <span><i class="pastille tronc"></i>tronc commun</span>
+      <span><i class="pastille valide"></i>tome validé</span>
+      <span><i class="pastille"></i>tome écrit, à valider</span>
+      <span>Lecture de gauche à droite</span>
+      <span class="seul-mobile">Faites défiler la carte vers la droite</span>
+    </figcaption>
+  </figure>
+
+  <h3 class="etape-titre">1. Le tronc commun, pour tout le monde</h3>
+  <p class="tronc-commun"><a href="#tome-0"><b>0</b> Git et IntelliJ IDEA</a> <span class="fleche" aria-hidden="true">→</span> <a href="#tome-1"><b>1</b> Core Java</a> <span class="fleche" aria-hidden="true">→</span> <a href="#tome-2"><b>2</b> Apprendre Quarkus</a> <span class="fleche" aria-hidden="true">→</span> <a href="#tome-3"><b>3</b> UML et modélisation</a> <span class="fleche" aria-hidden="true">→</span> <a href="#tome-4"><b>4</b> SQL et Oracle</a> <span class="fleche" aria-hidden="true">→</span> <a href="#tome-5"><b>5</b> JPA approfondi</a> <span class="fleche" aria-hidden="true">→</span> <a href="#tome-10"><b>10</b> Spring Boot</a></p>
+  <p class="doux">Les outils, le langage, une première API, la modélisation, SQL, JPA, puis Spring Boot : tout le reste
+    s'appuie sur ces sept tomes.</p>
+
+  <h3 class="etape-titre">2. Une filière, selon le métier visé</h3>
+  <div class="filieres">
+    <div class="filiere">
+      <h3>Back-end Java</h3>
+      <p>Le cœur du métier : sécuriser, faire communiquer et faire durer l'API.</p>
+      <ol>
+        <li><a href="#tome-15"><b>15</b> Sécurité</a></li>
+        <li><a href="#tome-11"><b>11</b> Messagerie et événements</a></li>
+        <li><a href="#tome-25"><b>25</b> Conception d'API</a></li>
+        <li><a href="#tome-23"><b>23</b> Spring avancé</a></li>
+        <li><a href="#tome-26"><b>26</b> Bases de données avancées</a></li>
+        <li><a href="#tome-21"><b>21</b> Résilience et systèmes distribués</a></li>
+        <li><a href="#tome-12"><b>12</b> Spring AI</a></li>
+        <li><a href="#tome-13"><b>13</b> Merise</a> <span>si vous concevez des bases</span></li>
+      </ol>
+    </div>
+    <div class="filiere">
+      <h3>Full stack</h3>
+      <p>Mettre des écrans sur l'API : web, puis mobile.</p>
+      <ol>
+        <li><a href="#tome-15"><b>15</b> Sécurité</a></li>
+        <li><a href="#tome-16"><b>16</b> Angular et Spring Boot</a></li>
+        <li><a href="#tome-31"><b>31</b> Flutter et Dart</a></li>
+        <li><a href="#tome-7"><b>7</b> Interfaces web avec PrimeFaces</a> <span>pour les administrations et les banques</span></li>
+      </ol>
+    </div>
+    <div class="filiere">
+      <h3>DevOps et exploitation</h3>
+      <p>Le système, le réseau, puis livrer, déployer et surveiller.</p>
+      <ol>
+        <li><a href="#tome-14"><b>14</b> Linux</a></li>
+        <li><a href="#tome-17"><b>17</b> Réseaux</a></li>
+        <li><a href="#tome-6"><b>6</b> Docker et Kubernetes</a> <span>après le tome 4</span></li>
+        <li><a href="#tome-9"><b>9</b> Intégration et livraison continues</a></li>
+        <li><a href="#tome-8"><b>8</b> Terraform et Ansible</a></li>
+        <li><a href="#tome-28"><b>28</b> Kubernetes avancé</a></li>
+        <li><a href="#tome-18"><b>18</b> Observabilité</a></li>
+        <li><a href="#tome-27"><b>27</b> Cloud avec LocalStack</a></li>
+        <li><a href="#tome-30"><b>30</b> Maven et Gradle avancés</a></li>
+      </ol>
+    </div>
+    <div class="filiere">
+      <h3>Qualité, architecture, entretiens</h3>
+      <p>Écrire du code qui se teste, se mesure et se défend.</p>
+      <ol>
+        <li><a href="#tome-19"><b>19</b> Algorithmes, entretiens et agilité</a></li>
+        <li><a href="#tome-20"><b>20</b> Tests avancés</a></li>
+        <li><a href="#tome-32"><b>32</b> Design Patterns en Java</a></li>
+        <li><a href="#tome-22"><b>22</b> DDD et architecture hexagonale</a></li>
+        <li><a href="#tome-24"><b>24</b> Performance JVM</a></li>
+        <li><a href="#tome-29"><b>29</b> Qualité et dette technique</a> <span>après le tome 9</span></li>
+      </ol>
+    </div>
+  </div>
+  <p class="doux">Les filières se croisent : faites-en une en entier, puis piochez dans les autres. Les deux hors-séries
+    se lisent quand vous voulez : <a href="#hs-claude">Claude Code</a> après les tomes 0 et 1,
+    <a href="#hs-javaee">Java EE</a> après le tome 2.</p>
+
+  <h2>Tous les tomes</h2>
   <ol class="parcours">
 
-    <li class="etape">
+    <li class="etape" id="tome-0">
       <span class="numero" aria-hidden="true">0</span>
       <div class="carte">
         <h3><a href="livres/Git_et_IntelliJ.pdf">Git et IntelliJ IDEA : les outils du développeur</a></h3>
@@ -159,7 +356,7 @@
       </div>
     </li>
 
-    <li class="etape">
+    <li class="etape" id="tome-1">
       <span class="numero" aria-hidden="true">1</span>
       <div class="carte">
         <h3><a href="livres/Core_Java_Fondations_et_Nouveautes.pdf">Core Java : fondations et nouveautés</a></h3>
@@ -172,7 +369,7 @@
       </div>
     </li>
 
-    <li class="etape">
+    <li class="etape" id="tome-2">
       <span class="numero" aria-hidden="true">2</span>
       <div class="carte">
         <h3><a href="livres/Apprendre_Quarkus.pdf">Apprendre Quarkus</a></h3>
@@ -185,7 +382,7 @@
       </div>
     </li>
 
-    <li class="etape">
+    <li class="etape" id="tome-3">
       <span class="numero" aria-hidden="true">3</span>
       <div class="carte">
         <h3><a href="livres/UML_et_modelisation.pdf">UML et modélisation</a></h3>
@@ -198,7 +395,7 @@
       </div>
     </li>
 
-    <li class="etape">
+    <li class="etape" id="tome-4">
       <span class="numero" aria-hidden="true">4</span>
       <div class="carte">
         <h3><a href="livres/SQL_et_Oracle.pdf">SQL et Oracle</a></h3>
@@ -211,7 +408,7 @@
       </div>
     </li>
 
-    <li class="etape">
+    <li class="etape" id="tome-5">
       <span class="numero" aria-hidden="true">5</span>
       <div class="carte">
         <h3><a href="livres/JPA_approfondi.pdf">JPA approfondi</a></h3>
@@ -224,7 +421,7 @@
       </div>
     </li>
 
-    <li class="etape">
+    <li class="etape" id="tome-6">
       <span class="numero" aria-hidden="true">6</span>
       <div class="carte">
         <h3><a href="livres/Docker_et_Kubernetes.pdf">Docker et Kubernetes</a></h3>
@@ -237,7 +434,7 @@
       </div>
     </li>
 
-    <li class="etape">
+    <li class="etape" id="tome-7">
       <span class="numero" aria-hidden="true">7</span>
       <div class="carte">
         <h3><a href="livres/PrimeFaces.pdf">Interfaces web avec PrimeFaces</a></h3>
@@ -250,7 +447,7 @@
       </div>
     </li>
 
-    <li class="etape">
+    <li class="etape" id="tome-8">
       <span class="numero" aria-hidden="true">8</span>
       <div class="carte">
         <h3><a href="livres/Terraform_et_Ansible.pdf">Terraform et Ansible : l'infrastructure en code</a></h3>
@@ -263,7 +460,7 @@
       </div>
     </li>
 
-    <li class="etape">
+    <li class="etape" id="tome-9">
       <span class="numero" aria-hidden="true">9</span>
       <div class="carte">
         <h3><a href="livres/Integration_et_livraison_continues.pdf">Intégration et livraison continues : GitLab CI et Jenkins</a></h3>
@@ -276,7 +473,7 @@
       </div>
     </li>
 
-    <li class="etape">
+    <li class="etape" id="tome-10">
       <span class="numero" aria-hidden="true">10</span>
       <div class="carte">
         <h3><a href="livres/Spring_Boot.pdf">Spring Boot : l'API de la bibliothèque</a></h3>
@@ -289,7 +486,7 @@
       </div>
     </li>
 
-    <li class="etape">
+    <li class="etape" id="tome-11">
       <span class="numero" aria-hidden="true">11</span>
       <div class="carte">
         <h3><a href="livres/Messagerie_et_evenements.pdf">Messagerie et événements : la bibliothèque et Kafka</a></h3>
@@ -302,7 +499,7 @@
       </div>
     </li>
 
-    <li class="etape">
+    <li class="etape" id="tome-12">
       <span class="numero" aria-hidden="true">12</span>
       <div class="carte">
         <h3><a href="livres/Spring_AI.pdf">Spring AI : l'assistant de la bibliothèque</a></h3>
@@ -315,7 +512,7 @@
       </div>
     </li>
 
-    <li class="etape">
+    <li class="etape" id="tome-13">
       <span class="numero" aria-hidden="true">13</span>
       <div class="carte">
         <h3><a href="livres/Merise.pdf">Merise : concevoir la base de la bibliothèque</a></h3>
@@ -328,7 +525,7 @@
       </div>
     </li>
 
-    <li class="etape">
+    <li class="etape" id="tome-14">
       <span class="numero" aria-hidden="true">14</span>
       <div class="carte">
         <h3><a href="livres/Linux.pdf">Linux : la ligne de commande du développeur Java</a></h3>
@@ -341,7 +538,7 @@
       </div>
     </li>
 
-    <li class="etape">
+    <li class="etape" id="tome-15">
       <span class="numero" aria-hidden="true">15</span>
       <div class="carte">
         <h3><a href="livres/Securite.pdf">Sécurité : protéger l'API de la bibliothèque</a></h3>
@@ -354,7 +551,7 @@
       </div>
     </li>
 
-    <li class="etape">
+    <li class="etape" id="tome-16">
       <span class="numero" aria-hidden="true">16</span>
       <div class="carte">
         <h3><a href="livres/Angular_et_Spring_Boot.pdf">Angular et Spring Boot : l'interface et son API</a></h3>
@@ -367,7 +564,7 @@
       </div>
     </li>
 
-    <li class="etape">
+    <li class="etape" id="tome-17">
       <span class="numero" aria-hidden="true">17</span>
       <div class="carte">
         <h3><a href="livres/Reseaux.pdf">Réseaux : comprendre et diagnostiquer les communications</a></h3>
@@ -380,7 +577,7 @@
       </div>
     </li>
 
-    <li class="etape">
+    <li class="etape" id="tome-18">
       <span class="numero" aria-hidden="true">18</span>
       <div class="carte">
         <h3><a href="livres/Observabilite.pdf">Observabilité : voir, comprendre, diagnostiquer</a></h3>
@@ -393,7 +590,7 @@
       </div>
     </li>
 
-    <li class="etape">
+    <li class="etape" id="tome-19">
       <span class="numero" aria-hidden="true">19</span>
       <div class="carte">
         <h3><a href="livres/Algorithmes.pdf">Algorithmes, entretiens et agilité : mesurer le coût, défendre une solution</a></h3>
@@ -406,7 +603,7 @@
       </div>
     </li>
 
-    <li class="etape">
+    <li class="etape" id="tome-20">
       <span class="numero" aria-hidden="true">20</span>
       <div class="carte">
         <h3><a href="livres/Tests_avances.pdf">Tests avancés : prouver, mesurer, contractualiser</a></h3>
@@ -419,7 +616,7 @@
       </div>
     </li>
 
-    <li class="etape">
+    <li class="etape" id="tome-21">
       <span class="numero" aria-hidden="true">21</span>
       <div class="carte">
         <h3><a href="livres/Resilience.pdf">Résilience et systèmes distribués : réessayer, isoler, compenser</a></h3>
@@ -432,7 +629,7 @@
       </div>
     </li>
 
-    <li class="etape">
+    <li class="etape" id="tome-22">
       <span class="numero" aria-hidden="true">22</span>
       <div class="carte">
         <h3><a href="livres/DDD_et_architecture_hexagonale.pdf">DDD et architecture hexagonale : placer le métier au centre</a></h3>
@@ -445,7 +642,7 @@
       </div>
     </li>
 
-    <li class="etape">
+    <li class="etape" id="tome-23">
       <span class="numero" aria-hidden="true">23</span>
       <div class="carte">
         <h3><a href="livres/Spring_avance.pdf">Spring avancé : proxys, cache, lots et planification</a></h3>
@@ -458,7 +655,7 @@
       </div>
     </li>
 
-    <li class="etape">
+    <li class="etape" id="tome-24">
       <span class="numero" aria-hidden="true">24</span>
       <div class="carte">
         <h3><a href="livres/Performance_JVM.pdf">Performance JVM : mesurer, profiler, indexer, verrouiller</a></h3>
@@ -471,7 +668,7 @@
       </div>
     </li>
 
-    <li class="etape">
+    <li class="etape" id="tome-25">
       <span class="numero" aria-hidden="true">25</span>
       <div class="carte">
         <h3><a href="livres/Conception_API.pdf">Conception d'API : REST, HATEOAS, GraphQL, gRPC et contrats</a></h3>
@@ -484,7 +681,7 @@
       </div>
     </li>
 
-    <li class="etape">
+    <li class="etape" id="tome-26">
       <span class="numero" aria-hidden="true">26</span>
       <div class="carte">
         <h3><a href="livres/Bases_de_donnees_avancees.pdf">Bases de données avancées : plans, index, partitions, cache et recherche</a></h3>
@@ -497,7 +694,7 @@
       </div>
     </li>
 
-    <li class="etape">
+    <li class="etape" id="tome-27">
       <span class="numero" aria-hidden="true">27</span>
       <div class="carte">
         <h3><a href="livres/Cloud_avec_LocalStack.pdf">Cloud avec LocalStack : S3, SQS, Lambda, DynamoDB et IAM sans compte AWS</a></h3>
@@ -510,7 +707,7 @@
       </div>
     </li>
 
-    <li class="etape">
+    <li class="etape" id="tome-28">
       <span class="numero" aria-hidden="true">28</span>
       <div class="carte">
         <h3><a href="livres/Kubernetes_avance.pdf">Kubernetes avancé : Helm, RBAC, ingress, autoscaling, sondes et jobs</a></h3>
@@ -523,7 +720,7 @@
       </div>
     </li>
 
-    <li class="etape">
+    <li class="etape" id="tome-29">
       <span class="numero" aria-hidden="true">29</span>
       <div class="carte">
         <h3><a href="livres/Qualite_et_dette_technique.pdf">Qualité et dette technique : mesurer, refactoriser et verrouiller</a></h3>
@@ -536,7 +733,7 @@
       </div>
     </li>
 
-    <li class="etape">
+    <li class="etape" id="tome-30">
       <span class="numero" aria-hidden="true">30</span>
       <div class="carte">
         <h3><a href="livres/Maven_et_Gradle_avances.pdf">Maven et Gradle avancés : construire, versionner et publier</a></h3>
@@ -549,7 +746,7 @@
       </div>
     </li>
 
-    <li class="etape">
+    <li class="etape" id="tome-31">
       <span class="numero" aria-hidden="true">31</span>
       <div class="carte">
         <h3><a href="livres/Flutter_et_Dart.pdf">Flutter et Dart : l'application mobile de la bibliothèque</a></h3>
@@ -562,7 +759,7 @@
       </div>
     </li>
 
-    <li class="etape">
+    <li class="etape" id="tome-32">
       <span class="numero" aria-hidden="true">32</span>
       <div class="carte">
         <h3><a href="livres/Design_Patterns_en_Java.pdf">Design Patterns en Java : dix patrons pour un vrai besoin</a></h3>
@@ -575,7 +772,7 @@
       </div>
     </li>
 
-    <li class="etape hors-serie">
+    <li class="etape hors-serie" id="hs-claude">
       <span class="numero" aria-hidden="true">hors<br>série</span>
       <div class="carte">
         <h3><a href="livres/Programmer_avec_Claude_Code.pdf">Programmer avec un assistant IA : Claude Code</a></h3>
@@ -588,7 +785,7 @@
       </div>
     </li>
 
-    <li class="etape hors-serie">
+    <li class="etape hors-serie" id="hs-javaee">
       <span class="numero" aria-hidden="true">hors<br>série</span>
       <div class="carte">
         <h3><a href="Java_EE_introduction_complete.pdf">Java EE : introduction complète</a></h3>
