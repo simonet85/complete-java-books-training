@@ -1,0 +1,20 @@
+== Fabrique : chaque type de message a son créateur ==
+confirmation : Emprunt enregistré
+  Emprunt E-1 : Germinal pour Alice, retour prévu le 2026-11-23.
+rappel : Retour en retard
+  L'emprunt E-1 (Germinal) est en retard de 4 jour(s).
+retour : Retour enregistré
+  L'emprunt E-1 (Germinal) est rendu le 2026-11-27. Pénalité : 0.60 €.
+
+Le paquet creation :
+creation/ConfirmationEmprunt.java
+creation/CreateurConfirmation.java
+creation/CreateurNotification.java
+creation/CreateurRappel.java
+creation/CreateurRetour.java
+creation/EmpruntBuilder.java
+creation/FabriqueNotifications.java
+creation/Notification.java
+creation/RappelRetard.java
+creation/RetourEnregistre.java
+creation/TypeNotification.java

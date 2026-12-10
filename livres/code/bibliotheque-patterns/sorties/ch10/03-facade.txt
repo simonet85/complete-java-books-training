@@ -1,0 +1,18 @@
+== Façade : un seul appel pour tout l'assemblage ==
+emprunt : E-1 · Germinal · Alice · EN_COURS
+retour : E-1 · Germinal · Alice · RENDU le 2026-11-27 · 0.60 €
+commandes : [rendre l'emprunt E-1 le 2026-11-27, emprunter « Germinal » par Alice]
+après annulation du retour : E-1 · Germinal · Alice · EN_COURS | retour effectif=null
+journal des événements :
+  - ouverture E-1 : 9782070412153 pour A-1
+  - retour E-1 : pénalité 0.60 €
+messages envoyés :
+  - Alice | Emprunt enregistré | Emprunt E-1 : Germinal pour Alice, retour prévu le 2026-11-23.
+  - Alice | Retour enregistré | L'emprunt E-1 (Germinal) est rendu le 2026-11-27. Pénalité : 0.60 €.
+refus de la façade : membre inactif : Diane
+
+La façade et son point d'entrée :
+31:    public BibliothequeFacade(SourceLivres catalogue, Emprunts emprunts, BusEmprunts bus) {
+37:    public Emprunt emprunter(String isbn, Membre membre, LocalDate date) {
+46:    public Emprunt rendre(String idEmprunt, LocalDate date) {
+51:    public void annulerDerniere() {

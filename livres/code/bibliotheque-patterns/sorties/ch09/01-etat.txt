@@ -1,0 +1,14 @@
+== État : les transitions portent les règles ==
+ouverture : E-1 · Germinal · Alice · EN_COURS | échéance 2026-11-23
+le 20/11 : EN_COURS (pas encore en retard)
+le 27/11 : EN_RETARD (retard de 4 jours)
+retour : E-1 · Germinal · Alice · RENDU le 2026-11-27 · 0.60 €
+second retour : l'emprunt E-1 est déjà rendu
+retour direct tardif : RENDU, pénalité 0.60 €
+
+Les états et leur contexte :
+domaine/Emprunt.java
+domaine/EtatEmprunt.java
+domaine/EtatEnCours.java
+domaine/EtatEnRetard.java
+domaine/EtatRendu.java

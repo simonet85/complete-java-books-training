@@ -36,6 +36,7 @@ Livres PDF en français, avec TP, exercices ★, mini-projets et corrigés, auto
 | 29. Qualité et dette technique (Checkstyle, SpotBugs, PMD/CPD, JaCoCo, SonarQube 9.9 ; bibliothèque Java 17) | `livres/Qualite_et_dette_technique.pdf` | **écrit, à valider** |
 | 30. Maven et Gradle avancés (multi-modules, BOM, profils, jar exécutable, publication, consommateurs ; Java 17) | `livres/Maven_et_Gradle_avances.pdf` | **écrit, à valider** |
 | 31. Flutter et Dart (Flutter 3.50, Dart 3.14, Material 3, client HTTP, états, tests, build web, APK Android, API Spring et Keycloak) | `livres/Flutter_et_Dart.pdf` | **écrit, à valider** |
+| 32. Design Patterns en Java (dix patrons, avant/propre, 58 tests, JaCoCo 0.8.12 ; bibliothèque Java 17) | `livres/Design_Patterns_en_Java.pdf` | **écrit, à valider** |
 | Hors-série. Programmer avec un assistant IA (Claude Code 2.1, Claude Sonnet, Java 17) | `livres/Programmer_avec_Claude_Code.pdf` | **écrit, à valider** |
 
 Hors série : `Java_EE_introduction_complete.pdf`, livre compagnon de l'article « A Complete Introduction to Java EE » (jessym.com).
@@ -79,6 +80,7 @@ livres/
     bibliotheque-qualite/     tome 29 : Java 17 / Maven, version historique (« avant ») et version refactorisée (« propre »), Checkstyle 10.17.0, SpotBugs 4.8.6, PMD 7.7 et CPD, JaCoCo 0.8.12, SonarQube 9.9.8 dans compose.yaml (porte à cinq conditions) ; 36 tests, 11 schémas SVG, 30 scripts, qualite/, chapitres/, executer.py, sorties/
     bibliotheque-build/       tome 30 : le même projet en six modules Maven et Gradle (parent, BOM, domaine, règles, application, CLI, intégration), profils et filtrage, jar ombragé, plateforme Gradle et publication, deux consommateurs indépendants ; 34 tests, 10 schémas SVG, 30 scripts, chapitres/, outils/, executer.py, sorties/
     bibliotheque-flutter/     tome 31 : l'application Flutter et Dart de la bibliothèque (catalogue, fiche, recherche, emprunts, alertes, veille), client HTTP et états, version « avant » mesurée puis reprise, 47 tests, 10 schémas SVG (8 insérés), 39 scripts, chapitres/, tool/ (API de démonstration), outils/ (captures Playwright), android/ (cible Android), executer.py, sorties/
+    bibliotheque-patterns/    tome 32 : la bibliothèque en Java 17 pur (Maven, JUnit 5, JaCoCo), dix design patterns introduits par un besoin réel, chaque fois en version « avant » puis refactorisée et testée ; 58 tests, 10 schémas SVG, 25 scripts, chapitres/, sorties/, executer.py
     bibliotheque-conteneurs/  tome 6 : api/ (l'API du tome 2 sur Oracle, Dockerfile), compose.yaml, k8s/, chapitres/chNN/*.sh, executer.py, sorties/
     bibliotheque-claude-code/ hors-série : projet/ (le cœur de la bibliothèque, 6 tests), ressources/ (test écrit d'avance, règles d'équipe, réglages, hook, skill), chapitres/, sorties/ (sessions transcrite), executer.py, outils.sh, transcrire.py
 ```
@@ -257,6 +259,12 @@ python build.py k8s.md Kubernetes_avance.pdf
 python sources-qualite/figures.py
 python sources-qualite/assemble.py sources-qualite/qualite.src.md qualite.md
 python build.py qualite.md Qualite_et_dette_technique.pdf
+
+# tome 32 : Java 17, Maven et Git Bash ; environ 1 minute (dépendances Maven au premier lancement)
+(cd code/bibliotheque-patterns && python executer.py)
+python sources-patterns/figures.py
+python sources-patterns/assemble.py sources-patterns/patterns.src.md patterns.md
+python build.py patterns.md Design_Patterns_en_Java.pdf
 
 # hors-série Claude Code : Claude Code installé et connecté (abonnement ou ANTHROPIC_API_KEY), Git Bash, Java 17 ; appels payants si API (environ 2 $) ; environ 20 minutes
 (cd code/bibliotheque-claude-code && python executer.py)
@@ -477,6 +485,16 @@ python build.py conteneurs.md Docker_et_Kubernetes.pdf
 
 **Reste à faire :** relecture et validation du tome 31.
 
+## Tome 32 : Design Patterns en Java
+
+- Projet `livres/code/bibliotheque-patterns` : Java 17 / Maven, JUnit 5.11.4 et JaCoCo 0.8.12, sans serveur ni base. Dix patrons introduits par un besoin de la bibliothèque, chacun avec une version « avant » et une version refactorisée : stratégie des règles de prêt, builder d'emprunt, fabrique de notifications, adaptateur de l'ancien catalogue, décorateur date/audit, observateur d'événements, commande annulable, état d'emprunt, chaîne de validation et façade.
+- Dix chapitres plus trois annexes : le service qui sait tout, stratégie, builder, fabrique, adaptateur, décorateur, observateur, commande, état, puis chaîne et façade ; corrigés, aide-mémoire et provenance.
+- 58 tests, tous verts ; 25 scripts joués par `executer.py`, sorties réelles dans `sorties/` ; 10 schémas SVG ; 52 pages.
+- Résultats mesurés : `mvn verify` passe les 58 tests et la porte JaCoCo ; couverture 485/553 lignes (87,7 %), 89/136 branches (65,4 %), 51 entrées analysées, `Demo` exclu ; 58 fichiers Java de production et 12 classes de test.
+- Points appris à l'exécution, gardés dans le livre : `Emprunt.resume()` affichait l'adresse de l'objet d'état au lieu de son nom ; `RappelRetard` lisait `LocalDate.now()` et a reçu la date en paramètre pour être reproductible ; le service legacy stocke des lignes brutes pour que l'adaptateur puisse ignorer une ligne corrompue ; une annulation restaure l'objet mais pas les messages déjà envoyés, limite assumée et documentée.
+
+**Reste à faire :** relecture et validation du tome 32.
+
 ## Hors-série : Programmer avec un assistant IA (Claude Code)
 
 - Projet `livres/code/bibliotheque-claude-code` : le cœur de la bibliothèque en Java 17 pur (livres, adhérents, emprunts, règles de prêt, 6 tests JUnit), puis les évolutions menées avec Claude Code : prolongation, réservations, correction d'un bogue, amendes de retard.
@@ -489,7 +507,7 @@ python build.py conteneurs.md Docker_et_Kubernetes.pdf
 
 **Suite décidée (6 décembre 2026)** à partir des livres ajoutés à `Assets/` : tome 11 Messagerie et événements (Apache Kafka, écrit), tome 12 Spring AI (écrit), puis un tome Merise (écrit), un tome Linux (écrit), et un hors-série « Programmer avec un assistant IA (Claude Code) » (écrit). Le livre sur ChatGPT ne sert que de source. Le tome 15 Sécurité (Spring Security et Keycloak) est écrit ensuite. Le tome 16 (Angular et Spring Boot, d'après Duldulao) est écrit après.
 
-**Feuille de route (10 décembre 2026)** : les tomes 17 Réseaux, 18 Observabilité, 19 Algorithmes, 20 Tests avancés, 21 Résilience, 22 DDD et architecture hexagonale, 23 Spring avancé, 24 Performance JVM, 25 Conception d'API, 26 Bases de données avancées, 27 Cloud avec LocalStack, 28 Kubernetes avancé, 29 Qualité et dette technique, 30 Maven et Gradle avancés et 31 Flutter et Dart sont écrits ; aucun tome suivant n'est planifié à ce jour.
+**Feuille de route (10 décembre 2026)** : les tomes 17 Réseaux, 18 Observabilité, 19 Algorithmes, 20 Tests avancés, 21 Résilience, 22 DDD et architecture hexagonale, 23 Spring avancé, 24 Performance JVM, 25 Conception d'API, 26 Bases de données avancées, 27 Cloud avec LocalStack, 28 Kubernetes avancé, 29 Qualité et dette technique, 30 Maven et Gradle avancés, 31 Flutter et Dart et 32 Design Patterns en Java sont écrits ; aucun tome suivant n'est planifié à ce jour.
 
 **Règles retenues :**
 

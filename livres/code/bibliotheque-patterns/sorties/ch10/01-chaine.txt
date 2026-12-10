@@ -1,0 +1,13 @@
+== Chaîne : chaque maillon peut refuser ==
+Bilal, L'Étranger : chaîne franchie
+Diane, L'Étranger : refusé — membre inactif : Diane
+Bilal, Germinal : refusé — livre déjà emprunté : Germinal
+Alice, L'Étranger : refusé — limite de 3 emprunts atteinte pour Alice
+
+Le paquet validation :
+validation/ChaineEmprunt.java
+validation/DemandeEmprunt.java
+validation/Validateur.java
+validation/ValidateurLimite.java
+validation/ValidateurLivreDisponible.java
+validation/ValidateurMembreActif.java

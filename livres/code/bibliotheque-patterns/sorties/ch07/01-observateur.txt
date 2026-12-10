@@ -1,0 +1,21 @@
+== Observateur : le service publie, les abonnés réagissent ==
+abonnés : 2
+journal :
+  - ouverture E-1 : 9782070412153 pour A-1
+  - retard E-1 : 4 jour(s)
+  - retour E-1 : pénalité 0.60 €
+messages :
+  - Alice | Emprunt enregistré | Emprunt E-1 : Germinal pour Alice, retour prévu le 2026-11-23.
+  - Alice | Retour en retard | L'emprunt E-1 (Germinal) est en retard de 4 jour(s).
+  - Alice | Retour enregistré | L'emprunt E-1 (Germinal) est rendu le 2026-11-27. Pénalité : 0.60 €.
+
+Le paquet evenements :
+evenements/BusEmprunts.java
+evenements/EcouteurEmprunt.java
+evenements/EmpruntOuvert.java
+evenements/EvenementEmprunt.java
+evenements/JournalEvenements.java
+evenements/LivreRendu.java
+evenements/NotificateurEvenements.java
+evenements/RetardConstate.java
+evenements/ServiceEmprunts.java

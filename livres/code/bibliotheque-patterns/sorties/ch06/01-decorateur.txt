@@ -1,0 +1,12 @@
+== Décorateur : date et audit autour du même canal ==
+message reçu : Alice | [2026-11-27] Retour en retard | 4 jours de retard.
+journal      : Alice | Retour en retard
+Bilal — [2026-11-27] Retour en retard : Le livre est attendu.
+même décorateur, autre canal : console ci-dessus.
+
+Le paquet notification :
+notification/Notificateur.java
+notification/NotificateurAudit.java
+notification/NotificateurConsole.java
+notification/NotificateurHorodate.java
+notification/NotificateurMemoire.java

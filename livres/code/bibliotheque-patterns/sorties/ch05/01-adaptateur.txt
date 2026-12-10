@@ -1,0 +1,13 @@
+== Adaptateur : l'ancien catalogue vu par l'interface neuve ==
+brut legacy : 9782070412153|Germinal|Émile Zola
+adapté      : Germinal — Émile Zola
+absent      : true
+lisibles    : 2 sur 3 lignes, sans lever d'exception
+l'ancien service lève : CatalogueLegacyException — ISBN absent du catalogue : 0000000000000
+
+Le paquet adaptateur :
+adaptateur/AdaptateurCatalogueLegacy.java
+adaptateur/CatalogueEnMemoire.java
+adaptateur/CatalogueLegacyException.java
+adaptateur/ServiceCatalogueLegacy.java
+adaptateur/SourceLivres.java

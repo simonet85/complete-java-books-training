@@ -1,0 +1,7 @@
+[INFO] Tests run: 58, Failures: 0, Errors: 0, Skipped: 0
+[INFO] All coverage checks have been met.
+[INFO] BUILD SUCCESS
+
+Rapport de couverture :
+  lignes : 485/553 = 87.7 %
+  classes analysées : 51

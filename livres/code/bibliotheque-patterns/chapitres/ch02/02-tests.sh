@@ -1,0 +1,1 @@
+tests -Dtest=ReglesPretTest

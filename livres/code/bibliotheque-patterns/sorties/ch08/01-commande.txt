@@ -1,0 +1,17 @@
+== Commande : exécuter, empiler, annuler ==
+après retour : E-1 · Germinal · Alice · RENDU le 2026-11-27 · 0.60 €
+Germinal emprunté : false
+historique (3) :
+  - rendre l'emprunt E-1 le 2026-11-27
+  - emprunter « Candide » par Alice
+  - emprunter « Germinal » par Alice
+annulée : rendre l'emprunt E-1 le 2026-11-27
+après annulation : E-1 · Germinal · Alice · EN_COURS | retour effectif=null
+Germinal emprunté : true
+emprunts restants : 1 | historique=1
+
+Le paquet commandes :
+commandes/Commande.java
+commandes/CommandeEmprunter.java
+commandes/CommandeRendre.java
+commandes/JournalCommandes.java

@@ -1,0 +1,12 @@
+Décisions répétées dans le service d'avant :
+61:        switch (membre.categorie()) {
+62:            case ADULTE:
+66:            case ETUDIANT:
+70:            case SENIOR:
+88:        System.out.println("Notification envoyée à " + membre.nom()
+108:            switch (categorie) {
+109:                case ADULTE:
+112:                case ETUDIANT:
+115:                case SENIOR:
+122:            System.out.println("Notification envoyée à " + membres.get(emprunt.idMembre).nom()
+127:            System.out.println("Notification envoyée à " + membres.get(emprunt.idMembre).nom()

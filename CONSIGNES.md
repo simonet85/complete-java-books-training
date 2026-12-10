@@ -4,10 +4,10 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 
 ## Où en est la série
 
-- Tomes 0 à 31 et un hors-série « Programmer avec un assistant IA (Claude Code) » : **tous écrits**.
-- Tomes 1 à 4 validés ; tomes 0 et 5 à 31 et hors-série **écrits, à valider** (leurs PDF sont dans `livres/`).
+- Tomes 0 à 32 et un hors-série « Programmer avec un assistant IA (Claude Code) » : **tous écrits**.
+- Tomes 1 à 4 validés ; tomes 0 et 5 à 32 et hors-série **écrits, à valider** (leurs PDF sont dans `livres/`).
 - Dépôt : `https://github.com/simonet85/complete-java-books-training.git`, branche `main`.
-- Tout est poussé : 33 PDF suivis par Git (dont `Tests_avances.pdf`, `Algorithmes.pdf`, `Observabilite.pdf`, `Reseaux.pdf`, `DDD_et_architecture_hexagonale.pdf`, `Spring_avance.pdf`, `Performance_JVM.pdf`, `Conception_API.pdf`, `Bases_de_donnees_avancees.pdf`, `Cloud_avec_LocalStack.pdf`, `Kubernetes_avance.pdf`, `Qualite_et_dette_technique.pdf`, `Maven_et_Gradle_avances.pdf`, `Flutter_et_Dart.pdf`, `Programmer_avec_Claude_Code.pdf`, `Securite.pdf` et `Angular_et_Spring_Boot.pdf`), `README.md` et `index.html` à jour.
+- Tout est poussé : 34 PDF suivis par Git (dont `Tests_avances.pdf`, `Algorithmes.pdf`, `Observabilite.pdf`, `Reseaux.pdf`, `DDD_et_architecture_hexagonale.pdf`, `Spring_avance.pdf`, `Performance_JVM.pdf`, `Conception_API.pdf`, `Bases_de_donnees_avancees.pdf`, `Cloud_avec_LocalStack.pdf`, `Kubernetes_avance.pdf`, `Qualite_et_dette_technique.pdf`, `Maven_et_Gradle_avances.pdf`, `Flutter_et_Dart.pdf`, `Design_Patterns_en_Java.pdf`, `Programmer_avec_Claude_Code.pdf`, `Securite.pdf` et `Angular_et_Spring_Boot.pdf`), `README.md` et `index.html` à jour.
 - Les `.html` des livres ne sont pas versionnés (fichiers générés, voir `.gitignore`).
 
 **En attente :** relecture/validation des tomes 5 à 31 et du hors-série. Correction connue : tome 10, chapitre 6, l'explication de `@Bean(destroyMethod = "")` est à revoir (voir `README.md`, section tome 10). Aucun tome suivant n'est planifié à ce jour.
@@ -198,7 +198,19 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 
 **Reste à faire :** relecture et validation du tome 31.
 
-## Feuille de route des tomes 17 à 31 (décidée le 7 décembre 2026, complétée)
+## Tome 32 écrit : Design Patterns en Java
+
+**Sujet :** refactoriser la bibliothèque en Java 17 pur pour montrer dix design patterns là où un besoin réel les convoque, avec une version « avant » et une version « propre » couverte par des tests.
+
+- Projet `livres/code/bibliotheque-patterns` : Maven, JUnit 5.11.4, JaCoCo 0.8.12, exec-maven-plugin 3.5.0 ; paquets `avant`, `domaine`, `pret`, `creation`, `adaptateur`, `notification`, `evenements`, `commandes`, `validation`, `facade` ; `Demo` à onze commandes et `Donnees` à dates fixes.
+- Dix chapitres plus trois annexes : service procédural, stratégie, builder, fabrique, adaptateur, décorateur, observateur, commande, état, chaîne et façade ; corrigés, aide-mémoire et provenance.
+- 58 tests, tous verts ; 25 scripts joués par `executer.py`, sorties réelles dans `sorties/` ; 10 schémas SVG ; 52 pages ; 58 fichiers Java de production et 12 classes de test.
+- Résultats réels : `mvn verify` passe, porte JaCoCo franchie ; couverture 485/553 lignes (87,7 %), 89/136 branches (65,4 %), 51 entrées analysées, `Demo` exclu ; compilation de 61 classes.
+- Points durs consignés : `Emprunt.resume()` affichait `EtatEnCours@...` au lieu du nom ; `RappelRetard` lisait `LocalDate.now()` et a reçu la date en paramètre ; le service legacy stocke des lignes brutes pour que l'adaptateur ignore une ligne corrompue ; une annulation restaure l'objet mais pas les messages déjà envoyés.
+
+**Reste à faire :** relecture et validation du tome 32.
+
+## Feuille de route des tomes 17 à 32 (décidée le 7 décembre 2026, complétée)
 
 Ordre proposé, ajustable ; un tome reste terminé (tests exécutés, texte, PDF, compte rendu) avant le suivant.
 
@@ -228,6 +240,7 @@ Ordre proposé, ajustable ; un tome reste terminé (tests exécutés, texte, PDF
 **Ouverture mobile**
 
 - **31. Flutter et Dart** — **écrit** : une application mobile de la bibliothèque (catalogue, emprunts, notifications) en Flutter 3.50 et Dart 3.14 ; client HTTP sur l'API de démonstration au contrat du tome 10, version « avant » mesurée puis reprise, 47 tests et build web piloté par Playwright, puis APK Android sur émulateur contre l'API Spring et Keycloak du tome 15. Source ENI (`Assets/eni flutter application mobile avec dart.pdf`) citée en annexe C sans reprise de contenu.
+- **32. Design Patterns en Java** — **écrit** : dix patrons (stratégie, builder, fabrique, adaptateur, décorateur, observateur, commande, état, chaîne, façade) introduits par un besoin du fil rouge, version « avant » puis refactorisation testée ; 58 tests, JaCoCo 87,7 % des lignes, 10 schémas et 52 pages.
 
 Le cloud AWS réel n'est pas retenu : LocalStack permet de l'enseigner sans compte payant ni déploiement distant, conformément à la règle des sorties réelles.
 

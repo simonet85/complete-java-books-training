@@ -1,0 +1,14 @@
+compilation : OK (61 classes)
+
+Répartition des sources de production :
+  avant         1 fichier
+  domaine       9 fichiers
+  pret          5 fichiers
+  creation      11 fichiers
+  adaptateur    5 fichiers
+  notification  5 fichiers
+  evenements    9 fichiers
+  commandes     4 fichiers
+  validation    6 fichiers
+  facade        1 fichier
+  racine        2 fichiers

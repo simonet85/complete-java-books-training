@@ -1,0 +1,12 @@
+== Builder : un emprunt complet, sans constructeur à rallonge ==
+standard : E-1 · Germinal · Alice · EN_COURS | échéance 2026-11-23
+sur mesure : E-PROMO · Candide · Bilal · EN_COURS | échéance 2026-11-09
+refus : le membre A-4 est inactif
+refus : la durée doit être positive
+
+Les appels du builder :
+28:    public static EmpruntBuilder pour(Livre livre, Membre membre) {
+36:    public EmpruntBuilder le(LocalDate date) {
+41:    public EmpruntBuilder duree(int jours) {
+46:    public EmpruntBuilder identifiant(String identifiant) {
+51:    public Emprunt construire() {

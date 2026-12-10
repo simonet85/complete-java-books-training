@@ -1,0 +1,12 @@
+== Stratégie : une règle par catégorie ==
+Alice  : règle adulte   | 21 jours | 0.15 €/jour | max 3 | 4 jours = 0.60 €
+Bilal  : règle étudiant | 30 jours | 0.10 €/jour | max 5 | 4 jours = 0.40 €
+Chloé  : règle senior   | 45 jours | 0.05 €/jour | max 4 | 4 jours = 0.20 €
+échéances : E-A · Germinal · Alice · EN_COURS ; E-B · Candide · Bilal · EN_COURS ; E-C · Les Misérables · Chloé · EN_COURS
+
+Le paquet pret :
+pret/RegleAdulte.java
+pret/RegleEtudiant.java
+pret/ReglePret.java
+pret/RegleSenior.java
+pret/ReglesPret.java

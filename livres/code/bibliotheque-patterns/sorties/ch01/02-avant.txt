@@ -1,0 +1,9 @@
+== Version avant : un service qui sait tout ==
+Notification envoyée à Alice : emprunt de Germinal jusqu'au 2026-11-23
+Notification envoyée à Bilal : emprunt de Candide jusqu'au 2026-12-02
+après deux emprunts : E-1=EN_COURS, E-2=EN_COURS
+Notification envoyée à Alice : retard de 4 jours, pénalité de 0.60 €
+après retour tardif : E-1=RENDU_EN_RETARD, pénalité=0.60 €
+Rapport : E-1 RENDU_EN_RETARD (0.60 €) ; E-2 EN_COURS ; 
+membre inactif refusé : membre inconnu ou inactif
+défauts : switches dupliqués, notifications imprimées, état en chaîne, aucune annulation.
