@@ -7,6 +7,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 
+import fr.exemple.bibliotheque.emprunt.EmpruntRepository;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,6 +32,9 @@ class LivreControllerTest {
 
     @MockitoBean
     LivreRepository livres;
+
+    @MockitoBean
+    EmpruntRepository emprunts;
 
     @Test
     void trouve_un_livre() {

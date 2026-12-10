@@ -1,0 +1,8 @@
+Performing Streamed Install
+Success
+Starting: Intent { cmp=fr.exemple.bibliotheque_flutter/.MainActivity }
+capture : sorties/ch11/07-catalogue.png
+capture : sorties/ch11/08-fiche-germinal.png
+capture : sorties/ch11/09-fiche-candide.png
+capture : sorties/ch11/10-emprunts.png
+capture : sorties/ch11/11-alertes.png

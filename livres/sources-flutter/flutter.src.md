@@ -16,9 +16,9 @@ figure img { max-height: 135mm; }
 <section class="cover">
   <div class="kicker">Livre pour débutants · TP · exercices · projets</div>
   <div class="t">Flutter<br>et Dart</div>
-  <div class="s">Une application mobile pour la bibliothèque :<br>Dart 3, Material 3, HTTP, états, tests et build web</div>
+  <div class="s">Une application mobile pour la bibliothèque :<br>Dart 3, Material 3, HTTP, états, tests, build web et Android</div>
   <div class="rule"></div>
-  <div class="m">Flutter 3.50 · Dart 3.14 · Material 3 · API JSON · Edge · Playwright<br>Projet fil rouge : catalogue, fiche, emprunts, notifications, livraison</div>
+  <div class="m">Flutter 3.50 · Dart 3.14 · Material 3 · API JSON · Android 36 · Keycloak · Edge · Playwright<br>Projet fil rouge : catalogue, fiche, emprunts, notifications, livraison, cibles réelles</div>
 </section>
 
 <section class="front" style="page-break-before: always" markdown="1">
@@ -27,20 +27,20 @@ figure img { max-height: 135mm; }
 
 Ce livre est le trente et unième de la série. Il construit une **application mobile** pour le fil rouge de la bibliothèque : consulter le catalogue, ouvrir une fiche, emprunter un livre, voir ses prêts, ses pénalités et ses notifications. L'application est écrite en **Flutter** et **Dart 3**, parle à l'**API JSON** du tome 10, et se livre comme un build web que l'on peut ouvrir dans un navigateur.
 
-Le parcours suit une seule application, en dix chapitres. Les trois premiers posent l'atelier et le langage ; le chapitre 2 audite une version **volontairement imparfaite** et la reprend ; les chapitres 3 à 5 construisent le modèle, le client HTTP et les premiers écrans ; les chapitres 6 et 7 ajoutent l'emprunt, le retour et la veille ; les chapitres 8 et 9 mesurent la qualité et livrent le build.
+Le parcours suit une seule application, en onze chapitres. Les trois premiers posent l'atelier et le langage ; le chapitre 2 audite une version **volontairement imparfaite** et la reprend ; les chapitres 3 à 5 construisent le modèle, le client HTTP et les premiers écrans ; les chapitres 6 et 7 ajoutent l'emprunt, le retour et la veille ; les chapitres 8 et 9 mesurent la qualité et livrent le build ; le chapitre 10 branche la même application sur l'**API Spring sécurisée** du tome 15, sur **Keycloak** et sur un **émulateur Android**, captures à l'appui.
 
 Chaque chapitre suit le plan de la série : **Objectifs**, **En clair**, explications, **Piège**, **TP guidé**, **Exercices** (de ★ à ★★★), **Mini-projet**, **À retenir**. Les corrigés sont en **annexe A**, un aide-mémoire en **annexe B**, les sources en **annexe C**.
 
 <div class="box piege" markdown="1">
 Chaque résultat a été obtenu, pas imaginé
 
-Toutes les commandes du livre ont été exécutées sur l'atelier décrit au chapitre 0, et chaque bloc **Résultat** est leur sortie réelle. Les captures d'écran sont prises par Playwright sur l'application qui tourne réellement. Chez vous, les durées, les tailles et les numéros de build différeront : les versions, les compteurs et les comportements sont reproductibles.
+Toutes les commandes du livre ont été exécutées sur l'atelier décrit au chapitre 0, et chaque bloc **Résultat** est leur sortie réelle. Les captures d'écran web sont prises par Playwright sur l'application qui tourne réellement ; celles du chapitre 10 sont prises sur l'émulateur Android par `adb exec-out screencap`. Chez vous, les durées, les tailles et les numéros de build différeront : les versions, les compteurs et les comportements sont reproductibles.
 </div>
 
 <div class="box clair" markdown="1">
 Ce qu'il faut avoir
 
-Windows 11, Git Bash, Python 3.12, Flutter 3.50 (Dart 3.14) et Edge. Le SDK Flutter est dans `C:\tools\flutter` ; le script `outils.sh` l'ajoute au `PATH` s'il manque. Aucun téléphone ni émulateur n'est nécessaire : les preuves passent par le **build web**, piloté par Playwright. Android est présent dans `flutter doctor`, mais aucun appareil n'est connecté ; Visual Studio manque pour la cible Windows. Le livre le dit et ne prétend pas avoir mesuré ces cibles.
+Windows 11, Git Bash, Python 3.12, Flutter 3.50 (Dart 3.14) et Edge. Le SDK Flutter est dans `C:\tools\flutter` ; le script `outils.sh` l'ajoute au `PATH` s'il manque. Les chapitres 0 à 9 se prouvent par le **build web**, piloté par Playwright. Le chapitre 10 ajoute trois services : Docker Desktop, l'API Spring sécurisée du tome 15 avec Keycloak et Oracle, et un **émulateur Android** (SDK 36, AVD `demo36`). Visual Studio manque toujours : la cible Windows de bureau reste non mesurée, et le livre ne prétend pas le contraire.
 </div>
 
 ## Sommaire
@@ -60,6 +60,8 @@ Windows 11, Git Bash, Python 3.12, Flutter 3.50 (Dart 3.14) et Edge. Le SDK Flut
 <p class="tp-part">Qualité et livraison</p>
 <p><span class="n">8</span>Qualité : formatage, tests, couverture</p>
 <p><span class="n">9</span>Livrer : la porte, le build web, le service</p>
+<p class="tp-part">Cibles réelles</p>
+<p><span class="n">10</span>Émulateur Android, API Spring et Keycloak</p>
 <p class="tp-part">Annexes</p>
 <p><span class="n">A</span>Corrigés des exercices et des mini-projets</p>
 <p><span class="n">B</span>Aide-mémoire : commandes, ports, syntaxe</p>
@@ -68,30 +70,32 @@ Windows 11, Git Bash, Python 3.12, Flutter 3.50 (Dart 3.14) et Edge. Le SDK Flut
 
 ## Le projet fil rouge
 
-Tout le code est dans `code/bibliotheque-flutter`. L'application consomme l'API de démonstration du tome 10, enrichie de deux besoins mobiles : le champ `disponible` et la liste des emprunts d'un membre.
+Tout le code est dans `code/bibliotheque-flutter`. L'application consomme l'API de démonstration du tome 10, enrichie de deux besoins mobiles : le champ `disponible` et la liste des emprunts d'un membre. Le chapitre 10 la branche sur l'API Spring sécurisée du tome 15, protégée par des jetons Keycloak.
 
 | Dossier | Contenu |
 |---|---|
 | `lib/domaine/` | `Livre`, `Emprunt`, `Alerte`, `Dates` : du Dart pur, sans Flutter |
-| `lib/donnees/` | le contrat `ClientBibliotheque` et son implémentation HTTP |
+| `lib/donnees/` | le contrat `ClientBibliotheque`, son implémentation HTTP et l'échange Keycloak |
 | `lib/etat/` | trois `ChangeNotifier` : catalogue, emprunts, alertes |
 | `lib/ui/` | coquille à trois onglets, catalogue, fiche, emprunts, notifications |
-| `test/` | domaine, client HTTP, états, écrans ; 44 tests au total |
+| `test/` | domaine, client HTTP, authentification, états, écrans ; 47 tests au total |
 | `tool/` | l'API de démonstration et une fiche JSON en ligne de commande |
+| `android/`, `web/` | les cibles créées par `flutter create` |
 | `chapitres/`, `sorties/` | les scripts de chaque chapitre et leurs sorties réelles |
 | `outils.sh`, `executer.py`, `outils/` | le banc : démarrer, attendre, capturer, résumer |
 
 @@fig chaine|Le trajet réel : le code Dart est compilé, rendu à l'écran, et parle à l'API de démonstration sur le port 8093.@@
 
-Les trois cibles ne sont pas équivalentes dans ce tome. La colonne « preuve » indique ce qui a réellement été exécuté.
+Les cibles ne sont pas équivalentes dans ce tome. La colonne « preuve » indique ce qui a réellement été exécuté.
 
 | Cible | État de l'atelier | Preuve dans ce livre |
 |---|---|---|
 | Web (Edge) | disponible, `flutter doctor` coche Chrome | build release, service local, 7 captures Playwright |
-| Android | SDK 36 présent, aucun appareil connecté | non mesuré : pas d'APK produit |
+| Android (émulateur) | SDK 36, AVD `demo36` connecté | APK debug installé, 5 captures natives (chapitre 10) |
+| API Spring et Keycloak | Docker, Oracle 21c, Keycloak 26.4 | jeton OAuth2, 200/401, données réelles (chapitre 10) |
 | Windows desktop | Visual Studio absent | non mesuré : build impossible ici |
 
-Cette transparence fait partie du contrat de la série : une case verte dans `flutter doctor` ne vaut pas une exécution. Le chapitre 9 détaille ce qui est vérifié et ce qui ne l'est pas.
+Cette transparence fait partie du contrat de la série : une case verte dans `flutter doctor` ne vaut pas une exécution. Le chapitre 9 détaille le web ; le chapitre 10 mesure Android, l'API Spring et Keycloak.
 
 </section>
 
@@ -115,12 +119,12 @@ En clair
 
 @@cmd ch01/01-outils@@
 
-Trois lignes comptent. Flutter 3.50.2 et Dart 3.14.2 sont les versions de la campagne ; `flutter doctor` coche le SDK, la chaîne Android et Chrome. Il marque **Visual Studio** absent : c'est nécessaire pour compiler une application Windows de bureau, pas pour le web ni pour les tests. La cible de preuve de ce tome est donc le web, et le SDK Android reste déclaré mais non utilisé.
+Trois lignes comptent. Flutter 3.50.2 et Dart 3.14.2 sont les versions de la campagne ; `flutter doctor` coche le SDK, la chaîne Android et Chrome. Il marque **Visual Studio** absent : c'est nécessaire pour compiler une application Windows de bureau, pas pour le web, Android ni les tests. À ce stade, la cible de preuve est le web ; le SDK Android est déclaré mais aucun émulateur n'est lancé. Le chapitre 10 démarrera l'AVD `demo36` et produira l'APK.
 
 <div class="box piege" markdown="1">
 Piège : confondre « installé » et « mesuré »
 
-`flutter doctor` vérifie des chaînes d'outils, pas des applications. Android coché ne signifie pas qu'un APK a été construit ni testé sur un téléphone. Visual Studio manquant ne bloque pas ce livre, mais interdit le build Windows. Chaque affirmation de la série doit nommer la cible réellement exécutée.
+`flutter doctor` vérifie des chaînes d'outils, pas des applications. Android coché ne signifie pas qu'un APK a été construit ni testé sur un téléphone. Visual Studio manquant ne bloque pas ce livre, mais interdit le build Windows. Chaque affirmation de la série doit nommer la cible réellement exécutée : c'est pourquoi le chapitre 10 installe l'APK et capture l'écran natif.
 </div>
 
 ## Lire le projet
@@ -622,7 +626,7 @@ La fiche reçoit l'ISBN, éventuellement un livre déjà connu, et les trois ét
 
 @@cmd ch06/02-build@@
 
-Le build release compile Dart en JavaScript, réduit les icônes à 3 452 octets et produit `build/web` (41 Mo, dont un `main.dart.js` de 2 682 414 octets). Les deux `--dart-define` figent l'adresse de l'API et l'activation de la sémantique. Le build est un artefact : il ne contient ni code source Dart lisible ni secret.
+Le build release compile Dart en JavaScript, réduit les icônes à 3 452 octets et produit `build/web` (41 Mo, dont un `main.dart.js` de 2 683 778 octets). Les deux `--dart-define` figent l'adresse de l'API et l'activation de la sémantique. Le build est un artefact : il ne contient ni code source Dart lisible ni secret.
 
 @@cmd ch06/03-captures@@
 
@@ -867,7 +871,7 @@ Objectifs du chapitre
 
 - vérifier le formatage sans réécrire les fichiers ;
 - lire un rapport de tests JSON et un rapport de couverture lcov ;
-- interpréter 88,5 % de couverture sans en faire un objectif ;
+- interpréter 88,6 % de couverture sans en faire un objectif ;
 - distinguer ce que chaque mesure prouve et ce qu'elle ignore.
 </div>
 
@@ -903,7 +907,7 @@ Les tests d'interface ne remplacent pas les tests de domaine : ils vérifient de
 
 @@cmd ch09/03-couverture@@
 
-La couverture compte les **lignes** exécutées, pas les branches ni les assertions. 552 lignes sur 624, soit 88,5 %, dans 19 fichiers. Les fichiers les moins couverts sont instructifs : `config.dart` (0 %) ne contient que des constantes évaluées par le compilateur ; `client_bibliotheque.dart` (33 %) est une interface et deux exceptions dont seuls les constructeurs sont touchés ; `api_bibliotheque.dart` (74,6 %) laisse de côté des branches d'erreur secondaires ; les écrans tournent autour de 85 %, car les états vides et les erreurs réseau ne sont pas tous reproduits.
+La couverture compte les **lignes** exécutées, pas les branches ni les assertions. 584 lignes sur 659, soit 88,6 %, dans 20 fichiers. Les fichiers les moins couverts sont instructifs : `config.dart` (0 %) ne contient que des constantes évaluées par le compilateur ; `client_bibliotheque.dart` (33 %) est une interface et deux exceptions dont seuls les constructeurs sont touchés ; `api_bibliotheque.dart` (77,3 %) laisse de côté des branches d'erreur secondaires ; les écrans tournent autour de 85 %, car les états vides et les erreurs réseau ne sont pas tous reproduits.
 
 @@fig qualite|Cinq preuves, un seul verdict : la campagne doit sortir avec le code 0.@@
 
@@ -931,7 +935,7 @@ Exercices
 
 ★ Que prouve exactement `dart format --set-exit-if-changed` ? Que ne prouve-t-il pas ?
 
-★★ Pourquoi 88,5 % n'est-il pas un objectif de qualité ? Citez deux risques non couverts.
+★★ Pourquoi 88,6 % n'est-il pas un objectif de qualité ? Citez deux risques non couverts.
 
 ★★★ Quels tests ajouteriez-vous pour `config.dart` et `client_bibliotheque.dart` ? Sont-ils utiles ? Justifiez le coût.
 </div>
@@ -943,7 +947,7 @@ Ajoutez un test de widget pour la recherche sans résultat, puis un test de doma
 ## À retenir
 
 - Le formatage se vérifie sans modifier les fichiers.
-- 44 tests couvrent domaine, données, état et interface.
+- 47 tests couvrent domaine, données, état et interface.
 - La couverture compte des lignes exécutées, pas des comportements prouvés.
 - Un fichier à 0 % peut être légitime (constantes, interface).
 - La porte combine analyse, tests, couverture et build.
@@ -954,7 +958,7 @@ Ajoutez un test de widget pour la recherche sans résultat, puis un test de doma
 <div class="box objectifs" markdown="1">
 Objectifs du chapitre
 
-- exécuter la porte finale : analyse, 44 tests, couverture ;
+- exécuter la porte finale : analyse, 47 tests, couverture ;
 - produire et servir un build web release ;
 - vérifier le service par HTTP et par une capture ;
 - nommer précisément ce qui est vérifié et ce qui ne l'est pas ;
@@ -964,20 +968,20 @@ Objectifs du chapitre
 <div class="box clair" markdown="1">
 En clair
 
-Livrer, c'est produire un **artefact** reproductible et prouver qu'il fonctionne dans les conditions annoncées. Ici, l'artefact est `build/web` : des fichiers statiques que n'importe quel serveur HTTP peut servir. La porte finale rejoue toutes les mesures ; le service local vérifie que l'index et le JavaScript répondent ; Playwright vérifie que l'écran s'affiche avec les données de l'API. Le chapitre se termine par la liste honnête des cibles non mesurées.
+Livrer, c'est produire un **artefact** reproductible et prouver qu'il fonctionne dans les conditions annoncées. Ici, l'artefact est `build/web` : des fichiers statiques que n'importe quel serveur HTTP peut servir. La porte finale rejoue toutes les mesures ; le service local vérifie que l'index et le JavaScript répondent ; Playwright vérifie que l'écran s'affiche avec les données de l'API. Le chapitre se termine par la liste honnête des cibles mesurées et non mesurées ; le chapitre 10 en cochera trois de plus.
 </div>
 
 ## La porte finale
 
 @@cmd ch10/01-porte@@
 
-Les cinq preuves sont vertes : analyse sans problème, 44 tests, 552/624 lignes (88,5 %), puis le build du chapitre suivant. En campagne, `executer.py` s'arrête au premier code non nul : la porte n'est pas une liste de suggestions. Le détail des fichiers les moins couverts est celui du chapitre 8 ; il est affiché ici pour que la livraison embarque ses propres chiffres.
+Les cinq preuves sont vertes : analyse sans problème, 47 tests, 584/659 lignes (88,6 %), puis le build du chapitre suivant. En campagne, `executer.py` s'arrête au premier code non nul : la porte n'est pas une liste de suggestions. Le détail des fichiers les moins couverts est celui du chapitre 8 ; il est affiché ici pour que la livraison embarque ses propres chiffres.
 
 ## Le build de livraison
 
 @@cmd ch10/02-livraison@@
 
-Le build release produit 41 Mo de fichiers, dont un `main.dart.js` de 2 682 414 octets. La taille inclut le moteur Flutter web, les polices et les ressources ; elle n'est pas comparable à une application JavaScript minimale. Les icônes Material sont réduites de 99,8 % par tree-shaking. Le build ne dépend ni de Dart ni de Flutter à l'exécution : un simple serveur statique suffit.
+Le build release produit 41 Mo de fichiers, dont un `main.dart.js` de 2 683 778 octets. La taille inclut le moteur Flutter web, les polices et les ressources ; elle n'est pas comparable à une application JavaScript minimale. Les icônes Material sont réduites de 99,8 % par tree-shaking. Le build ne dépend ni de Dart ni de Flutter à l'exécution : un simple serveur statique suffit.
 
 ## Le service et la vérification
 
@@ -990,14 +994,14 @@ Le serveur répond 200 sur l'index (2 169 octets) et sert le JavaScript complet.
 | Élément | Vérifié ? | Preuve ou raison |
 |---|---|---|
 | Build web release | oui | 41 Mo, `main.dart.js` servi, capture |
-| Parcours catalogue, fiche, emprunt, retour | oui | 7 captures Playwright + 44 tests |
+| Parcours catalogue, fiche, emprunt, retour | oui | 7 captures Playwright + 47 tests |
 | API de démonstration | oui | 12 livres, prêts, pénalités, 201/409 |
-| APK Android | non | SDK présent, aucun appareil ni émulateur |
+| APK Android | oui | APK debug installé, 5 captures natives (chapitre 10) |
 | Application Windows | non | Visual Studio absent |
-| API Spring réelle et Keycloak | non | API de démonstration au même contrat |
-| Tests sur téléphone physique | non | aucune capture mobile native |
+| API Spring réelle et Keycloak | oui | jeton OAuth2, 200/401, données réelles (chapitre 10) |
+| Tests sur téléphone physique | non | émulateur uniquement, aucun matériel |
 
-Cette table est le cœur de la promesse : aucune case cochée ne devient une preuve. L'API exécutée ici est autonome ; Android et Windows demandent un poste équipé.
+Cette table est le cœur de la promesse : aucune case cochée ne devient une preuve. L'API exécutée ici est autonome ; le chapitre 10 branche la même application sur l'API Spring sécurisée et sur un émulateur Android. Windows demande un poste équipé et reste hors campagne.
 
 <div class="box piege" markdown="1">
 Piège : confondre build et source
@@ -1043,7 +1047,192 @@ Compressez `build/web`, servez l'archive sur un autre port et vérifiez que l'ap
 
 - La porte rejoue analyse, tests et couverture ; `build/web` reste un artefact.
 - L'URL et la sémantique sont figées au build ; service local et Playwright prouvent le web.
-- Android, Windows, l'API Spring et Keycloak : non mesurés ; gardez les preuves.
+- Android, l'API Spring et Keycloak sont mesurés au chapitre 10 ; Windows reste hors campagne.
+
+# Émulateur Android, API Spring et Keycloak {.chap10}
+
+<div class="box objectifs" markdown="1">
+Objectifs du chapitre
+
+- lancer l'API Spring sécurisée du tome 15, Keycloak et Oracle, et vérifier leur santé ;
+- échanger un couple d'atelier contre un jeton OAuth2 et comprendre la règle d'émetteur ;
+- construire, installer et piloter l'APK debug sur un émulateur connecté ;
+- capturer catalogue, fiches, emprunts et notifications avec les données réelles de koffi ;
+- distinguer les cibles désormais vérifiées de celles qui restent hors campagne.
+</div>
+
+<div class="box clair" markdown="1">
+En clair
+
+Jusqu'ici, l'application parlait à l'API de démonstration, sur la même machine, sans identité. Ce chapitre change trois choses à la fois : le **serveur** devient l'API Spring du tome 15, protégée par des JWT ; l'**identité** vient de Keycloak ; la **cible** est un émulateur Android, pas un navigateur. Le code Dart ne change presque pas : un adaptateur d'authentification et des `--dart-define`. C'est le but du chapitre : la même application, trois contrats vérifiés par des preuves.
+</div>
+
+## L'établi réel
+
+Le projet `code/bibliotheque-securite` est l'API du tome 10 devenue *resource server* OAuth2 : Spring Security 7 vérifie la signature, la date et l'émetteur de chaque jeton. Trois services tournent : Oracle 21c sur 1523, Keycloak 26.4 sur 8180 et l'API sur 8090. La date métier est fixée à `2026-12-10` pour que retards et pénalités soient reproductibles.
+
+```bash
+cd code/bibliotheque-securite
+docker compose up -d
+./mvnw spring-boot:run -Dspring-boot.run.arguments=--bibliotheque.aujourdhui=2026-12-10
+```
+
+@@cmd ch11/01-services@@
+
+L'API répond `UP` et sa base est bien Oracle ; Keycloak répond 200 sur le realm `bibliotheque` ; les deux conteneurs sont `healthy`. Ces vérifications ne prouvent pas encore les droits : elles prouvent que l'établi est debout.
+
+## Le jeton, et la règle de l'émetteur
+
+Le client public `bibliotheque-api` accepte le flux « mot de passe » : l'application envoie l'identifiant et le mot de passe d'atelier, reçoit un jeton d'accès de cinq minutes. Ce flux est commode pour un atelier ; en production, on préfère le flux avec redirection et PKCE, qui ne fait jamais transiter le mot de passe par l'application.
+
+L'adaptateur est petit : il met le jeton en cache et le renouvelle trente secondes avant l'expiration.
+
+@@file dart lib/donnees/auth_keycloak.dart@@
+
+Le client HTTP ajoute ce jeton à chaque requête, et seulement s'il existe : en mode démonstration, `Config.authentification` est faux et aucun en-tête n'est ajouté.
+
+@@frag dart lib/donnees/api_bibliotheque.dart|Future<Map<String, String>> _entetes|Future<dynamic> _obtenir@@
+
+Dans `main.dart`, l'adaptateur n'est construit que si `KEYCLOAK_URL` est fourni à la compilation ; sa méthode `jeton` est passée au client.
+
+@@frag dart lib/main.dart|final auth = Config.authentification|runApp(@@
+
+Les paramètres viennent tous de `--dart-define` : `API_BASE_URL`, `KEYCLOAK_URL`, `KEYCLOAK_REALM`, `KEYCLOAK_CLIENT`, `KEYCLOAK_USER`, `KEYCLOAK_PASSWORD` et `ID_MEMBRE`. Aucun fichier de configuration n'est lu à l'exécution : le binaire sait à qui il parle.
+
+@@cmd ch11/02-jeton@@
+
+Le jeton fait 1 027 caractères, il porte le rôle `ADHERENT` et il est signé pour l'émetteur `http://localhost:8180/realms/bibliotheque`. La même API répond 200 avec ce jeton et **401** avec un jeton demandé à `127.0.0.1:8180`. La signature est valable dans les deux cas : c'est la revendication `iss` qui change. Spring compare l'émetteur du jeton à `spring.security.oauth2.resourceserver.jwt.issuer-uri`.
+
+Cette différence n'est pas théorique : le premier build Android visait `127.0.0.1`. Keycloak a émis un jeton pour cet hôte, l'API l'a refusé, et l'écran a affiché le message du serveur.
+
+@@img code/bibliotheque-flutter/sorties/ch11/05-erreur-401.png|Le premier build Android visait 127.0.0.1 : Keycloak émet un jeton d'un autre émetteur, l'API répond 401 et le bandeau affiche le message.@@
+
+<div class="box piege" markdown="1">
+Piège : l'émetteur fait partie du contrat
+
+Un JWT n'est pas « valide » dans l'absolu : il est valide **pour un serveur**, qui attend un émetteur précis. Deux adresses qui désignent la même machine (`localhost` et `127.0.0.1`) produisent deux émetteurs différents. La correction tient en un `--dart-define` : l'application demande son jeton à l'adresse que l'API déclare vérifier.
+</div>
+
+## Les cinq écrans, sur l'émulateur
+
+L'émulateur `demo36` est un appareil Android 16 (API 36) en x86_64, démarré à froid. `adb reverse` relie deux ports de l'appareil à ceux du poste : sans cela, le `127.0.0.1` de l'émulateur désigne l'émulateur lui-même, pas le PC.
+
+@@cmd ch11/04-emulateur@@
+
+`flutter devices` voit quatre cibles : l'émulateur, Windows déclaré, Chrome et Edge. Seul l'émulateur nous intéresse ici. Les deux redirections `tcp:8090` et `tcp:8180` sont la seule plomberie réseau ; elles existent en développement, jamais en production.
+
+## Construire et installer
+
+L'APK debug est construit avec les huit paramètres. Le script du chapitre a d'abord produit le build fautif, installé pour capturer le 401, puis le build corrigé ; l'installation de ce dernier a lieu à l'étape des captures.
+
+@@cmd ch11/06-build@@
+
+Un APK debug embarque toutes les architectures et les symboles de développement : sa taille n'annonce pas celle d'un APK release. Ici, `app-debug.apk` pèse 183 135 832 octets, soit environ 175 Mio. Le paquet s'installe par `adb install -r`, l'activité démarre par `am start`, et l'écran se capture par `adb exec-out screencap`.
+
+## Cinq écrans, cinq preuves
+
+@@cmd ch11/07-captures@@
+
+Le catalogue vient de l'API Spring : cinq livres, et Germinal est marqué **Emprunté** parce que koffi l'a réellement emprunté dans Oracle. La pastille des alertes affiche 2, calculées par le serveur.
+
+@@img code/bibliotheque-flutter/sorties/ch11/07-catalogue.png|Le catalogue de l'API Spring : cinq livres, Germinal emprunté, pastille de notifications à 2.@@
+
+La fiche de Germinal reçoit `disponible: false` et remplace l'action par **Indisponible**. Celle de Candide, disponible, garde le bouton **Emprunter** : le même écran, le même contrat, deux états calculés côté serveur.
+
+@@img code/bibliotheque-flutter/sorties/ch11/08-fiche-germinal.png|La fiche de Germinal : le serveur signale le prêt en cours, l'action Emprunter est remplacée par Indisponible.@@
+
+@@img code/bibliotheque-flutter/sorties/ch11/09-fiche-candide.png|Candide, disponible : même écran, même contrat, action Emprunter active.@@
+
+L'onglet Emprunts affiche 17 jours de retard, 8,50 € de pénalités et l'action Rendre. Les deux nombres viennent du serveur : date fixe, politique de retard et montant ne sont pas recalculés par l'application.
+
+@@img code/bibliotheque-flutter/sorties/ch11/10-emprunts.png|Mes emprunts : 17 jours de retard et 8,50 € de pénalités calculés par le serveur, action Rendre.@@
+
+Les notifications sont elles aussi calculées : un retard et l'état des prêts de Koffi Yao. L'application ne fait que les afficher et compter les niveaux.
+
+@@img code/bibliotheque-flutter/sorties/ch11/11-alertes.png|Les notifications calculées : retard de Germinal et état des prêts de Koffi Yao.@@
+
+## Les données derrière les écrans
+
+La même requête, résumée par un script, montre ce que le serveur a réellement renvoyé avec le jeton de koffi. Aucun jeton n'est affiché : seule sa longueur l'est.
+
+@@cmd ch11/03-donnees@@
+
+Le catalogue protégé contient cinq livres, pas les douze de l'API de démonstration : les deux jeux de données sont différents. Le prêt de Germinal a commencé le 2 novembre et devait finir le 23 ; au 10 décembre, il est en retard de 17 jours. La pénalité de 8,50 € est donc `17 × 0,50 €`, calculée par le serveur. Les notifications reprennent ces faits, plus une information de bienvenue.
+
+Les droits sont vérifiés côté serveur, pas dans l'application : un adhérent qui demande les emprunts d'un autre reçoit 403 ; le jeton de koffi ne donne accès qu'à `idMembre=2`. Les tests du tome 15 le prouvent, et le contrôle d'appartenance est dans le service.
+
+## La porte côté serveur
+
+Le chapitre ne se contente pas des captures : les tests Maven de l'API sécurisée sont rejoués. Ils incluent les tests de sécurité de l'API et un test Keycloak par Testcontainers.
+
+@@cmd ch11/08-tests@@
+
+La sortie donne le total et le verdict : **29 tests, 0 échec**, dont le test Keycloak par Testcontainers qui échange un vrai mot de passe. Quatre contrôles ont été ajoutés pour ce tome : la disponibilité dans la fiche, les emprunts vus par leur propriétaire, le refus 403 d'un autre membre et les emprunts vides d'awa. Un échec aurait interrompu `executer.py`. Les tests Flutter passent de leur côté : 47 tests, dont trois nouveaux pour le jeton et l'en-tête `Authorization`.
+
+## Ce qui est vérifié maintenant
+
+| Élément | Vérifié ? | Preuve ou raison |
+|---|---|---|
+| Émulateur Android connecté | oui | `adb devices`, Android 16 (API 36), tunnels actifs |
+| APK debug installé et lancé | oui | `adb install -r`, activité démarrée, 5 captures |
+| Catalogue et fiches sur l'API réelle | oui | `disponible` calculé, Germinal indisponible, Candide disponible |
+| Emprunts, pénalités, notifications | oui | 17 jours, 8,50 €, deux alertes, données de koffi |
+| Jeton OAuth2 Keycloak | oui | 1 027 caractères, rôle ADHERENT, émetteur localhost |
+| Règle de l'émetteur | oui | 200 pour localhost, 401 pour 127.0.0.1 |
+| Tests Flutter | oui | 47 tests, analyse et couverture |
+| Tests Spring (Maven) | oui | 29 tests, 0 échec, test Keycloak par Testcontainers |
+| Web et Edge | oui | chapitres 5 à 9, 7 captures Playwright |
+| Téléphone physique | non | émulateur seulement |
+| Windows desktop | non | Visual Studio absent |
+| HTTPS, CORS et PKCE en production | non | atelier local, flux mot de passe |
+
+La règle de la série tient : chaque case cochée renvoie à une sortie ou à une capture. Les cases non cochées disent exactement ce qui manque.
+
+## TP guidé
+
+1. Relancez l'API et vérifiez les trois services :
+
+```bash
+cd code/bibliotheque-securite
+docker compose up -d
+./mvnw spring-boot:run -Dspring-boot.run.arguments=--bibliotheque.aujourdhui=2026-12-10
+curl -s http://127.0.0.1:8090/actuator/health
+```
+
+2. Demandez un jeton et appelez le catalogue avec et sans lui :
+
+```bash
+JETON=$(curl -s -X POST http://localhost:8180/realms/bibliotheque/protocol/openid-connect/token \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -d "grant_type=password&client_id=bibliotheque-api&username=koffi&password=koffi&scope=openid" |
+  python -c "import sys,json;print(json.load(sys.stdin)['access_token'])")
+curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8090/livres
+curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8090/livres -H "Authorization: Bearer $JETON"
+```
+
+3. Rejouez le piège de l'émetteur : reconstruisez avec `KEYCLOAK_URL=http://127.0.0.1:8180`, installez, observez le 401, puis revenez à `localhost` et vérifiez le catalogue.
+
+<div class="box test" markdown="1">
+Exercices
+
+★ Citez trois preuves de ce chapitre qui ne dépendent pas de l'interface : une commande, une sortie HTTP et un test.
+
+★★ Pourquoi l'API refuse-t-elle un jeton correctement signé ? Où se trouve la valeur attendue, et comment la changer sans recompiler le serveur ?
+
+★★★ Pourquoi le flux « mot de passe » est-il acceptable en atelier et inadapté en production ? Décrivez le flux recommandé et ce qu'il protège.
+</div>
+
+## Mini-projet
+
+Branchez l'application sur le compte `awa` (mot de passe `awa`, membre 1) et capturez ses écrans. Vérifiez qu'elle ne voit ni les emprunts ni les pénalités de koffi, puis expliquez où le 403 est décidé. Bonus : remplacez le flux mot de passe par une page de connexion Keycloak ouverte dans un navigateur, sans changer le client HTTP.
+
+## À retenir
+
+- La même application vise l'API de démonstration ou l'API Spring : seuls les `--dart-define` et un adaptateur changent.
+- Un JWT est valide pour un émetteur précis ; `localhost` et `127.0.0.1` ne sont pas interchangeables.
+- `adb reverse` relie l'émulateur au poste en développement, jamais en production.
+- Les captures Android prouvent l'APK, les données et les droits ; elles ne remplacent pas un test.
+- Les pénalités et notifications sont calculées par le serveur, pas par l'écran.
 
 # Annexe A — Corrigés des exercices et des mini-projets {.annexe .a}
 
@@ -1115,7 +1304,7 @@ Compressez `build/web`, servez l'archive sur un autre port et vérifiez que l'ap
 
 ★ Le formatage prouve que le code respecte la convention et que la vérification échoue en intégration continue sinon. Il ne prouve ni la compilation, ni le comportement.
 
-★★ 88,5 % mesure des lignes exécutées, pas des assertions. Risques non couverts : navigation après erreur réseau, comportement du bouton retour Android, TLS/CORS en production.
+★★ 88,6 % mesure des lignes exécutées, pas des assertions. Risques non couverts : navigation après erreur réseau, comportement du bouton retour Android, TLS/CORS en production.
 
 ★★★ `config.dart` : tester les valeurs par défaut et les `--dart-define` demande un build séparé ; peu utile. `client_bibliotheque.dart` : tester `toString` des exceptions est possible mais faible valeur. Mieux vaut couvrir les branches d'erreur du client HTTP.
 
@@ -1126,6 +1315,14 @@ Compressez `build/web`, servez l'archive sur un autre port et vérifiez que l'ap
 ★★ L'URL est une constante de compilation, ce qui évite un fichier de configuration à l'exécution et permet d'optimiser le build. Pour la recette, reconstruire avec `--dart-define=API_BASE_URL=https://recette…`.
 
 ★★★ Bouton retour Android : test d'intégration sur appareil ou émulateur ; hors ligne : couper le réseau et vérifier l'état d'erreur ; TLS/CORS : test de bout en bout derrière un reverse proxy avec HTTPS et une origine autorisée.
+
+## Chapitre 10
+
+★ Trois preuves sans interface : `adb devices` montre l'émulateur connecté ; `curl` renvoie 200 avec le jeton de localhost et 401 avec celui de 127.0.0.1 ; les tests Maven et Flutter passent.
+
+★★ Spring compare la revendication `iss` du jeton à `spring.security.oauth2.resourceserver.jwt.issuer-uri`, dans `application.properties`. La valeur se change par la variable `BIBLIOTHEQUE_ISSUER` sans recompiler le code, mais il faut alors redémarrer l'API et reconstruire l'application avec la même adresse.
+
+★★★ Le flux mot de passe fait transiter le mot de passe par l'application et ne permet ni SSO ni PKCE. En production : authorization code avec PKCE, redirection vers une page Keycloak, jetons courts et rotation du refresh token, tout en HTTPS.
 
 ## Mini-projets
 
@@ -1139,6 +1336,7 @@ Compressez `build/web`, servez l'archive sur un autre port et vérifiez que l'ap
 7. Échéance relative : fonction `String echeanceRelative(DateTime fin, DateTime maintenant)`, tests à ±1 jour.
 8. Recherche vide : `enterText('zzz')`, `receiveAction(search)`, vérifier « Aucun résultat ».
 9. Archive : `tar -czf build-web.tgz -C build web`, servir sur 8095, vérifier index et API.
+10. Compte `awa` : reconstruire avec `KEYCLOAK_USER=awa KEYCLOAK_PASSWORD=awa ID_MEMBRE=1`, vérifier le catalogue puis l'absence de prêts et de pénalités de koffi. Le 403 vient de `@PreAuthorize`, dans le contrôleur et le service de l'API, pas de l'écran.
 
 # Annexe B — Aide-mémoire {.annexe .b}
 
@@ -1155,6 +1353,12 @@ Compressez `build/web`, servez l'archive sur un autre port et vérifiez que l'ap
 | build web | `flutter build web --release --dart-define=API_BASE_URL=…` |
 | servir | `python -m http.server 8094 --directory build/web` |
 | API démo | `dart run tool/serveur_demo.dart --port 8093 --date 2026-12-10` |
+| jeton Keycloak | `curl -X POST …/realms/bibliotheque/protocol/openid-connect/token -d "grant_type=password&client_id=bibliotheque-api&username=koffi&password=koffi"` |
+| APK | `flutter build apk --debug --dart-define=…` |
+| appareil | `adb devices -l`, `adb -s emulator-5554 shell wm size` |
+| tunnel | `adb -s emulator-5554 reverse tcp:8090 tcp:8090` |
+| installer | `adb -s emulator-5554 install -r build/app/outputs/flutter-apk/app-debug.apk` |
+| capture native | `adb -s emulator-5554 exec-out screencap -p > capture.png` |
 | capture | `python outils/captures.py catalogue sortie.png` |
 | campagne | `python executer.py` |
 
@@ -1165,6 +1369,10 @@ Compressez `build/web`, servez l'archive sur un autre port et vérifiez que l'ap
 | API de démonstration | `http://127.0.0.1:8093` |
 | build web servi | `http://127.0.0.1:8094` |
 | application en développement | `flutter run -d chrome` (port choisi par Flutter) |
+| API Spring sécurisée | `http://127.0.0.1:8090` |
+| Keycloak | `http://localhost:8180`, realm `bibliotheque` |
+| Oracle | `localhost:1523` |
+| tunnels émulateur | `adb reverse tcp:8090` et `tcp:8180` |
 | remise à zéro | `POST /admin/reset` (204) |
 
 ## Syntaxe utile
@@ -1193,6 +1401,11 @@ Compressez `build/web`, servez l'archive sur un autre port et vérifiez que l'ap
 - **Veille** : interrogation périodique de l'API en l'absence de push.
 - **lcov** : format de rapport de couverture ligne par ligne.
 - **Artefact** : résultat de build destiné au déploiement (`build/web`).
+- **JWT** : jeton signé, lisible, dont le serveur vérifie signature, dates et émetteur.
+- **Émetteur (`iss`)** : adresse de l'autorité qui a signé le jeton ; elle fait partie du contrat.
+- **Resource server** : API qui accepte un jeton d'accès au lieu d'un mot de passe.
+- **PKCE** : extension du flux avec redirection, qui empêche l'interception du code.
+- **adb reverse** : redirection d'un port de l'appareil vers le poste, en développement.
 
 # Annexe C — Sources et reproductibilité {.annexe .c}
 
@@ -1204,19 +1417,20 @@ Tout le code est dans `livres/code/bibliotheque-flutter` :
 bibliotheque-flutter/
   lib/main.dart              point d'entrée, sémantique optionnelle
   lib/app.dart               MaterialApp, routes, création des états
-  lib/config.dart            --dart-define : API, membre, sémantique, délais
+  lib/config.dart            --dart-define : API, membre, Keycloak, sémantique, délais
   lib/domaine/               Livre, Emprunt, Alerte, Dates
-  lib/donnees/               ClientBibliotheque, ApiBibliotheque
+  lib/donnees/               ClientBibliotheque, ApiBibliotheque, AuthKeycloak
   lib/etat/                  CatalogueEtat, EmpruntsEtat, AlertesEtat
   lib/ui/                    coquille, catalogue, fiche, emprunts, alertes
-  test/                      aides (FauxClient, données) et 44 tests
+  test/                      aides (FauxClient, données) et 47 tests
   tool/                      serveur_demo.dart, fiche_demo.dart
   exemples/dart/             collections.dart, async.dart
   exemples/avant/            la version legacy mesurée
-  chapitres/chNN/*.sh        28 scripts, deux à quatre par chapitre
+  chapitres/chNN/*.sh        39 scripts, deux à huit par chapitre
   sorties/chNN/*.txt, *.png  sorties et captures réelles
   outils/                    resumes de tests et lcov, captures Playwright
   outils.sh, executer.py     le banc de campagne
+  android/                   la cible Android créée par flutter create
   web/                       la coquille web créée par flutter create
 ```
 
@@ -1233,7 +1447,9 @@ python sources-flutter/assemble.py sources-flutter/flutter.src.md flutter.md
 python build.py flutter.md Flutter_et_Dart.pdf
 ```
 
-Prérequis : Flutter 3.50 (Dart 3.14), Python 3.12, Git Bash, Edge et Playwright. Le SDK peut être ajouté au `PATH` par `outils.sh`. Les ports 8093 et 8094 doivent être libres. La campagne lance l'API de démonstration et le serveur web, puis les arrête dans tous les cas.
+Prérequis : Flutter 3.50 (Dart 3.14), Python 3.12, Git Bash, Edge et Playwright. Le SDK peut être ajouté au `PATH` par `outils.sh`. Les ports 8093 et 8094 doivent être libres. La campagne des chapitres 0 à 9 lance l'API de démonstration et le serveur web, puis les arrête dans tous les cas.
+
+Le chapitre 10 ajoute ses propres prérequis : Docker Desktop, l'API Spring du tome 15 sur 8090 avec Keycloak sur 8180 et Oracle sur 1523, un émulateur Android connecté, et `adb` dans le `PATH` (ou `ADB=/chemin/adb`). `python executer.py ch11` rejoue ses huit scripts ; ils échouent avec un message clair si un service ou l'appareil manque.
 
 ## Versions de la campagne
 
@@ -1245,14 +1461,19 @@ Prérequis : Flutter 3.50 (Dart 3.14), Python 3.12, Git Bash, Edge et Playwright
 | material_ui | 1.13.0 |
 | http | 1.2+ |
 | flutter_lints | 5.0.0 |
-| Android SDK | 36.0.0 (non utilisé pour les preuves) |
+| Android SDK | 36.0.0, émulateur API 36 x86_64 |
+| Spring Boot / Security | 4.2.0 / 7 |
+| Keycloak | 26.4.0 |
+| Oracle | 21c XE (image `gvenzl/oracle-xe:21-slim-faststart`) |
 | Edge + Playwright | captures 430 × 932, facteur 2 |
+| Émulateur Android | captures 1080 × 2400, densité 420 |
 | Python | 3.12 |
 | API de démonstration | date fixe 2026-12-10, port 8093 |
+| API Spring | date fixe 2026-12-10, port 8090 |
 
 ## Provenance des résultats
 
-Toutes les sorties marquées **Résultat** proviennent de `sorties/`, écrites par `executer.py` lors de la campagne du 10 décembre 2026 sur la machine de l'auteur (Windows 11, Git Bash). Les captures sont produites par `outils/captures.py` sur le build réel, avec l'API de démonstration. Les durées, tailles et numéros de build varient d'une exécution à l'autre ; les versions, compteurs, statuts et verdicts sont reproductibles.
+Toutes les sorties marquées **Résultat** proviennent de `sorties/`, écrites par `executer.py` lors de la campagne du 10 décembre 2026 sur la machine de l'auteur (Windows 11, Git Bash). Les captures web sont produites par `outils/captures.py` sur le build réel, avec l'API de démonstration. Celles du chapitre 10 sont prises par `adb exec-out screencap` sur l'émulateur, avec l'API Spring et Keycloak. Les durées, tailles et numéros de build varient d'une exécution à l'autre ; les versions, compteurs, statuts et verdicts sont reproductibles.
 
 Points corrigés pendant la campagne :
 
@@ -1264,7 +1485,10 @@ Points corrigés pendant la campagne :
 - API de démonstration : journal à 0 octet et courses de réponse, corrigés par un `_json` synchrone ;
 - `POST /admin/reset` renvoyait 200, corrigé en 204 ;
 - Playwright ne trouvait pas les libellés ARIA : attente sur le texte réel du DOM et activation de la sémantique ;
-- résumés de tests au singulier (« 1 réussi ») et noms de tests filtrés par JSON.
+- résumés de tests au singulier (« 1 réussi ») et noms de tests filtrés par JSON ;
+- premier APK Android en 401 : jeton émis par `127.0.0.1` alors que l'API attend `localhost` ; alignement des deux adresses ;
+- notification « 1 emprunts en cours » : accord au singulier corrigé avant la capture finale ;
+- ajout du champ `disponible` au record de requête : Jackson 3 refuse un booléen primitif absent et renvoie 400 ; le DTO de requête garde cinq champs et un record `LivreReponse` porte la disponibilité.
 
 ## Références
 
@@ -1276,5 +1500,8 @@ Les autres références sont les documentations officielles, consultées pour le
 - Dart 3, guide du langage : records, classes scellées, patterns, null safety, asynchronisme ;
 - paquet `http`, documentation de `Client`, `MockClient` et des exceptions ;
 - Playwright pour Python, documentation de `get_by_role`, `wait_for_selector` et des captures ;
+- RFC 6749, The OAuth 2.0 Authorization Framework, et OpenID Connect Core, pour les flux et la revendication `iss` ;
+- Spring Security, documentation du *resource server* OAuth2 et du validateur d'émetteur ;
+- Android, documentation de `adb reverse`, `adb install` et `screencap` ;
 - RFC 9457, Problem Details for HTTP APIs ;
 - Material 3, guide des composants et des thèmes.

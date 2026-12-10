@@ -1,9 +1,9 @@
-fichiers mesurés : 19
-lignes couvertes : 552/624 (88.5 %)
+fichiers mesurés : 20
+lignes couvertes : 584/659 (88.6 %)
 fichiers les moins couverts :
-  lib\config.dart                                0.0 % (0/1)
+  lib\config.dart                                0.0 % (0/2)
   lib\donnees\client_bibliotheque.dart          33.3 % (2/6)
-  lib\donnees\api_bibliotheque.dart             74.6 % (50/67)
+  lib\donnees\api_bibliotheque.dart             77.3 % (58/75)
   lib\domaine\emprunt.dart                      83.3 % (15/18)
   lib\ui\alertes_ecran.dart                     84.8 % (28/33)
   lib\ui\emprunts_ecran.dart                    85.5 % (71/83)

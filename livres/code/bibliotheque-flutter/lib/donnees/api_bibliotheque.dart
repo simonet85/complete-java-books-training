@@ -16,6 +16,7 @@ class ApiBibliotheque implements ClientBibliotheque {
   ApiBibliotheque({
     required Uri base,
     http.Client? client,
+    this.jeton,
     Duration delai = const Duration(seconds: 5),
   }) : _base = base,
        _http = client ?? http.Client(),
@@ -23,7 +24,20 @@ class ApiBibliotheque implements ClientBibliotheque {
 
   final Uri _base;
   final http.Client _http;
+  final Future<String?> Function()? jeton;
   final Duration _delai;
+
+  Future<Map<String, String>> _entetes({bool json = false}) async {
+    final entetes = <String, String>{};
+    if (json) {
+      entetes['Content-Type'] = 'application/json; charset=utf-8';
+    }
+    final valeur = await jeton?.call();
+    if (valeur != null) {
+      entetes['Authorization'] = 'Bearer $valeur';
+    }
+    return entetes;
+  }
 
   Uri _uri(String chemin, [Map<String, String>? requete]) =>
       _base.replace(path: chemin, queryParameters: requete);
@@ -33,7 +47,9 @@ class ApiBibliotheque implements ClientBibliotheque {
     Map<String, String>? requete,
   }) async {
     try {
-      final reponse = await _http.get(_uri(chemin, requete)).timeout(_delai);
+      final reponse = await _http
+          .get(_uri(chemin, requete), headers: await _entetes())
+          .timeout(_delai);
       return _lire(reponse);
     } on TimeoutException {
       throw DelaiDepasse(_delai);
@@ -47,7 +63,7 @@ class ApiBibliotheque implements ClientBibliotheque {
       final reponse = await _http
           .post(
             _uri(chemin),
-            headers: const {'Content-Type': 'application/json; charset=utf-8'},
+            headers: await _entetes(json: true),
             body: jsonEncode(corps),
           )
           .timeout(_delai);

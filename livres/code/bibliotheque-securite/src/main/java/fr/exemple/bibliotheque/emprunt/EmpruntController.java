@@ -41,6 +41,12 @@ public class EmpruntController {
         return service.enRetard().stream().map(EmpruntDto::depuis).toList();
     }
 
+    @GetMapping("/membre/{idMembre}")
+    @PreAuthorize("hasRole('BIBLIOTHECAIRE') or #idMembre == @utilisateurCourant.idMembre()")
+    public List<EmpruntDto> parMembre(@PathVariable Long idMembre) {
+        return service.empruntsDuMembre(idMembre).stream().map(EmpruntDto::depuis).toList();
+    }
+
     @GetMapping("/penalites/{idMembre}")
     @PreAuthorize("hasRole('BIBLIOTHECAIRE') or #idMembre == @utilisateurCourant.idMembre()")
     public Penalites penalites(@PathVariable Long idMembre) {

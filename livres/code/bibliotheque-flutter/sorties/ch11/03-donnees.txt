@@ -1,0 +1,7 @@
+Catalogue :
+5 livres ; indisponibles : Germinal
+Emprunts du membre 2 :
+Germinal : 2026-11-02 -> 2026-11-23 ; retour aucun
+Notifications du membre 2 :
+retard : « Germinal » : 17 jours de retard - 2026-11-23
+info : Koffi Yao : 1 emprunt en cours - 2026-12-10

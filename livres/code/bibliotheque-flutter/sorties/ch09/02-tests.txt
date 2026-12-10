@@ -1,2 +1,2 @@
-tests : 44 réussis, 0 échecs, 0 ignorés
-durée : 8.9 s
+tests : 47 réussis, 0 échecs, 0 ignorés
+durée : 19.1 s

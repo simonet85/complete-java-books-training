@@ -144,6 +144,20 @@ void main() {
     expect(alertes.single.message, '« L\'Étranger » : 9 jours de retard');
   });
 
+  test('ajoute le jeton du compte aux requêtes', () async {
+    String? entete;
+    final api = ApiBibliotheque(
+      base: base,
+      jeton: () async => 'jeton-de-test',
+      client: MockClient((requete) async {
+        entete = requete.headers['Authorization'];
+        return _json([]);
+      }),
+    );
+    await api.listerLivres();
+    expect(entete, 'Bearer jeton-de-test');
+  });
+
   test('signale une API injoignable', () async {
     final api = ApiBibliotheque(
       base: base,

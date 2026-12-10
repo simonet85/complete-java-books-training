@@ -86,6 +86,16 @@ public class ServiceEmprunt {
         return emprunts.enRetard(aujourdhui());
     }
 
+    /** Les prêts d'un membre, visibles par ce membre ou par un bibliothécaire. */
+    public List<Emprunt> empruntsDuMembre(Long idMembre) {
+        verifierProprietaire(idMembre);
+        return emprunts.findByMembreId(idMembre);
+    }
+
+    public LocalDate dateCourante() {
+        return aujourdhui();
+    }
+
     /** La règle d'appartenance vit ici, dans le service : un contrôleur ne suffit pas. */
     private void verifierProprietaire(Long idMembre) {
         if (!utilisateur.estBibliothecaire() && !utilisateur.idMembre().equals(idMembre)) {

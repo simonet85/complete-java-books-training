@@ -1,0 +1,6 @@
+Running Gradle task 'assembleDebug'...                             21,2s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Performing Streamed Install
+Success
+Starting: Intent { cmp=fr.exemple.bibliotheque_flutter/.MainActivity }
+capture : sorties/ch11/05-erreur-401.png

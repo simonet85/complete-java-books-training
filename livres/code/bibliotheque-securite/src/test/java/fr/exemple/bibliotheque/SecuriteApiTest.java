@@ -71,6 +71,37 @@ class SecuriteApiTest {
     }
 
     @Test
+    void awa_voit_ses_emprunts_vides() {
+        assertThat(mvc.get().uri("/emprunts/membre/1").with(adherent("awa")))
+                .hasStatusOk()
+                .bodyJson().extractingPath("$.length()").isEqualTo(0);
+    }
+
+    @Test
+    void koffi_voit_son_emprunt_et_sa_notification_de_retard() {
+        assertThat(mvc.get().uri("/emprunts/membre/2").with(adherent("koffi")))
+                .hasStatusOk()
+                .bodyJson().extractingPath("$[0].isbn").isEqualTo("9782253004226");
+
+        assertThat(mvc.get().uri("/notifications?idMembre=2").with(adherent("koffi")))
+                .hasStatusOk()
+                .bodyJson().extractingPath("$[0].niveau").isEqualTo("retard");
+    }
+
+    @Test
+    void awa_ne_voit_pas_les_emprunts_de_koffi_403() {
+        assertThat(mvc.get().uri("/emprunts/membre/2").with(adherent("awa")))
+                .hasStatus(HttpStatus.FORBIDDEN);
+    }
+
+    @Test
+    void la_fiche_d_un_livre_indique_la_disponibilite() {
+        assertThat(mvc.get().uri("/livres/9782253004226").with(adherent("awa")))
+                .hasStatusOk()
+                .bodyJson().extractingPath("$.disponible").isEqualTo(false);
+    }
+
+    @Test
     void awa_ne_voit_pas_les_penalites_de_koffi_403() {
         assertThat(mvc.get().uri("/emprunts/penalites/2").with(adherent("awa")))
                 .hasStatus(HttpStatus.FORBIDDEN);

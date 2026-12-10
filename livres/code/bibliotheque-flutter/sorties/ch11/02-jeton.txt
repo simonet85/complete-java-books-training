@@ -1,0 +1,6 @@
+Jeton demande par localhost :
+jeton : 1027 caracteres, expire dans 300 s
+emetteur : http://localhost:8180/realms/bibliotheque
+roles : ADHERENT
+API, jeton emis par localhost : HTTP 200
+API, jeton emis par 127.0.0.1 : HTTP 401

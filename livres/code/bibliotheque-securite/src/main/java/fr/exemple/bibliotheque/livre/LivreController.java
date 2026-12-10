@@ -2,6 +2,7 @@ package fr.exemple.bibliotheque.livre;
 
 import fr.exemple.bibliotheque.commun.RegleMetierException;
 import fr.exemple.bibliotheque.commun.RessourceIntrouvableException;
+import fr.exemple.bibliotheque.emprunt.EmpruntRepository;
 import jakarta.validation.Valid;
 import java.net.URI;
 import java.util.List;
@@ -27,13 +28,15 @@ import org.springframework.web.bind.annotation.RestController;
 public class LivreController {
 
     private final LivreRepository livres;
+    private final EmpruntRepository emprunts;
 
-    LivreController(LivreRepository livres) {     // un seul constructeur : Spring l'utilise, sans @Autowired
+    LivreController(LivreRepository livres, EmpruntRepository emprunts) {     // un seul constructeur : Spring l'utilise, sans @Autowired
         this.livres = livres;
+        this.emprunts = emprunts;
     }
 
     @GetMapping
-    public List<LivreDto> lister(@RequestParam(required = false) String auteur,
+    public List<LivreReponse> lister(@RequestParam(required = false) String auteur,
                                  @RequestParam(required = false) String titre) {
         List<Livre> trouves;
         if (auteur != null) {
@@ -43,32 +46,37 @@ public class LivreController {
         } else {
             trouves = livres.findAll(Sort.by("titre"));
         }
-        return trouves.stream().map(LivreDto::depuis).toList();
+        return trouves.stream().map(this::dto).toList();
     }
 
     @GetMapping("/{isbn}")
-    public LivreDto trouver(@PathVariable String isbn) {
-        return LivreDto.depuis(charger(isbn));
+    public LivreReponse trouver(@PathVariable String isbn) {
+        return dto(charger(isbn));
+    }
+
+    private LivreReponse dto(Livre livre) {
+        return LivreReponse.depuis(
+                livre, !emprunts.existsByLivreIdAndRetourIsNull(livre.getId()));
     }
 
     @PostMapping
     @PreAuthorize("hasRole('BIBLIOTHECAIRE')")
     @Transactional
-    public ResponseEntity<LivreDto> creer(@Valid @RequestBody LivreDto dto) {
+    public ResponseEntity<LivreReponse> creer(@Valid @RequestBody LivreDto dto) {
         if (livres.existsByIsbn(dto.isbn())) {
             throw new RegleMetierException("un livre avec l'ISBN " + dto.isbn() + " existe déjà");
         }
         Livre livre = livres.save(dto.versEntite());
-        return ResponseEntity.created(URI.create("/livres/" + livre.getIsbn())).body(LivreDto.depuis(livre));
+        return ResponseEntity.created(URI.create("/livres/" + livre.getIsbn())).body(dto(livre));
     }
 
     @PutMapping("/{isbn}")
     @PreAuthorize("hasRole('BIBLIOTHECAIRE')")
     @Transactional
-    public LivreDto modifier(@PathVariable String isbn, @Valid @RequestBody LivreDto dto) {
+    public LivreReponse modifier(@PathVariable String isbn, @Valid @RequestBody LivreDto dto) {
         Livre livre = charger(isbn);
         dto.copierDans(livre);          // entité « gérée » : enregistrée à la fin de la transaction
-        return LivreDto.depuis(livre);
+        return dto(livre);
     }
 
     @DeleteMapping("/{isbn}")

@@ -18,7 +18,7 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 
 - Projet `livres/code/bibliotheque-securite` : Spring Boot 4.2, Java 17, Spring Security 7 ; API *resource server* OAuth2 validant des JWT ; Keycloak 26.4.0 dans `compose.yaml` (realm importé, client public, comptes d'atelier).
 - Rôles `BIBLIOTHECAIRE` / `ADHERENT`, `@PreAuthorize`, appartenance des données (claim `preferred_username` → `Membre.identifiant`, règle doublée dans le service), OWASP, secrets hors du dépôt.
-- 25 tests dont un test complet avec Keycloak (Testcontainers) ; 45 pages, sorties réelles.
+- 29 tests (les 25 du tome 15 et quatre contrôles ajoutés pour le tome 31), dont un test complet avec Keycloak (Testcontainers) ; 45 pages pour le PDF du tome 15, sorties réelles.
 - Points durs consignés dans `README.md` : port **8090** (8080 souvent occupé), arrêt brutal filtré par ligne de commande (`@argfile` de `spring-boot:run`), sonde de disponibilité lue en JSON, CSRF en tranche `@WebMvcTest`, ISBN distinct entre tests qui partagent la base.
 
 **Reste à faire :** relecture et validation du tome 15.
@@ -186,14 +186,15 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 
 ## Tome 31 écrit : Flutter et Dart
 
-**Sujet :** construire l'application mobile de la bibliothèque (catalogue, fiche, recherche, emprunts, notifications) en Flutter et Dart 3, la prouver par des tests et un build web réellement servi.
+**Sujet :** construire l'application mobile de la bibliothèque (catalogue, fiche, recherche, emprunts, notifications) en Flutter et Dart 3, la prouver par des tests et un build web réellement servi, puis la lancer sur un émulateur Android contre l'API Spring du tome 15 protégée par Keycloak.
 
-- Projet `livres/code/bibliotheque-flutter` : Flutter 3.50.2, Dart 3.14.2, Material 3 par `package:material_ui` 1.13.0, `http`, `flutter_lints` 5.0.0 ; quatre couches (`domaine`, `donnees`, `etat`, `ui`), trois `ChangeNotifier`, navigation à trois onglets, API de démonstration Dart sur le port 8093 (12 livres, 4 prêts, recherche sans accent, 201/409, `/admin/reset`) et une fiche JSON en ligne de commande.
-- Version « avant » de 75 lignes, mesurée : 10 avertissements `flutter analyze`, code de sortie 1, aucun dossier `test/` ; version propre : analyse sans problème, 7 tests d'interface dans la reprise, 44 tests au total.
-- Dix chapitres ; 31 scripts joués par `executer.py`, 31 sorties réelles dans `sorties/` ; la campagne démarre l'API et le service web, compile, teste, capture, puis sert le build.
-- Résultats réels : `dart format` 34 fichiers et 0 modifié ; `flutter analyze` 0 problème ; 44 tests réussis ; couverture 552/624 lignes (88,5 %) sur 19 fichiers ; build web release 41 Mo et `main.dart.js` de 2 682 414 octets ; index servi en 2 169 octets ; 7 captures Playwright (catalogue, fiche, recherche, emprunt, emprunts, alertes, retour), dont 3 dans le livre.
-- 54 pages ; 10 schémas SVG produits (8 insérés) et extraits par `sources-flutter/assemble.py` (`@@cmd`, `@@sh`, `@@out`, `@@file`, `@@frag`, `@@fig`, `@@img`) ; toutes les sorties affichées proviennent de `sorties/`.
-- Points durs consignés : `material.dart` déprécié au profit de `material_ui` ; sans `ACTIVER_SEMANTIQUE`, le canvas Flutter web est invisible pour Playwright ; l'URL de l'API est figée à la compilation par `String.fromEnvironment` ; un double clic provoque un 409, donc le bouton est désactivé avant l'appel ; `BuildContext` après `await` exige `mounted` ; `Timer.periodic` doit être annulé dans `dispose` ; la couverture compte des lignes exécutées, pas des branches ni des assertions ; Android et Windows n'ont pas été mesurés (aucun appareil, Visual Studio absent).
+- Projet `livres/code/bibliotheque-flutter` : Flutter 3.50.2, Dart 3.14.2, Material 3 par `package:material_ui` 1.13.0, `http`, `flutter_lints` 5.0.0 ; quatre couches (`domaine`, `donnees`, `etat`, `ui`), trois `ChangeNotifier`, navigation à trois onglets, API de démonstration Dart sur le port 8093 (12 livres, 4 prêts, recherche sans accent, 201/409, `/admin/reset`), une fiche JSON en ligne de commande et un adaptateur Keycloak (`AuthKeycloak`) pour l'API Spring réelle.
+- Version « avant » de 75 lignes, mesurée : 10 avertissements `flutter analyze`, code de sortie 1, aucun dossier `test/` ; version propre : analyse sans problème, 7 tests d'interface dans la reprise, 47 tests au total.
+- Onze chapitres ; 39 scripts joués par `executer.py`, 39 sorties réelles dans `sorties/` ; la campagne démarre l'API et le service web, compile, teste, capture, sert le build, puis installe l'APK sur l'émulateur et rejoue les tests Maven de l'API sécurisée.
+- Résultats réels : `dart format` 36 fichiers et 0 modifié ; `flutter analyze` 0 problème ; 47 tests réussis ; couverture 584/659 lignes (88,6 %) sur 20 fichiers ; build web release 41 Mo et `main.dart.js` de 2 683 778 octets ; index servi en 2 169 octets ; 7 captures Playwright (catalogue, fiche, recherche, emprunt, emprunts, alertes, retour) et 6 captures Android (erreur 401, catalogue, fiches Germinal et Candide, emprunts, alertes), dont 9 dans le livre.
+- Étude réelle Android et serveur : émulateur Android 16 (API 36, AVD `demo36`), `adb reverse` sur 8090 et 8180, APK debug de 183 135 832 octets ; jeton Keycloak de 1 027 caractères et rôle `ADHERENT` ; l'API répond 200 avec un jeton émis pour `localhost` et 401 avec un jeton émis pour `127.0.0.1` ; catalogue réel de cinq livres, Germinal indisponible, 17 jours de retard, 8,50 € de pénalités et deux notifications ; les 29 tests Maven de l'API passent, dont le test Keycloak par Testcontainers.
+- 74 pages ; 10 schémas SVG produits (8 insérés) et extraits par `sources-flutter/assemble.py` (`@@cmd`, `@@sh`, `@@out`, `@@file`, `@@frag`, `@@fig`, `@@img`) ; toutes les sorties affichées proviennent de `sorties/`.
+- Points durs consignés : `material.dart` déprécié au profit de `material_ui` ; sans `ACTIVER_SEMANTIQUE`, le canvas Flutter web est invisible pour Playwright ; l'URL de l'API est figée à la compilation par `String.fromEnvironment` ; un double clic provoque un 409, donc le bouton est désactivé avant l'appel ; `BuildContext` après `await` exige `mounted` ; `Timer.periodic` doit être annulé dans `dispose` ; la couverture compte des lignes exécutées, pas des branches ni des assertions ; `localhost` et `127.0.0.1` produisent deux émetteurs JWT et un 401 ; un champ de réponse ajouté au record de requête casse Jackson 3 quand le booléen primitif manque, d'où le record `LivreReponse` séparé ; la cible Windows de bureau n'a pas été mesurée (Visual Studio absent), le téléphone physique non plus.
 
 **Reste à faire :** relecture et validation du tome 31.
 
@@ -226,7 +227,7 @@ Ordre proposé, ajustable ; un tome reste terminé (tests exécutés, texte, PDF
 
 **Ouverture mobile**
 
-- **31. Flutter et Dart** — **écrit** : une application mobile de la bibliothèque (catalogue, emprunts, notifications) en Flutter 3.50 et Dart 3.14 ; client HTTP sur l'API de démonstration au contrat du tome 10, version « avant » mesurée puis reprise, 44 tests et build web piloté par Playwright. Source ENI (`Assets/eni flutter application mobile avec dart.pdf`) citée en annexe C sans reprise de contenu.
+- **31. Flutter et Dart** — **écrit** : une application mobile de la bibliothèque (catalogue, emprunts, notifications) en Flutter 3.50 et Dart 3.14 ; client HTTP sur l'API de démonstration au contrat du tome 10, version « avant » mesurée puis reprise, 47 tests et build web piloté par Playwright, puis APK Android sur émulateur contre l'API Spring et Keycloak du tome 15. Source ENI (`Assets/eni flutter application mobile avec dart.pdf`) citée en annexe C sans reprise de contenu.
 
 Le cloud AWS réel n'est pas retenu : LocalStack permet de l'enseigner sans compte payant ni déploiement distant, conformément à la règle des sorties réelles.
 
@@ -248,7 +249,7 @@ Prérequis :
 
 - JDK 17 et Maven 3.9 ;
 - Node.js 26 (interface du tome 16) ;
-- Flutter 3.50 / Dart 3.14 pour le tome 31 ; les preuves passent par le build web servi localement et piloté par Playwright (aucun émulateur Android ni Visual Studio requis) ;
+- Flutter 3.50 / Dart 3.14 pour le tome 31 ; les chapitres 0 à 9 passent par le build web servi localement et piloté par Playwright, le chapitre 10 exige en plus Docker Desktop, Java 17, l'API Spring du tome 15 avec Keycloak et Oracle, et un émulateur Android (SDK 36, AVD `demo36`) ; Visual Studio reste absent, la cible Windows n'est pas mesurée ;
 - Wireshark (facultatif) pour le tome 17 ;
 - Python 3.12 : `pip install markdown pygments pypdf pypdfium2 pillow numpy playwright` (plus `python -m playwright install msedge` pour les captures des tomes 16 et 31) ;
 - Microsoft Edge pour le PDF : la constante `EDGE` de `livres/build.py` est un chemin Windows, à adapter sur un autre système ;

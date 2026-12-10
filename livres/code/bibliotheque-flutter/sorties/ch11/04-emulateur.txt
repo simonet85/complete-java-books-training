@@ -1,0 +1,15 @@
+List of devices attached
+emulator-5554          device product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa transport_id:2
+
+host-17 tcp:8090 tcp:8090
+host-17 tcp:8180 tcp:8180
+
+Found 4 connected devices:
+  sdk gphone64 x86 64 (mobile) • emulator-5554 • android-x64    • Android 16 (API 36) (emulator)
+  Windows (desktop)            • windows       • windows-x64    • Microsoft Windows [version 10.0.26200.9974]
+  Chrome (web)                 • chrome        • web-javascript • Google Chrome 158.0.8127.37
+  Edge (web)                   • edge          • web-javascript • Microsoft Edge 157.0.4341.60
+
+Run "flutter emulators" to list and start any available device emulators.
+
+If you expected another device to be detected, please run "flutter doctor" to diagnose potential issues. You may also try increasing the time to wait for connected devices with the "--device-timeout" flag. Visit https://flutter.dev/setup/ for troubleshooting tips.

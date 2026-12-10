@@ -1,0 +1,5 @@
+API Spring : UP ; base : Oracle
+Keycloak : HTTP 200
+NAMES                              STATUS
+bibliotheque-securite-keycloak-1   Up 36 minutes (healthy)
+bibliotheque-securite-oracle-1     Up 36 minutes (healthy)

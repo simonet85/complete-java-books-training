@@ -5,6 +5,7 @@ analyzer:
     - exemples/avant/**
     - build/**
     - web/**
+    - android/**
 
 linter:
   rules:
