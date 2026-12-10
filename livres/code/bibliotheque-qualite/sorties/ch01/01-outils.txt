@@ -1,0 +1,29 @@
+java version "17.0.12" 2024-07-16 LTS
+Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)
+Maven home: C:\apache-maven-3.9.16
+Java version: 17.0.12, vendor: Oracle Corporation, runtime: C:\Program Files\Java\jdk-17
+Docker serveur 29.8.2
+
+Sources du projet :
+src/main/java/fr/exemple/bibliotheque/qualite/avant/GestionBibliothequeAvant.java
+src/main/java/fr/exemple/bibliotheque/qualite/avant/LivreAvant.java
+src/main/java/fr/exemple/bibliotheque/qualite/propre/Catalogue.java
+src/main/java/fr/exemple/bibliotheque/qualite/propre/Categorie.java
+src/main/java/fr/exemple/bibliotheque/qualite/propre/Configuration.java
+src/main/java/fr/exemple/bibliotheque/qualite/propre/Emprunt.java
+src/main/java/fr/exemple/bibliotheque/qualite/propre/GestionBibliotheque.java
+src/main/java/fr/exemple/bibliotheque/qualite/propre/Isbn.java
+src/main/java/fr/exemple/bibliotheque/qualite/propre/Livre.java
+src/main/java/fr/exemple/bibliotheque/qualite/propre/RapportTexte.java
+src/main/java/fr/exemple/bibliotheque/qualite/propre/ReglesPret.java
+src/test/java/fr/exemple/bibliotheque/qualite/EquivalenceTest.java
+src/test/java/fr/exemple/bibliotheque/qualite/avant/GestionBibliothequeAvantTest.java
+src/test/java/fr/exemple/bibliotheque/qualite/propre/CatalogueTest.java
+src/test/java/fr/exemple/bibliotheque/qualite/propre/ConfigurationTest.java
+src/test/java/fr/exemple/bibliotheque/qualite/propre/GestionBibliothequeTest.java
+src/test/java/fr/exemple/bibliotheque/qualite/propre/IsbnTest.java
+src/test/java/fr/exemple/bibliotheque/qualite/propre/LivreTest.java
+src/test/java/fr/exemple/bibliotheque/qualite/propre/ReglesPretTest.java
+
+production : 11 fichiers ;
+tests      : 8 fichiers

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FindBugsFilter>
+    <!-- La version historique est analysee a part, pour mesurer la dette. -->
+    <Match>
+        <Package name="~fr\.exemple\.bibliotheque\.qualite\.avant.*"/>
+    </Match>
+</FindBugsFilter>

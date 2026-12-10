@@ -73,6 +73,7 @@ livres/
     bibliotheque-bases/       tome 26 : PostgreSQL 17 (source de vérité, 200 000 livres), Oracle XE 21c (48 000 emprunts partitionnés), Redis 7 (cache, hash, zset, set) et Elasticsearch 8.17 (mapping français, recherche, agrégations) ; 16 tests, 7 schémas SVG, 29 scripts, chapitres/, outils/, executer.py, sorties/, compose.yaml
     bibliotheque-cloud/       tome 27 : LocalStack 4.9.2 (S3 versionné et URL présignées, SQS standard/FIFO et lettre morte, DynamoDB clé composite/index/verrou optimiste/transactions, Lambda java17 déclenchée par SQS, IAM) ; 15 tests, 7 schémas SVG, 29 scripts, chapitres/, outils/, executer.py, sorties/, compose.yaml
     bibliotheque-k8s/         tome 28 : kind 1.37 (chart Helm, sondes et ressources, RBAC, Ingress et TLS, HPA et metrics-server, Jobs et CronJobs, rolling update et PDB, ConfigMap et Secret, test Helm) ; 11 tests, 9 schémas SVG, 30 scripts, chapitres/, helm/, k8s/, executer.py, sorties/
+    bibliotheque-qualite/     tome 29 : Java 17 / Maven, version historique (« avant ») et version refactorisée (« propre »), Checkstyle 10.17.0, SpotBugs 4.8.6, PMD 7.7 et CPD, JaCoCo 0.8.12, SonarQube 9.9.8 dans compose.yaml (porte à cinq conditions) ; 36 tests, 11 schémas SVG, 30 scripts, qualite/, chapitres/, executer.py, sorties/
     bibliotheque-conteneurs/  tome 6 : api/ (l'API du tome 2 sur Oracle, Dockerfile), compose.yaml, k8s/, chapitres/chNN/*.sh, executer.py, sorties/
     bibliotheque-claude-code/ hors-série : projet/ (le cœur de la bibliothèque, 6 tests), ressources/ (test écrit d'avance, règles d'équipe, réglages, hook, skill), chapitres/, sorties/ (sessions transcrite), executer.py, outils.sh, transcrire.py
 ```
@@ -244,6 +245,12 @@ python build.py cloud.md Cloud_avec_LocalStack.pdf
 python sources-k8s/figures.py
 python sources-k8s/assemble.py sources-k8s/k8s.src.md k8s.md
 python build.py k8s.md Kubernetes_avance.pdf
+
+# tome 29 : Java 17, Maven, Python 3, Git Bash et Docker Desktop ; image SonarQube (environ 2 Go) et premiers téléchargements Maven (20 à 30 min la première fois)
+(cd code/bibliotheque-qualite && python executer.py)
+python sources-qualite/figures.py
+python sources-qualite/assemble.py sources-qualite/qualite.src.md qualite.md
+python build.py qualite.md Qualite_et_dette_technique.pdf
 
 # hors-série Claude Code : Claude Code installé et connecté (abonnement ou ANTHROPIC_API_KEY), Git Bash, Java 17 ; appels payants si API (environ 2 $) ; environ 20 minutes
 (cd code/bibliotheque-claude-code && python executer.py)
@@ -434,6 +441,16 @@ python build.py conteneurs.md Docker_et_Kubernetes.pdf
 
 **Reste à faire :** relecture et validation du tome 22.
 
+## Tome 29 : Qualité et dette technique
+
+- Projet `livres/code/bibliotheque-qualite` : Java 17 / Maven, deux implémentations du même métier — une version historique volontairement abîmée (`avant`, 2 classes) et une version refactorisée (`propre`, 9 classes). Checkstyle 10.17.0, SpotBugs 4.8.6.6, PMD 7.7.0 avec CPD, JaCoCo 0.8.12, SonarQube 9.9.8 (`lts-community`) dans `compose.yaml` ; scripts Python `resume.py`, `sonar.py` (API Web) et `revue.py`.
+- Dix chapitres : dette et banc de mesure, Checkstyle, SpotBugs, PMD et CPD, SonarQube et porte de qualité, JaCoCo et angles morts, refactoring guidé, duplication et stratégie, revue mécanique et humaine, puis porte finale et bilan.
+- 36 tests, tous verts ; 30 scripts de chapitre joués par `executer.py`, sorties réelles dans `sorties/` ; 11 schémas SVG ; 58 pages, extraits produits par `sources-qualite/assemble.py` (`@@cmd`, `@@sh`, `@@out`, `@@file`, `@@frag`, `@@fig`).
+- Résultats mesurés : version historique 55 violations Checkstyle, 16 défauts SpotBugs, 9 violations PMD, 1 duplication CPD (16 lignes, 84 jetons), 42 défauts SonarQube (5 bogues, 37 odeurs), 360 minutes de dette, couverture JaCoCo 66,1 %, duplication 3,4 %, porte `ERROR` ; version propre 0 partout, couverture 96,3 % (lignes) et 91,3 % (branches), SonarQube 94,8 %, porte `OK`.
+- Points appris à l'exécution, gardés dans le livre : `sonar.py attendre` doit filtrer les tâches par date de soumission (`--depuis`), sinon il lit l'analyse précédente et affiche une porte sans conditions ; l'API SonarQube veut le jeton en Basic et `branch=main` ; `qualitygates/create` recopie les conditions par défaut, d'où un nettoyage par liste blanche ; SpotBugs `DM_CONVERT_CASE` impose `toUpperCase(Locale.ROOT)` ; exclure `avant` de la mesure se justifie par le périmètre, pas par le seuil (le total global atteint 80,8 %) ; l'équivalence des étiquettes a été ajoutée à `EquivalenceTest` pour que la suppression de la duplication soit prouvée.
+
+**Reste à faire :** relecture et validation du tome 29.
+
 ## Hors-série : Programmer avec un assistant IA (Claude Code)
 
 - Projet `livres/code/bibliotheque-claude-code` : le cœur de la bibliothèque en Java 17 pur (livres, adhérents, emprunts, règles de prêt, 6 tests JUnit), puis les évolutions menées avec Claude Code : prolongation, réservations, correction d'un bogue, amendes de retard.
@@ -446,7 +463,7 @@ python build.py conteneurs.md Docker_et_Kubernetes.pdf
 
 **Suite décidée (6 décembre 2026)** à partir des livres ajoutés à `Assets/` : tome 11 Messagerie et événements (Apache Kafka, écrit), tome 12 Spring AI (écrit), puis un tome Merise (écrit), un tome Linux (écrit), et un hors-série « Programmer avec un assistant IA (Claude Code) » (écrit). Le livre sur ChatGPT ne sert que de source. Le tome 15 Sécurité (Spring Security et Keycloak) est écrit ensuite. Le tome 16 (Angular et Spring Boot, d'après Duldulao) est écrit après.
 
-**Feuille de route (9 décembre 2026)** : les tomes 17 Réseaux, 18 Observabilité, 19 Algorithmes, 20 Tests avancés, 21 Résilience, 22 DDD et architecture hexagonale, 23 Spring avancé, 24 Performance JVM, 25 Conception d'API, 26 Bases de données avancées, 27 Cloud avec LocalStack et 28 Kubernetes avancé sont écrits ; les tomes 29 à 31 sont planifiés dans `CONSIGNES.md` — qualité et dette, Maven/Gradle avancés, puis Flutter (d'après le livre ENI).
+**Feuille de route (9 décembre 2026)** : les tomes 17 Réseaux, 18 Observabilité, 19 Algorithmes, 20 Tests avancés, 21 Résilience, 22 DDD et architecture hexagonale, 23 Spring avancé, 24 Performance JVM, 25 Conception d'API, 26 Bases de données avancées, 27 Cloud avec LocalStack, 28 Kubernetes avancé et 29 Qualité et dette technique sont écrits ; les tomes 30 et 31 sont planifiés dans `CONSIGNES.md` — Maven/Gradle avancés, puis Flutter (d'après le livre ENI).
 
 **Règles retenues :**
 

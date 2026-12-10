@@ -1,0 +1,20 @@
+PMD : violations par regle
+--------------------------
+  AvoidDuplicateLiterals         3
+  ShortVariable                  2
+  CyclomaticComplexity           1
+  EmptyCatchBlock                1
+  NcssCount                      1
+  UnusedLocalVariable            1
+total : 9 violation(s)
+
+premieres violations (9 sur 9) :
+  qualite/avant/GestionBibliothequeAvant.java:19 NcssCount : The method 'ajouter(String, String, String, int, String)' has a NCSS line count of 50.
+  qualite/avant/GestionBibliothequeAvant.java:19 CyclomaticComplexity : The method 'ajouter(String, String, String, int, String)' has a cyclomatic complexity of 41.
+  qualite/avant/GestionBibliothequeAvant.java:20 ShortVariable : Avoid variables with short names like n
+  qualite/avant/GestionBibliothequeAvant.java:28 AvoidDuplicateLiterals : The String literal "roman" appears 3 times in this file; the first occurrence is on line 28
+  qualite/avant/GestionBibliothequeAvant.java:28 AvoidDuplicateLiterals : The String literal "essai" appears 3 times in this file; the first occurrence is on line 28
+  qualite/avant/GestionBibliothequeAvant.java:33 ShortVariable : Avoid variables with short names like c
+  qualite/avant/GestionBibliothequeAvant.java:118 AvoidDuplicateLiterals : The String literal " / " appears 4 times in this file; the first occurrence is on line 118
+  qualite/avant/GestionBibliothequeAvant.java:146 UnusedLocalVariable : Avoid unused local variables such as 'lus'.
+  qualite/avant/GestionBibliothequeAvant.java:157 EmptyCatchBlock : Avoid empty catch blocks

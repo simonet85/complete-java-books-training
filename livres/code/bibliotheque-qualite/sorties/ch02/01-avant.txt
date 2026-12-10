@@ -1,0 +1,27 @@
+Checkstyle : violations par regle
+---------------------------------
+  LeftCurly                         19
+  MagicNumber                       17
+  LineLength                         7
+  VisibilityModifier                 5
+  AvoidStarImport                    2
+  EqualsHashCode                     1
+  IllegalCatch                       1
+  MissingSwitchDefault               1
+  MultipleVariableDeclarations       1
+  NeedBraces                         1
+total : 55 violation(s)
+
+premieres violations (12 sur 55) :
+  qualite/avant/GestionBibliothequeAvant.java:3 AvoidStarImport : L'utilisation des import.* est prohibé - java.io.*.
+  qualite/avant/GestionBibliothequeAvant.java:4 AvoidStarImport : L'utilisation des import.* est prohibé - java.util.*.
+  qualite/avant/GestionBibliothequeAvant.java:14 VisibilityModifier : La variable 'catalogue' devrait être privée et avoir des accesseurs.
+  qualite/avant/GestionBibliothequeAvant.java:20 MultipleVariableDeclarations : Chaque déclaration de variable doit faire l'objet d'une instruction à part.
+  qualite/avant/GestionBibliothequeAvant.java:22 MagicNumber : '13' devrait être défini comme une constante.
+  qualite/avant/GestionBibliothequeAvant.java:22 LeftCurly : '{' à la colonne 22 devrait avoir un saut de ligne après.
+  qualite/avant/GestionBibliothequeAvant.java:23 LineLength : La ligne excède 100 caractères (trouvé 111).
+  qualite/avant/GestionBibliothequeAvant.java:23 NeedBraces : L'instruction 'if' devrait utiliser des accolades ('{' et '}').
+  qualite/avant/GestionBibliothequeAvant.java:24 LineLength : La ligne excède 100 caractères (trouvé 108).
+  qualite/avant/GestionBibliothequeAvant.java:24 LeftCurly : '{' à la colonne 54 devrait avoir un saut de ligne après.
+  qualite/avant/GestionBibliothequeAvant.java:25 LineLength : La ligne excède 100 caractères (trouvé 111).
+  qualite/avant/GestionBibliothequeAvant.java:25 LeftCurly : '{' à la colonne 56 devrait avoir un saut de ligne après.

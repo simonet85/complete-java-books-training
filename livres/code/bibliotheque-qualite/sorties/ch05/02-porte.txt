@@ -1,0 +1,9 @@
+porte « Bibliotheque atelier » creee
+porte « Bibliotheque atelier » : 5 conditions, projet bibliotheque-qualite-avant associe
+analyse de bibliotheque-qualite-avant : SUCCESS
+porte « Bibliotheque atelier » pour bibliotheque-qualite-avant : ERROR
+  coverage                       mesure 74.7   seuil LT 70   : OK
+  duplicated_lines_density       mesure 3.4    seuil GT 3    : ERROR
+  bugs                           mesure 5      seuil GT 0    : ERROR
+  code_smells                    mesure 37     seuil GT 10   : ERROR
+  vulnerabilities                mesure 0      seuil GT 0    : OK

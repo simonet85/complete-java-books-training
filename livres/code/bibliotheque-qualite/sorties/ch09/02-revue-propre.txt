@@ -1,0 +1,3 @@
+revue mecanique de 9 fichier(s) sous src/main/java/fr/exemple/bibliotheque/qualite/propre
+total : 0 alerte(s)
+aucun motif interdit : la lecture humaine peut commencer

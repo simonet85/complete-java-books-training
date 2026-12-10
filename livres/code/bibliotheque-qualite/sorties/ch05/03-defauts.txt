@@ -1,0 +1,27 @@
+defauts ouverts pour bibliotheque-qualite-avant : 42
+  types : BUG 5, CODE_SMELL 37
+  regles : java:S106 12, java:S1104 5, java:S1125 4, java:S1192 2, java:S1068 1, java:S108 1, java:S1172 1, java:S1206 1
+  BLOCKER  BUG          java:S2095   qualite/avant/GestionBibliothequeAvant.java:144 Use try-with-resources or close this "FileInputStream" in a "finally" clause.
+  BLOCKER  BUG          java:S2275   qualite/avant/GestionBibliothequeAvant.java:162 An 'int' is expected rather than a String.
+  CRITICAL CODE_SMELL   java:S3776   qualite/avant/GestionBibliothequeAvant.java:19 Refactor this method to reduce its Cognitive Complexity from 32 to the 15 allowed.
+  CRITICAL CODE_SMELL   java:S1192   qualite/avant/GestionBibliothequeAvant.java:28 Define a constant instead of duplicating this literal "roman" 3 times.
+  CRITICAL CODE_SMELL   java:S1192   qualite/avant/GestionBibliothequeAvant.java:28 Define a constant instead of duplicating this literal "essai" 3 times.
+  CRITICAL CODE_SMELL   java:S2696   qualite/avant/GestionBibliothequeAvant.java:38 Make the enclosing method "static" or remove this set.
+  CRITICAL CODE_SMELL   java:S131    qualite/avant/GestionBibliothequeAvant.java:55 Add a default case to this switch.
+  MAJOR    CODE_SMELL   java:S1068   qualite/avant/GestionBibliothequeAvant.java:17 Remove this unused "inutilise" private field.
+  MAJOR    CODE_SMELL   java:S106    qualite/avant/GestionBibliothequeAvant.java:39 Replace this use of System.out or System.err by a logger.
+  MAJOR    CODE_SMELL   java:S106    qualite/avant/GestionBibliothequeAvant.java:40 Replace this use of System.out or System.err by a logger.
+  MAJOR    CODE_SMELL   java:S106    qualite/avant/GestionBibliothequeAvant.java:41 Replace this use of System.out or System.err by a logger.
+  MAJOR    CODE_SMELL   java:S106    qualite/avant/GestionBibliothequeAvant.java:42 Replace this use of System.out or System.err by a logger.
+
+mesures de bibliotheque-qualite-avant
+  lignes de code           582
+  bogues                   5
+  vulnerabilites           0
+  codes smells             37
+  couverture               74.7 %
+  duplication              3.4 %
+  dette                    360 min
+  fiabilite (A=1)          5.0
+  securite (A=1)           1.0
+  maintenabilite (A=1)     1.0

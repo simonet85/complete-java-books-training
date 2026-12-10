@@ -1,0 +1,25 @@
+ajout 9782070413119 Moby Dick de Herman Melville en 1851 categorie roman
+ouvrage ancien : 1851
+rayon litterature
+fin de l'ajout
+ajout 9782070413119 Moby Dick de Herman Melville en 1851 categorie roman
+ouvrage ancien : 1851
+rayon litterature
+fin de l'ajout
+ajout 9782070368228 La Nausee de Jean-Paul Sartre en 1938 categorie roman
+rayon litterature
+fin de l'ajout
+JaCoCo : couverture par fichier
+-------------------------------
+  Catalogue.java             lignes 11/11 (100.0 %), branches 2/2 (100.0 %)
+  Categorie.java             lignes 14/14 (100.0 %), branches 4/4 (100.0 %)
+  Configuration.java         lignes 6/10 (60.0 %), branches 4/8 (50.0 %)
+  Emprunt.java               lignes 9/9 (100.0 %), branches 4/4 (100.0 %)
+  GestionBibliotheque.java   lignes 12/12 (100.0 %)
+  GestionBibliothequeAvant.java lignes 69/102 (67.6 %), branches 49/90 (54.4 %)
+  Isbn.java                  lignes 13/13 (100.0 %), branches 12/12 (100.0 %)
+  Livre.java                 lignes 12/12 (100.0 %), branches 8/8 (100.0 %)
+  LivreAvant.java            lignes 7/13 (53.8 %), branches 0/4 (0.0 %)
+  RapportTexte.java          lignes 19/19 (100.0 %), branches 6/6 (100.0 %)
+  ReglesPret.java            lignes 9/9 (100.0 %), branches 2/2 (100.0 %)
+total : lignes 181/224 (80.8 %), branches 91/140 (65.0 %)

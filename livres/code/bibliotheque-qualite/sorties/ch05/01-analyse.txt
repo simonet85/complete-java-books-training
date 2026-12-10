@@ -1,0 +1,13 @@
+jeton d'analyse cree (conserve hors du depot)
+ajout 9782070413119 Moby Dick de Herman Melville en 1851 categorie roman
+ouvrage ancien : 1851
+rayon litterature
+fin de l'ajout
+ajout 9782070413119 Moby Dick de Herman Melville en 1851 categorie roman
+ouvrage ancien : 1851
+rayon litterature
+fin de l'ajout
+ajout 9782070368228 La Nausee de Jean-Paul Sartre en 1938 categorie roman
+rayon litterature
+fin de l'ajout
+analyse de bibliotheque-qualite-avant : SUCCESS

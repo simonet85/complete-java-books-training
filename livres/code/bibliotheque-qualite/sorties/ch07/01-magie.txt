@@ -1,0 +1,28 @@
+== avant : nombres en clair ==
+15:    public static final int DUREE = 21;
+22:        if (n != 13) { throw new IllegalArgumentException("L'ISBN doit faire 13 caracteres"); }
+42:        if (annee < 1900) { System.out.println("ouvrage ancien : " + annee); }
+46:        if (compteur > 1000) { System.out.println("catalogue volumineux"); }
+48:        if (n == 13 && total > 0) { System.out.println("fin de l'ajout"); }
+57:                jours = 21;
+60:                jours = 14;
+63:                jours = 7;
+72:            montant = joursRetard * 0.15;
+74:        if (montant > 15) {
+75:            montant = 15;
+116:            if (livre.annee > 1900) {
+131:            if (livre.annee > 1900) {
+145:        byte[] tampon = new byte[1024];
+
+== propre : constantes nommees ==
+src/main/java/fr/exemple/bibliotheque/qualite/propre/Configuration.java:6:    public static final String VARIABLE_MOT_DE_PASSE = "BIBLIO_MOT_DE_PASSE";
+src/main/java/fr/exemple/bibliotheque/qualite/propre/Isbn.java:8:    public static final int LONGUEUR = 13;
+src/main/java/fr/exemple/bibliotheque/qualite/propre/Isbn.java:9:    public static final String PREFIXE = "97";
+src/main/java/fr/exemple/bibliotheque/qualite/propre/Livre.java:8:    public static final int ANNEE_MIN = 1450;
+src/main/java/fr/exemple/bibliotheque/qualite/propre/Livre.java:9:    public static final int ANNEE_MAX = 2100;
+src/main/java/fr/exemple/bibliotheque/qualite/propre/RapportTexte.java:8:    public static final int ANNEE_MIN_ETIQUETTE = 1900;
+src/main/java/fr/exemple/bibliotheque/qualite/propre/ReglesPret.java:9:    public static final int DUREE_ROMAN_JOURS = 21;
+src/main/java/fr/exemple/bibliotheque/qualite/propre/ReglesPret.java:10:    public static final int DUREE_ESSAI_JOURS = 14;
+src/main/java/fr/exemple/bibliotheque/qualite/propre/ReglesPret.java:11:    public static final int DUREE_BD_JOURS = 7;
+src/main/java/fr/exemple/bibliotheque/qualite/propre/ReglesPret.java:12:    public static final double TARIF_RETARD_PAR_JOUR = 0.15;
+src/main/java/fr/exemple/bibliotheque/qualite/propre/ReglesPret.java:13:    public static final double PLAFOND_AMENDE = 15.0;

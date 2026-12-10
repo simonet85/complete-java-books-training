@@ -1,0 +1,5 @@
+SpotBugs : defauts par categorie
+--------------------------------
+priorites : aucune
+total : 0 defaut(s)
+spotbugs:check passe : aucun bug dans le code propre

@@ -1,0 +1,13 @@
+SpotBugs : defauts par categorie
+--------------------------------
+  BAD_PRACTICE               4
+  STYLE                      4
+  I18N                       3
+  PERFORMANCE                2
+  CORRECTNESS                1
+  EXPERIMENTAL               1
+  MALICIOUS_CODE             1
+priorites : haute 3, moyenne 9, basse 4
+total : 16 defaut(s)
+
+premiers defauts (0 sur 16) :

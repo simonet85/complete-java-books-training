@@ -1,0 +1,93 @@
+== avant : une methode qui valide, compte et affiche ==
+    public void ajouter(String isbn, String titre, String auteur, int annee, String categorie) {
+        int n = isbn == null ? 0 : isbn.trim().length(), total = 0;
+        String code = isbn == null ? "" : isbn.trim();
+        if (n != 13) { throw new IllegalArgumentException("L'ISBN doit faire 13 caracteres"); }
+        if (code.startsWith("97") == false) throw new IllegalArgumentException("L'ISBN doit commencer par 97");
+        if (titre == null || titre.trim().isEmpty()) { throw new IllegalArgumentException("titre absent"); }
+        if (auteur == null || auteur.trim().isEmpty()) { throw new IllegalArgumentException("auteur absent"); }
+        if (annee < 1450 || annee > 2100) { throw new IllegalArgumentException("annee hors bornes"); }
+        if (categorie == null) { throw new IllegalArgumentException("categorie absente"); }
+        if (categorie.equals("roman") == false && categorie.equals("essai") == false && categorie.equals("bd") == false) { throw new IllegalArgumentException("categorie inconnue"); }
+        for (LivreAvant livre : catalogue) {
+            if (livre.isbn.equals(code)) { throw new IllegalArgumentException("Livre deja present"); }
+        }
+        for (int i = 0; i < code.length(); i++) {
+            char c = code.charAt(i);
+            if (c < '0' || c > '9') { throw new IllegalArgumentException("ISBN non numerique"); }
+        }
+        total = n + annee;
+        catalogue.add(new LivreAvant(code, titre, auteur, annee));
+        compteur = compteur + 1;
+        System.out.println("ajout " + code + " " + titre + " de " + auteur + " en " + annee + " categorie " + categorie);
+        if (titre.length() > 80) { System.out.println("titre tres long, a verifier : " + titre); }
+        if (auteur.length() > 40) { System.out.println("auteur au nom long : " + auteur); }
+        if (annee < 1900) { System.out.println("ouvrage ancien : " + annee); }
+        if (categorie.equals("bd")) { System.out.println("rayon image"); }
+        if (categorie.equals("essai")) { System.out.println("rayon philosophie"); }
+        if (categorie.equals("roman")) { System.out.println("rayon litterature"); }
+        if (compteur > 1000) { System.out.println("catalogue volumineux"); }
+        if (total < 0) { System.out.println("impossible"); }
+        if (n == 13 && total > 0) { System.out.println("fin de l'ajout"); }
+        if (code.isEmpty()) { System.out.println("code vide"); }
+        if (titre.isEmpty()) { System.out.println("titre vide"); }
+    }
+
+== propre : la validation d'ISBN isolee ==
+public record Isbn(String valeur) {
+
+    public static final int LONGUEUR = 13;
+    public static final String PREFIXE = "97";
+
+    public Isbn {
+        Objects.requireNonNull(valeur, "valeur");
+        if (valeur.length() != LONGUEUR || !valeur.startsWith(PREFIXE) || !numerique(valeur)) {
+            throw new IllegalArgumentException("ISBN invalide : " + valeur);
+        }
+    }
+
+    private static boolean numerique(String texte) {
+        for (int i = 0; i < texte.length(); i++) {
+            if (!Character.isDigit(texte.charAt(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /** Accepte les tirets et espaces de saisie, refuse le reste. */
+    public static Isbn depuis(String texte) {
+        if (texte == null) {
+            throw new IllegalArgumentException("ISBN absent");
+        }
+        return new Isbn(texte.replace("-", "").replace(" ", ""));
+    }
+
+    @Override
+    public String toString() {
+        return valeur;
+    }
+}
+
+== propre : les durees dans une seule classe ==
+
+    public static final int DUREE_ROMAN_JOURS = 21;
+    public static final int DUREE_ESSAI_JOURS = 14;
+    public static final int DUREE_BD_JOURS = 7;
+    public static final double TARIF_RETARD_PAR_JOUR = 0.15;
+    public static final double PLAFOND_AMENDE = 15.0;
+
+    public Emprunt preparer(Isbn isbn, String membre, Categorie categorie,
+            LocalDate debut) {
+        Objects.requireNonNull(isbn, "isbn");
+        Objects.requireNonNull(categorie, "categorie");
+        Objects.requireNonNull(debut, "debut");
+        return new Emprunt(isbn, membre, debut,
+                debut.plusDays(categorie.dureePretJours()), categorie);
+    }
+
+    public double amende(int joursRetard) {
+        if (joursRetard <= 0) {
+            return 0;
+        }
+        return Math.min(joursRetard * TARIF_RETARD_PAR_JOUR, PLAFOND_AMENDE);

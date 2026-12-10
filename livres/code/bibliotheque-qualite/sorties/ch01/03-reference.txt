@@ -1,0 +1,43 @@
+ajout 9782070413119 Moby Dick de Herman Melville en 1851 categorie roman
+ouvrage ancien : 1851
+rayon litterature
+fin de l'ajout
+ajout 9782070413119 Moby Dick de Herman Melville en 1851 categorie roman
+ouvrage ancien : 1851
+rayon litterature
+fin de l'ajout
+ajout 9782070368228 La Nausee de Jean-Paul Sartre en 1938 categorie roman
+rayon litterature
+fin de l'ajout
+Tests JUnit
+-----------
+  EquivalenceTest                   3 test(s)
+  GestionBibliothequeAvantTest      5 test(s)
+  CatalogueTest                     4 test(s)
+  ConfigurationTest                 3 test(s)
+  GestionBibliothequeTest           3 test(s)
+  IsbnTest                          6 test(s)
+  LivreTest                         5 test(s)
+  ReglesPretTest                    7 test(s)
+total : 36 tests, 0 echec(s), 0 erreur(s), 0 ignore(s)
+
+Couverture de la version propre :
+JaCoCo : couverture par fichier
+-------------------------------
+  Catalogue.java             lignes 11/11 (100.0 %), branches 2/2 (100.0 %)
+  Categorie.java             lignes 14/14 (100.0 %), branches 4/4 (100.0 %)
+  Configuration.java         lignes 6/10 (60.0 %), branches 4/8 (50.0 %)
+  Emprunt.java               lignes 9/9 (100.0 %), branches 4/4 (100.0 %)
+  GestionBibliotheque.java   lignes 12/12 (100.0 %)
+  Isbn.java                  lignes 13/13 (100.0 %), branches 12/12 (100.0 %)
+  Livre.java                 lignes 12/12 (100.0 %), branches 8/8 (100.0 %)
+  RapportTexte.java          lignes 19/19 (100.0 %), branches 6/6 (100.0 %)
+  ReglesPret.java            lignes 9/9 (100.0 %), branches 2/2 (100.0 %)
+total : lignes 105/109 (96.3 %), branches 42/46 (91.3 %)
+
+Couverture de la version historique :
+JaCoCo : couverture par fichier
+-------------------------------
+  GestionBibliothequeAvant.java lignes 69/102 (67.6 %), branches 49/90 (54.4 %)
+  LivreAvant.java            lignes 7/13 (53.8 %), branches 0/4 (0.0 %)
+total : lignes 76/115 (66.1 %), branches 49/94 (52.1 %)

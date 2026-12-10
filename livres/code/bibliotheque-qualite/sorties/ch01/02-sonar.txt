@@ -1,0 +1,23 @@
+ Network bibliotheque-qualite_default Creating 
+ Volume bibliotheque-qualite_sonar-logs Creating 
+ Network bibliotheque-qualite_default Creating 
+ Volume bibliotheque-qualite_sonar-data Creating 
+ Volume bibliotheque-qualite_sonar-data Creating 
+ Volume bibliotheque-qualite_sonar-extensions Creating 
+ Volume bibliotheque-qualite_sonar-extensions Creating 
+ Volume bibliotheque-qualite_sonar-logs Creating 
+ Volume bibliotheque-qualite_sonar-extensions Created 
+ Volume bibliotheque-qualite_sonar-extensions Created 
+ Volume bibliotheque-qualite_sonar-data Created 
+ Volume bibliotheque-qualite_sonar-data Created 
+ Volume bibliotheque-qualite_sonar-logs Created 
+ Volume bibliotheque-qualite_sonar-logs Created 
+ Network bibliotheque-qualite_default Created 
+ Network bibliotheque-qualite_default Created 
+ Container biblio-sonar Creating 
+ Container biblio-sonar Created 
+ Container biblio-sonar Starting 
+ Container biblio-sonar Started 
+SonarQube 9.9.8.100196 UP
+NAME           STATUS
+biblio-sonar   Up About a minute

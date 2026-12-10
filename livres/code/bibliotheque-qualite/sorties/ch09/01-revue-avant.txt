@@ -1,0 +1,17 @@
+revue mecanique de 2 fichier(s) sous src/main/java/fr/exemple/bibliotheque/qualite/avant
+  GestionBibliothequeAvant.java:39 [ecriture console] System.out.println("ajout " + code + " " + titre + " de " + auteur + " en " + annee + " ca
+  GestionBibliothequeAvant.java:40 [ecriture console] if (titre.length() > 80) { System.out.println("titre tres long, a verifier : " + titre); }
+  GestionBibliothequeAvant.java:41 [ecriture console] if (auteur.length() > 40) { System.out.println("auteur au nom long : " + auteur); }
+  GestionBibliothequeAvant.java:42 [ecriture console] if (annee < 1900) { System.out.println("ouvrage ancien : " + annee); }
+  GestionBibliothequeAvant.java:43 [ecriture console] if (categorie.equals("bd")) { System.out.println("rayon image"); }
+  GestionBibliothequeAvant.java:44 [ecriture console] if (categorie.equals("essai")) { System.out.println("rayon philosophie"); }
+  GestionBibliothequeAvant.java:45 [ecriture console] if (categorie.equals("roman")) { System.out.println("rayon litterature"); }
+  GestionBibliothequeAvant.java:46 [ecriture console] if (compteur > 1000) { System.out.println("catalogue volumineux"); }
+  GestionBibliothequeAvant.java:47 [ecriture console] if (total < 0) { System.out.println("impossible"); }
+  GestionBibliothequeAvant.java:48 [ecriture console] if (n == 13 && total > 0) { System.out.println("fin de l'ajout"); }
+  GestionBibliothequeAvant.java:49 [ecriture console] if (code.isEmpty()) { System.out.println("code vide"); }
+  GestionBibliothequeAvant.java:50 [ecriture console] if (titre.isEmpty()) { System.out.println("titre vide"); }
+  GestionBibliothequeAvant.java:147 [encodage par defaut] return new String(tampon);
+  GestionBibliothequeAvant.java:151 [resultat ignore] new File(chemin).delete();
+  GestionBibliothequeAvant.java:157 [exception trop large] } catch (Exception e) {
+total : 15 alerte(s)

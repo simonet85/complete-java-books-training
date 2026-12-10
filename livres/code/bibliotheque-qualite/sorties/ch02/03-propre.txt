@@ -1,0 +1,4 @@
+Checkstyle : violations par regle
+---------------------------------
+total : 0 violation(s)
+checkstyle:check passe : aucune violation dans le code propre

@@ -1,0 +1,4 @@
+CPD : blocs copies-colles
+-------------------------
+  16 lignes, 84 jetons : qualite/avant/GestionBibliothequeAvant.java:113 <-> qualite/avant/GestionBibliothequeAvant.java:128
+total : 1 duplication(s), 16 ligne(s), 84 jeton(s)

@@ -1,0 +1,10 @@
+== avant : blocs copies-colles ==
+CPD : blocs copies-colles
+-------------------------
+  16 lignes, 84 jetons : qualite/avant/GestionBibliothequeAvant.java:113 <-> qualite/avant/GestionBibliothequeAvant.java:128
+total : 1 duplication(s), 16 ligne(s), 84 jeton(s)
+
+== propre : plus aucune copie ==
+CPD : blocs copies-colles
+-------------------------
+total : 0 duplication(s), 0 ligne(s), 0 jeton(s)

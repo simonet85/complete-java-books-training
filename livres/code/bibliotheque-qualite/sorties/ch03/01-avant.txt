@@ -1,0 +1,25 @@
+SpotBugs : defauts par categorie
+--------------------------------
+  BAD_PRACTICE               4
+  STYLE                      4
+  I18N                       3
+  PERFORMANCE                2
+  CORRECTNESS                1
+  EXPERIMENTAL               1
+  MALICIOUS_CODE             1
+priorites : haute 3, moyenne 9, basse 4
+total : 16 defaut(s)
+
+premiers defauts (12 sur 16) :
+  [haute] DM_DEFAULT_ENCODING GestionBibliothequeAvant.lire:147 : Found reliance on default encoding in fr.exemple.bibliotheque.qualite.avant.GestionBibliothequeAvant.lire(Stri
+  [haute] HE_EQUALS_USE_HASHCODE LivreAvant.equals:19 : fr.exemple.bibliotheque.qualite.avant.LivreAvant définit equals() et utilise Object.hashCode()
+  [haute] MS_SHOULD_BE_FINAL GestionBibliothequeAvant:14 : fr.exemple.bibliotheque.qualite.avant.GestionBibliothequeAvant.catalogue n'est pas final mais devrait l'être
+  [moyenne] DLS_DEAD_LOCAL_STORE GestionBibliothequeAvant.lire:146 : Alimentation à perte d'une variable locale dans la méthode fr.exemple.bibliotheque.qualite.avant.GestionBiblio
+  [moyenne] NP_NULL_ON_SOME_PATH GestionBibliothequeAvant.longueurTitre:110 : Possible déréférencement d'un pointeur null dans fr.exemple.bibliotheque.qualite.avant.GestionBibliothequeAvan
+  [moyenne] OBL_UNSATISFIED_OBLIGATION GestionBibliothequeAvant.lire:144 : fr.exemple.bibliotheque.qualite.avant.GestionBibliothequeAvant.lire(String) may fail to clean up java.io.Input
+  [moyenne] OS_OPEN_STREAM GestionBibliothequeAvant.lire:144 : La méthode fr.exemple.bibliotheque.qualite.avant.GestionBibliothequeAvant.lire(String) peut ne pas fermer un f
+  [moyenne] RV_RETURN_VALUE_IGNORED_BAD_PRACTICE GestionBibliothequeAvant.effacer:151 : Exceptional return value of java.io.File.delete() ignored in fr.exemple.bibliotheque.qualite.avant.GestionBibl
+  [moyenne] SBSC_USE_STRINGBUFFER_CONCATENATION GestionBibliothequeAvant.resume:100 : La méthode fr.exemple.bibliotheque.qualite.avant.GestionBibliothequeAvant.resume() concatène des chaînes au mo
+  [moyenne] SF_SWITCH_NO_DEFAULT GestionBibliothequeAvant.dureePret:55 : Switch statement found in fr.exemple.bibliotheque.qualite.avant.GestionBibliothequeAvant.dureePret(String) whe
+  [moyenne] ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD GestionBibliothequeAvant.ajouter:38 : Ecriture d'un champ statique fr.exemple.bibliotheque.qualite.avant.GestionBibliothequeAvant.compteur depuis la
+  [moyenne] URF_UNREAD_FIELD GestionBibliothequeAvant:17 : Champ inutilisé : fr.exemple.bibliotheque.qualite.avant.GestionBibliothequeAvant.inutilise

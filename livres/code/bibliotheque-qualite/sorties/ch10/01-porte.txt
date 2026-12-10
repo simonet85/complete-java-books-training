@@ -1,0 +1,20 @@
+ajout 9782070413119 Moby Dick de Herman Melville en 1851 categorie roman
+ouvrage ancien : 1851
+rayon litterature
+fin de l'ajout
+ajout 9782070413119 Moby Dick de Herman Melville en 1851 categorie roman
+ouvrage ancien : 1851
+rayon litterature
+fin de l'ajout
+ajout 9782070368228 La Nausee de Jean-Paul Sartre en 1938 categorie roman
+rayon litterature
+fin de l'ajout
+analyse de bibliotheque-qualite : SUCCESS
+porte « Bibliotheque atelier » : 5 conditions, projet bibliotheque-qualite associe
+analyse de bibliotheque-qualite : SUCCESS
+porte « Bibliotheque atelier » pour bibliotheque-qualite : OK
+  coverage                       mesure 94.8   seuil LT 70   : OK
+  duplicated_lines_density       mesure 0.0    seuil GT 3    : OK
+  bugs                           mesure 0      seuil GT 0    : OK
+  code_smells                    mesure 0      seuil GT 10   : OK
+  vulnerabilities                mesure 0      seuil GT 0    : OK

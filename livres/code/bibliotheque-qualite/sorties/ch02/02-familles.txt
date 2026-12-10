@@ -1,0 +1,15 @@
+Checkstyle : violations par regle
+---------------------------------
+  LeftCurly                         19
+  MagicNumber                       17
+  LineLength                         7
+  VisibilityModifier                 5
+  AvoidStarImport                    2
+  EqualsHashCode                     1
+  IllegalCatch                       1
+  MissingSwitchDefault               1
+  MultipleVariableDeclarations       1
+  NeedBraces                         1
+total : 55 violation(s)
+
+premieres violations (0 sur 55) :

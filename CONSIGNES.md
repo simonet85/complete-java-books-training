@@ -4,13 +4,13 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 
 ## Où en est la série
 
-- Tomes 0 à 28 et un hors-série « Programmer avec un assistant IA (Claude Code) » : **tous écrits**.
-- Tomes 1 à 4 validés ; tomes 0 et 5 à 28 et hors-série **écrits, à valider** (leurs PDF sont dans `livres/`).
+- Tomes 0 à 29 et un hors-série « Programmer avec un assistant IA (Claude Code) » : **tous écrits**.
+- Tomes 1 à 4 validés ; tomes 0 et 5 à 29 et hors-série **écrits, à valider** (leurs PDF sont dans `livres/`).
 - Dépôt : `https://github.com/simonet85/complete-java-books-training.git`, branche `main`.
-- Tout est poussé : 30 PDF suivis par Git (dont `Tests_avances.pdf`, `Algorithmes.pdf`, `Observabilite.pdf`, `Reseaux.pdf`, `DDD_et_architecture_hexagonale.pdf`, `Spring_avance.pdf`, `Performance_JVM.pdf`, `Conception_API.pdf`, `Bases_de_donnees_avancees.pdf`, `Cloud_avec_LocalStack.pdf`, `Kubernetes_avance.pdf`, `Programmer_avec_Claude_Code.pdf`, `Securite.pdf` et `Angular_et_Spring_Boot.pdf`), `README.md` et `index.html` à jour.
+- Tout est poussé : 31 PDF suivis par Git (dont `Tests_avances.pdf`, `Algorithmes.pdf`, `Observabilite.pdf`, `Reseaux.pdf`, `DDD_et_architecture_hexagonale.pdf`, `Spring_avance.pdf`, `Performance_JVM.pdf`, `Conception_API.pdf`, `Bases_de_donnees_avancees.pdf`, `Cloud_avec_LocalStack.pdf`, `Kubernetes_avance.pdf`, `Qualite_et_dette_technique.pdf`, `Programmer_avec_Claude_Code.pdf`, `Securite.pdf` et `Angular_et_Spring_Boot.pdf`), `README.md` et `index.html` à jour.
 - Les `.html` des livres ne sont pas versionnés (fichiers générés, voir `.gitignore`).
 
-**En attente :** relecture/validation des tomes 5 à 28 et du hors-série. Correction connue : tome 10, chapitre 6, l'explication de `@Bean(destroyMethod = "")` est à revoir (voir `README.md`, section tome 10). Prochain tome planifié : 29 Qualité et dette technique.
+**En attente :** relecture/validation des tomes 5 à 29 et du hors-série. Correction connue : tome 10, chapitre 6, l'explication de `@Bean(destroyMethod = "")` est à revoir (voir `README.md`, section tome 10). Prochain tome planifié : 30 Maven et Gradle avancés.
 
 ## Tome 15 écrit : Sécurité
 
@@ -160,6 +160,18 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 
 **Reste à faire :** relecture et validation du tome 28.
 
+## Tome 29 écrit : Qualité et dette technique
+
+**Sujet :** mesurer une version historique abîmée, la refactoriser sous tests, puis verrouiller la qualité par une porte.
+
+- Projet `livres/code/bibliotheque-qualite` : Java 17 / Maven ; `avant` (2 classes) et `propre` (9 classes) ; Checkstyle 10.17.0, SpotBugs 4.8.6.6, PMD 7.7.0 avec CPD, JaCoCo 0.8.12, SonarQube 9.9.8 (`lts-community`) dans `compose.yaml` (trois volumes, port 9000) ; scripts `qualite/resume.py`, `qualite/sonar.py`, `qualite/revue.py`.
+- Dix chapitres ; 30 scripts joués par `executer.py`, 30 sorties réelles dans `sorties/` ; la campagne démarre SonarQube, analyse les deux projets, évalue la porte, puis supprime le conteneur et les volumes.
+- Résultats réels : 55 violations Checkstyle, 16 défauts SpotBugs, 9 violations PMD et 1 duplication CPD sur `avant` ; 42 défauts SonarQube, 360 minutes de dette, couverture 74,7 %, duplication 3,4 %, porte `ERROR` ; zéro partout sur `propre`, couverture JaCoCo 96,3 % (105/109 lignes, 91,3 % de branches), SonarQube 94,8 %, porte `OK`.
+- 58 pages ; 11 schémas SVG produits par `sources-qualite/figures.py` et extraits par `sources-qualite/assemble.py` (`@@cmd`, `@@sh`, `@@out`, `@@file`, `@@frag`, `@@fig`) ; toutes les sorties affichées proviennent de `sorties/`.
+- Points durs consignés : `attendre` doit ignorer les tâches antérieures (`--depuis`) ; jeton SonarQube en Basic et `branch=main` ; `qualitygates/create` copie les conditions par défaut ; `DM_CONVERT_CASE` et `Locale.ROOT` ; l'exclusion de `avant` relève du périmètre (le total global vaut 80,8 %, tout juste au-dessus du seuil) ; le test d'équivalence des étiquettes prouve la suppression de la duplication.
+
+**Reste à faire :** relecture et validation du tome 29.
+
 ## Feuille de route des tomes 17 à 31 (décidée le 7 décembre 2026, complétée)
 
 Ordre proposé, ajustable ; un tome reste terminé (tests exécutés, texte, PDF, compte rendu) avant le suivant.
@@ -184,7 +196,7 @@ Ordre proposé, ajustable ; un tome reste terminé (tests exécutés, texte, PDF
 - **26. Bases avancées** — **écrit** : plans d'exécution et index, statistiques et coûts, pagination, partitionnement Oracle, cache Redis, recherche Elasticsearch, cohérence des copies.
 - **27. Cloud avec LocalStack** — **écrit** : S3 versionné et URL présignées, SQS standard/FIFO et lettre morte, DynamoDB clé composite/index/verrou/transactions, Lambda java17 déclenchée par SQS, IAM, chaîne S3 → SQS → Lambda → DynamoDB idempotente ; aucun compte AWS.
 - **28. Kubernetes avancé** — **écrit** : Helm, RBAC, ingress, autoscaling, sondes, jobs ; prolonge le tome 6.
-- **29. Qualité et dette technique** — SonarQube, SpotBugs, Checkstyle, refactoring guidé et revue.
+- **29. Qualité et dette technique** — **écrit** : Checkstyle, SpotBugs, PMD/CPD, JaCoCo, SonarQube 9.9, refactoring guidé, revue et porte de qualité sur la bibliothèque.
 - **30. Maven et Gradle avancés** — multi-modules, BOM, profils, publication.
 
 **Ouverture mobile**

@@ -1,0 +1,14 @@
+ Container biblio-sonar Stopping 
+ Container biblio-sonar Stopped 
+ Container biblio-sonar Removing 
+ Container biblio-sonar Removed 
+ Network bibliotheque-qualite_default Removing 
+ Volume bibliotheque-qualite_sonar-logs Removing 
+ Volume bibliotheque-qualite_sonar-extensions Removing 
+ Volume bibliotheque-qualite_sonar-data Removing 
+ Volume bibliotheque-qualite_sonar-logs Removed 
+ Volume bibliotheque-qualite_sonar-data Removed 
+ Volume bibliotheque-qualite_sonar-extensions Removed 
+ Network bibliotheque-qualite_default Removed 
+SonarQube arrete, volume supprime, jeton local efface
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS

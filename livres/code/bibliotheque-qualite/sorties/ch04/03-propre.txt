@@ -1,0 +1,4 @@
+CPD : blocs copies-colles
+-------------------------
+total : 0 duplication(s), 0 ligne(s), 0 jeton(s)
+pmd:check passe : aucune violation dans le code propre
