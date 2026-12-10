@@ -1,0 +1,6 @@
+tests : 4 réussis, 0 échecs, 0 ignorés
+durée : 3.6 s
+   montre les emprunts, les retards et les pénalités
+   rend un livre et met à jour la pénalité
+   affiche les notifications et le compteur
+   la veille recharge les notifications après trente secondes

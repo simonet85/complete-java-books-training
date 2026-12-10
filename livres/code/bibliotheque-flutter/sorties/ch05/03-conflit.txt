@@ -1,0 +1,7 @@
+premier emprunt d'un livre libre :
+{"id":5,"isbn":"9782070612758","idMembre":1,"debut":"2026-12-10","finPrevue":"2026-12-31","retour":null,"titre":"Le Petit Prince"}
+HTTP 201
+
+deuxième emprunt du même livre :
+{"type":"about:blank","title":"Conflit","status":409,"detail":"« Le Petit Prince » est déjà emprunté"}
+HTTP 409

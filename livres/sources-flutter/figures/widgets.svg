@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="390" viewBox="0 0 840 390" role="img">
+<defs>
+<marker id="wg-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f3a5f"/></marker>
+<marker id="wg-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9472b"/></marker>
+<marker id="wg-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9b4f"/></marker>
+<marker id="wg-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f7ed8"/></marker>
+<marker id="wg-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c26a00"/></marker>
+<marker id="wg-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7b4bb3"/></marker>
+<marker id="wg-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c79a12"/></marker>
+<marker id="wg-y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a96a3"/></marker>
+</defs>
+<rect x="0.0" y="0.0" width="840.0" height="390.0" rx="8" fill="#f4f5f7" stroke="#f4f5f7" stroke-width="0"/>
+<text x="420.0" y="26.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0f3a5f" font-weight="700" text-anchor="middle">L'arbre des widgets : une seule application, quatre écrans</text>
+<rect x="320.0" y="42.0" width="200.0" height="52.0" rx="8" fill="#ffffff" stroke="#0f3a5f" stroke-width="1.8"/>
+<text x="420.0" y="64.0" font-family="Consolas, 'Courier New', monospace" font-size="10" fill="#0f3a5f" font-weight="700" text-anchor="middle">MaterialApp</text>
+<text x="420.0" y="82.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.6" fill="#8a96a3" font-weight="400" text-anchor="middle">thème + onGenerateRoute</text>
+<line x1="420.0" y1="95.0" x2="420.0" y2="110.0" stroke="#0f3a5f" stroke-width="1.8" marker-end="url(#wg-a)"/>
+<rect x="320.0" y="112.0" width="200.0" height="48.0" rx="8" fill="#ffffff" stroke="#2f7ed8" stroke-width="1.8"/>
+<text x="420.0" y="133.0" font-family="Consolas, 'Courier New', monospace" font-size="10" fill="#2f7ed8" font-weight="700" text-anchor="middle">Coquille</text>
+<text x="420.0" y="150.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.6" fill="#8a96a3" font-weight="400" text-anchor="middle">trois onglets, trois routes</text>
+<line x1="420.0" y1="160.0" x2="420.0" y2="180.0" stroke="#8a96a3" stroke-width="1.4"/>
+<line x1="105.0" y1="180.0" x2="735.0" y2="180.0" stroke="#8a96a3" stroke-width="1.4"/>
+<line x1="110.0" y1="180.0" x2="110.0" y2="192.0" stroke="#8a96a3" stroke-width="1.2"/>
+<rect x="20.0" y="193.0" width="180.0" height="60.0" rx="8" fill="#ffffff" stroke="#0f3a5f" stroke-width="1.6"/>
+<text x="110.0" y="216.0" font-family="Consolas, 'Courier New', monospace" font-size="8.8" fill="#0f3a5f" font-weight="700" text-anchor="middle">NavigationBar</text>
+<text x="110.0" y="235.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.8" fill="#8a96a3" font-weight="400" text-anchor="middle">3 destinations</text>
+<line x1="312.0" y1="180.0" x2="312.0" y2="192.0" stroke="#8a96a3" stroke-width="1.2"/>
+<rect x="222.0" y="193.0" width="180.0" height="60.0" rx="8" fill="#ffffff" stroke="#2e9b4f" stroke-width="1.6"/>
+<text x="312.0" y="216.0" font-family="Consolas, 'Courier New', monospace" font-size="8.8" fill="#2e9b4f" font-weight="700" text-anchor="middle">CatalogueEcran</text>
+<text x="312.0" y="235.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.8" fill="#8a96a3" font-weight="400" text-anchor="middle">liste + recherche</text>
+<line x1="514.0" y1="180.0" x2="514.0" y2="192.0" stroke="#8a96a3" stroke-width="1.2"/>
+<rect x="424.0" y="193.0" width="180.0" height="60.0" rx="8" fill="#ffffff" stroke="#c26a00" stroke-width="1.6"/>
+<text x="514.0" y="216.0" font-family="Consolas, 'Courier New', monospace" font-size="8.8" fill="#c26a00" font-weight="700" text-anchor="middle">EmpruntsEcran</text>
+<text x="514.0" y="235.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.8" fill="#8a96a3" font-weight="400" text-anchor="middle">prêts + pénalités</text>
+<line x1="716.0" y1="180.0" x2="716.0" y2="192.0" stroke="#8a96a3" stroke-width="1.2"/>
+<rect x="626.0" y="193.0" width="180.0" height="60.0" rx="8" fill="#ffffff" stroke="#7b4bb3" stroke-width="1.6"/>
+<text x="716.0" y="216.0" font-family="Consolas, 'Courier New', monospace" font-size="8.8" fill="#7b4bb3" font-weight="700" text-anchor="middle">AlertesEcran</text>
+<text x="716.0" y="235.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.8" fill="#8a96a3" font-weight="400" text-anchor="middle">veille + badge</text>
+<line x1="300.0" y1="255.0" x2="360.0" y2="296.0" stroke="#2e9b4f" stroke-width="1.6" marker-end="url(#wg-g)"/>
+<text x="320.0" y="278.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.2" fill="#2e9b4f" font-weight="600" text-anchor="end">ouvrir</text>
+<rect x="360.0" y="298.0" width="250.0" height="52.0" rx="8" fill="#ffffff" stroke="#2e9b4f" stroke-width="1.6"/>
+<text x="485.0" y="320.0" font-family="Consolas, 'Courier New', monospace" font-size="9.2" fill="#2e9b4f" font-weight="700" text-anchor="middle">DetailEcran</text>
+<text x="485.0" y="338.0" font-family="Consolas, 'Courier New', monospace" font-size="7.6" fill="#8a96a3" font-weight="400" text-anchor="middle">pushNamed('/livre/isbn')</text>
+<text x="420.0" y="372.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" fill="#1f2328" font-weight="600" text-anchor="middle">L'état est passé aux écrans ; l'interface ne connaît que le client abstrait.</text>
+</svg>

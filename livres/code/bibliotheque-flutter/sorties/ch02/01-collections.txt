@@ -1,0 +1,6 @@
+modernes : [L'Étranger]
+index : {L'Étranger: 1942, Germinal: 1885, Candide: 1759}
+bord : L'Étranger … Candide
+chargement…
+1 livre(s) disponible(s)
+erreur : réseau injoignable

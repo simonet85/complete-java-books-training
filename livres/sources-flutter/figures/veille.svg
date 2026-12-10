@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="320" viewBox="0 0 840 320" role="img">
+<defs>
+<marker id="ve-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f3a5f"/></marker>
+<marker id="ve-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9472b"/></marker>
+<marker id="ve-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9b4f"/></marker>
+<marker id="ve-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f7ed8"/></marker>
+<marker id="ve-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c26a00"/></marker>
+<marker id="ve-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7b4bb3"/></marker>
+<marker id="ve-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c79a12"/></marker>
+<marker id="ve-y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a96a3"/></marker>
+</defs>
+<rect x="0.0" y="0.0" width="840.0" height="320.0" rx="8" fill="#f4f5f7" stroke="#f4f5f7" stroke-width="0"/>
+<text x="420.0" y="28.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0f3a5f" font-weight="700" text-anchor="middle">La veille : un battement toutes les 30 secondes</text>
+<rect x="20.0" y="52.0" width="220.0" height="70.0" rx="8" fill="#ffffff" stroke="#7b4bb3" stroke-width="1.7"/>
+<text x="130.0" y="76.0" font-family="Consolas, 'Courier New', monospace" font-size="9.4" fill="#7b4bb3" font-weight="700" text-anchor="middle">AlertesEtat</text>
+<text x="130.0" y="96.0" font-family="Consolas, 'Courier New', monospace" font-size="8.2" fill="#1f2328" font-weight="400" text-anchor="middle">Timer.periodic(30 s)</text>
+<text x="130.0" y="112.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.4" fill="#8a96a3" font-weight="400" text-anchor="middle">annulé dans dispose()</text>
+<line x1="242.0" y1="87.0" x2="278.0" y2="87.0" stroke="#0f3a5f" stroke-width="1.8" marker-end="url(#ve-a)"/>
+<rect x="280.0" y="52.0" width="190.0" height="70.0" rx="8" fill="#ffffff" stroke="#0f3a5f" stroke-width="1.7"/>
+<text x="375.0" y="76.0" font-family="Consolas, 'Courier New', monospace" font-size="8.8" fill="#0f3a5f" font-weight="700" text-anchor="middle">charger(silencieux)</text>
+<text x="375.0" y="96.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.8" fill="#8a96a3" font-weight="400" text-anchor="middle">pas de spinner</text>
+<text x="375.0" y="112.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.2" fill="#8a96a3" font-weight="400" text-anchor="middle">la version la plus récente gagne</text>
+<line x1="472.0" y1="87.0" x2="508.0" y2="87.0" stroke="#0f3a5f" stroke-width="1.8" marker-end="url(#ve-a)"/>
+<rect x="510.0" y="52.0" width="180.0" height="70.0" rx="8" fill="#ffffff" stroke="#2e9b4f" stroke-width="1.7"/>
+<text x="600.0" y="76.0" font-family="Consolas, 'Courier New', monospace" font-size="8.6" fill="#2e9b4f" font-weight="700" text-anchor="middle">GET /notifications</text>
+<text x="600.0" y="96.0" font-family="Consolas, 'Courier New', monospace" font-size="8.0" fill="#1f2328" font-weight="400" text-anchor="middle">?idMembre=1</text>
+<text x="600.0" y="112.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.6" fill="#8a96a3" font-weight="400" text-anchor="middle">JSON → badge</text>
+<line x1="60.0" y1="180.0" x2="800.0" y2="180.0" stroke="#8a96a3" stroke-width="2"/>
+<line x1="60.0" y1="173.0" x2="60.0" y2="187.0" stroke="#0f3a5f" stroke-width="2"/>
+<text x="60.0" y="205.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.4" fill="#0f3a5f" font-weight="700" text-anchor="middle">0 s</text>
+<text x="60.0" y="222.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.6" fill="#8a96a3" font-weight="400" text-anchor="middle">chargement initial</text>
+<line x1="307.0" y1="173.0" x2="307.0" y2="187.0" stroke="#0f3a5f" stroke-width="2"/>
+<text x="307.0" y="205.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.4" fill="#0f3a5f" font-weight="700" text-anchor="middle">30 s</text>
+<text x="307.0" y="222.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.6" fill="#8a96a3" font-weight="400" text-anchor="middle">premier battement</text>
+<line x1="553.0" y1="173.0" x2="553.0" y2="187.0" stroke="#0f3a5f" stroke-width="2"/>
+<text x="553.0" y="205.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.4" fill="#0f3a5f" font-weight="700" text-anchor="middle">60 s</text>
+<text x="553.0" y="222.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.6" fill="#8a96a3" font-weight="400" text-anchor="middle">la liste peut changer</text>
+<line x1="800.0" y1="173.0" x2="800.0" y2="187.0" stroke="#0f3a5f" stroke-width="2"/>
+<text x="800.0" y="205.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.4" fill="#0f3a5f" font-weight="700" text-anchor="middle">90 s</text>
+<text x="800.0" y="222.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.6" fill="#8a96a3" font-weight="400" text-anchor="middle">…</text>
+<text x="420.0" y="260.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" fill="#c26a00" font-weight="600" text-anchor="middle">Sans service de notifications push, la fraîcheur se paie en requêtes.</text>
+<text x="420.0" y="282.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.4" fill="#1f2328" font-weight="400" text-anchor="middle">La veille est silencieuse : l'écran ne clignote pas toutes les 30 secondes.</text>
+<text x="420.0" y="304.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" fill="#8a96a3" font-weight="400" text-anchor="middle">Le test avance l'horloge de 30 s et vérifie que le client a été rappelé.</text>
+</svg>

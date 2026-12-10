@@ -1,0 +1,1 @@
+nettoyage terminé : journaux et couverture supprimés ; build/ et .dart_tool/ restent ignorés

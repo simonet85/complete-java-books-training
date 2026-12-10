@@ -1,0 +1,12 @@
+Analyzing bibliotheque-flutter...                               
+No issues found! (ran in 1.4s)
+
+tests : 7 réussis, 0 échecs, 0 ignorés
+durée : 5.3 s
+   affiche les livres et leur disponibilité
+   recherche un titre auprès de l'API
+   affiche l'erreur puis réessaie
+   ouvre la fiche d'un livre
+   désactive l'emprunt d'un livre indisponible
+   emprunte un livre et rafraîchit le catalogue
+   affiche le message de conflit du serveur

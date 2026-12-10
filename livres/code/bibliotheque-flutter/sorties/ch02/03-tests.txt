@@ -1,0 +1,16 @@
+tests : 14 réussis, 0 échecs, 0 ignorés
+durée : 2.4 s
+   Alerte lit les trois niveaux
+   Alerte nomme les niveaux pour l'écran
+   Dates écrit une date courte en français
+   Dates écrit un montant avec la virgule et le symbole euro
+   Dates compte les jours entre deux dates sans l'heure
+   Emprunt compte neuf jours de retard au 10 décembre
+   Emprunt ne compte pas de retard avant l'échéance
+   Emprunt un emprunt rendu n'est jamais en retard
+   Emprunt lit les dates ISO et un retour absent
+   Livre lit la fiche publiée par l'API
+   Livre disponible vaut vrai quand le champ manque
+   Livre refuse un ISBN qui n'a pas treize chiffres
+   Livre refuse une année absente ou nulle
+   Livre deux fiches identiques sont égales

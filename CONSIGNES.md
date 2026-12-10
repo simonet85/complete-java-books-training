@@ -1,16 +1,16 @@
 # Consignes pour reprendre la série sur un autre poste
 
-Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, installation du poste, et plan du prochain tome. Le détail de chaque tome reste dans `README.md`.
+Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, installation du poste et feuille de route. Le détail de chaque tome reste dans `README.md`.
 
 ## Où en est la série
 
-- Tomes 0 à 29 et un hors-série « Programmer avec un assistant IA (Claude Code) » : **tous écrits**.
-- Tomes 1 à 4 validés ; tomes 0 et 5 à 29 et hors-série **écrits, à valider** (leurs PDF sont dans `livres/`).
+- Tomes 0 à 31 et un hors-série « Programmer avec un assistant IA (Claude Code) » : **tous écrits**.
+- Tomes 1 à 4 validés ; tomes 0 et 5 à 31 et hors-série **écrits, à valider** (leurs PDF sont dans `livres/`).
 - Dépôt : `https://github.com/simonet85/complete-java-books-training.git`, branche `main`.
-- Tout est poussé : 31 PDF suivis par Git (dont `Tests_avances.pdf`, `Algorithmes.pdf`, `Observabilite.pdf`, `Reseaux.pdf`, `DDD_et_architecture_hexagonale.pdf`, `Spring_avance.pdf`, `Performance_JVM.pdf`, `Conception_API.pdf`, `Bases_de_donnees_avancees.pdf`, `Cloud_avec_LocalStack.pdf`, `Kubernetes_avance.pdf`, `Qualite_et_dette_technique.pdf`, `Programmer_avec_Claude_Code.pdf`, `Securite.pdf` et `Angular_et_Spring_Boot.pdf`), `README.md` et `index.html` à jour.
+- Tout est poussé : 33 PDF suivis par Git (dont `Tests_avances.pdf`, `Algorithmes.pdf`, `Observabilite.pdf`, `Reseaux.pdf`, `DDD_et_architecture_hexagonale.pdf`, `Spring_avance.pdf`, `Performance_JVM.pdf`, `Conception_API.pdf`, `Bases_de_donnees_avancees.pdf`, `Cloud_avec_LocalStack.pdf`, `Kubernetes_avance.pdf`, `Qualite_et_dette_technique.pdf`, `Maven_et_Gradle_avances.pdf`, `Flutter_et_Dart.pdf`, `Programmer_avec_Claude_Code.pdf`, `Securite.pdf` et `Angular_et_Spring_Boot.pdf`), `README.md` et `index.html` à jour.
 - Les `.html` des livres ne sont pas versionnés (fichiers générés, voir `.gitignore`).
 
-**En attente :** relecture/validation des tomes 5 à 29 et du hors-série. Correction connue : tome 10, chapitre 6, l'explication de `@Bean(destroyMethod = "")` est à revoir (voir `README.md`, section tome 10). Prochain tome planifié : 30 Maven et Gradle avancés.
+**En attente :** relecture/validation des tomes 5 à 31 et du hors-série. Correction connue : tome 10, chapitre 6, l'explication de `@Bean(destroyMethod = "")` est à revoir (voir `README.md`, section tome 10). Aucun tome suivant n'est planifié à ce jour.
 
 ## Tome 15 écrit : Sécurité
 
@@ -184,6 +184,19 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 
 **Reste à faire :** relecture et validation du tome 30.
 
+## Tome 31 écrit : Flutter et Dart
+
+**Sujet :** construire l'application mobile de la bibliothèque (catalogue, fiche, recherche, emprunts, notifications) en Flutter et Dart 3, la prouver par des tests et un build web réellement servi.
+
+- Projet `livres/code/bibliotheque-flutter` : Flutter 3.50.2, Dart 3.14.2, Material 3 par `package:material_ui` 1.13.0, `http`, `flutter_lints` 5.0.0 ; quatre couches (`domaine`, `donnees`, `etat`, `ui`), trois `ChangeNotifier`, navigation à trois onglets, API de démonstration Dart sur le port 8093 (12 livres, 4 prêts, recherche sans accent, 201/409, `/admin/reset`) et une fiche JSON en ligne de commande.
+- Version « avant » de 75 lignes, mesurée : 10 avertissements `flutter analyze`, code de sortie 1, aucun dossier `test/` ; version propre : analyse sans problème, 7 tests d'interface dans la reprise, 44 tests au total.
+- Dix chapitres ; 31 scripts joués par `executer.py`, 31 sorties réelles dans `sorties/` ; la campagne démarre l'API et le service web, compile, teste, capture, puis sert le build.
+- Résultats réels : `dart format` 34 fichiers et 0 modifié ; `flutter analyze` 0 problème ; 44 tests réussis ; couverture 552/624 lignes (88,5 %) sur 19 fichiers ; build web release 41 Mo et `main.dart.js` de 2 682 414 octets ; index servi en 2 169 octets ; 7 captures Playwright (catalogue, fiche, recherche, emprunt, emprunts, alertes, retour), dont 3 dans le livre.
+- 54 pages ; 10 schémas SVG produits (8 insérés) et extraits par `sources-flutter/assemble.py` (`@@cmd`, `@@sh`, `@@out`, `@@file`, `@@frag`, `@@fig`, `@@img`) ; toutes les sorties affichées proviennent de `sorties/`.
+- Points durs consignés : `material.dart` déprécié au profit de `material_ui` ; sans `ACTIVER_SEMANTIQUE`, le canvas Flutter web est invisible pour Playwright ; l'URL de l'API est figée à la compilation par `String.fromEnvironment` ; un double clic provoque un 409, donc le bouton est désactivé avant l'appel ; `BuildContext` après `await` exige `mounted` ; `Timer.periodic` doit être annulé dans `dispose` ; la couverture compte des lignes exécutées, pas des branches ni des assertions ; Android et Windows n'ont pas été mesurés (aucun appareil, Visual Studio absent).
+
+**Reste à faire :** relecture et validation du tome 31.
+
 ## Feuille de route des tomes 17 à 31 (décidée le 7 décembre 2026, complétée)
 
 Ordre proposé, ajustable ; un tome reste terminé (tests exécutés, texte, PDF, compte rendu) avant le suivant.
@@ -213,7 +226,7 @@ Ordre proposé, ajustable ; un tome reste terminé (tests exécutés, texte, PDF
 
 **Ouverture mobile**
 
-- **31. Flutter et Dart** — une application mobile de la bibliothèque (catalogue, emprunts, notifications) qui consomme l'API Spring ; source ENI (`Assets/eni flutter application mobile avec dart.pdf`), citée en annexe C sans reprise de contenu ; exécution locale (bureau Windows ou émulateur) et `flutter test`.
+- **31. Flutter et Dart** — **écrit** : une application mobile de la bibliothèque (catalogue, emprunts, notifications) en Flutter 3.50 et Dart 3.14 ; client HTTP sur l'API de démonstration au contrat du tome 10, version « avant » mesurée puis reprise, 44 tests et build web piloté par Playwright. Source ENI (`Assets/eni flutter application mobile avec dart.pdf`) citée en annexe C sans reprise de contenu.
 
 Le cloud AWS réel n'est pas retenu : LocalStack permet de l'enseigner sans compte payant ni déploiement distant, conformément à la règle des sorties réelles.
 
@@ -235,9 +248,9 @@ Prérequis :
 
 - JDK 17 et Maven 3.9 ;
 - Node.js 26 (interface du tome 16) ;
-- Flutter SDK et un émulateur Android, ou le bureau Windows, pour le tome 31 ;
+- Flutter 3.50 / Dart 3.14 pour le tome 31 ; les preuves passent par le build web servi localement et piloté par Playwright (aucun émulateur Android ni Visual Studio requis) ;
 - Wireshark (facultatif) pour le tome 17 ;
-- Python 3.12 : `pip install markdown pygments pypdf pypdfium2 pillow numpy playwright` (plus `python -m playwright install msedge` pour les captures du tome 16) ;
+- Python 3.12 : `pip install markdown pygments pypdf pypdfium2 pillow numpy playwright` (plus `python -m playwright install msedge` pour les captures des tomes 16 et 31) ;
 - Microsoft Edge pour le PDF : la constante `EDGE` de `livres/build.py` est un chemin Windows, à adapter sur un autre système ;
 - Docker ;
 - Git Bash sous Windows ;

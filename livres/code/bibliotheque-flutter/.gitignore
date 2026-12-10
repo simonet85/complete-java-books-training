@@ -1,0 +1,11 @@
+.dart_tool/
+build/
+coverage/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+*.log
+.api.pid
+.web.pid
+resultats-tests.json
+.idea/

@@ -1,0 +1,4 @@
+titre : Les Misérables
+auteur : Victor Hugo (1862)
+genre : roman
+disponible : true

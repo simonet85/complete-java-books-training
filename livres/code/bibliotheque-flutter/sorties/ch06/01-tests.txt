@@ -1,0 +1,9 @@
+tests : 7 réussis, 0 échecs, 0 ignorés
+durée : 4.8 s
+   affiche les livres et leur disponibilité
+   recherche un titre auprès de l'API
+   affiche l'erreur puis réessaie
+   ouvre la fiche d'un livre
+   désactive l'emprunt d'un livre indisponible
+   emprunte un livre et rafraîchit le catalogue
+   affiche le message de conflit du serveur

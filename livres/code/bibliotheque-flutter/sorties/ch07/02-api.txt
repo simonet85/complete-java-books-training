@@ -1,0 +1,12 @@
+emprunt du Petit Prince :
+{"id":5,"isbn":"9782070612758","idMembre":1,"debut":"2026-12-10","finPrevue":"2026-12-31","retour":null,"titre":"Le Petit Prince"}
+HTTP 201
+
+
+rejeu du même emprunt :
+{"type":"about:blank","title":"Conflit","status":409,"detail":"« Le Petit Prince » est déjà emprunté"}
+HTTP 409
+
+retour de l'emprunt 5 :
+{"id":5,"isbn":"9782070612758","idMembre":1,"debut":"2026-12-10","finPrevue":"2026-12-31","retour":"2026-12-10","titre":"Le Petit Prince"}
+HTTP 200

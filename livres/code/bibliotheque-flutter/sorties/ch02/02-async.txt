@@ -1,0 +1,5 @@
+trois appels de 120 ms : 126 ms, résultat [1, 2, 3]
+flux : 1
+flux : 2
+flux : 3
+échec attendu : ISBN inconnu

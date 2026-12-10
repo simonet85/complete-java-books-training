@@ -35,6 +35,7 @@ Livres PDF en français, avec TP, exercices ★, mini-projets et corrigés, auto
 | 28. Kubernetes avancé (Helm, RBAC, Ingress et TLS, HPA, Jobs, rolling update, PDB ; kind 1.37.0) | `livres/Kubernetes_avance.pdf` | **écrit, à valider** |
 | 29. Qualité et dette technique (Checkstyle, SpotBugs, PMD/CPD, JaCoCo, SonarQube 9.9 ; bibliothèque Java 17) | `livres/Qualite_et_dette_technique.pdf` | **écrit, à valider** |
 | 30. Maven et Gradle avancés (multi-modules, BOM, profils, jar exécutable, publication, consommateurs ; Java 17) | `livres/Maven_et_Gradle_avances.pdf` | **écrit, à valider** |
+| 31. Flutter et Dart (Flutter 3.50, Dart 3.14, Material 3, client HTTP, états, tests, build web) | `livres/Flutter_et_Dart.pdf` | **écrit, à valider** |
 | Hors-série. Programmer avec un assistant IA (Claude Code 2.1, Claude Sonnet, Java 17) | `livres/Programmer_avec_Claude_Code.pdf` | **écrit, à valider** |
 
 Hors série : `Java_EE_introduction_complete.pdf`, livre compagnon de l'article « A Complete Introduction to Java EE » (jessym.com).
@@ -77,6 +78,7 @@ livres/
     bibliotheque-k8s/         tome 28 : kind 1.37 (chart Helm, sondes et ressources, RBAC, Ingress et TLS, HPA et metrics-server, Jobs et CronJobs, rolling update et PDB, ConfigMap et Secret, test Helm) ; 11 tests, 9 schémas SVG, 30 scripts, chapitres/, helm/, k8s/, executer.py, sorties/
     bibliotheque-qualite/     tome 29 : Java 17 / Maven, version historique (« avant ») et version refactorisée (« propre »), Checkstyle 10.17.0, SpotBugs 4.8.6, PMD 7.7 et CPD, JaCoCo 0.8.12, SonarQube 9.9.8 dans compose.yaml (porte à cinq conditions) ; 36 tests, 11 schémas SVG, 30 scripts, qualite/, chapitres/, executer.py, sorties/
     bibliotheque-build/       tome 30 : le même projet en six modules Maven et Gradle (parent, BOM, domaine, règles, application, CLI, intégration), profils et filtrage, jar ombragé, plateforme Gradle et publication, deux consommateurs indépendants ; 34 tests, 10 schémas SVG, 30 scripts, chapitres/, outils/, executer.py, sorties/
+    bibliotheque-flutter/     tome 31 : l'application Flutter et Dart de la bibliothèque (catalogue, fiche, recherche, emprunts, alertes, veille), client HTTP et états, version « avant » mesurée puis reprise, 44 tests, 10 schémas SVG (8 insérés), 31 scripts, chapitres/, tool/ (API de démonstration), outils/ (captures Playwright), executer.py, sorties/
     bibliotheque-conteneurs/  tome 6 : api/ (l'API du tome 2 sur Oracle, Dockerfile), compose.yaml, k8s/, chapitres/chNN/*.sh, executer.py, sorties/
     bibliotheque-claude-code/ hors-série : projet/ (le cœur de la bibliothèque, 6 tests), ressources/ (test écrit d'avance, règles d'équipe, réglages, hook, skill), chapitres/, sorties/ (sessions transcrite), executer.py, outils.sh, transcrire.py
 ```
@@ -89,8 +91,9 @@ Prérequis :
 
 - JDK 17 et Maven 3.9 ;
 - Node.js 26 et npm (tome 16) ;
+- Flutter 3.50 (Dart 3.14) pour le tome 31 ; aucune cible Android ni Windows n'est nécessaire, les preuves passent par le build web ;
 - Python 3.12 avec `pip install markdown pygments pypdf pypdfium2 pillow numpy playwright` ;
-- Microsoft Edge (le chemin est dans `livres/build.py`, constante `EDGE`, à adapter hors Windows) ; les captures du tome 16 pilotent Edge via Playwright (`python -m playwright install msedge`) ;
+- Microsoft Edge (le chemin est dans `livres/build.py`, constante `EDGE`, à adapter hors Windows) ; les captures des tomes 16 et 31 pilotent Edge via Playwright (`python -m playwright install msedge`) ;
 - Docker ;
 - pour le tome UML seulement : PlantUML, via l'extension VS Code `jebbs.plantuml` (chemin du jar dans `livres/sources-uml/assemble.py`).
 
@@ -464,6 +467,16 @@ python build.py conteneurs.md Docker_et_Kubernetes.pdf
 
 **Reste à faire :** relecture et validation du tome 30.
 
+## Tome 31 : Flutter et Dart
+
+- Projet `livres/code/bibliotheque-flutter` : application Flutter 3.50.2 / Dart 3.14.2 pour le fil rouge — catalogue, fiche et recherche, emprunts et pénalités, notifications avec veille, trois onglets. Quatre couches (`domaine`, `donnees`, `etat`, `ui`), Material 3 par `package:material_ui`, client HTTP, trois `ChangeNotifier`, API de démonstration autonome sur le port 8093 (12 livres, prêts, 201/409, date fixe).
+- Dix chapitres : atelier et projet, Dart 3 (collections, motifs, asynchrone), application « avant » mesurée puis reprise, du JSON au modèle, client HTTP et conflits, catalogue et fiche, emprunt à trois états, emprunts et veille, qualité, puis livraison. Version historique de 75 lignes : 10 avertissements, code de sortie 1, aucun test ; version propre : analyse sans problème et tests verts.
+- 44 tests, tous verts ; 31 scripts joués par `executer.py`, 31 sorties réelles dans `sorties/` ; 10 schémas SVG produits (8 insérés) ; 7 captures Playwright sur le build web, dont 3 dans le livre ; 54 pages, extraits produits par `sources-flutter/assemble.py` (`@@cmd`, `@@sh`, `@@out`, `@@file`, `@@frag`, `@@fig`, `@@img`).
+- Résultats mesurés : `dart format` 34 fichiers, 0 modifié ; `flutter analyze` 0 problème ; couverture 552/624 lignes (88,5 %) sur 19 fichiers ; build web release 41 Mo, `main.dart.js` de 2 682 414 octets, icônes réduites de 99,8 % ; index servi en 2 169 octets, parcours catalogue, emprunt et retour vérifiés dans Edge.
+- Points appris à l'exécution, gardés dans le livre : l'import `material.dart` est déprécié au profit de `material_ui` ; le canvas Flutter web n'expose rien à Playwright sans `ACTIVER_SEMANTIQUE` ; l'adresse de l'API est figée par `String.fromEnvironment` à la compilation ; un double clic laisse le serveur refuser en 409, d'où le bouton désactivé avant l'appel ; `BuildContext` après `await` exige `mounted` ; `Timer.periodic` doit être annulé dans `dispose` ; la couverture compte des lignes, pas des assertions.
+
+**Reste à faire :** relecture et validation du tome 31.
+
 ## Hors-série : Programmer avec un assistant IA (Claude Code)
 
 - Projet `livres/code/bibliotheque-claude-code` : le cœur de la bibliothèque en Java 17 pur (livres, adhérents, emprunts, règles de prêt, 6 tests JUnit), puis les évolutions menées avec Claude Code : prolongation, réservations, correction d'un bogue, amendes de retard.
@@ -476,7 +489,7 @@ python build.py conteneurs.md Docker_et_Kubernetes.pdf
 
 **Suite décidée (6 décembre 2026)** à partir des livres ajoutés à `Assets/` : tome 11 Messagerie et événements (Apache Kafka, écrit), tome 12 Spring AI (écrit), puis un tome Merise (écrit), un tome Linux (écrit), et un hors-série « Programmer avec un assistant IA (Claude Code) » (écrit). Le livre sur ChatGPT ne sert que de source. Le tome 15 Sécurité (Spring Security et Keycloak) est écrit ensuite. Le tome 16 (Angular et Spring Boot, d'après Duldulao) est écrit après.
 
-**Feuille de route (9 décembre 2026)** : les tomes 17 Réseaux, 18 Observabilité, 19 Algorithmes, 20 Tests avancés, 21 Résilience, 22 DDD et architecture hexagonale, 23 Spring avancé, 24 Performance JVM, 25 Conception d'API, 26 Bases de données avancées, 27 Cloud avec LocalStack, 28 Kubernetes avancé, 29 Qualité et dette technique et 30 Maven et Gradle avancés sont écrits ; le tome 31 Flutter est planifié dans `CONSIGNES.md`.
+**Feuille de route (10 décembre 2026)** : les tomes 17 Réseaux, 18 Observabilité, 19 Algorithmes, 20 Tests avancés, 21 Résilience, 22 DDD et architecture hexagonale, 23 Spring avancé, 24 Performance JVM, 25 Conception d'API, 26 Bases de données avancées, 27 Cloud avec LocalStack, 28 Kubernetes avancé, 29 Qualité et dette technique, 30 Maven et Gradle avancés et 31 Flutter et Dart sont écrits ; aucun tome suivant n'est planifié à ce jour.
 
 **Règles retenues :**
 

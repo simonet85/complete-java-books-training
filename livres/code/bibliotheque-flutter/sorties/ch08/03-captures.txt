@@ -1,0 +1,6 @@
+emprunts : Back | Mes emprunts | Pénalités dues : 4,50 € | Rendre | Rendre
+capture : sorties\ch08\03-emprunts.png
+alertes : Back | Notifications | « Les Misérables » est à rendre avant le 14 déc. Échéance proche · 14 déc. 2026 | « L'Étranger » : 9 jours de retard Retard · 1 déc. 2026 | Awa Koné : 2 emprunts en cours Information · 10 déc. 2026
+capture : sorties\ch08\04-alertes.png
+après le retour : Back | Mes emprunts | Pénalités dues : 4,50 € | Rendre | Les Misérables Du 23 nov. 2026 au 14 déc. 2026 Rendu le 10 déc. 2026 | « Les Misérables » est rendu
+capture : sorties\ch08\05-retour.png

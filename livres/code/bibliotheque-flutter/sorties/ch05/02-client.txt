@@ -1,0 +1,9 @@
+tests : 7 réussis, 0 échecs, 0 ignorés
+durée : 2.0 s
+   liste les livres et transmet la recherche
+   traduit un 404 et son ProblemDetail
+   traduit un 409 d'emprunt
+   refuse une réponse qui n'est pas du JSON
+   abandonne après le délai
+   lit les pénalités et les notifications
+   signale une API injoignable

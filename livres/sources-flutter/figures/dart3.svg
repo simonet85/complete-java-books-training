@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="340" viewBox="0 0 820 340" role="img">
+<defs>
+<marker id="d3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f3a5f"/></marker>
+<marker id="d3-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9472b"/></marker>
+<marker id="d3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9b4f"/></marker>
+<marker id="d3-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f7ed8"/></marker>
+<marker id="d3-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c26a00"/></marker>
+<marker id="d3-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7b4bb3"/></marker>
+<marker id="d3-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c79a12"/></marker>
+<marker id="d3-y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a96a3"/></marker>
+</defs>
+<rect x="0.0" y="0.0" width="820.0" height="340.0" rx="8" fill="#f4f5f7" stroke="#f4f5f7" stroke-width="0"/>
+<text x="410.0" y="28.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0f3a5f" font-weight="700" text-anchor="middle">Dart 3 : quatre outils qui simplifient le projet</text>
+<rect x="20.0" y="52.0" width="182.0" height="190.0" rx="8" fill="#ffffff" stroke="#0f3a5f" stroke-width="1.7"/>
+<text x="111.0" y="76.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#0f3a5f" font-weight="700" text-anchor="middle">records</text>
+<text x="111.0" y="102.0" font-family="Consolas, 'Courier New', monospace" font-size="8.0" fill="#1f2328" font-weight="600" text-anchor="middle">({String titre,</text>
+<text x="111.0" y="117.0" font-family="Consolas, 'Courier New', monospace" font-size="8.0" fill="#1f2328" font-weight="600" text-anchor="middle">int annee})</text>
+<text x="111.0" y="148.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" fill="#8a96a3" font-weight="400" text-anchor="middle">déstructuration</text>
+<text x="111.0" y="168.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" fill="#8a96a3" font-weight="400" text-anchor="middle">champs nommés</text>
+<text x="111.0" y="188.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" fill="#8a96a3" font-weight="400" text-anchor="middle">sans classe</text>
+<line x1="36.0" y1="205.0" x2="186.0" y2="205.0" stroke="#e6eef6" stroke-width="1.2"/>
+<rect x="216.0" y="52.0" width="182.0" height="190.0" rx="8" fill="#ffffff" stroke="#c26a00" stroke-width="1.7"/>
+<text x="307.0" y="76.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#c26a00" font-weight="700" text-anchor="middle">sealed</text>
+<text x="307.0" y="102.0" font-family="Consolas, 'Courier New', monospace" font-size="8.0" fill="#1f2328" font-weight="600" text-anchor="middle">sealed class Etat</text>
+<text x="307.0" y="148.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" fill="#8a96a3" font-weight="400" text-anchor="middle">switch exhaustif</text>
+<text x="307.0" y="168.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" fill="#8a96a3" font-weight="400" text-anchor="middle">pas de else</text>
+<text x="307.0" y="188.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" fill="#8a96a3" font-weight="400" text-anchor="middle">le compilateur vérifie</text>
+<line x1="232.0" y1="205.0" x2="382.0" y2="205.0" stroke="#e6eef6" stroke-width="1.2"/>
+<rect x="412.0" y="52.0" width="182.0" height="190.0" rx="8" fill="#ffffff" stroke="#2e9b4f" stroke-width="1.7"/>
+<text x="503.0" y="76.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#2e9b4f" font-weight="700" text-anchor="middle">null safety</text>
+<text x="503.0" y="102.0" font-family="Consolas, 'Courier New', monospace" font-size="8.0" fill="#1f2328" font-weight="600" text-anchor="middle">String? genre</text>
+<text x="503.0" y="148.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" fill="#8a96a3" font-weight="400" text-anchor="middle">annee est int</text>
+<text x="503.0" y="168.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" fill="#8a96a3" font-weight="400" text-anchor="middle">?? valeur par défaut</text>
+<text x="503.0" y="188.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" fill="#8a96a3" font-weight="400" text-anchor="middle">pas de null imprévu</text>
+<line x1="428.0" y1="205.0" x2="578.0" y2="205.0" stroke="#e6eef6" stroke-width="1.2"/>
+<rect x="608.0" y="52.0" width="182.0" height="190.0" rx="8" fill="#ffffff" stroke="#7b4bb3" stroke-width="1.7"/>
+<text x="699.0" y="76.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#7b4bb3" font-weight="700" text-anchor="middle">async</text>
+<text x="699.0" y="102.0" font-family="Consolas, 'Courier New', monospace" font-size="8.0" fill="#1f2328" font-weight="600" text-anchor="middle">Future.wait([...])</text>
+<text x="699.0" y="148.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" fill="#8a96a3" font-weight="400" text-anchor="middle">Stream async*</text>
+<text x="699.0" y="168.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" fill="#8a96a3" font-weight="400" text-anchor="middle">await / yield</text>
+<text x="699.0" y="188.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" fill="#8a96a3" font-weight="400" text-anchor="middle">try / on FormatException</text>
+<line x1="624.0" y1="205.0" x2="774.0" y2="205.0" stroke="#e6eef6" stroke-width="1.2"/>
+<text x="410.0" y="278.0" font-family="Segoe UI, Arial, sans-serif" font-size="9.0" fill="#0f3a5f" font-weight="600" text-anchor="middle">Collections, motifs et asynchronisme : les modèles et les états du projet en vivent.</text>
+<text x="410.0" y="302.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" fill="#8a96a3" font-weight="400" text-anchor="middle">exemples/dart/collections.dart et async.dart, exécutés au chapitre 1.</text>
+<text x="410.0" y="324.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" fill="#8a96a3" font-weight="400" text-anchor="middle">Aucun de ces outils n'exige une bibliothèque externe.</text>
+</svg>

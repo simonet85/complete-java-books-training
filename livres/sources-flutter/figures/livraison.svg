@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="340" viewBox="0 0 840 340" role="img">
+<defs>
+<marker id="li-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f3a5f"/></marker>
+<marker id="li-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9472b"/></marker>
+<marker id="li-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9b4f"/></marker>
+<marker id="li-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f7ed8"/></marker>
+<marker id="li-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c26a00"/></marker>
+<marker id="li-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7b4bb3"/></marker>
+<marker id="li-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c79a12"/></marker>
+<marker id="li-y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a96a3"/></marker>
+</defs>
+<rect x="0.0" y="0.0" width="840.0" height="340.0" rx="8" fill="#f4f5f7" stroke="#f4f5f7" stroke-width="0"/>
+<text x="420.0" y="28.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0f3a5f" font-weight="700" text-anchor="middle">Du build au navigateur, puis au téléphone</text>
+<rect x="20.0" y="52.0" width="215.0" height="118.0" rx="8" fill="#ffffff" stroke="#0f3a5f" stroke-width="1.7"/>
+<text x="127.0" y="76.0" font-family="Consolas, 'Courier New', monospace" font-size="9.2" fill="#0f3a5f" font-weight="700" text-anchor="middle">flutter build web</text>
+<text x="127.0" y="96.0" font-family="Consolas, 'Courier New', monospace" font-size="8.0" fill="#1f2328" font-weight="400" text-anchor="middle">--release</text>
+<text x="127.0" y="114.0" font-family="Consolas, 'Courier New', monospace" font-size="8.0" fill="#1f2328" font-weight="400" text-anchor="middle">--dart-define</text>
+<text x="127.0" y="140.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.6" fill="#8a96a3" font-weight="400" text-anchor="middle">API et sémantique figées</text>
+<text x="127.0" y="156.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.4" fill="#8a96a3" font-weight="400" text-anchor="middle">au moment de la compilation</text>
+<line x1="237.0" y1="111.0" x2="273.0" y2="111.0" stroke="#0f3a5f" stroke-width="1.8" marker-end="url(#li-a)"/>
+<rect x="275.0" y="52.0" width="190.0" height="118.0" rx="8" fill="#ffffff" stroke="#2e9b4f" stroke-width="1.7"/>
+<text x="370.0" y="76.0" font-family="Consolas, 'Courier New', monospace" font-size="9.2" fill="#2e9b4f" font-weight="700" text-anchor="middle">build/web</text>
+<text x="370.0" y="100.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.6" fill="#1f2328" font-weight="400" text-anchor="middle">41 Mo au total</text>
+<text x="370.0" y="120.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.2" fill="#8a96a3" font-weight="400" text-anchor="middle">main.dart.js : 2 682 414 octets</text>
+<text x="370.0" y="142.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.4" fill="#8a96a3" font-weight="400" text-anchor="middle">icônes réduites de 99,8 %</text>
+<line x1="467.0" y1="111.0" x2="503.0" y2="111.0" stroke="#0f3a5f" stroke-width="1.8" marker-end="url(#li-a)"/>
+<rect x="505.0" y="52.0" width="175.0" height="118.0" rx="8" fill="#ffffff" stroke="#2f7ed8" stroke-width="1.7"/>
+<text x="592.0" y="76.0" font-family="Consolas, 'Courier New', monospace" font-size="9.2" fill="#2f7ed8" font-weight="700" text-anchor="middle">http.server</text>
+<text x="592.0" y="100.0" font-family="Consolas, 'Courier New', monospace" font-size="8.0" fill="#1f2328" font-weight="400" text-anchor="middle">127.0.0.1:8094</text>
+<text x="592.0" y="124.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.8" fill="#8a96a3" font-weight="400" text-anchor="middle">fichiers statiques</text>
+<text x="592.0" y="142.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.6" fill="#8a96a3" font-weight="400" text-anchor="middle">aucun serveur Dart</text>
+<line x1="682.0" y1="111.0" x2="718.0" y2="111.0" stroke="#0f3a5f" stroke-width="1.8" marker-end="url(#li-a)"/>
+<rect x="720.0" y="52.0" width="105.0" height="118.0" rx="8" fill="#ffffff" stroke="#c26a00" stroke-width="1.7"/>
+<text x="772.0" y="76.0" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#c26a00" font-weight="700" text-anchor="middle">Edge</text>
+<text x="772.0" y="98.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.0" fill="#1f2328" font-weight="400" text-anchor="middle">430 × 932</text>
+<text x="772.0" y="118.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.6" fill="#8a96a3" font-weight="400" text-anchor="middle">Playwright</text>
+<text x="772.0" y="136.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.6" fill="#8a96a3" font-weight="400" text-anchor="middle">7 captures</text>
+<rect x="505.0" y="210.0" width="175.0" height="70.0" rx="8" fill="#ffffff" stroke="#7b4bb3" stroke-width="1.7"/>
+<text x="592.0" y="234.0" font-family="Consolas, 'Courier New', monospace" font-size="9.2" fill="#7b4bb3" font-weight="700" text-anchor="middle">API :8093</text>
+<text x="592.0" y="254.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.8" fill="#1f2328" font-weight="400" text-anchor="middle">12 livres · CORS</text>
+<text x="592.0" y="270.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.4" fill="#8a96a3" font-weight="400" text-anchor="middle">état remis à zéro</text>
+<line x1="682.0" y1="235.0" x2="760.0" y2="174.0" stroke="#7b4bb3" stroke-width="1.6" marker-end="url(#li-p)"/>
+<text x="736.0" y="210.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.2" fill="#7b4bb3" font-weight="600" text-anchor="start">JSON</text>
+<text x="420.0" y="312.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" fill="#1f2328" font-weight="600" text-anchor="middle">Le même build sert un téléphone : rien n'est codé pour le navigateur.</text>
+<text x="420.0" y="332.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.8" fill="#8a96a3" font-weight="400" text-anchor="middle">Android et Windows ne sont pas mesurés ici : aucun appareil, pas de Visual Studio.</text>
+</svg>

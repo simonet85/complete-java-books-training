@@ -1,0 +1,3 @@
+tests : 1 réussi, 0 échecs, 0 ignorés
+durée : 2.8 s
+   la veille recharge les notifications après trente secondes

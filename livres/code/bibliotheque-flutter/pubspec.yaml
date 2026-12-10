@@ -1,0 +1,21 @@
+name: bibliotheque_mobile
+description: Application mobile de la bibliothèque du fil rouge (tome 31).
+publish_to: none
+version: 1.1.0+31
+
+environment:
+  sdk: ^3.9.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.0
+  material_ui: ^1.13.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true

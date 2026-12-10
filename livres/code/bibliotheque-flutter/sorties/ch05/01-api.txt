@@ -1,0 +1,17 @@
+recherche « etranger » (sans accent) :
+[
+    {
+        "isbn": "9782070360024",
+        "titre": "L'Étranger",
+        "auteur": "Albert Camus",
+        "genre": "roman",
+        "annee": 1942,
+        "disponible": false
+    }
+]
+
+pénalités du membre 1 :
+{
+    "idMembre": 1,
+    "montant": 4.5
+}

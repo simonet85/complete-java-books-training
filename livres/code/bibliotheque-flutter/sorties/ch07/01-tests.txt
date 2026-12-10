@@ -1,0 +1,3 @@
+tests : 1 réussi, 0 échecs, 0 ignorés
+durée : 3.4 s
+   emprunte un livre et rafraîchit le catalogue
