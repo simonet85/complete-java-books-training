@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="380" viewBox="0 0 820 380" role="img">
+<defs>
+<marker id="pu-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f3a5f"/></marker>
+<marker id="pu-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9472b"/></marker>
+<marker id="pu-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9b4f"/></marker>
+<marker id="pu-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f7ed8"/></marker>
+<marker id="pu-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c26a00"/></marker>
+<marker id="pu-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7b4bb3"/></marker>
+<marker id="pu-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c79a12"/></marker>
+<marker id="pu-y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a96a3"/></marker>
+</defs>
+<rect x="0.0" y="0.0" width="820.0" height="380.0" rx="8" fill="#f4f5f7" stroke="#f4f5f7" stroke-width="0"/>
+<text x="410.0" y="28.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0f3a5f" font-weight="700" text-anchor="middle">Publier, puis consommer : deux dépôts locaux</text>
+<rect x="295.0" y="50.0" width="230.0" height="68.0" rx="8" fill="#ffffff" stroke="#2e9b4f" stroke-width="1.8"/>
+<text x="410.0" y="76.0" font-family="Consolas, 'Courier New', monospace" font-size="8.6" fill="#2e9b4f" font-weight="700" text-anchor="middle">mvn install · gw publish</text>
+<text x="410.0" y="96.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.4" fill="#8a96a3" font-weight="400" text-anchor="middle">5 coordonnées + métadonnées</text>
+<line x1="380.0" y1="120.0" x2="240.0" y2="170.0" stroke="#2e9b4f" stroke-width="1.8" marker-end="url(#pu-g)"/>
+<line x1="440.0" y1="120.0" x2="580.0" y2="170.0" stroke="#2f7ed8" stroke-width="1.8" marker-end="url(#pu-b)"/>
+<rect x="30.0" y="175.0" width="300.0" height="95.0" rx="8" fill="#ffffff" stroke="#2e9b4f" stroke-width="1.6"/>
+<text x="180.0" y="200.0" font-family="Consolas, 'Courier New', monospace" font-size="9.0" fill="#2e9b4f" font-weight="700" text-anchor="middle">~/.m2/repository</text>
+<text x="180.0" y="221.0" font-family="Consolas, 'Courier New', monospace" font-size="8.0" fill="#8a96a3" font-weight="400" text-anchor="middle">bibliotheque-bom</text>
+<text x="180.0" y="238.0" font-family="Consolas, 'Courier New', monospace" font-size="8.0" fill="#8a96a3" font-weight="400" text-anchor="middle">bibliotheque-application</text>
+<text x="180.0" y="255.0" font-family="Consolas, 'Courier New', monospace" font-size="8.0" fill="#8a96a3" font-weight="400" text-anchor="middle">bibliotheque-cli</text>
+<rect x="490.0" y="175.0" width="300.0" height="95.0" rx="8" fill="#ffffff" stroke="#2f7ed8" stroke-width="1.6"/>
+<text x="640.0" y="200.0" font-family="Consolas, 'Courier New', monospace" font-size="9.0" fill="#2f7ed8" font-weight="700" text-anchor="middle">build/repo-gradle</text>
+<text x="640.0" y="221.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.0" fill="#8a96a3" font-weight="400" text-anchor="middle">POM + .module + checksums</text>
+<text x="640.0" y="238.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.0" fill="#8a96a3" font-weight="400" text-anchor="middle">générés par maven-publish</text>
+<text x="640.0" y="255.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.0" fill="#8a96a3" font-weight="400" text-anchor="middle">5 coordonnées bibliotheque-*</text>
+<rect x="100.0" y="300.0" width="280.0" height="55.0" rx="8" fill="#ffffff" stroke="#c26a00" stroke-width="1.6"/>
+<text x="240.0" y="324.0" font-family="Segoe UI, Arial, sans-serif" font-size="9.0" fill="#c26a00" font-weight="700" text-anchor="middle">consommateur Maven</text>
+<text x="240.0" y="342.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.6" fill="#8a96a3" font-weight="400" text-anchor="middle">import du BOM · aucune version</text>
+<rect x="440.0" y="300.0" width="280.0" height="55.0" rx="8" fill="#ffffff" stroke="#7b4bb3" stroke-width="1.6"/>
+<text x="580.0" y="324.0" font-family="Segoe UI, Arial, sans-serif" font-size="9.0" fill="#7b4bb3" font-weight="700" text-anchor="middle">consommateur Gradle</text>
+<text x="580.0" y="342.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.6" fill="#8a96a3" font-weight="400" text-anchor="middle">platform(...) · aucune version</text>
+<line x1="180.0" y1="272.0" x2="240.0" y2="297.0" stroke="#2e9b4f" stroke-width="1.5" marker-end="url(#pu-g)"/>
+<line x1="640.0" y1="272.0" x2="580.0" y2="297.0" stroke="#2f7ed8" stroke-width="1.5" marker-end="url(#pu-b)"/>
+</svg>

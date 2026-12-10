@@ -1,0 +1,26 @@
+plugins {
+    id 'java-platform'
+    id 'maven-publish'
+}
+
+javaPlatform {
+    allowDependencies()
+}
+
+dependencies {
+    api platform(libs.junit.bom)
+    constraints {
+        api libs.commons.lang3
+        api project(':bibliotheque-domaine')
+        api project(':bibliotheque-regles')
+        api project(':bibliotheque-application')
+    }
+}
+
+publishing {
+    publications {
+        maven(MavenPublication) {
+            from components.javaPlatform
+        }
+    }
+}

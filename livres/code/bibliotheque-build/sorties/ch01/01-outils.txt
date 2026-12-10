@@ -1,0 +1,36 @@
+== Outils disponibles ==
+
+java version "17.0.12" 2024-07-16 LTS
+Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)
+Maven home: C:\apache-maven-3.9.16
+Java version: 17.0.12, vendor: Oracle Corporation, runtime: C:\Program Files\Java\jdk-17
+
+------------------------------------------------------------
+Gradle 9.5.0
+------------------------------------------------------------
+
+Build time:    2026-04-28 12:05:30 UTC
+Revision:      3fe117d68f3907790f3809f121aa36303a9151f8
+
+Python 3.12.10
+
+== Fichiers de build du dépôt ==
+
+./application/build.gradle
+./application/pom.xml
+./bom/build.gradle
+./bom/pom.xml
+./build.gradle
+./cli/build.gradle
+./cli/pom.xml
+./consommateur-gradle/build.gradle
+./consommateur-gradle/settings.gradle
+./consommateur/pom.xml
+./domaine/build.gradle
+./domaine/pom.xml
+./integration/build.gradle
+./integration/pom.xml
+./pom.xml
+./regles/build.gradle
+./regles/pom.xml
+./settings.gradle

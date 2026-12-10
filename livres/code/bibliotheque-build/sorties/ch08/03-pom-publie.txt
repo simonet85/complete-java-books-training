@@ -1,0 +1,18 @@
+== POM publié du BOM ==
+
+projet          : fr.exemple.bibliotheque:bibliotheque-bom:1.0.0 (pom)
+dependencyManagement :
+  org.apache.commons:commons-lang3 (3.17.0)
+  fr.exemple.bibliotheque:bibliotheque-domaine (1.0.0)
+  fr.exemple.bibliotheque:bibliotheque-regles (1.0.0)
+  fr.exemple.bibliotheque:bibliotheque-application (1.0.0)
+  org.junit:junit-bom (5.11.4, type=pom, scope=import)
+
+== POM publié de l'application ==
+
+projet          : fr.exemple.bibliotheque:bibliotheque-application:1.0.0 (jar)
+dependencyManagement :
+  fr.exemple.bibliotheque:bibliotheque-bom (1.0.0, type=pom, scope=import)
+dependencies :
+  fr.exemple.bibliotheque:bibliotheque-domaine:1.0.0 (compile)
+  fr.exemple.bibliotheque:bibliotheque-regles:1.0.0 (compile)

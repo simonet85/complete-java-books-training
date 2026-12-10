@@ -1,0 +1,25 @@
+== Construction complète sans tests ==
+
+[INFO] Building Bibliotheque - parent 1.0.0                               [1/7]
+[INFO] Building Bibliotheque - BOM 1.0.0                                  [2/7]
+[INFO] Building Bibliotheque - domaine 1.0.0                              [3/7]
+[INFO] Building jar: C:\Users\DELL\Projets\COMPLETE_INTRODUCTION_JAVA_EE\livres\code\bibliotheque-build\domaine\target\bibliotheque-domaine-1.0.0.jar
+[INFO] Building Bibliotheque - regles 1.0.0                               [4/7]
+[INFO] Building jar: C:\Users\DELL\Projets\COMPLETE_INTRODUCTION_JAVA_EE\livres\code\bibliotheque-build\regles\target\bibliotheque-regles-1.0.0.jar
+[INFO] Building Bibliotheque - application 1.0.0                          [5/7]
+[INFO] Building jar: C:\Users\DELL\Projets\COMPLETE_INTRODUCTION_JAVA_EE\livres\code\bibliotheque-build\application\target\bibliotheque-application-1.0.0.jar
+[INFO] Building Bibliotheque - cli 1.0.0                                  [6/7]
+[INFO] Building jar: C:\Users\DELL\Projets\COMPLETE_INTRODUCTION_JAVA_EE\livres\code\bibliotheque-build\cli\target\bibliotheque-cli-1.0.0.jar
+[INFO] Building Bibliotheque - tests d'integration 1.0.0                  [7/7]
+[INFO] Building jar: C:\Users\DELL\Projets\COMPLETE_INTRODUCTION_JAVA_EE\livres\code\bibliotheque-build\integration\target\bibliotheque-integration-1.0.0.jar
+[INFO] BUILD SUCCESS
+[INFO] Total time:  6.791 s
+
+== Jars produits ==
+
+    6772  ./application/target/bibliotheque-application-1.0.0.jar
+  693640  ./cli/target/bibliotheque-cli-1.0.0.jar
+    6012  ./cli/target/original-bibliotheque-cli-1.0.0.jar
+    7145  ./domaine/target/bibliotheque-domaine-1.0.0.jar
+    1826  ./integration/target/bibliotheque-integration-1.0.0.jar
+    3156  ./regles/target/bibliotheque-regles-1.0.0.jar

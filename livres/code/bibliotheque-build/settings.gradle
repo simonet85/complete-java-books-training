@@ -1,0 +1,21 @@
+rootProject.name = 'bibliotheque-build'
+
+dependencyResolutionManagement {
+    repositories {
+        mavenCentral()
+    }
+}
+
+include ':bibliotheque-bom',
+        ':bibliotheque-domaine',
+        ':bibliotheque-regles',
+        ':bibliotheque-application',
+        ':bibliotheque-cli',
+        ':bibliotheque-integration'
+
+project(':bibliotheque-bom').projectDir = file('bom')
+project(':bibliotheque-domaine').projectDir = file('domaine')
+project(':bibliotheque-regles').projectDir = file('regles')
+project(':bibliotheque-application').projectDir = file('application')
+project(':bibliotheque-cli').projectDir = file('cli')
+project(':bibliotheque-integration').projectDir = file('integration')

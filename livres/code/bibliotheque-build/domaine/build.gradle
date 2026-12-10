@@ -1,0 +1,18 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+}
+
+dependencies {
+    implementation platform(project(':bibliotheque-bom'))
+    testImplementation libs.junit.jupiter
+    testImplementation platform(project(':bibliotheque-bom'))
+}
+
+publishing {
+    publications {
+        maven(MavenPublication) {
+            from components.java
+        }
+    }
+}

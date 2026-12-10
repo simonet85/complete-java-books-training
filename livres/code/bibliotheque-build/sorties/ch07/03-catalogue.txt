@@ -1,0 +1,28 @@
+== Version retenue pour commons-lang3 (CLI, runtime) ==
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.5.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Task :bibliotheque-cli:dependencyInsight
+org.apache.commons:commons-lang3:3.17.0 (by constraint)
+  Variant runtime:
+    | Attribute Name                 | Provided     | Requested    |
+    |--------------------------------|--------------|--------------|
+    | org.gradle.status              | release      |              |
+    | org.gradle.category            | library      | library      |
+    | org.gradle.libraryelements     | jar          | jar          |
+    | org.gradle.usage               | java-runtime | java-runtime |
+    | org.gradle.dependency.bundling |              | external     |
+    | org.gradle.jvm.environment     |              | standard-jvm |
+    | org.gradle.jvm.version         |              | 17           |
+
+org.apache.commons:commons-lang3:3.17.0
++--- project :bibliotheque-bom
+|    +--- runtimeClasspath
+|    +--- project :bibliotheque-application
+|    |    +--- runtimeClasspath
+|    |    \--- project :bibliotheque-bom (*)
+|    +--- project :bibliotheque-regles
+|    |    +--- project :bibliotheque-application (*)
+|    |    \--- project :bibliotheque-bom (*)
+|    \--- project :bibliotheque-domaine

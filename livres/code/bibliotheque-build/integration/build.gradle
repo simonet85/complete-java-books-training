@@ -1,0 +1,13 @@
+plugins {
+    id 'java'
+}
+
+dependencies {
+    testImplementation platform(project(':bibliotheque-bom'))
+    testImplementation project(':bibliotheque-application')
+    testImplementation libs.junit.jupiter
+}
+
+tasks.named('test') {
+    include '**/*IT.class'
+}

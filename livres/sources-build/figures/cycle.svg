@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img">
+<defs>
+<marker id="cy-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f3a5f"/></marker>
+<marker id="cy-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9472b"/></marker>
+<marker id="cy-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9b4f"/></marker>
+<marker id="cy-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f7ed8"/></marker>
+<marker id="cy-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c26a00"/></marker>
+<marker id="cy-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7b4bb3"/></marker>
+<marker id="cy-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c79a12"/></marker>
+<marker id="cy-y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a96a3"/></marker>
+</defs>
+<rect x="0.0" y="0.0" width="900.0" height="300.0" rx="8" fill="#f4f5f7" stroke="#f4f5f7" stroke-width="0"/>
+<text x="450.0" y="28.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0f3a5f" font-weight="700" text-anchor="middle">Le cycle de vie Maven et les plugins du projet</text>
+<rect x="20.0" y="60.0" width="130.0" height="52.0" rx="8" fill="#ffffff" stroke="#0f3a5f" stroke-width="1.7"/>
+<text x="85.0" y="82.0" font-family="Consolas, 'Courier New', monospace" font-size="9.0" fill="#0f3a5f" font-weight="700" text-anchor="middle">validate</text>
+<text x="85.0" y="99.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.4" fill="#8a96a3" font-weight="400" text-anchor="middle">enforcer</text>
+<line x1="152.0" y1="86.0" x2="163.0" y2="86.0" stroke="#0f3a5f" stroke-width="1.6" marker-end="url(#cy-a)"/>
+<rect x="28.0" y="140.0" width="114.0" height="70.0" rx="6" fill="#e6eef6" stroke="#e6eef6" stroke-width="0"/>
+<text x="85.0" y="164.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.4" fill="#1f2328" font-weight="400" text-anchor="middle">Java 17 · Maven 3.9</text>
+<text x="85.0" y="179.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.4" fill="#1f2328" font-weight="400" text-anchor="middle">convergence</text>
+<rect x="166.0" y="60.0" width="130.0" height="52.0" rx="8" fill="#ffffff" stroke="#0f3a5f" stroke-width="1.7"/>
+<text x="231.0" y="82.0" font-family="Consolas, 'Courier New', monospace" font-size="9.0" fill="#0f3a5f" font-weight="700" text-anchor="middle">compile</text>
+<text x="231.0" y="99.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.4" fill="#8a96a3" font-weight="400" text-anchor="middle">compiler</text>
+<line x1="298.0" y1="86.0" x2="309.0" y2="86.0" stroke="#0f3a5f" stroke-width="1.6" marker-end="url(#cy-a)"/>
+<rect x="174.0" y="140.0" width="114.0" height="70.0" rx="6" fill="#e6eef6" stroke="#e6eef6" stroke-width="0"/>
+<text x="231.0" y="164.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.4" fill="#1f2328" font-weight="400" text-anchor="middle">release 17</text>
+<text x="231.0" y="179.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.4" fill="#1f2328" font-weight="400" text-anchor="middle">UTF-8</text>
+<rect x="312.0" y="60.0" width="130.0" height="52.0" rx="8" fill="#ffffff" stroke="#0f3a5f" stroke-width="1.7"/>
+<text x="377.0" y="82.0" font-family="Consolas, 'Courier New', monospace" font-size="9.0" fill="#0f3a5f" font-weight="700" text-anchor="middle">test</text>
+<text x="377.0" y="99.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.4" fill="#8a96a3" font-weight="400" text-anchor="middle">surefire</text>
+<line x1="444.0" y1="86.0" x2="455.0" y2="86.0" stroke="#0f3a5f" stroke-width="1.6" marker-end="url(#cy-a)"/>
+<rect x="320.0" y="140.0" width="114.0" height="70.0" rx="6" fill="#e6eef6" stroke="#e6eef6" stroke-width="0"/>
+<text x="377.0" y="164.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.4" fill="#1f2328" font-weight="400" text-anchor="middle">32 tests</text>
+<text x="377.0" y="179.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.4" fill="#1f2328" font-weight="400" text-anchor="middle">unitaires</text>
+<rect x="458.0" y="60.0" width="130.0" height="52.0" rx="8" fill="#ffffff" stroke="#0f3a5f" stroke-width="1.7"/>
+<text x="523.0" y="82.0" font-family="Consolas, 'Courier New', monospace" font-size="9.0" fill="#0f3a5f" font-weight="700" text-anchor="middle">package</text>
+<text x="523.0" y="99.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.4" fill="#8a96a3" font-weight="400" text-anchor="middle">jar + shade</text>
+<line x1="590.0" y1="86.0" x2="601.0" y2="86.0" stroke="#0f3a5f" stroke-width="1.6" marker-end="url(#cy-a)"/>
+<rect x="466.0" y="140.0" width="114.0" height="70.0" rx="6" fill="#e6eef6" stroke="#e6eef6" stroke-width="0"/>
+<text x="523.0" y="164.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.4" fill="#1f2328" font-weight="400" text-anchor="middle">jars</text>
+<text x="523.0" y="179.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.4" fill="#1f2328" font-weight="400" text-anchor="middle">+ jar exécutable</text>
+<rect x="604.0" y="60.0" width="130.0" height="52.0" rx="8" fill="#ffffff" stroke="#0f3a5f" stroke-width="1.7"/>
+<text x="669.0" y="82.0" font-family="Consolas, 'Courier New', monospace" font-size="9.0" fill="#0f3a5f" font-weight="700" text-anchor="middle">verify</text>
+<text x="669.0" y="99.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.4" fill="#8a96a3" font-weight="400" text-anchor="middle">failsafe + jacoco</text>
+<line x1="736.0" y1="86.0" x2="747.0" y2="86.0" stroke="#0f3a5f" stroke-width="1.6" marker-end="url(#cy-a)"/>
+<rect x="612.0" y="140.0" width="114.0" height="70.0" rx="6" fill="#e6eef6" stroke="#e6eef6" stroke-width="0"/>
+<text x="669.0" y="164.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.4" fill="#1f2328" font-weight="400" text-anchor="middle">2 tests IT</text>
+<text x="669.0" y="179.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.4" fill="#1f2328" font-weight="400" text-anchor="middle">96,1 % lignes</text>
+<rect x="750.0" y="60.0" width="130.0" height="52.0" rx="8" fill="#ffffff" stroke="#0f3a5f" stroke-width="1.7"/>
+<text x="815.0" y="82.0" font-family="Consolas, 'Courier New', monospace" font-size="9.0" fill="#0f3a5f" font-weight="700" text-anchor="middle">install</text>
+<text x="815.0" y="99.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.4" fill="#8a96a3" font-weight="400" text-anchor="middle">install</text>
+<rect x="758.0" y="140.0" width="114.0" height="70.0" rx="6" fill="#e6eef6" stroke="#e6eef6" stroke-width="0"/>
+<text x="815.0" y="164.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.4" fill="#1f2328" font-weight="400" text-anchor="middle">dépôt local</text>
+<text x="815.0" y="179.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.4" fill="#1f2328" font-weight="400" text-anchor="middle">~/.m2</text>
+<text x="450.0" y="250.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" fill="#d9472b" font-weight="600" text-anchor="middle">Chaque phase peut échouer : c'est une porte, pas une suite de suggestions.</text>
+<text x="450.0" y="272.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" fill="#8a96a3" font-weight="400" text-anchor="middle">verify ajoute les tests d'intégration et le rapport de couverture ; install publie dans le dépôt local.</text>
+</svg>

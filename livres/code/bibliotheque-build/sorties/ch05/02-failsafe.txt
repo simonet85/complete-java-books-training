@@ -1,0 +1,44 @@
+== mvn verify : Failsafe ajoute les tests d'intégration ==
+
+[INFO] --- surefire:3.5.2:test (default-test) @ bibliotheque-domaine ---
+[INFO] Running fr.exemple.bibliotheque.domaine.CatalogueTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.141 s -- in fr.exemple.bibliotheque.domaine.CatalogueTest
+[INFO] Running fr.exemple.bibliotheque.domaine.IsbnTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in fr.exemple.bibliotheque.domaine.IsbnTest
+[INFO] Running fr.exemple.bibliotheque.domaine.LivreTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in fr.exemple.bibliotheque.domaine.LivreTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0
+[INFO] --- surefire:3.5.2:test (default-test) @ bibliotheque-regles ---
+[INFO] Running fr.exemple.bibliotheque.regles.ReglesPretTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.106 s -- in fr.exemple.bibliotheque.regles.ReglesPretTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] --- surefire:3.5.2:test (default-test) @ bibliotheque-application ---
+[INFO] Running fr.exemple.bibliotheque.application.BilanTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.131 s -- in fr.exemple.bibliotheque.application.BilanTest
+[INFO] Running fr.exemple.bibliotheque.application.ServiceEmpruntTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in fr.exemple.bibliotheque.application.ServiceEmpruntTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0
+[INFO] --- surefire:3.5.2:test (default-test) @ bibliotheque-cli ---
+[INFO] Running fr.exemple.bibliotheque.cli.BuildInfoTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.080 s -- in fr.exemple.bibliotheque.cli.BuildInfoTest
+[INFO] Running fr.exemple.bibliotheque.cli.MainTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.048 s -- in fr.exemple.bibliotheque.cli.MainTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+[INFO] --- surefire:3.5.2:test (default-test) @ bibliotheque-integration ---
+[INFO] --- failsafe:3.5.2:integration-test (default) @ bibliotheque-integration ---
+[INFO] Running fr.exemple.bibliotheque.integration.ParcoursIT
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.142 s -- in fr.exemple.bibliotheque.integration.ParcoursIT
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] --- failsafe:3.5.2:verify (default) @ bibliotheque-integration ---
+[INFO] BUILD SUCCESS
+
+
+== Synthèse Surefire + Failsafe ==
+
+module         nature       tests echecs ignores
+application    unitaire         9      0       0
+cli            unitaire         3      0       0
+domaine        unitaire        15      0       0
+integration    integration      2      0       0
+regles         unitaire         5      0       0
+TOTAL                          34      0       0

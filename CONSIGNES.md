@@ -172,6 +172,18 @@ Ce fichier sert de point de reprise : état du dépôt, méthode à respecter, i
 
 **Reste à faire :** relecture et validation du tome 29.
 
+## Tome 30 écrit : Maven et Gradle avancés
+
+**Sujet :** décrire le même projet en six modules avec Maven et Gradle, fixer les versions par BOM, adapter le build par profil, produire un jar exécutable, publier des métadonnées et les vérifier avec deux consommateurs indépendants.
+
+- Projet `livres/code/bibliotheque-build` : Java 17 ; six modules (bom, domaine, règles, application, cli, integration), un parent agrégateur Maven, un build Gradle avec wrapper 9.5.0, projets nommés et catalogue `libs.versions.toml` ; enforcer 3.5.0, compiler 3.13.0, Surefire/Failsafe 3.5.2, jar 3.4.2, shade 3.6.0, JaCoCo 0.8.12, JUnit 5.11.4 ; deux consommateurs (`consommateur`, `consommateur-gradle`) et un exemple historique de convergence.
+- Dix chapitres ; 30 scripts joués par `executer.py`, 30 sorties réelles dans `sorties/` ; la campagne construit avec les deux outils, publie, puis consomme depuis les deux dépôts locaux.
+- Résultats réels : 34 tests (32 unitaires, 2 IT) ; couverture JaCoCo 96,1 % (122/127) ; jars reproductibles par outil (Maven `8a4974…bd382`, Gradle `d1b5e0…3db`) ; jar ombragé 693 640 octets et 459 entrées (413 commons-lang3) contre 6 012 octets et 14 entrées pour l'original ; profil dev/prod visible dans la bannière ; 5 POM publiés ; consommateurs Maven (0,45 EUR) et Gradle (0,30 EUR) verts ; conflit de convergence commons-lang3 3.17.0 / 3.14.0 reproduit puis corrigé.
+- 61 pages ; 10 schémas SVG produits par `sources-build/figures.py` et extraits par `sources-build/assemble.py` (`@@cmd`, `@@sh`, `@@out`, `@@file`, `@@frag`, `@@fig`) ; toutes les sorties affichées proviennent de `sorties/`.
+- Points durs consignés : un BOM importé n'est pas un amont de `-am` ; les noms de projets Gradle doivent être explicites pour publier `bibliotheque-*` ; `cleanTest` est nécessaire pour qu'un consommateur Gradle exécute réellement son test ; `dependencyConvergence` révèle la version transitive ; la reproductibilité se compare par outil, pas entre Maven et Gradle.
+
+**Reste à faire :** relecture et validation du tome 30.
+
 ## Feuille de route des tomes 17 à 31 (décidée le 7 décembre 2026, complétée)
 
 Ordre proposé, ajustable ; un tome reste terminé (tests exécutés, texte, PDF, compte rendu) avant le suivant.
@@ -197,7 +209,7 @@ Ordre proposé, ajustable ; un tome reste terminé (tests exécutés, texte, PDF
 - **27. Cloud avec LocalStack** — **écrit** : S3 versionné et URL présignées, SQS standard/FIFO et lettre morte, DynamoDB clé composite/index/verrou/transactions, Lambda java17 déclenchée par SQS, IAM, chaîne S3 → SQS → Lambda → DynamoDB idempotente ; aucun compte AWS.
 - **28. Kubernetes avancé** — **écrit** : Helm, RBAC, ingress, autoscaling, sondes, jobs ; prolonge le tome 6.
 - **29. Qualité et dette technique** — **écrit** : Checkstyle, SpotBugs, PMD/CPD, JaCoCo, SonarQube 9.9, refactoring guidé, revue et porte de qualité sur la bibliothèque.
-- **30. Maven et Gradle avancés** — multi-modules, BOM, profils, publication.
+- **30. Maven et Gradle avancés** — **écrit** : multi-modules, BOM et convergence, profils et reproductibilité, tests unitaires et d'intégration, jar exécutable, publication et consommateurs.
 
 **Ouverture mobile**
 

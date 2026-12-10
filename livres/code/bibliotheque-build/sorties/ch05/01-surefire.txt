@@ -1,0 +1,33 @@
+== mvn clean test : uniquement les tests unitaires ==
+
+[INFO] Running fr.exemple.bibliotheque.domaine.CatalogueTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.079 s -- in fr.exemple.bibliotheque.domaine.CatalogueTest
+[INFO] Running fr.exemple.bibliotheque.domaine.IsbnTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in fr.exemple.bibliotheque.domaine.IsbnTest
+[INFO] Running fr.exemple.bibliotheque.domaine.LivreTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in fr.exemple.bibliotheque.domaine.LivreTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Running fr.exemple.bibliotheque.regles.ReglesPretTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.075 s -- in fr.exemple.bibliotheque.regles.ReglesPretTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Running fr.exemple.bibliotheque.application.BilanTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.085 s -- in fr.exemple.bibliotheque.application.BilanTest
+[INFO] Running fr.exemple.bibliotheque.application.ServiceEmpruntTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in fr.exemple.bibliotheque.application.ServiceEmpruntTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Running fr.exemple.bibliotheque.cli.BuildInfoTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.068 s -- in fr.exemple.bibliotheque.cli.BuildInfoTest
+[INFO] Running fr.exemple.bibliotheque.cli.MainTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.041 s -- in fr.exemple.bibliotheque.cli.MainTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+
+== Synthèse des rapports Surefire ==
+
+module         nature       tests echecs ignores
+application    unitaire         9      0       0
+cli            unitaire         3      0       0
+domaine        unitaire        15      0       0
+regles         unitaire         5      0       0
+TOTAL                          32      0       0

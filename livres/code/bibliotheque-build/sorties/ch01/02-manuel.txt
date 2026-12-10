@@ -1,0 +1,20 @@
+== Compilation manuelle d'un module isolé ==
+
+application\src\main\java\fr\exemple\bibliotheque\application\Emprunt.java:3: error: package fr.exemple.bibliotheque.domaine does not exist
+import fr.exemple.bibliotheque.domaine.Livre;
+                                      ^
+application\src\main\java\fr\exemple\bibliotheque\application\Emprunt.java:6: error: cannot find symbol
+public record Emprunt(Livre livre, int joursConserves, int joursRetard, BigDecimal penalite) {
+                      ^
+  symbol:   class Livre
+  location: class Emprunt
+application\src\main\java\fr\exemple\bibliotheque\application\ServiceEmprunt.java:3: error: package fr.exemple.bibliotheque.domaine does not exist
+import fr.exemple.bibliotheque.domaine.Catalogue;
+                                      ^
+application\src\main\java\fr\exemple\bibliotheque\application\ServiceEmprunt.java:4: error: package fr.exemple.bibliotheque.domaine does not exist
+import fr.exemple.bibliotheque.domaine.Isbn;
+                                      ^
+code javac = 1
+
+Sans le classpath des modules amont, la compilation échoue :
+les dépendances ne se devinent pas.

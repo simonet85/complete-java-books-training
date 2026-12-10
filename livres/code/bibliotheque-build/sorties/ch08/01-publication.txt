@@ -1,0 +1,52 @@
+== Publication Gradle dans build/repo-gradle ==
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.5.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :bibliotheque-domaine:compileJava UP-TO-DATE
+> Task :bibliotheque-regles:compileJava UP-TO-DATE
+> Task :bibliotheque-application:compileJava UP-TO-DATE
+> Task :bibliotheque-application:processResources NO-SOURCE
+> Task :bibliotheque-application:classes UP-TO-DATE
+> Task :bibliotheque-application:jar UP-TO-DATE
+> Task :bibliotheque-application:generateMetadataFileForMavenPublication
+> Task :bibliotheque-application:generatePomFileForMavenPublication
+> Task :bibliotheque-application:publishMavenPublicationToBuildRepoRepository
+> Task :bibliotheque-application:publish
+> Task :bibliotheque-bom:generateMetadataFileForMavenPublication
+> Task :bibliotheque-bom:generatePomFileForMavenPublication
+> Task :bibliotheque-bom:publishMavenPublicationToBuildRepoRepository
+> Task :bibliotheque-bom:publish
+> Task :bibliotheque-cli:compileJava UP-TO-DATE
+> Task :bibliotheque-cli:processResources UP-TO-DATE
+> Task :bibliotheque-cli:classes UP-TO-DATE
+> Task :bibliotheque-cli:jar UP-TO-DATE
+> Task :bibliotheque-cli:generateMetadataFileForMavenPublication
+> Task :bibliotheque-cli:generatePomFileForMavenPublication
+> Task :bibliotheque-cli:publishMavenPublicationToBuildRepoRepository
+> Task :bibliotheque-cli:publish
+> Task :bibliotheque-domaine:processResources NO-SOURCE
+> Task :bibliotheque-domaine:classes UP-TO-DATE
+> Task :bibliotheque-domaine:jar UP-TO-DATE
+> Task :bibliotheque-domaine:generateMetadataFileForMavenPublication
+> Task :bibliotheque-domaine:generatePomFileForMavenPublication
+> Task :bibliotheque-domaine:publishMavenPublicationToBuildRepoRepository
+> Task :bibliotheque-domaine:publish
+> Task :bibliotheque-regles:processResources NO-SOURCE
+> Task :bibliotheque-regles:classes UP-TO-DATE
+> Task :bibliotheque-regles:jar UP-TO-DATE
+> Task :bibliotheque-regles:generateMetadataFileForMavenPublication
+> Task :bibliotheque-regles:generatePomFileForMavenPublication
+> Task :bibliotheque-regles:publishMavenPublicationToBuildRepoRepository
+> Task :bibliotheque-regles:publish
+
+BUILD SUCCESSFUL in 10s
+24 actionable tasks: 15 executed, 9 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html
+
+== POM publiés ==
+
+fr/exemple/bibliotheque/bibliotheque-application/1.0.0/bibliotheque-application-1.0.0.pom
+fr/exemple/bibliotheque/bibliotheque-bom/1.0.0/bibliotheque-bom-1.0.0.pom
+fr/exemple/bibliotheque/bibliotheque-cli/1.0.0/bibliotheque-cli-1.0.0.pom
+fr/exemple/bibliotheque/bibliotheque-domaine/1.0.0/bibliotheque-domaine-1.0.0.pom
+fr/exemple/bibliotheque/bibliotheque-regles/1.0.0/bibliotheque-regles-1.0.0.pom

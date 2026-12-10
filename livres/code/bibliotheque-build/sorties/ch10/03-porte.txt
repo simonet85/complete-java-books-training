@@ -1,0 +1,14 @@
+== Gradle : deux jars identiques ==
+
+d1b5e0489693b8f677f2d67033e0822219f5d62d564df389dd34744e5cdfd3db *sorties/_tmp/g1.jar
+d1b5e0489693b8f677f2d67033e0822219f5d62d564df389dd34744e5cdfd3db *sorties/_tmp/g2.jar
+
+== Maven : deux jars identiques ==
+
+8a4974f7f7f2367b5411a807aab2996a8d26e43207c247988bea4f4aee1bd382 *sorties/_tmp/m1.jar
+8a4974f7f7f2367b5411a807aab2996a8d26e43207c247988bea4f4aee1bd382 *sorties/_tmp/m2.jar
+
+== Publication et consommateurs ==
+
+Consommateurs Maven et Gradle : tests verts
+Porte finale : builds verts, artefacts reproductibles, consommation vérifiée.

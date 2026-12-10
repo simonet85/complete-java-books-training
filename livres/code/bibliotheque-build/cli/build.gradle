@@ -1,0 +1,30 @@
+plugins {
+    id 'application'
+    id 'maven-publish'
+}
+
+dependencies {
+    implementation platform(project(':bibliotheque-bom'))
+    implementation project(':bibliotheque-application')
+    implementation libs.commons.lang3
+    testImplementation libs.junit.jupiter
+    testImplementation platform(project(':bibliotheque-bom'))
+}
+
+application {
+    mainClass = 'fr.exemple.bibliotheque.cli.Main'
+}
+
+processResources {
+    filesMatching('build.properties') {
+        expand(project: project, build: [profil: providers.gradleProperty('buildProfil').orElse('dev').get()])
+    }
+}
+
+publishing {
+    publications {
+        maven(MavenPublication) {
+            from components.java
+        }
+    }
+}

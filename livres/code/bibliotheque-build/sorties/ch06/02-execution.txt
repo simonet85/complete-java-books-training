@@ -1,0 +1,16 @@
+== Exécution du jar autonome ==
+
+============================================================
+Bibliotheque version 1.0.0 (profil dev)
+============================================================
+Catalogue : 3 livres
+  9782070413119 | Le Petit Prince    | ROMAN | 21 j
+  9782070360024 | L'Etranger         | ESSAI | 14 j
+  9782800123456 | Largo Winch        | BD    |  7 j
+
+Emprunts :
+  Le Petit Prince    | retenu 26 j | retard 5 j | 0.75 EUR
+  L'Etranger         | retenu 14 j | retard 0 j | 0.00 EUR
+  Largo Winch        | retenu 12 j | retard 5 j | 0.75 EUR
+
+Bilan : 3 emprunts, 2 en retard, 1.50 EUR de penalites

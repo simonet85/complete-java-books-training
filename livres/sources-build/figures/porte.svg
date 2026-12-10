@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="360" viewBox="0 0 800 360" role="img">
+<defs>
+<marker id="po-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f3a5f"/></marker>
+<marker id="po-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9472b"/></marker>
+<marker id="po-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9b4f"/></marker>
+<marker id="po-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f7ed8"/></marker>
+<marker id="po-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c26a00"/></marker>
+<marker id="po-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7b4bb3"/></marker>
+<marker id="po-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c79a12"/></marker>
+<marker id="po-y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a96a3"/></marker>
+</defs>
+<rect x="0.0" y="0.0" width="800.0" height="360.0" rx="8" fill="#f4f5f7" stroke="#f4f5f7" stroke-width="0"/>
+<text x="400.0" y="28.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0f3a5f" font-weight="700" text-anchor="middle">La porte finale : quatre preuves indépendantes</text>
+<rect x="25.0" y="55.0" width="175.0" height="95.0" rx="8" fill="#ffffff" stroke="#2e9b4f" stroke-width="1.7"/>
+<text x="112.0" y="80.0" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#2e9b4f" font-weight="700" text-anchor="middle">Maven</text>
+<text x="112.0" y="104.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" fill="#1f2328" font-weight="700" text-anchor="middle">34 tests</text>
+<text x="112.0" y="126.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.6" fill="#8a96a3" font-weight="400" text-anchor="middle">96,1 % lignes</text>
+<line x1="112.0" y1="153.0" x2="400.0" y2="215.0" stroke="#2e9b4f" stroke-width="1.6" marker-end="url(#po-g)"/>
+<rect x="215.0" y="55.0" width="175.0" height="95.0" rx="8" fill="#ffffff" stroke="#2f7ed8" stroke-width="1.7"/>
+<text x="302.0" y="80.0" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#2f7ed8" font-weight="700" text-anchor="middle">Gradle</text>
+<text x="302.0" y="104.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" fill="#1f2328" font-weight="700" text-anchor="middle">34 tests</text>
+<text x="302.0" y="126.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.6" fill="#8a96a3" font-weight="400" text-anchor="middle">build complet</text>
+<line x1="302.0" y1="153.0" x2="400.0" y2="215.0" stroke="#2f7ed8" stroke-width="1.6" marker-end="url(#po-b)"/>
+<rect x="405.0" y="55.0" width="175.0" height="95.0" rx="8" fill="#ffffff" stroke="#c26a00" stroke-width="1.7"/>
+<text x="492.0" y="80.0" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#c26a00" font-weight="700" text-anchor="middle">Reproductible</text>
+<text x="492.0" y="104.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" fill="#1f2328" font-weight="700" text-anchor="middle">2 × 2 hashes</text>
+<text x="492.0" y="126.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.6" fill="#8a96a3" font-weight="400" text-anchor="middle">identiques</text>
+<line x1="492.0" y1="153.0" x2="400.0" y2="215.0" stroke="#c26a00" stroke-width="1.6" marker-end="url(#po-o)"/>
+<rect x="595.0" y="55.0" width="175.0" height="95.0" rx="8" fill="#ffffff" stroke="#7b4bb3" stroke-width="1.7"/>
+<text x="682.0" y="80.0" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#7b4bb3" font-weight="700" text-anchor="middle">Consommateurs</text>
+<text x="682.0" y="104.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" fill="#1f2328" font-weight="700" text-anchor="middle">2 tests</text>
+<text x="682.0" y="126.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.6" fill="#8a96a3" font-weight="400" text-anchor="middle">Maven + Gradle</text>
+<line x1="682.0" y1="153.0" x2="400.0" y2="215.0" stroke="#7b4bb3" stroke-width="1.6" marker-end="url(#po-p)"/>
+<rect x="280.0" y="220.0" width="240.0" height="72.0" rx="8" fill="#ffffff" stroke="#0f3a5f" stroke-width="2.0"/>
+<text x="400.0" y="249.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" fill="#0f3a5f" font-weight="700" text-anchor="middle">porte de build</text>
+<text x="400.0" y="270.0" font-family="Segoe UI, Arial, sans-serif" font-size="7.6" fill="#8a96a3" font-weight="400" text-anchor="middle">tout échoue si une preuve manque</text>
+<text x="400.0" y="330.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" fill="#1f2328" font-weight="600" text-anchor="middle">Le même code est construit par deux outils et consommé par deux projets indépendants.</text>
+</svg>

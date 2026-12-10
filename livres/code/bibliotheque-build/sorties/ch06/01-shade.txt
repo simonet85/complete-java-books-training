@@ -1,0 +1,20 @@
+== Construction du jar exécutable ==
+
+-rw-r--r-- 1 DELL 197121 693640 Dec 10 08:48 cli/target/bibliotheque-cli-1.0.0.jar
+-rw-r--r-- 1 DELL 197121   6012 Dec 10 08:48 cli/target/original-bibliotheque-cli-1.0.0.jar
+
+== Jar ombragé (artefact principal) ==
+
+archive         : bibliotheque-cli-1.0.0.jar
+taille          : 693640 octets
+entrees         : 459
+commons-lang3   : 413 entrees
+Main-Class      : fr.exemple.bibliotheque.cli.Main
+
+== Jar d'origine conservé par le plugin ==
+
+archive         : original-bibliotheque-cli-1.0.0.jar
+taille          : 6012 octets
+entrees         : 14
+commons-lang3   : 0 entrees
+Main-Class      : absent

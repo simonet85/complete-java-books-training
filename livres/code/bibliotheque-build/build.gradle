@@ -1,0 +1,42 @@
+allprojects {
+    group = 'fr.exemple.bibliotheque'
+    version = '1.0.0'
+}
+
+subprojects {
+    tasks.withType(JavaCompile).configureEach {
+        options.release = 17
+        options.encoding = 'UTF-8'
+    }
+
+    tasks.withType(Test).configureEach {
+        useJUnitPlatform()
+    }
+
+    tasks.withType(AbstractArchiveTask).configureEach {
+        preserveFileTimestamps = false
+        reproducibleFileOrder = true
+    }
+
+    plugins.withId('java') {
+        java {
+            toolchain {
+                languageVersion = JavaLanguageVersion.of(17)
+            }
+        }
+        dependencies {
+            testRuntimeOnly libs.junit.platform.launcher
+        }
+    }
+
+    plugins.withId('maven-publish') {
+        publishing {
+            repositories {
+                maven {
+                    name = 'buildRepo'
+                    url = rootProject.layout.buildDirectory.dir('repo-gradle').get().asFile
+                }
+            }
+        }
+    }
+}

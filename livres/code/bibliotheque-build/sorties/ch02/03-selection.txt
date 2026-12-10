@@ -1,0 +1,16 @@
+== Sélection -pl cli,bom -am ==
+
+[INFO] Building Bibliotheque - parent 1.0.0                               [1/6]
+[INFO] Building Bibliotheque - BOM 1.0.0                                  [2/6]
+[INFO] Building Bibliotheque - domaine 1.0.0                              [3/6]
+[INFO] Building jar: C:\Users\DELL\Projets\COMPLETE_INTRODUCTION_JAVA_EE\livres\code\bibliotheque-build\domaine\target\bibliotheque-domaine-1.0.0.jar
+[INFO] Building Bibliotheque - regles 1.0.0                               [4/6]
+[INFO] Building jar: C:\Users\DELL\Projets\COMPLETE_INTRODUCTION_JAVA_EE\livres\code\bibliotheque-build\regles\target\bibliotheque-regles-1.0.0.jar
+[INFO] Building Bibliotheque - application 1.0.0                          [5/6]
+[INFO] Building jar: C:\Users\DELL\Projets\COMPLETE_INTRODUCTION_JAVA_EE\livres\code\bibliotheque-build\application\target\bibliotheque-application-1.0.0.jar
+[INFO] Building Bibliotheque - cli 1.0.0                                  [6/6]
+[INFO] Building jar: C:\Users\DELL\Projets\COMPLETE_INTRODUCTION_JAVA_EE\livres\code\bibliotheque-build\cli\target\bibliotheque-cli-1.0.0.jar
+[INFO] BUILD SUCCESS
+
+Le parent, le BOM et les amonts du CLI sont construits.
+Un BOM importé n'est pas un amont au sens de -am : il faut le nommer.

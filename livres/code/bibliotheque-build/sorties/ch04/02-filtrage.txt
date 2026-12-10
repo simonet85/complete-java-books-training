@@ -1,0 +1,9 @@
+== Ressource source avec les marqueurs Maven ==
+
+version=${project.version}
+profil=${build.profil}
+
+== Ressource filtrée dans target/classes ==
+
+version=1.0.0
+profil=dev

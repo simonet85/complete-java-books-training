@@ -1,0 +1,10 @@
+== Couverture JaCoCo par module ==
+
+module          couvertes    total  couverture
+application            31       31      100.0 %
+cli                    38       43       88.4 %
+domaine                45       45      100.0 %
+regles                  8        8      100.0 %
+TOTAL                 122      127       96.1 %
+
+Rapports : */target/site/jacoco/index.html

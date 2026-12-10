@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="320" viewBox="0 0 820 320" role="img">
+<defs>
+<marker id="sh-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f3a5f"/></marker>
+<marker id="sh-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9472b"/></marker>
+<marker id="sh-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9b4f"/></marker>
+<marker id="sh-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f7ed8"/></marker>
+<marker id="sh-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c26a00"/></marker>
+<marker id="sh-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7b4bb3"/></marker>
+<marker id="sh-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c79a12"/></marker>
+<marker id="sh-y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a96a3"/></marker>
+</defs>
+<rect x="0.0" y="0.0" width="820.0" height="320.0" rx="8" fill="#f4f5f7" stroke="#f4f5f7" stroke-width="0"/>
+<text x="410.0" y="28.0" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#0f3a5f" font-weight="700" text-anchor="middle">Ombrage : un jar qui contient ses dépendances</text>
+<rect x="30.0" y="55.0" width="300.0" height="170.0" rx="8" fill="#ffffff" stroke="#d9472b" stroke-width="1.7"/>
+<text x="180.0" y="80.0" font-family="Consolas, 'Courier New', monospace" font-size="8.8" fill="#d9472b" font-weight="700" text-anchor="middle">original-bibliotheque-cli.jar</text>
+<text x="180.0" y="108.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.4" fill="#1f2328" font-weight="400" text-anchor="middle">6 012 octets</text>
+<text x="180.0" y="130.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.4" fill="#1f2328" font-weight="400" text-anchor="middle">14 entrées</text>
+<text x="180.0" y="152.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.4" fill="#1f2328" font-weight="400" text-anchor="middle">0 classe commons-lang3</text>
+<text x="180.0" y="174.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.4" fill="#d9472b" font-weight="600" text-anchor="middle">Main-Class : absent</text>
+<text x="180.0" y="196.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.4" fill="#d9472b" font-weight="600" text-anchor="middle">java -jar : échec</text>
+<line x1="335.0" y1="140.0" x2="470.0" y2="140.0" stroke="#0f3a5f" stroke-width="2.4" marker-end="url(#sh-a)"/>
+<text x="402.0" y="126.0" font-family="Consolas, 'Courier New', monospace" font-size="8.0" fill="#0f3a5f" font-weight="600" text-anchor="middle">maven-shade-plugin</text>
+<rect x="475.0" y="55.0" width="315.0" height="170.0" rx="8" fill="#ffffff" stroke="#2e9b4f" stroke-width="1.8"/>
+<text x="632.0" y="80.0" font-family="Consolas, 'Courier New', monospace" font-size="8.8" fill="#2e9b4f" font-weight="700" text-anchor="middle">bibliotheque-cli.jar</text>
+<text x="632.0" y="108.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.4" fill="#1f2328" font-weight="400" text-anchor="middle">693 640 octets</text>
+<text x="632.0" y="130.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.4" fill="#1f2328" font-weight="400" text-anchor="middle">459 entrées</text>
+<text x="632.0" y="152.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.4" fill="#1f2328" font-weight="400" text-anchor="middle">413 entrées commons-lang3</text>
+<text x="632.0" y="174.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.4" fill="#2e9b4f" font-weight="600" text-anchor="middle">Main-Class : ...cli.Main</text>
+<text x="632.0" y="196.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.4" fill="#2e9b4f" font-weight="600" text-anchor="middle">java -jar : parcours complet</text>
+<text x="410.0" y="265.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.6" fill="#8a96a3" font-weight="400" text-anchor="middle">Le jar d'origine est conservé pour l'inspection et la publication du modèle réduit.</text>
+<text x="410.0" y="287.0" font-family="Segoe UI, Arial, sans-serif" font-size="8.4" fill="#c26a00" font-weight="600" text-anchor="middle">L'ombrage copie les classes : il faut suivre les licences et les mises à jour des dépendances.</text>
+</svg>

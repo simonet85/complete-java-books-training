@@ -1,0 +1,6 @@
+== Héritage du parent ==
+
+version du projet      : 1.0.0
+parent du module       : bibliotheque-build-parent
+release dans le module : 17
+encodage dans le module: UTF-8

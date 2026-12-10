@@ -1,0 +1,57 @@
+== Porte Maven : clean verify ==
+
+[INFO] Building Bibliotheque - parent 1.0.0                               [1/7]
+[INFO] Building Bibliotheque - BOM 1.0.0                                  [2/7]
+[INFO] Building Bibliotheque - domaine 1.0.0                              [3/7]
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.149 s -- in fr.exemple.bibliotheque.domaine.CatalogueTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in fr.exemple.bibliotheque.domaine.IsbnTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in fr.exemple.bibliotheque.domaine.LivreTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Building jar: C:\Users\DELL\Projets\COMPLETE_INTRODUCTION_JAVA_EE\livres\code\bibliotheque-build\domaine\target\bibliotheque-domaine-1.0.0.jar
+[INFO] Building Bibliotheque - regles 1.0.0                               [4/7]
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.106 s -- in fr.exemple.bibliotheque.regles.ReglesPretTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Building jar: C:\Users\DELL\Projets\COMPLETE_INTRODUCTION_JAVA_EE\livres\code\bibliotheque-build\regles\target\bibliotheque-regles-1.0.0.jar
+[INFO] Building Bibliotheque - application 1.0.0                          [5/7]
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.097 s -- in fr.exemple.bibliotheque.application.BilanTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in fr.exemple.bibliotheque.application.ServiceEmpruntTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Building jar: C:\Users\DELL\Projets\COMPLETE_INTRODUCTION_JAVA_EE\livres\code\bibliotheque-build\application\target\bibliotheque-application-1.0.0.jar
+[INFO] Building Bibliotheque - cli 1.0.0                                  [6/7]
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.068 s -- in fr.exemple.bibliotheque.cli.BuildInfoTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.044 s -- in fr.exemple.bibliotheque.cli.MainTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Building jar: C:\Users\DELL\Projets\COMPLETE_INTRODUCTION_JAVA_EE\livres\code\bibliotheque-build\cli\target\bibliotheque-cli-1.0.0.jar
+[INFO] Building Bibliotheque - tests d'integration 1.0.0                  [7/7]
+[INFO] Building jar: C:\Users\DELL\Projets\COMPLETE_INTRODUCTION_JAVA_EE\livres\code\bibliotheque-build\integration\target\bibliotheque-integration-1.0.0.jar
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.098 s -- in fr.exemple.bibliotheque.integration.ParcoursIT
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Bibliotheque - parent .............................. SUCCESS [  0.472 s]
+[INFO] Bibliotheque - BOM ................................. SUCCESS [  0.007 s]
+[INFO] Bibliotheque - domaine ............................. SUCCESS [  3.959 s]
+[INFO] Bibliotheque - regles .............................. SUCCESS [  2.214 s]
+[INFO] Bibliotheque - application ......................... SUCCESS [  2.453 s]
+[INFO] Bibliotheque - cli ................................. SUCCESS [  2.746 s]
+[INFO] Bibliotheque - tests d'integration ................. SUCCESS [  2.290 s]
+[INFO] BUILD SUCCESS
+
+
+== Tests exécutés ==
+
+module         nature       tests echecs ignores
+application    unitaire         9      0       0
+cli            unitaire         3      0       0
+domaine        unitaire        15      0       0
+integration    integration      2      0       0
+regles         unitaire         5      0       0
+TOTAL                          34      0       0
+
+
+== Couverture ==
+
+module          couvertes    total  couverture
+application            31       31      100.0 %
+cli                    38       43       88.4 %
+domaine                45       45      100.0 %
+regles                  8        8      100.0 %
+TOTAL                 122      127       96.1 %

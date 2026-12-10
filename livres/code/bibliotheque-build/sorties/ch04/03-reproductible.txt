@@ -1,0 +1,5 @@
+== Deux constructions propres du même module ==
+
+8a4974f7f7f2367b5411a807aab2996a8d26e43207c247988bea4f4aee1bd382 *sorties/_tmp/premier.jar
+8a4974f7f7f2367b5411a807aab2996a8d26e43207c247988bea4f4aee1bd382 *sorties/_tmp/second.jar
+Identiques octet pour octet : 7145 octets

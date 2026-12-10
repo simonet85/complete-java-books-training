@@ -1,0 +1,7 @@
+== Profil par défaut ==
+
+Bibliotheque version 1.0.0 (profil dev)
+
+== Profil prod ==
+
+Bibliotheque version 1.0.0 (profil prod)

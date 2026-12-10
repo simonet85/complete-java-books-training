@@ -1,0 +1,11 @@
+== Avant : le jar d'origine, sans dépendances embarquées ==
+
+no main manifest attribute, in cli/target/original-bibliotheque-cli-1.0.0.jar
+code java = 1
+
+== Après : le jar ombragé démarre seul ==
+
+============================================================
+Bibliotheque version 1.0.0 (profil dev)
+============================================================
+Catalogue : 3 livres

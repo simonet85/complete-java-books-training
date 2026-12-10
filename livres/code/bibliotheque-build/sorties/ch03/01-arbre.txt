@@ -1,0 +1,13 @@
+== Arbre de dépendances de l'application ==
+
+fr.exemple.bibliotheque:bibliotheque-application:jar:1.0.0
++- fr.exemple.bibliotheque:bibliotheque-domaine:jar:1.0.0:compile
+\- fr.exemple.bibliotheque:bibliotheque-regles:jar:1.0.0:compile
+
+== Arbre runtime du CLI ==
+
+fr.exemple.bibliotheque:bibliotheque-cli:jar:1.0.0
++- fr.exemple.bibliotheque:bibliotheque-application:jar:1.0.0:compile
+|  +- fr.exemple.bibliotheque:bibliotheque-domaine:jar:1.0.0:compile
+|  \- fr.exemple.bibliotheque:bibliotheque-regles:jar:1.0.0:compile
+\- org.apache.commons:commons-lang3:jar:3.17.0:compile

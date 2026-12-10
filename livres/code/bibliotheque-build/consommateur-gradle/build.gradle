@@ -1,0 +1,27 @@
+plugins {
+    id 'java'
+}
+
+repositories {
+    maven {
+        url = uri('../build/repo-gradle')
+    }
+    mavenCentral()
+}
+
+dependencies {
+    implementation platform('fr.exemple.bibliotheque:bibliotheque-bom:1.0.0')
+    implementation 'fr.exemple.bibliotheque:bibliotheque-application'
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}

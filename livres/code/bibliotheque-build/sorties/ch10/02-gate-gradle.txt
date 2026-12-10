@@ -1,0 +1,81 @@
+== Porte Gradle : clean build ==
+
+> Task :bibliotheque-application:clean
+> Task :bibliotheque-bom:clean
+> Task :bibliotheque-cli:clean
+> Task :bibliotheque-domaine:clean
+> Task :bibliotheque-integration:clean UP-TO-DATE
+> Task :bibliotheque-regles:clean
+> Task :bibliotheque-domaine:compileJava
+> Task :bibliotheque-regles:compileJava
+> Task :bibliotheque-application:compileJava
+> Task :bibliotheque-application:processResources NO-SOURCE
+> Task :bibliotheque-application:classes
+> Task :bibliotheque-application:jar
+> Task :bibliotheque-application:assemble
+> Task :bibliotheque-application:compileTestJava
+> Task :bibliotheque-application:processTestResources NO-SOURCE
+> Task :bibliotheque-application:testClasses
+> Task :bibliotheque-domaine:processResources NO-SOURCE
+> Task :bibliotheque-domaine:classes
+> Task :bibliotheque-domaine:jar
+> Task :bibliotheque-regles:processResources NO-SOURCE
+> Task :bibliotheque-regles:classes
+> Task :bibliotheque-regles:jar
+> Task :bibliotheque-application:test
+> Task :bibliotheque-application:check
+> Task :bibliotheque-application:build
+> Task :bibliotheque-bom:assemble UP-TO-DATE
+> Task :bibliotheque-bom:check UP-TO-DATE
+> Task :bibliotheque-bom:build UP-TO-DATE
+> Task :bibliotheque-cli:compileJava
+> Task :bibliotheque-cli:processResources
+> Task :bibliotheque-cli:classes
+> Task :bibliotheque-cli:jar
+> Task :bibliotheque-cli:startScripts
+> Task :bibliotheque-cli:distTar
+> Task :bibliotheque-cli:distZip
+> Task :bibliotheque-cli:assemble
+> Task :bibliotheque-cli:compileTestJava
+> Task :bibliotheque-cli:processTestResources NO-SOURCE
+> Task :bibliotheque-cli:testClasses
+> Task :bibliotheque-cli:test
+> Task :bibliotheque-cli:check
+> Task :bibliotheque-cli:build
+> Task :bibliotheque-domaine:assemble
+> Task :bibliotheque-domaine:compileTestJava
+> Task :bibliotheque-domaine:processTestResources NO-SOURCE
+> Task :bibliotheque-domaine:testClasses
+> Task :bibliotheque-domaine:test
+> Task :bibliotheque-domaine:check
+> Task :bibliotheque-domaine:build
+> Task :bibliotheque-integration:compileJava NO-SOURCE
+> Task :bibliotheque-integration:processResources NO-SOURCE
+> Task :bibliotheque-integration:classes UP-TO-DATE
+> Task :bibliotheque-integration:jar
+> Task :bibliotheque-integration:assemble
+> Task :bibliotheque-integration:compileTestJava
+> Task :bibliotheque-integration:processTestResources NO-SOURCE
+> Task :bibliotheque-integration:testClasses
+> Task :bibliotheque-integration:test
+> Task :bibliotheque-integration:check
+> Task :bibliotheque-integration:build
+> Task :bibliotheque-regles:assemble
+> Task :bibliotheque-regles:compileTestJava
+> Task :bibliotheque-regles:processTestResources NO-SOURCE
+> Task :bibliotheque-regles:testClasses
+> Task :bibliotheque-regles:test
+> Task :bibliotheque-regles:check
+> Task :bibliotheque-regles:build
+BUILD SUCCESSFUL in 20s
+
+
+== Tests exécutés ==
+
+module         nature       tests echecs ignores
+application    unitaire         9      0       0
+cli            unitaire         3      0       0
+domaine        unitaire        15      0       0
+integration    integration      2      0       0
+regles         unitaire         5      0       0
+TOTAL                          34      0       0

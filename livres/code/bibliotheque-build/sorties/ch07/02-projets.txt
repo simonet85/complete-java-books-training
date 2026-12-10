@@ -1,0 +1,32 @@
+== Projets et sous-projets Gradle ==
+
+Root project 'bibliotheque-build'
+------------------------------------------------------------
+
+Location: C:\Users\DELL\Projets\COMPLETE_INTRODUCTION_JAVA_EE\livres\code\bibliotheque-build
+
+Project hierarchy:
+
+Root project 'bibliotheque-build'
++--- Project ':bibliotheque-application'
++--- Project ':bibliotheque-bom'
++--- Project ':bibliotheque-cli'
++--- Project ':bibliotheque-domaine'
++--- Project ':bibliotheque-integration'
+\--- Project ':bibliotheque-regles'
+
+Project locations:
+
+project ':bibliotheque-application' - \application
+project ':bibliotheque-bom' - \bom
+project ':bibliotheque-cli' - \cli
+project ':bibliotheque-domaine' - \domaine
+project ':bibliotheque-integration' - \integration
+project ':bibliotheque-regles' - \regles
+
+To see a list of the tasks of a project, run gradlew <project-path>:tasks
+For example, try running gradlew :bibliotheque-application:tasks
+
+BUILD SUCCESSFUL in 8s
+1 actionable task: 1 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html

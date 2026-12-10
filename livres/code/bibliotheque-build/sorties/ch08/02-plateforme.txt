@@ -1,0 +1,45 @@
+== Consommateur Gradle : la plateforme publiée fixe les versions ==
+
+fr.exemple.bibliotheque:bibliotheque-application:1.0.0 (by constraint)
+  Variant runtimeElements:
+    | Attribute Name                 | Provided     | Requested    |
+    |--------------------------------|--------------|--------------|
+    | org.gradle.status              | release      |              |
+    | org.gradle.category            | library      | library      |
+    | org.gradle.dependency.bundling | external     | external     |
+    | org.gradle.jvm.version         | 17           | 17           |
+    | org.gradle.libraryelements     | jar          | jar          |
+    | org.gradle.usage               | java-runtime | java-runtime |
+    | org.gradle.jvm.environment     |              | standard-jvm |
+
+fr.exemple.bibliotheque:bibliotheque-application:1.0.0
+\--- fr.exemple.bibliotheque:bibliotheque-bom:1.0.0
+     +--- testRuntimeClasspath
+     +--- fr.exemple.bibliotheque:bibliotheque-application:1.0.0 (*)
+     +--- fr.exemple.bibliotheque:bibliotheque-regles:1.0.0
+     |    +--- fr.exemple.bibliotheque:bibliotheque-application:1.0.0 (*)
+     |    \--- fr.exemple.bibliotheque:bibliotheque-bom:1.0.0 (*)
+     \--- fr.exemple.bibliotheque:bibliotheque-domaine:1.0.0
+
+org.junit.jupiter:junit-jupiter:5.11.4 (by constraint)
+  Variant runtimeElements:
+    | Attribute Name                 | Provided     | Requested    |
+    |--------------------------------|--------------|--------------|
+    | org.gradle.status              | release      |              |
+    | org.gradle.category            | library      | library      |
+    | org.gradle.dependency.bundling | external     | external     |
+    | org.gradle.jvm.version         | 8            | 17           |
+    | org.gradle.libraryelements     | jar          | jar          |
+    | org.gradle.usage               | java-runtime | java-runtime |
+    | org.gradle.jvm.environment     |              | standard-jvm |
+
+org.junit.jupiter:junit-jupiter:5.11.4
+\--- org.junit:junit-bom:5.11.4
+     +--- fr.exemple.bibliotheque:bibliotheque-bom:1.0.0
+     |    +--- testRuntimeClasspath
+     |    +--- fr.exemple.bibliotheque:bibliotheque-application:1.0.0
+     |    |    +--- testRuntimeClasspath (requested fr.exemple.bibliotheque:bibliotheque-application)
+     |    |    \--- fr.exemple.bibliotheque:bibliotheque-bom:1.0.0 (*)
+     |    +--- fr.exemple.bibliotheque:bibliotheque-regles:1.0.0
+     |    |    +--- fr.exemple.bibliotheque:bibliotheque-application:1.0.0 (*)
+     |    |    \--- fr.exemple.bibliotheque:bibliotheque-bom:1.0.0 (*)

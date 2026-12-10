@@ -1,0 +1,16 @@
+== Projet : convergence imposée par la règle du parent ==
+
+[INFO] Building Bibliotheque - parent 1.0.0                               [1/7]
+[INFO] Building Bibliotheque - BOM 1.0.0                                  [2/7]
+[INFO] Building Bibliotheque - domaine 1.0.0                              [3/7]
+[INFO] Building Bibliotheque - regles 1.0.0                               [4/7]
+[INFO] Building Bibliotheque - application 1.0.0                          [5/7]
+[INFO] Building Bibliotheque - cli 1.0.0                                  [6/7]
+[INFO] Building Bibliotheque - tests d'integration 1.0.0                  [7/7]
+[INFO] BUILD SUCCESS
+
+== Versions retenues pour l'application ==
+
+fr.exemple.bibliotheque:bibliotheque-application:jar:1.0.0
++- fr.exemple.bibliotheque:bibliotheque-domaine:jar:1.0.0:compile
+\- fr.exemple.bibliotheque:bibliotheque-regles:jar:1.0.0:compile
